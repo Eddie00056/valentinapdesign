@@ -507,12 +507,13 @@ export function InputFieldSpec() {
             <div><dt>Size</dt><dd>140 × 28 — every control on both tickets, one width</dd></div>
             <div><dt>Radius</dt><dd>4px</dd></div>
             <div><dt>Value inset</dt><dd>6px left</dd></div>
-            <div><dt>Unit toggle</dt><dd>20 × 20 plate, 4px in from the top, right and bottom · radius 2 · white 12%, 18% on hover · glyph centred</dd></div>
+            <div><dt>Unit toggle</dt><dd>20 × 20 plate, 4px in from the top, right and bottom · radius 4 · white 12%, 18% on hover · 1px white 9%, 13% on hover · glyph centred</dd></div>
             <div><dt>Label → field</dt><dd>label column, fields on one right edge · 304 card, 10px sides · widest label row 12 clear of its field</dd></div>
             <div><dt>Label</dt><dd>DM Sans 12 / 400, white 60%</dd></div>
             <div><dt>Caption</dt><dd>under the label · Bid / Ask 5px apart, fixed-width figures so ticks never shift it</dd></div>
             <div><dt>Type</dt><dd>DM Sans 12 / 400</dd></div>
             <div><dt>Fill</dt><dd>#242424 · hover #383838 · pressed #434343</dd></div>
+            <div><dt>Border</dt><dd>1px white 6% · hover 10% · none under the Selected, Error or Read only rim</dd></div>
             <div><dt>Selected</dt><dd>fill #1E2920 · 1px rim #7ED68C</dd></div>
             <div><dt>Menu</dt><dd>4px under the field, its width · #141414, 1px white 10%, radius 6 · rows the field's height, 0 8 padding · check #7ED68C</dd></div>
             <div><dt>Error</dt><dd>red value #FF557D · fill #2C1921 · rim #F55278 (55% when inactive)</dd></div>

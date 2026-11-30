@@ -1,0 +1,31 @@
+---
+/* The order entry micro-interactions (unlinked), the deck's slide after
+   "Design system: input field". Built from the real tickets and chain —
+   see components/microinteractions/MicroInteractions.tsx. Client only: the
+   widgets read ?sym=&px= as they load, which the server can't. */
+import Bare from "../../layouts/Bare.astro";
+import { MicroInteractions } from "../../components/microinteractions/MicroInteractions";
+import { DECK_NEW_UI, DECK_VEDA, TICKET_UI } from "../../components/shared/ticketUi";
+---
+
+<Bare title="Order entry — micro-interactions" bg="#0b0b0b">
+  <!-- the deck's ticket look, in the deck's order -->
+  <Fragment set:html={`<style>${DECK_NEW_UI + DECK_VEDA + TICKET_UI}</style>`} />
+  <main class="mi-page">
+    <MicroInteractions client:only="react" />
+  </main>
+
+  <style is:global>
+    /* the captions are the deck's text, not a prototype's: its face */
+    @font-face {
+      font-family: "Geist";
+      src: url("/website/fonts/geist-variable.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    .mi-page {
+      padding: 40px 0;
+    }
+  </style>
+</Bare>

@@ -1,0 +1,308 @@
+/* The micro-interactions board (/work/micro-interactions), across the
+   whole slide: 1808 wide, 56 off its sides, 750 tall with its
+   captions, centred. The ticket is the hero, so the page is
+   laid out at the TICKET's scale: 1px here is --k slide px, and the ticket
+   is drawn unzoomed (Motion measures its sliding buttons wrong under a CSS
+   zoom). Every other size is in slide px: calc(n / var(--k) * 1px). */
+.mi {
+  --k: 1.7; /* the snackbar's scale too */
+  --row: calc(343 / var(--k) * 1px);
+  --cap: calc(16 / var(--k) * 1px); /* a caption and the 6 under it */
+  --gap: calc(32 / var(--k) * 1px);
+  width: calc(1808 / var(--k) * 1px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: calc(848 / var(--k) * 1px) repeat(2, minmax(0, 1fr));
+  gap: var(--gap) calc(24 / var(--k) * 1px);
+}
+.mi-cell {
+  min-width: 0;
+  transition:
+    filter 0.5s cubic-bezier(0.2, 0, 0, 1),
+    opacity 0.5s cubic-bezier(0.2, 0, 0, 1);
+}
+/* One part brought forward (a click of the deck): the rest go back, their
+   captions with them — slightly, so the whole board is still there — and
+   out of reach, so a stray press can't start one. */
+.mi-cell[data-focus="off"] {
+  filter: blur(calc(3 / var(--k) * 1px));
+  opacity: 0.5;
+  pointer-events: none;
+}
+.mi-cell[data-focus="on"] .mi-title {
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mi-cell {
+    transition: none;
+  }
+}
+.mi-cell[data-tile="bracket"] {
+  grid-row: span 2;
+}
+
+/* the deck's caption (.gd-v .gd-media-l), 6 above its tile */
+.mi-title {
+  /* its 9.9 of capitals. (Never a flex box: text-box doesn't trim
+     through one, and the 6 stops being to the letters.) */
+  height: calc(10 / var(--k) * 1px);
+  margin: 0 0 calc(6 / var(--k) * 1px);
+  font: 400 calc(14 / var(--k) * 1px) / 1.3 "Geist", system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-box: trim-both cap alphabetic;
+  white-space: nowrap;
+  /* as the deck sets its text, or this reads a weight heavier */
+  -webkit-font-smoothing: antialiased;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.5s ease;
+}
+
+/* slide 106's panels */
+.mi-tile {
+  position: relative;
+  height: var(--row);
+  box-sizing: border-box;
+  overflow: hidden;
+  border: calc(1.6 / var(--k) * 1px) solid #262626;
+  border-radius: calc(12.8 / var(--k) * 1px);
+  background: #141414;
+}
+.mi-cell[data-tile="bracket"] .mi-tile {
+  height: calc(var(--row) * 2 + var(--gap) + var(--cap));
+}
+.mi-scene,
+.mi-fill {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---- the parts --------------------------------------------------------
+   The deck adds its own ticket styles after this sheet, with !important,
+   so these say it too and outrank it (.mi.mi). */
+.mi.mi .mi-scene .ob-stage {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+}
+.mi.mi .ob-deck {
+  margin: 0 !important;
+}
+/* no inner panel, as the deck's ?bare ticket */
+.mi.mi .st-body {
+  background: none !important;
+}
+
+/* bracket: the ticket, large, run off the tile's top edge (the user's
+   references, 2026-11-30: the object big and cut by one side). Its top
+   stays put past the edge and its foot drops and lifts like a drawer,
+   into the open half of the tile. What isn't the bracket — the rows above
+   its rule — is cut further and blurred away (.mi-blur). */
+.mi.mi .mi-cell[data-tile="bracket"] .mi-scene .ob-stage {
+  align-items: flex-start !important;
+  padding-top: 0 !important;
+}
+.mi.mi [data-tile="bracket"] .ob-deck {
+  margin-top: calc(var(--hang) * -1) !important;
+}
+/* --hang: how much of the card is past the edge — to the middle of the
+   Quantity row. --dim: what shows from there to the rule above the
+   bracket, 148 down the card. */
+.mi {
+  --hang: 54px;
+  --dim: calc(148px - var(--hang));
+}
+/* A blur that deepens toward the edge: three layers, each stronger and
+   shorter than the last, every one masked out before the rule, so the
+   bracket's own first line is untouched. The last darkens as it goes. */
+.mi-blur,
+.mi-blur i {
+  position: absolute;
+  inset: 0 0 auto;
+  pointer-events: none;
+}
+.mi-blur {
+  z-index: 2;
+  height: var(--dim);
+}
+.mi-blur i {
+  height: 100%;
+  -webkit-backdrop-filter: blur(var(--b));
+  backdrop-filter: blur(var(--b));
+  -webkit-mask-image: linear-gradient(#000 var(--from), transparent var(--to));
+  mask-image: linear-gradient(#000 var(--from), transparent var(--to));
+}
+.mi-blur i:nth-child(1) { --b: 1px; --from: 60%; --to: 100%; }
+.mi-blur i:nth-child(2) { --b: 2px; --from: 30%; --to: 80%; }
+.mi-blur i:nth-child(3) { --b: 4px; --from: 5%; --to: 60%; }
+.mi-blur::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(20, 20, 20, 0.8), rgba(20, 20, 20, 0));
+}
+/* The card stops 2px short of the tile's edge, and the blur takes that end
+   away. .mi-blur is its own layer, which the browser rounds in to whole
+   pixels: where the edge falls between two (1728 × 1117 at 2×, 1543 at
+   1.8×…) the first row showed the ticket with nothing over it, one sharp
+   line along the top (the user, 2026-11-30: "like the blur isnt covering
+   the whole thing"). Neither a taller blur nor solid paint reaches that
+   row; only not drawing there does. The other sides are let out past the
+   shadow. On the card alone: its confirmation must stay over .mi-blur. */
+.mi [data-tile="bracket"] .ob-deck > .wshell {
+  clip-path: inset(calc(var(--hang) + 2px) -40px -40px);
+}
+/* the rule above the actions (stock-order-entry-cycle.astro's ?bare) */
+.mi [data-tile="bracket"] .wshell:not(.ob-modal) .ob-foot {
+  margin: -1.2px 6px 0;
+  padding-top: 11px;
+  padding-bottom: 4px;
+  border-top: 1px solid var(--rule);
+}
+/* a tight contact shadow, 10 under the card and nothing past its sides
+   (spread = −blur). The deck's (.gd-shade.is-ticket) was tried: its two
+   wide layers fall 28 and 56, which the slide's dark ground hides and this
+   flat tile shows as a curved smudge (the user, 2026-11-30: "a lot of
+   bleeding here", "still bleeding"; taken off altogether before that, "i
+   like it more with the shadow") */
+.mi.mi [data-tile="bracket"] .wshell.wshell.wshell.wshell:not(.ob-modal) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 calc(2 / var(--k) * 1px) calc(2 / var(--k) * 1px) calc(-2 / var(--k) * 1px) rgba(0, 0, 0, 0.5),
+    0 calc(10 / var(--k) * 1px) calc(10 / var(--k) * 1px) calc(-10 / var(--k) * 1px) rgba(0, 0, 0, 0.6) !important;
+}
+/* Buy or Sell pressed by hand: its confirmation and snackbar stay on the
+   tile */
+.mi.mi [data-tile="bracket"] .ob-deck {
+  position: static !important;
+}
+.mi.mi [data-tile="bracket"] .ob-stage :is(.ob-modal-wrap, .ob-scrim) {
+  position: absolute !important;
+  inset: 0 !important;
+}
+/* …its buttons on its text's edges, as ?bare sets them */
+.mi.mi [data-tile="bracket"] .wshell.ob-modal .ob-conf-foot {
+  margin-inline: 6px !important;
+}
+/* …in its middle, so the ticket steps out while it's up instead of
+   showing above it */
+.mi.mi.mi [data-tile="bracket"] .ob-stage .ob-modal-wrap {
+  padding: 0 !important;
+  align-items: center !important;
+}
+.mi [data-tile="bracket"] .ob-deck > .wshell {
+  transition: opacity 0.14s ease;
+}
+.mi [data-tile="bracket"] .ob-deck:has(.ob-modal-card) > .wshell {
+  opacity: 0;
+}
+.mi.mi [data-tile="bracket"] .ob-stage .ob-toast-wrap {
+  position: absolute !important;
+  inset: auto 0 20px !important;
+}
+
+/* unit: the plate alone, 22 drawn at 64 */
+.mi.mi [data-tile="unit"] .ob-stage button.ob-cycle-chip {
+  zoom: calc(2.94 / var(--k));
+  margin: 0 !important;
+  cursor: pointer;
+}
+/* pressed: the plate's own hover step */
+.mi.mi [data-tile="unit"] .ob-stage button.ob-cycle-chip[data-down] {
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+/* the two marks cross on one centre, whatever their widths */
+.mi [data-tile="unit"] .ob-cycle-mark {
+  justify-items: center;
+}
+/* …and that centre is the plate's, by ink: drawn this large the
+   ticket's sub-pixel nudges show */
+.mi.mi [data-tile="unit"] .ob-cycle-mark-in svg {
+  transform: translate(0px, -0.05px);
+}
+.mi.mi [data-tile="unit"] .ob-cycle-mark-in:not(:has(> svg)) {
+  translate: 0.1px 0.42px;
+}
+
+/* type: the field and its list close up, the two centred together when
+   the list is open — (343 − 252/140 × (28 + 4 + 113)) / 2 slide px, less the rim */
+.mi.mi .mi-cell[data-tile="type"] .mi-scene .ob-stage {
+  align-items: flex-start !important;
+  padding-top: calc(39.1 / var(--k) * 1px) !important;
+}
+.mi [data-tile="type"] .ob-field {
+  zoom: var(--close);
+  width: 140px;
+  height: 28px;
+}
+
+/* The close-up's list with the ticket's tight shadow (the user: "also
+   around the dropdown"): the list's own is wide, to lift it off the fields
+   it covers, and here it covers none. Only this list is zoomed (Dropdown's
+   `zoom`), so the bracket ticket's, which do cover fields, keep theirs.
+   (It's out at the body, past --k: 2 and 10 slide px at its 1.8.) */
+.ob-dd-menu.ob-dd-menu[style*="zoom"] {
+  box-shadow:
+    0 1.1px 1.1px -1.1px rgba(0, 0, 0, 0.5),
+    0 5.6px 5.6px -5.6px rgba(0, 0, 0, 0.6) !important;
+}
+/* the row about to be picked, as a hovered one (its list is at the body) */
+.ob-dd-item[data-next] {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* placed: nothing of the ticket but its snackbar */
+.mi.mi [data-tile="placed"] .ob-stage :is(.wshell, .ob-modal-wrap, .ob-scrim) {
+  display: none !important;
+}
+.mi.mi [data-tile="placed"] .ob-stage .ob-deck {
+  position: static !important;
+}
+.mi.mi [data-tile="placed"] .ob-stage .ob-toast-wrap {
+  position: absolute !important;
+  inset: 0 !important;
+  align-items: center !important;
+  zoom: calc(1.7 / var(--k));
+}
+
+/* …its shadow tight too (it fell 50 under the bar); drawn at 1.7 */
+.mi.mi [data-tile="placed"] .ob-toast {
+  box-shadow:
+    0 1.2px 1.2px -1.2px rgba(0, 0, 0, 0.5),
+    0 5.9px 5.9px -5.9px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* beam: the chip alone, no lit row behind it (the user, 2026-11-30). Its
+   own plate is opaque (ticketUi.ts), so it looks the same without one. */
+.mi.mi [data-tile="beam"] .oc-root.oc-root {
+  position: absolute !important;
+  inset: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+.mi.mi [data-tile="beam"] .oc-row.oc-row {
+  zoom: calc(2.25 / var(--k));
+  width: 100%;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
+.mi.mi [data-tile="beam"] .oc-cell--pill {
+  padding: 0 !important;
+  cursor: default;
+}

@@ -1,4 +1,4 @@
-import { forwardRef, useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { createContext, forwardRef, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { ReactNode } from "react";
 import { useIsPresent, AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
@@ -129,6 +129,25 @@ export const MORPH: Transition = { type: "spring", stiffness: 560, damping: 27, 
    then snapped shut after everything else had settled. */
 const MORPH_FOLD: Transition = { type: "spring", stiffness: 560, damping: 34, mass: 0.5 };
 
+/** How many times longer a ticket's rows take to open and fold: 1
+    everywhere, more where the motion itself is being shown (the
+    micro-interactions board). */
+export const Pace = createContext(1);
+
+/** A spring played `pace` times slower, its damping ratio — so its shape,
+    and whether it overshoots — unchanged. */
+export const paced = (stiffness: number, damping: number, pace: number) => ({
+  type: "spring" as const,
+  stiffness: stiffness / (pace * pace),
+  damping: damping / pace,
+});
+
+/** Slowed (Pace > 1), things that trade places take turns instead of
+    crossing: at full speed the crossing is a few frames, slowed it is two
+    words on top of each other (the user, 2026-11-30: "a lot of bleeding
+    here"). What leaves is gone in this; only then does its place fill. */
+export const PACED_OUT = 0.07;
+
 type UnrollProps = {
   children: ReactNode;
   className?: string;
@@ -156,6 +175,8 @@ export const Unroll = forwardRef<HTMLDivElement, UnrollProps>(function Unroll({
   swap = false,
 }: UnrollProps, ref) {
   const reduce = useReducedMotion();
+  const pace = useContext(Pace);
+  const fold: Transition = { ...MORPH_FOLD, ...paced(560, 34, pace) };
   /* marked while it folds, so the rows around it can already take the
      place it is giving up (the options ticket's first-leg inset) */
   const present = useIsPresent();
@@ -198,7 +219,12 @@ export const Unroll = forwardRef<HTMLDivElement, UnrollProps>(function Unroll({
           marginTop: 0,
           transition: sw
             ? { height: { duration: 0 }, marginTop: { duration: 0 }, opacity: { duration: 0.16, ease: "easeOut" } }
-            : { height: MORPH_FOLD, marginTop: MORPH_FOLD, opacity: { duration: 0.15, ease: "easeOut" } },
+            : {
+                height: fold,
+                marginTop: fold,
+                /* slowed, what it replaces is gone before it shows */
+                opacity: { duration: 0.15 * pace, delay: pace > 1 ? PACED_OUT : 0, ease: "easeOut" },
+              },
         }),
         leave: (sw: boolean) =>
           sw
@@ -220,12 +246,14 @@ export const Unroll = forwardRef<HTMLDivElement, UnrollProps>(function Unroll({
                 height: 0,
                 opacity: 0,
                 marginTop: -gap,
-                filter: "blur(3px)",
+                /* a blur is a blink at full speed; slowed, it is a smear,
+                   cut off hard at the clip's edge */
+                ...(pace > 1 ? null : { filter: "blur(3px)" }),
                 transition: {
-                  height: MORPH_FOLD,
-                  marginTop: MORPH_FOLD,
-                  opacity: { duration: 0.14, ease: "easeOut" },
-                  filter: { duration: 0.12 },
+                  height: fold,
+                  marginTop: fold,
+                  opacity: { duration: 0.14 * pace, ease: "easeOut" },
+                  filter: { duration: 0.12 * pace },
                 },
               },
       }}
@@ -1065,8 +1093,9 @@ function useMenuAnchor<T extends HTMLElement>(
      field: the same left edge and the same width as every other dropdown
      on the card (the user, 2026-11-19: "the prefix dropdowns should be
      the same width as the input fields"). */
-  opts: { field?: boolean } = {},
+  opts: { field?: boolean; zoom?: number } = {},
 ) {
+  const z = opts.zoom ?? 1;
   const ref = useRef<T | null>(null);
   const [at, setAt] = useState<{ top: number; left: number; minWidth: number }>({
     top: 0,
@@ -1079,7 +1108,7 @@ function useMenuAnchor<T extends HTMLElement>(
     const r = el?.getBoundingClientRect();
     if (!r) return;
     /* 4 below the trigger, per the Atlas doc's own gap. */
-    setAt({ top: r.bottom + 4, left: r.left, minWidth: r.width });
+    setAt({ top: r.bottom / z + 4, left: r.left / z, minWidth: r.width / z });
   }
 
   return { ref, at, place };
@@ -1143,6 +1172,7 @@ function Menu<T extends string | number>({
   onSelect,
   onClose,
   anchor,
+  zoom,
 }: {
   open: boolean;
   at: { top: number; left: number; minWidth: number };
@@ -1156,6 +1186,7 @@ function Menu<T extends string | number>({
   /** The trigger. A press on it is left to its own onClick (which
       toggles), so it is not an "outside" press. */
   anchor: { current: HTMLElement | null };
+  zoom?: number;
 }) {
   const reduce = useReducedMotion();
   const listRef = useRef<HTMLDivElement | null>(null);
@@ -1200,6 +1231,7 @@ function Menu<T extends string | number>({
               top: at.top,
               left: at.left,
               minWidth: at.minWidth,
+              zoom,
               transformOrigin: "top left",
               transformPerspective: 800,
             }}
@@ -1241,6 +1273,7 @@ export function Dropdown<T extends string | number>({
   className,
   ariaLabel,
   disabled,
+  zoom,
 }: {
   value: T;
   options: readonly T[];
@@ -1254,11 +1287,14 @@ export function Dropdown<T extends string | number>({
    * its own answers.
    */
   disabled?: boolean;
+  /** The CSS `zoom` this field is drawn at, when it is a close-up: the
+      list is out at the body, where that zoom doesn't reach it. */
+  zoom?: number;
 }) {
   const [open, setOpen] = useState(false);
   const [kick, setKick] = useState(0);
   const close = useCallback(() => setOpen(false), []);
-  const { ref, at, place } = useMenuAnchor<HTMLButtonElement>();
+  const { ref, at, place } = useMenuAnchor<HTMLButtonElement>({ zoom });
 
   return (
     <>
@@ -1290,6 +1326,7 @@ export function Dropdown<T extends string | number>({
         onSelect={onSelect}
         onClose={close}
         anchor={ref}
+        zoom={zoom}
       />
     </>
   );
@@ -1517,7 +1554,9 @@ export function Chevron({ kick = 0 }: { kick?: number }) {
       viewBox="0 0 14 14"
       fill="none"
       aria-hidden="true"
-      initial={false}
+      /* a start of its own once pressed: remounted with `false`, the press
+         only played inside the tickets, never on a dropdown by itself */
+      initial={kick ? { y: 0 } : false}
       animate={kick && !reduce ? { y: [0, 1.5, 0] } : undefined}
       transition={PRESS}
     >

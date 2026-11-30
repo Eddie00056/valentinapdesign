@@ -359,7 +359,7 @@ const quote = (text || "").replace(/^[“"]|[”"]$/g, "");
     position: absolute;
     inset: 0;
     color: #fff;
-    font-family: "Elza Text", system-ui, sans-serif;
+    font-family: "Geist", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     --accent: #00e88f;
   }
@@ -386,11 +386,11 @@ const quote = (text || "").replace(/^[“"]|[”"]$/g, "");
   .vs-num {
     position: absolute;
     top: 48px;
-    font-family: "DM Mono", monospace;
-    font-size: 16px;
-    letter-spacing: 0.02em;
+    /* the small label (see GustoDeck's .gd-v .gd-corner) */
+    font: 400 16px/1.3 "Geist", system-ui, sans-serif;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.5);
   }
   .vs-kicker { left: 56px; }
   .vs-num {
@@ -688,10 +688,10 @@ const quote = (text || "").replace(/^[“"]|[”"]$/g, "");
     bottom: calc(1080px - (1124px + 27px - 0.8428 * 1430 / 2170 * 1400px) + 6px);
     margin: 0;
     text-box: trim-both cap alphabetic;
-    font: 14px "DM Mono", monospace;
-    letter-spacing: 0.04em;
+    font: 400 14px/1.3 "Geist", system-ui, sans-serif;
+    letter-spacing: 0.02em; /* a caption (see .gd-v .gd-media-l) */
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.5);
   }
   /* each centred on its whole lid (and screen), off-slide part included:
      the box is the lid's width (1784 of macbook.png's 2170) and its edge
@@ -816,10 +816,11 @@ const quote = (text || "").replace(/^[“"]|[”"]$/g, "");
   }
   .vs-phead {
     margin: 0 0 18px !important;
-    font: 16px "DM Mono", monospace;
+    /* a title inside the slide: the captions' style */
+    font: 400 14px/1.3 "Geist", system-ui, sans-serif;
     letter-spacing: 0.02em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.5);
   }
   .vs-prow {
     display: contents;
@@ -833,8 +834,9 @@ const quote = (text || "").replace(/^[“"]|[”"]$/g, "");
   .vs-pn {
     flex: none;
     width: 40px;
-    font: 16px/39px "DM Mono", monospace;
-    color: rgba(255, 255, 255, 0.45);
+    font: 400 14px/39px "Geist", system-ui, sans-serif;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.5);
   }
   .vs-pt {
     margin: 0 !important;

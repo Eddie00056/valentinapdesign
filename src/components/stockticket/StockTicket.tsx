@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { Transition } from "motion/react";
@@ -12,6 +12,9 @@ import { StackIcon } from "../glasslab/icons";
 import { TickerPill } from "../shared/TickerPill";
 import {
   AutoHeight,
+  Pace,
+  PACED_OUT,
+  paced,
   Unroll,
   Dropdown,
   Lock,
@@ -316,9 +319,8 @@ export function StockTicket({
      type changes. 500/45 is critical damping for that stiffness, so the
      block travels as fast as an underdamped spring and stops dead —
      see the options ticket, where the same value carries a leg. */
-  const sizeSpring: Transition = reduce
-    ? { duration: 0 }
-    : { type: "spring", stiffness: 500, damping: 45 };
+  const pace = useContext(Pace);
+  const sizeSpring: Transition = reduce ? { duration: 0 } : paced(500, 45, pace);
 
   /* Arriving content does not move. It is revealed by the height above it
      opening, so all a new line does is come up to full opacity while it
@@ -332,7 +334,7 @@ export function StockTicket({
      closing underneath it at the same time. */
   const exitTransition: Transition = reduce
     ? { duration: 0 }
-    : { duration: 0.12, ease: "easeIn" };
+    : { duration: 0.12 * pace, ease: "easeIn" };
 
   const [px, setPx] = useState<PriceState>({
     price: PX_BASE,
@@ -1297,10 +1299,27 @@ export function StockTicket({
                               exit={
                                 reduce
                                   ? { opacity: 0 }
-                                  : { opacity: 0, transition: exitTransition }
+                                  : {
+                                      opacity: 0,
+                                      transition: pace > 1 ? { duration: PACED_OUT } : exitTransition,
+                                    }
                               }
                               whileTap={reduce ? undefined : { scale: 0.97 }}
-                              transition={reduce ? { duration: 0 } : sizeSpring}
+                              transition={
+                                reduce
+                                  ? { duration: 0 }
+                                  : pace > 1
+                                    ? {
+                                        ...sizeSpring,
+                                        /* slowed (see PACED_OUT): going, its
+                                           neighbour waits for it; coming
+                                           back, it waits for its neighbour
+                                           to have slid clear */
+                                        layout: { ...sizeSpring, delay: attached.length ? PACED_OUT : 0 },
+                                        opacity: { duration: 0.2, delay: 0.24 * pace, ease: "easeOut" },
+                                      }
+                                    : sizeSpring
+                              }
                             >
                               <Plus size={14} />
                               {a.title}

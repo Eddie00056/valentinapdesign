@@ -6,7 +6,7 @@
    with the title bar back was tried and reverted, 2026-11-12.)
 
    Worn by the deck's order entry slides (GustoDeck) and — when the deck
-   flags the page it embeds with --ticket-ui — by ChainLoop's copies on
+   flags the page it embeds with ?ticket-ui — by ChainLoop's copies on
    slide 35's MacBook. The website itself never sees it. */
 /* The fields' state ramp, in neutrals (the user, 2026-11-19: hovering a
    field has to show it is interactive — their Atlas sheet: the whole field
@@ -24,6 +24,26 @@
 const FIELD_STATES =
   ".ob-stage{--chip:#242424!important;--chip-hover:#383838!important;--chip-press:#434343!important;" +
   "--chip-sel:#1e2920!important;--arrow-hover:#4b4b4b!important;--arrow-press:#545454!important}";
+
+/* Light borders on the fields and the unit toggle (the user, 2026-11-30,
+   chosen on /work/stock-order-entry-bordered: "keep these colors but just
+   add light borders", then "even slightly lighter"). White at a few
+   percent, not a grey, so over the field's own fill it stays a step
+   lighter than whatever state it is showing. The edge is an overlay
+   (::before) on the same pixel as the selected one (the sheet's green
+   ::after, z 2): no field changes size, and it clears under the green,
+   which a translucent line would tint. The toggle's chip takes the
+   fields' 4 corner (2 → 4, "slightly more round") and an edge a touch
+   stronger than its field's. */
+const EDGES =
+  ".ob-stage{--edge:rgba(255,255,255,.06);--edge-hover:rgba(255,255,255,.1);--key-edge:rgba(255,255,255,.09);--key-edge-hover:rgba(255,255,255,.13)}" +
+  ".ob-stage .ob-field{position:relative}" +
+  '.ob-stage .ob-field::before{content:"";position:absolute;inset:0;z-index:1;border:1px solid var(--edge);border-radius:inherit;pointer-events:none;transition:border-color .15s ease}' +
+  ".ob-stage .ob-field:hover::before{border-color:var(--edge-hover)}" +
+  ".ob-stage .ob-field:is([data-open],:focus-visible,:focus-within)::before{border-color:transparent}" +
+  ".ob-stage button.ob-field-k.ob-cycle-chip,.ob-stage .ob-uswitch-pill{border-radius:4px!important;box-shadow:inset 0 0 0 1px var(--key-edge)}" +
+  ".ob-stage button.ob-field-k.ob-cycle-chip:hover{box-shadow:inset 0 0 0 1px var(--key-edge-hover)}" +
+  ".ob-stage .ob-uswitch-seg:focus-visible{border-radius:4px}";
 
 const GRAD =
   "linear-gradient(180deg,color-mix(in srgb,var(--rim) 37%,var(--body)),color-mix(in srgb,var(--rim) 22%,var(--body)) 1px,color-mix(in srgb,var(--rim) 14%,var(--body)) 2px,color-mix(in srgb,var(--rim) 10%,var(--body)) 3px,color-mix(in srgb,var(--rim) 7%,var(--body)) 4px,color-mix(in srgb,var(--rim) 4%,var(--body)) 5px,color-mix(in srgb,var(--rim) 2%,var(--body)) 6.5px,var(--body) 8px,var(--body) calc(100% - 3px),color-mix(in srgb,var(--rim) 2%,var(--body)) calc(100% - 2px),color-mix(in srgb,var(--rim) 8%,var(--body)) calc(100% - 1px),color-mix(in srgb,var(--rim) 22%,var(--body))) padding-box";
@@ -46,6 +66,7 @@ export const TICKET_UI =
   "html.is-bare .ob-stage .wshell.wshell.ob-modal,.ob-stage .wshell.wshell.ob-modal{background:#0d0d0d!important}" +
   ".ob-stage .ob-field{border-radius:4px!important}" +
   FIELD_STATES +
+  EDGES +
   /* the order entry study's final ticket (the user, 2026-11-19: "replace
      the order entry ticket with this one everywhere including on the
      option chain"): fields 140 × 28 (152 × 30) on both tickets — the
@@ -317,6 +338,17 @@ export const TICKET_UI =
   // the options ticket's single Submit sits in the footer column itself,
   // where flex-basis 0 would collapse its height
   ".wshell:not(.ob-modal) .ob-foot>.ob-cta{flex:none!important}" +
+  /* the confirmation's Cancel / Send the size of the ticket's Sell / Buy
+     (the user, 2026-11-30): two equal halves, 30 tall, the same corner and
+     type. Only the ?proposed pages had them; everywhere else they were the
+     base 20px pair, set right and short of the lines' end. */
+  ".wshell.ob-modal .ob-conf-foot{flex-direction:column!important;align-items:stretch!important}" +
+  ".wshell.ob-modal .ob-ctas{width:100%;gap:6px!important}" +
+  ".wshell.ob-modal .ob-cta{flex:1 1 0;height:30px!important;border-radius:4px!important;font-size:13px!important;font-weight:500!important}" +
+  ".st-stage .wshell.ob-modal .ob-conf-foot{padding-inline:0!important}" +
+  // the options confirmation's text on its buttons' line, the card's 14
+  // (its 4 of card padding had gone to the sections, all but this one)
+  ".ob-stage:not(.st-stage) .wshell.ob-modal .ob-conf-body{padding-inline:14px!important}" +
   // the stock page's bare footer pads 6 inside its 6 margin: the actions
   // run to the fields' edges instead, as the options ticket's do
   ".st-stage .wshell:not(.ob-modal) .ob-foot{padding-inline:0!important}" +

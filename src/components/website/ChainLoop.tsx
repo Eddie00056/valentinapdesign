@@ -27,6 +27,13 @@ const K2 = K1 + INC;
 const SCREEN_W = 1440;
 const SCREEN_H = 900;
 
+/* What the deck's MacBook slide asks of the page this runs in, in its URL
+   (?ticket-ui&chain-live). They were custom properties the deck injected
+   as that page finished loading, and this reads them at about the same
+   moment: now and then first, and the slide came up in the old look,
+   playing itself (seen 2026-11-30, on the live site too). */
+const asked = (flag: string) => new URLSearchParams(window.location.search).has(flag);
+
 const px = (n: number) => `${Math.round(n)}px`;
 type Geo = { x: number; y: number; w: number; h: number; css: string };
 
@@ -279,13 +286,13 @@ export function ChainLoop({
   const visible = useRef(true);
   const reduce =
     typeof window !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  /* --chain-live on the host page (the deck's MacBook slide, the user
+  /* ?chain-live on the host page (the deck's MacBook slide, the user
      2026-11-19: "stop the auto animation and let me interact with the
      prototype and place the trade"): one copy, no script, no pointer of
      its own — the real pointer and keyboard drive it, same placement */
   const [live, setLive] = useState(false);
   useEffect(
-    () => setLive(!!getComputedStyle(document.documentElement).getPropertyValue("--chain-live").trim()),
+    () => setLive(asked("chain-live")),
     [],
   );
 
@@ -313,9 +320,9 @@ export function ChainLoop({
       `html, body, html.is-bare, html.is-bare body { background: ${ground} !important; }` +
       geo.css +
       (live ? "" : POINTER_CSS) +
-      /* the deck's slide 35 flags this page with --ticket-ui: its copies
+      /* the deck's slide 35 flags this page with ?ticket-ui: its copies
          wear the new ticket UI there, and only there */
-      (getComputedStyle(document.documentElement).getPropertyValue("--ticket-ui").trim() ? TICKET_UI : "");
+      (asked("ticket-ui") ? TICKET_UI : "");
     d.head.append(style);
     /* No focus inside a copy. The confirmation focuses its first button on
        open and hands focus back on close, and focusing anything inside a

@@ -182,6 +182,19 @@
 .ifs-cell.is-select-open .ob-field {
   position: relative;
 }
+/* These carry a rim of their own (selected, error, read only): not the
+   theme's resting edge (ticketUi.ts) as well */
+.ifs-cell:is(.is-selected, .is-select-open, .is-error, .is-error-hover, .is-error-selected, .is-readonly) .ob-field::before,
+.ifs-fieldwrap.is-error .ob-field::before {
+  display: none;
+}
+/* …and the held hover takes the hover edge, as the pointer would */
+.ob-stage .ifs-cell.is-hover .ob-field::before {
+  border-color: var(--edge-hover);
+}
+.ob-stage .ifs-cell.is-plate-hover button.ob-field-k.ob-cycle-chip {
+  box-shadow: inset 0 0 0 1px var(--key-edge-hover);
+}
 /* the select, open: its menu 4 under the field, the field's width */
 .ifs-cell.is-select-open {
   position: relative;

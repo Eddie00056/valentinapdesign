@@ -11,6 +11,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  font-family: "Geist", system-ui, sans-serif;
 }
 .gd-own-card {
   border-radius: 16px;

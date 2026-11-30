@@ -37,7 +37,7 @@ function quoteFor(row: ChainRowData, side: OptionSide): OptionQuote {
  *
  * The handler lives here and the chip is only paint.
  */
-function PriceCell({
+export function PriceCell({
   tone,
   value,
   picked,

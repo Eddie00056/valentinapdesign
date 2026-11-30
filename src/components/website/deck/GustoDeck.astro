@@ -137,7 +137,7 @@ const vm = (s: Slide): { corner?: string; hide?: string[]; rows?: [string, strin
 const VEDA_ORDER = [
   11, 13, 14, 15, 16, 17, 18, 57, 19, 20, 58, 26, 30, 31, 32, 60, 67, 38, 61, 41,
   // hidden (the user, 2026-11-05): 42 the MVP widget, 71 the old 3-row table, 39 "80% of revenue"
-  72, 48, 50, 51, 52, 53,
+  72, 73, 48, 50, 51, 52, 53,
 ];
 /* veda: a slide shown twice — the number it shows again */
 const VEDA_CLONE: Record<number, number> = { 59: 32, 61: 51, 62: 41 };
@@ -200,6 +200,10 @@ const TICKET32 = {
 const TSLA_W = 45.91 * 0.8;
 const TSLA_H = (TSLA_W * 19.2 * (297.96 / 609.41)) / 10.8;
 const TSLA = { x: (100 - TSLA_W) / 2 + (27.08 + 45.91 / 2 - 50), y: 47.38 - TSLA_H / 2, w: TSLA_W };
+/* 72's boards: the states grid (2944 × 879, 1600 wide), 24, then the
+   taller of the two under it (ifs-rules, 2944 × 870, 788 wide) — the
+   set's top when it is centred on the slide, 172.7 */
+const IFS_Y = (1080 - ((1600 * 879) / 2944 + 24 + (788 * 870) / 2944)) / 2;
 const VEDA_PATCH: Record<number, Slide> = {
   // 26 draws its widget exactly as 30 does (the crop + an empty path), not
   // the full-slide 026a, so the step to 30 is pixel-identical
@@ -300,7 +304,11 @@ const VEDA_PATCH: Record<number, Slide> = {
     live: [
       {
         // live pages resolve under /work/ — this one lives at /website/
-        page: "../website/questrade-pro",
+        /* ?ticket-ui: the new ticket UI on the MacBook's screen too (the
+           user, 2026-11-12). ?chain-live: yours to drive (2026-11-19), the
+           loop stops and the chain and ticket take the real pointer, same
+           placement. In the URL, so ChainLoop has them before it starts. */
+        page: "../website/questrade-pro?ticket-ui&chain-live",
         // a touch smaller than full bleed (the user): ~78% of the slide —
         // then 10% bigger (2026-11-12): 85.8 × 88, about the same centre
         // (50, 52)
@@ -314,13 +322,7 @@ const VEDA_PATCH: Record<number, Slide> = {
         css:
           "body *{visibility:hidden!important}.cs-laptop,.cs-laptop *{visibility:visible!important}" +
           "[data-reveal],[data-r]{opacity:1!important;transform:none!important;translate:none!important}" +
-          ".site-header,header{display:none!important}" +
-          /* the new ticket UI on the MacBook's screen too (the user,
-             2026-11-12): ChainLoop reads this and dresses its copies */
-          "html{--ticket-ui:1}" +
-          /* …and yours to drive (the user, 2026-11-19): the loop stops and
-             the chain and ticket take the real pointer — same placement */
-          "html{--chain-live:1}",
+          ".site-header,header{display:none!important}",
       },
     ],
   },
@@ -349,9 +351,16 @@ const VEDA_PATCH: Record<number, Slide> = {
       // to the live card's gradient (#141414 → #0d0d0d), fields with it;
       // v7: Submit rendered from the live button CSS (DM Sans 500, no halo),
       // the volatility fill at the Buy button's rim green, the track neutral
-      { src: "042-final-v7", x: ((960 - (718 * 2126) / 2157 / 2) / 1920) * 100, y: ((1080 - (718 * 1795) / 2157) / 2 / 1080) * 100, w: ((718 * 2126) / 2157 / 1920) * 100 },
+      // v8: Submit as the live options ticket has it (the user, 2026-11-30) —
+      // the real button, full width, 34 in on both sides (the two rules ended
+      // 16 from the right: trimmed to it), 96 tall: 30 to the fields' 28 (90
+      // here). 38 above it, the ticket's 12; the card 9 taller (1804)
+      // v9: the light borders on its leg fields (white 6%, 1px at this scale)
+      { src: "042-final-v9", x: ((960 - (718 * 2126) / 2157 / 2) / 1920) * 100, y: ((1080 - (718 * 1804) / 2157) / 2 / 1080) * 100, w: ((718 * 2126) / 2157 / 1920) * 100 },
     ],
-    labels: [{ text: "Vision", x: 50, y: (((1080 - (718 * 1795) / 2157) / 2 - 38.65) / 1080) * 100, size: "lg" }],
+    // 32's distance from its card (the user, 2026-11-30: the house 6 read
+    // tight beside the other widget slides)
+    labels: [{ text: "Vision", x: 50, y: (((1080 - (718 * 1804) / 2157) / 2 - 38.65) / 1080) * 100, size: "lg", gap: 17 }],
   },
   /* 67: the legacy ticket's security-type menu (STK / OPT / STG) — the
      user's screenshot, centred (a free number: deck 67 belonged to the
@@ -443,17 +452,52 @@ const VEDA_PATCH: Record<number, Slide> = {
   72: {
     bg: "black",
     corner: "Design system: input field",
-    // the set 1600 wide, centred (the user: "slightly smaller" than 1808)
+    // the set 1600 wide (the user: "slightly smaller" than 1808), centred
+    // on the slide both ways (2026-11-30, as 73 after it): IFS_Y
     shots: [
-      { src: "ifs-states", x: 160 / 19.2, y: 120 / 10.8, w: 1600 / 19.2 },
-      { src: "ifs-rules", x: 160 / 19.2, y: (120 + (1600 * 879) / 2944 + 24) / 10.8, w: 788 / 19.2 },
-      { src: "ifs-notes", x: (160 + 788 + 24) / 19.2, y: (120 + (1600 * 879) / 2944 + 24) / 10.8, w: 788 / 19.2 },
+      { src: "ifs-states", x: 160 / 19.2, y: IFS_Y / 10.8, w: 1600 / 19.2 },
+      { src: "ifs-rules", x: 160 / 19.2, y: (IFS_Y + (1600 * 879) / 2944 + 24) / 10.8, w: 788 / 19.2 },
+      { src: "ifs-notes", x: (160 + 788 + 24) / 19.2, y: (IFS_Y + (1600 * 879) / 2944 + 24) / 10.8, w: 788 / 19.2 },
     ],
     labels: [],
     boxes: [],
     live: [],
     videos: [],
     connectors: undefined,
+  },
+  /* 73: the order entry micro-interactions (/work/micro-interactions, the
+     user, 2026-11-30), live: the real ticket opening its bracket, and
+     its controls close up, each playing itself. On the
+     title's 56 at the sides and centred on the slide, captions included
+     (the user: "align them to the center of the page"): 750 tall, so 165
+     above and below */
+  73: {
+    bg: "black",
+    corner: "Design system: micro-interactions",
+    /* all five on arrival, then the story a part per click, that part
+       sharp and playing and the rest back — the ticket; the dropdown and
+       the unit; the light and the order placed — and all five again (the
+       user, 2026-11-30) */
+    steps: 4,
+    shots: [],
+    labels: [],
+    boxes: [],
+    videos: [],
+    live: [
+      {
+        page: "micro-interactions",
+        x: 56 / 19.2,
+        y: 165 / 10.8,
+        w: 1808 / 19.2,
+        h: 750 / 10.8,
+        vw: 1100,
+        vh: 640,
+        fit: ".mi",
+        mode: "width",
+        arrive: "playMicro",
+        follow: true,
+      },
+    ],
   },
   /* 61: the option chain alone on arrival (the user, 2026-11-04); a bid
      or ask opens the ticket in its reserved column, where it always sat */
@@ -1126,6 +1170,7 @@ const nt = (
                         data-step={l.step || undefined}
                         data-step-at={l.stepAt || undefined}
                         data-unstep={l.unstep || undefined}
+                        data-follow={l.follow ? "1" : undefined}
                         data-clip={l.clip ? "1" : ""}
                         data-sh={isF(s) && l.fit && /iphone|fof-frame/.test(l.fit) && !(l.css || "").includes("drop-shadow") ? "1" : undefined}
                         data-bw={bw}
@@ -1273,6 +1318,8 @@ const nt = (
           d = f.contentDocument;
         } catch {}
         if (!d) return;
+        // a board of widgets on its own panels (73): no card lifts off the slide
+        if (d.querySelector(".mi")) return;
         d.querySelectorAll<HTMLElement>(".wshell").forEach((w) => {
           if (w.closest(".ob-modal-wrap, .ob-toast-wrap")) return;
           if (!w.getBoundingClientRect().width) return;
@@ -1435,8 +1482,16 @@ const nt = (
       if (on) f.dataset.stepped = "1";
       else delete f.dataset.stepped;
     };
+    /* …or follow the whole build (`follow`, Veda 73): the page is told
+       which click the slide is on and does the rest itself */
+    const tellBuild = (f: HTMLIFrameElement) => {
+      if (!f.dataset.loaded || f.closest(".gd-slide") !== slides[i - 1]) return;
+      const w = f.contentWindow as (Window & typeof globalThis) | null;
+      if (w) w.dispatchEvent(new w.CustomEvent("deck-build", { detail: build }));
+    };
     const setBuild = (n: number, v: number) => {
       build = v;
+      slides[n - 1]?.querySelectorAll<HTMLIFrameElement>(".gd-live iframe[data-follow]").forEach(tellBuild);
       slides[n - 1]?.querySelectorAll<HTMLElement | SVGElement>("[data-s]").forEach((el) =>
         el.classList.toggle("is-on", parseInt(el.dataset.s || "0", 10) <= v),
       );
@@ -1506,7 +1561,7 @@ const nt = (
               /* the new ticket UI (user, 2026-11-12) on every order ticket
                  in the order entry study — Veda slides only, so the
                  fractional study is untouched */
-              (f.closest(".gd-v") && /stock-order-entry|options-strategy-builder|chain-to-order/.test(f.getAttribute("src") || "")
+              (f.closest(".gd-v") && /stock-order-entry|options-strategy-builder|chain-to-order|micro-interactions/.test(f.getAttribute("src") || "")
                 ? TICKET_UI
                 : "") +
               /* a slide's own last word, after the deck's theme (slide 32's
@@ -1721,6 +1776,8 @@ const nt = (
        putting it in the state the slide shows. Kept here, not in the
        prototypes, so no gallery page needs to know it is in a deck. */
     const INIT: Record<string, (w: any, d: Document) => void> = {
+      // Veda 73: the micro-interactions board starts playing
+      playMicro: (w) => w.dispatchEvent(new w.Event("mi-play")),
       // slide 81: the quote screen with its fractional banner already open
       openFractional: (_w, d) =>
         d.querySelector<HTMLElement>('[aria-label="Fractional shares"]')?.click(),
@@ -2089,6 +2146,7 @@ const nt = (
       place(f).then(() => {
         runInit(f);
         applyStep(f);
+        if (f.dataset.follow) tellBuild(f);
         f.dataset.initAt = String(performance.now());
         f.classList.add("is-in");
         if (f.closest(".gd-slide") === slides[i - 1]) runArrive(f);
@@ -2355,7 +2413,9 @@ const nt = (
        never jumps */
     --gd-title-y: 438px;
     --gd-coral: #f7975c;
-    --gd-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    /* Geist Sans for all the deck's own text (the user, 2026-11-30); the
+       prototypes it embeds keep theirs */
+    --gd-font: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
 
   .gd-stage {
@@ -3946,12 +4006,12 @@ const nt = (
   }
 
   /* ---- theme: Veda (/presentation-veda) ------------------------------
-     one black ground on every slide, Elza Text set plain, the section
-     label in DM Mono, the image titles in mono caps, and a calm arrival:
+     one black ground on every slide, Geist set plain, the section label
+     in small tracked caps, and a calm arrival:
      the slide's content fades in (VedaSlide's own parts rise) */
   .gd-theme-veda,
   .gd-v {
-    --gd-font: "Elza Text", system-ui, sans-serif;
+    --gd-font: "Geist", system-ui, sans-serif;
   }
   /* the ground (the user, 2026-11-04: the widgets blended into pure
      black): a near-black charcoal, a touch lighter where the work sits,
@@ -4044,14 +4104,23 @@ const nt = (
   .gd-v .gd-nt-label {
     padding-bottom: 0;
     border-bottom: 0;
-    font-family: "DM Mono", ui-monospace, monospace;
+    /* Every small label on the dark slides is set as the "ABOUT AARU"
+       heading on aaru.com's job pages (the user, 2026-11-30: "use this for
+       size and color and other details"), in Geist: 12 / 400 / 1.3, caps
+       tracked 0.1em, white 50%. Its 12 is on a 1440 page; on this 1920
+       canvas that is 16. */
+    font-family: "Geist", system-ui, sans-serif;
     font-size: 16px;
     font-weight: 400;
-    line-height: 20px;
-    letter-spacing: 0.02em;
+    line-height: 1.3;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.5);
     opacity: 1;
+  }
+  /* (over .gd-slide--black.gd-n's #e6e6e6) */
+  .gd-slide--black.gd-n.gd-v .gd-corner {
+    color: rgba(255, 255, 255, 0.5);
   }
   /* the statement: centred on the slide, both ways — the user's Figma
      (2026-11-04) moved every statement and section title off the
@@ -4065,7 +4134,7 @@ const nt = (
     text-align: center;
     text-wrap: balance;
     white-space: pre-line;
-    font-family: "Elza Text", system-ui, sans-serif;
+    font-family: "Geist", system-ui, sans-serif;
     font-size: 72px;
     font-weight: 500;
     line-height: 1.15;
@@ -4089,13 +4158,20 @@ const nt = (
   }
   .gd-v .gd-media-l,
   .gd-v .gd-media-l:is(.is-lg, .is-sm, .is-xl) {
-    font-family: "DM Mono", ui-monospace, monospace;
+    /* Captions say what a picture is, the slide title which section you're
+       in, so they differ (the user, 2026-11-30): the title keeps 16 and
+       its wide 0.1em, a caption is a step smaller and set close, in the
+       same quiet white 50%. Sentence case was tried ("i like the
+       direction but … i'd want these in all caps"). */
+    font-family: "Geist", system-ui, sans-serif;
     font-size: 14px !important;
-    letter-spacing: 0.04em;
-    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
   }
   .gd-v .gd-tbl {
-    font-family: "Elza Text", system-ui, sans-serif;
+    font-family: "Geist", system-ui, sans-serif;
   }
 
   /* veda: label / value rows rebuilt from a baked image (17's role card):
@@ -4120,10 +4196,11 @@ const nt = (
   .gd-vrows dt {
     margin-bottom: 28px;
     text-box: trim-both cap alphabetic;
-    font: 16px "DM Mono", ui-monospace, monospace;
+    /* a title inside the slide: the captions' style (.gd-v .gd-media-l) */
+    font: 400 14px/1.3 "Geist", system-ui, sans-serif;
     letter-spacing: 0.02em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.5);
   }
   .gd-vrows dd {
     margin: 0;
@@ -4133,7 +4210,7 @@ const nt = (
     margin-top: 14px;
   }
   .gd-vrows dd {
-    font-family: "Elza Text", system-ui, sans-serif;
+    font-family: "Geist", system-ui, sans-serif;
     font-size: 40px;
     font-weight: 500;
     line-height: 1.2;
@@ -4141,10 +4218,10 @@ const nt = (
   }
   /* ---- mixed: the fractional shares study in the order entry type ----
      its slides and grounds stay its own; only the type follows the Veda
-     slides: Elza Text, the section label in DM Mono caps at 16 (left 56,
-     top 48, no rule), the statements Elza 500, the image titles DM Mono 14 */
+     slides: Geist, the section label in the same tracked caps (left 56,
+     top 48, no rule), the image titles in small close caps */
   .gd-f {
-    --gd-font: "Elza Text", system-ui, sans-serif;
+    --gd-font: "Geist", system-ui, sans-serif;
   }
   .gd-slide.gd-f .gd-corner,
   .gd-slide.gd-f .gd-corner-row,
@@ -4156,20 +4233,23 @@ const nt = (
   .gd-slide.gd-f .gd-nt-label {
     padding-bottom: 0;
     border-bottom: 0;
-    /* the slide's own face in sentence case, not the mono caps (the
-       user, 2026-11-04: the caps looked thin on the white) — as 66's topics */
-    font-family: "Elza Text", system-ui, sans-serif;
-    font-size: 22px;
+    /* order entry's slide title (.gd-v .gd-corner), so the two studies
+       match (the user, 2026-11-30: "update the title for the fractional
+       shares project too"). It was sentence case at 22: in DM Mono the
+       caps had looked thin on the white (2026-11-04). Black at 60, not
+       the dark slides' white at 50: 50 is under AA here, as 45 was. */
+    font-family: "Geist", system-ui, sans-serif;
+    font-size: 16px;
     font-weight: 400;
-    line-height: 28px;
-    letter-spacing: -0.01em;
-    text-transform: none;
-    color: rgba(0, 0, 0, 0.45);
+    line-height: 1.3;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.6);
     opacity: 1;
   }
-  .gd-slide--black.gd-f .gd-corner,
-  .gd-slide--black.gd-f .gd-nt-label {
-    color: rgba(255, 255, 255, 0.6);
+  .gd-slide--black.gd-f.gd-n .gd-corner,
+  .gd-slide--black.gd-f.gd-n .gd-nt-label {
+    color: rgba(255, 255, 255, 0.5);
   }
   /* centred on the slide both ways, as the order entry statements */
   .gd-slide.gd-f .gd-nt-text {
@@ -4181,7 +4261,7 @@ const nt = (
     text-align: center;
     text-wrap: balance;
     white-space: pre-line;
-    font-family: "Elza Text", system-ui, sans-serif;
+    font-family: "Geist", system-ui, sans-serif;
     font-size: 72px;
     /* sleeker on the white (the user, 2026-11-04: "reads ugly"): dark ink
        on white reads a weight heavier than the order entry's white on
@@ -4200,14 +4280,17 @@ const nt = (
   }
   .gd-slide.gd-f .gd-media-l,
   .gd-slide.gd-f .gd-media-l:is(.is-lg, .is-sm, .is-xl) {
-    font-family: "DM Mono", ui-monospace, monospace;
+    font-family: "Geist", system-ui, sans-serif;
     font-size: 14px !important;
-    letter-spacing: 0.04em;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
     text-transform: uppercase;
+    /* 60, not the dark slides' 50: black at 50% on white is 3.95:1, under
+       AA's 4.5 (60 is 5.74); white at 50% on the dark ground passes */
     color: rgba(0, 0, 0, 0.6);
   }
   .gd-slide--black.gd-f .gd-media-l {
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.5);
   }
   /* 87's limit-error phones are cut-outs (alpha), so they take the phone
      shadow as a filter, at their on-screen size (~1.3× 60's per-440px) */
@@ -4238,7 +4321,7 @@ const nt = (
     left: 120px;
     top: 50%;
     transform: translateY(-50%);
-    font-family: "Elza Text", system-ui, sans-serif;
+    font-family: "Geist", system-ui, sans-serif;
     color: #1a1a1a;
   }
   .gd-hero-k {
@@ -4267,7 +4350,7 @@ const nt = (
     display: grid;
     grid-template-columns: repeat(3, max-content);
     align-items: last baseline;
-    font-family: "Elza Text", system-ui, sans-serif;
+    font-family: "Geist", system-ui, sans-serif;
     color: #1a1a1a;
     transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
@@ -4321,7 +4404,7 @@ const nt = (
   /* 71/72 Goal: the two goals read as headings (the persona heading
      style), not mono captions */
   .gd-slide.gd-f:is([data-n="71"], [data-n="72"], [data-n="80"]) .gd-media-l.is-lg {
-    font-family: "Elza Text", system-ui, sans-serif;
+    font-family: "Geist", system-ui, sans-serif;
     font-size: 40px !important;
     font-weight: 500;
     line-height: 1.2;
@@ -4332,7 +4415,7 @@ const nt = (
     margin-top: 16px;
   }
   .gd-slide.gd-f .gd-tbl {
-    font-family: "Elza Text", system-ui, sans-serif;
+    font-family: "Geist", system-ui, sans-serif;
   }
   /* 60's role columns, in ink on the white ground — the answers in the
      persona slide's answer style (30/400, #1a1a1a), not order entry's
@@ -4352,7 +4435,7 @@ const nt = (
   .gd-slide.gd-f .gd-vrows dt {
     margin-bottom: 10px;
     /* the persona captions: Elza 22 sentence case, soft grey */
-    font: 22px/1.25 "Elza Text", system-ui, sans-serif;
+    font: 22px/1.25 "Geist", system-ui, sans-serif;
     letter-spacing: -0.01em;
     text-transform: none;
     color: rgba(0, 0, 0, 0.45);
@@ -4368,7 +4451,7 @@ const nt = (
     z-index: 0;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    font-family: "Elza Text", system-ui, sans-serif;
+    font-family: "Geist", system-ui, sans-serif;
     color: #1a1a1a;
   }
   .gd-ptab {
@@ -4482,7 +4565,7 @@ const nt = (
   .gd-slide.gd-f .gd-tbl-head > span,
   .gd-slide.gd-f .gd-tbl-head > span:last-child {
     background: none;
-    font-family: "Elza Text", system-ui, sans-serif;
+    font-family: "Geist", system-ui, sans-serif;
     font-size: 22px;
     letter-spacing: -0.01em;
     text-transform: none;
