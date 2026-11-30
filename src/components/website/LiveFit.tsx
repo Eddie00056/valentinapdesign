@@ -107,6 +107,17 @@ export function LiveFit({
     let touched = !retouch;
 
     let target: Element | null = null;
+    /* A page asked for another symbol (?sym=) doesn't match its server
+       markup, so React rebuilds it, and the element found first is left
+       detached: the box kept that one's height and cut the real one off.
+       Being removed fires the observer (its size goes to 0), and the
+       element that replaced it is found again. */
+    const ro = new w.ResizeObserver(() => {
+      if (target && !target.isConnected) {
+        ro.disconnect();
+        find();
+      } else measure();
+    });
     const measure = () => {
       if (!target) return;
       const r = target.getBoundingClientRect();
@@ -131,7 +142,7 @@ export function LiveFit({
         RETOUCH[retouch](d);
         touched = true;
       }
-      new w.ResizeObserver(measure).observe(target);
+      ro.observe(target);
       measure();
     };
     find();

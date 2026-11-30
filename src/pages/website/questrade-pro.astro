@@ -3,14 +3,20 @@ import Website from "../../layouts/Website.astro";
 import SiteHeader from "../../components/website/SiteHeader.astro";
 import { LiveFit } from "../../components/website/LiveFit";
 import { ChainLoop } from "../../components/website/ChainLoop";
+import { DECK_NEW_UI, DECK_VEDA, TICKET_UI } from "../../components/shared/ticketUi";
 import "../../components/website/case-study.css";
 
 const V = "/website/case/questrade";
 
+/* The presentation's instrument and its latest ticket UI, so the case
+   study and the deck show the same designs (the user, 2026-11-30: "the
+   most up to date animations and designs that we have") */
+const QUOTE = { sym: "HOOD", px: 87.41 };
+
 /* deck slide 17: the options builder adding legs on its own loop, dressed
-   as on the slide */
+   as on the slide — its own rules, then the deck's layers in its order */
 const BUILDER_CSS =
-  ".ob-stage{background:none!important}.ob-cost{display:none!important}.ob-foot{justify-content:flex-end!important}html.is-bare .wshell.wshell{background:#010101!important}";
+  ".ob-stage{background:none!important}" + DECK_NEW_UI + DECK_VEDA + TICKET_UI;
 ---
 
 <Website
@@ -33,7 +39,13 @@ const BUILDER_CSS =
         <div class="cs-laptop-screen">
           <div class="cs-browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="cs-browser-view">
-            <ChainLoop client:visible mode="screen" ground="transparent" />
+            <ChainLoop
+              client:visible
+              mode="screen"
+              ground="transparent"
+              ticketUi
+              quote={QUOTE}
+            />
           </div>
         </div>
         <img src={`${V}/macbook.png`} alt="" />
@@ -95,7 +107,7 @@ const BUILDER_CSS =
         <div class="ba-live">
           <LiveFit
             client:visible
-            src="/work/options-strategy-builder?bare&auto"
+            src={`/work/options-strategy-builder?bare&auto&sym=${QUOTE.sym}&px=${QUOTE.px}`}
             fit=".wshell"
             css={BUILDER_CSS}
             vw={1280}
@@ -112,7 +124,10 @@ const BUILDER_CSS =
         <img src={`${V}/before.png`} alt="The previous desktop platform" loading="lazy" />
       </figure>
       <figure class="is-after">
-        <img src={`${V}/after.png`} alt="The redesigned desktop platform" loading="lazy" />
+        {/* after.png with the current stock ticket (bracket open, title bar
+            on) in its order-entry panel: rendered at 4x, 482 x 378;
+            everything round it recoloured to the ticket's palette */}
+        <img src={`${V}/after-v5.webp`} alt="The redesigned desktop platform" loading="lazy" />
       </figure>
     </section>
 

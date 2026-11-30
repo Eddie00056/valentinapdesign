@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { priceOr, withOverride } from "../shared/quoteOverride";
+import { PX_OVERRIDE, SYM_OVERRIDE, withOverride } from "../shared/quoteOverride";
 import { TICKET_UI } from "../shared/ticketUi";
 
 /* The chain-to-order prototype (deck slide 51), playing itself on a loop:
@@ -15,15 +15,25 @@ import { TICKET_UI } from "../shared/ticketUi";
    into the crop with CSS (the deck pins them by measuring; here the crop is
    a known box, so plain numbers do). */
 
-/* The page's own ?sym=&px= rides along (the presentation asks for HOOD) */
-const SRC = withOverride("/work/chain-to-order?static&bare");
+type Quote = { sym: string; px: number };
+
+const PAGE = "/work/chain-to-order?static&bare";
+/* The page's own ?sym=&px= rides along (the presentation asks for HOOD)
+   and wins; failing that, the `quote` the host gave. */
+const srcFor = (quote?: Quote) =>
+  quote && !SYM_OVERRIDE && PX_OVERRIDE == null
+    ? `${PAGE}&sym=${quote.sym}&px=${quote.px}`
+    : withOverride(PAGE);
 /* The two calls the pointer picks: just out of the money, one strike apart
-   — $180 / $185 on PLTR at ~$175; recomputed when the page asks for
-   another price (a $2.50 ladder under $100) */
-const SPOT0 = priceOr(174.62);
-const INC = SPOT0 < 100 ? 2.5 : 5;
-const K1 = Math.round((SPOT0 * 1.035) / INC) * INC;
-const K2 = K1 + INC;
+   — $180 / $185 on PLTR at ~$175; worked out again for another price (a
+   $2.50 ladder under $100) */
+type Strikes = { k1: number; k2: number };
+const strikesFor = (quote?: Quote): Strikes => {
+  const spot = PX_OVERRIDE ?? quote?.px ?? 174.62;
+  const inc = spot < 100 ? 2.5 : 5;
+  const k1 = Math.round((spot * 1.035) / inc) * inc;
+  return { k1, k2: k1 + inc };
+};
 const SCREEN_W = 1440;
 const SCREEN_H = 900;
 
@@ -162,6 +172,11 @@ const POINTER_CSS = `
 .ob-stage .ob-cta[data-side="buy"][data-hov] { background: #3baf7c; }
 .ob-stage .ob-cta[data-side="sell"][data-hov] { background: #d9486a; }`;
 
+/* …and the new ticket UI's, after it: its buttons brighten (its own
+   `.ob-cta:hover`); its rows and prices need nothing more */
+const POINTER_TICKET_UI = `
+.ob-stage .ob-cta[data-hov] { filter: brightness(1.15); }`;
+
 /* the system arrow: tip at (6, 3) in a 24 box */
 const ARROW = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v15.2l3.6-3.5 2.6 5.9 2.7-1.2-2.6-5.8h5.1z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><i></i>`;
 
@@ -179,7 +194,7 @@ const FADE = 500;
  * prices it crosses — presses, and the target is clicked. Every wait is a
  * timer in `timers`, so clearing those stops the run where it stands.
  */
-async function play(d: Document, timers: number[], g: Geo) {
+async function play(d: Document, timers: number[], g: Geo, { k1, k2 }: Strikes) {
   const REST = restOf(g);
   const w = d.defaultView;
   if (!w) return;
@@ -233,11 +248,11 @@ async function play(d: Document, timers: number[], g: Geo) {
   };
 
   await sleep(500);
-  const buy = q(`[aria-label^="Buy ${K1} call"]`);
+  const buy = q(`[aria-label^="Buy ${k1} call"]`);
   await go(buy, 900);
   await press(buy);
   await sleep(500);
-  const sell = q(`[aria-label^="Sell ${K2} call"]`);
+  const sell = q(`[aria-label^="Sell ${k2} call"]`);
   await go(sell, 650);
   await press(sell);
   await sleep(600);
@@ -256,8 +271,8 @@ async function play(d: Document, timers: number[], g: Geo) {
 
 /* React has wired the chain once its pills carry props — before that a
    click lands on server markup and does nothing */
-function wired(d: Document) {
-  const pill = d.querySelector(`[aria-label^="Buy ${K1} call"]`);
+function wired(d: Document, { k1 }: Strikes) {
+  const pill = d.querySelector(`[aria-label^="Buy ${k1} call"]`);
   return !!pill && Object.keys(pill).some((k) => k.startsWith("__reactProps"));
 }
 
@@ -268,12 +283,20 @@ type Copy = { key: number; shown: boolean };
 export function ChainLoop({
   ground = GROUND,
   mode = "pair",
+  ticketUi = false,
+  quote,
 }: {
   ground?: string;
   /** "pair": the chain and ticket cropped close; "screen": the whole
       workspace, rail included, for a laptop mockup */
   mode?: "pair" | "screen";
+  /** the new ticket UI (the presentation's), without its ?ticket-ui */
+  ticketUi?: boolean;
+  /** the instrument to quote, unless the page's URL asks for one */
+  quote?: Quote;
 } = {}) {
+  const src = srcFor(quote);
+  const strikes = strikesFor(quote);
   const geo = mode === "screen" ? SCREEN_GEO : PAIR_GEO;
   const box = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
@@ -315,14 +338,15 @@ export function ChainLoop({
     const f = frames.current.get(key);
     const d = f?.contentDocument;
     if (!f || !d) return;
+    const dressed = ticketUi || asked("ticket-ui");
     const style = d.createElement("style");
     style.textContent =
       `html, body, html.is-bare, html.is-bare body { background: ${ground} !important; }` +
       geo.css +
       (live ? "" : POINTER_CSS) +
-      /* the deck's slide 35 flags this page with ?ticket-ui: its copies
-         wear the new ticket UI there, and only there */
-      (asked("ticket-ui") ? TICKET_UI : "");
+      /* the new ticket UI: where the host asks for it, or the deck's
+         MacBook slide does (?ticket-ui) */
+      (dressed ? TICKET_UI + (live ? "" : POINTER_TICKET_UI) : "");
     d.head.append(style);
     /* No focus inside a copy. The confirmation focuses its first button on
        open and hands focus back on close, and focusing anything inside a
@@ -350,7 +374,7 @@ export function ChainLoop({
         window.setTimeout(() => setCopies((cs) => cs.filter((c) => c.key >= key)), FADE + 50),
       );
       if (reduce || live) return;
-      void play(d, timers, geo);
+      void play(d, timers, geo, strikes);
       const next = () => {
         /* off screen: hold here rather than load copies nobody sees */
         if (!visible.current) return void timers.push(window.setTimeout(next, 600));
@@ -359,7 +383,7 @@ export function ChainLoop({
       timers.push(window.setTimeout(next, CYCLE));
     };
     const wait = (tries = 0) => {
-      if (wired(d) || tries > 60) start();
+      if (wired(d, strikes) || tries > 60) start();
       else timers.push(window.setTimeout(() => wait(tries + 1), 100));
     };
     wait();
@@ -401,9 +425,12 @@ export function ChainLoop({
           ref={(el) => {
             if (el) frames.current.set(c.key, el);
           }}
-          /* live: the ticket waits for your first pick (?closed, as the
-             deck's chain slide opens it) */
-          src={live ? SRC + (SRC.includes("?") ? "&" : "?") + "closed" : SRC}
+          /* the ticket waits for the first pick (?closed, as the deck's
+             chain slide opens it): live, and in the new ticket UI's loop.
+             Open from the start, HOOD's placeholder leg is the very call
+             the loop picks first; the ticket prices a CHANGE of legs, saw
+             none, and kept the placeholder's $2.81 over a $0.33 mid. */
+          src={live || ticketUi ? `${src}&closed` : src}
           title="Option chain to order ticket"
           tabIndex={live ? 0 : -1}
           loading="eager"

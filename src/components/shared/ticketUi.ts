@@ -7,7 +7,8 @@
 
    Worn by the deck's order entry slides (GustoDeck) and — when the deck
    flags the page it embeds with ?ticket-ui — by ChainLoop's copies on
-   slide 35's MacBook. The website itself never sees it. */
+   slide 35's MacBook. On the website, the Questrade Pro case study wears
+   it too (its laptop and its After ticket, 2026-11-30). */
 /* The fields' state ramp, in neutrals (the user, 2026-11-19: hovering a
    field has to show it is interactive — their Atlas sheet: the whole field
    lights where the prefix is a label; a clickable prefix lights alone; the
