@@ -5,7 +5,7 @@
 <header class="nav">
   <div class="nav-inner">
     <a class="id" href="/website">
-      <img src="/website/portrait.png" alt="Valentina Padure" width="48" height="48" />
+      <img src="/website/portrait.png" alt="Valentina Padure" width="40" height="40" />
       <span class="id-text">
         <span class="id-name">VALENTINA PADURE</span>
         <span class="id-mail">valeapad@gmail.com</span>
@@ -93,6 +93,9 @@
     top: 0;
     z-index: 20;
     background: var(--w-bg);
+    /* the header keeps Elza whatever the page is set in (the user,
+       2026-11-30: "revert this to the old one") */
+    font-family: "Elza Text", "Fraunces", Georgia, serif;
   }
 
   .nav-inner {
@@ -107,15 +110,36 @@
   .id {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 6px;
+    /* the bar keeps the height the 48px photo gave it */
+    min-height: 48px;
   }
 
+  /* 40, so 50 on screen at the desktop zoom: centred on the two lines'
+     letters (name's cap height to email's baseline) and a little past them
+     each way. Exactly their height (35.5 on screen) was tried: a circle is
+     only that tall at its middle, and read "too small" (the user,
+     2026-11-30); it was 60. The letters sit 1px above their boxes' centre
+     at 1×, hence the nudge. Whole pixels, or a phone draws an oval. */
   .id img {
-    width: 48px;
-    height: 48px;
+    position: relative;
+    top: -1px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     object-fit: cover;
     flex: none;
+  }
+
+  @media (min-width: 1350px) {
+    /* 8 on screen */
+    .id {
+      gap: calc(8px / var(--zoom));
+    }
+
+    .id img {
+      top: 0;
+    }
   }
 
   .id-text {
@@ -212,6 +236,11 @@
 
     .id-mail {
       display: none;
+    }
+
+    /* the name alone: the photo keeps its size, centred on it */
+    .id img {
+      top: 0;
     }
   }
 </style>
