@@ -45,7 +45,15 @@ const SCREEN_H = 900;
 const asked = (flag: string) => new URLSearchParams(window.location.search).has(flag);
 
 const px = (n: number) => `${Math.round(n)}px`;
-type Geo = { x: number; y: number; w: number; h: number; css: string };
+type Geo = {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  css: string;
+  /** its last word over the new ticket UI */
+  ticketCss?: string;
+};
 
 /* the chain + ticket pair, in screen pixels, with the rail hidden */
 const PAIR = { x: 122, y: 40, w: 877, h: 464 };
@@ -94,7 +102,43 @@ html.is-bare .wshell.wshell { background: #010101 !important; }
   bottom: ${px(SCREEN_H - CROP_Y - CROP_H + 32)} !important;
 }`;
 
-const PAIR_GEO: Geo = { x: CROP_X, y: CROP_Y, w: CROP_W, h: CROP_H, css: PAIR_CSS };
+/* In the new ticket UI the pair is 834 wide, not 877 (its ticket is
+   narrower): moved over so it stays centred in the same crop — 61 each
+   side, 33 above and below — and the card keeps its shape. That theme
+   also paints the workspace's grounds; here the card's shows instead. */
+const PAIR_TICKET_CSS = `
+.wsp.wsp, .wsp-stage.wsp-stage, .wsp-screen.wsp-screen, .wsp-canvas.wsp-canvas {
+  background: none !important;
+}
+.ctt.ctt {
+  margin-top: ${px(DROP + 4)} !important;
+  margin-left: ${px(SHIFT_X + 27)} !important;
+}
+/* its 22% green on #0d0d0d, made solid: here the toast lies over the
+   chain, and the prices read through it */
+.ob-stage .ob-toast.ob-toast { background: #1d2a1d !important; }
+/* the two panels lifted off the card (the user, 2026-11-30: "add a
+   shadow here"). Spread = −blur, so it falls below and never shows at the
+   sides; it stops at 28, as the deck's 56 layer smudges on a flat ground
+   ("bleeding"). The theme's lit top rim stays. The ticket's wrapper clips
+   for its close, which the loop never plays, and cut the shadow off. */
+html.is-bare .wsp.wsp .ctt .wshell.wshell.wshell.wshell:not(.ob-modal) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 2px 2px -2px rgba(0, 0, 0, 0.6),
+    0 12px 12px -12px rgba(0, 0, 0, 0.8),
+    0 28px 24px -24px rgba(0, 0, 0, 0.8) !important;
+}
+.ctt-ticket > div, .ctt-ticket > div > div { overflow: visible !important; }`;
+
+const PAIR_GEO: Geo = {
+  x: CROP_X,
+  y: CROP_Y,
+  w: CROP_W,
+  h: CROP_H,
+  css: PAIR_CSS,
+  ticketCss: PAIR_TICKET_CSS,
+};
 
 /* "screen": the whole workspace — its left rail and all — as on a laptop
    display (the Questrade hero shows it inside a MacBook). The crop is the
@@ -346,7 +390,7 @@ export function ChainLoop({
       (live ? "" : POINTER_CSS) +
       /* the new ticket UI: where the host asks for it, or the deck's
          MacBook slide does (?ticket-ui) */
-      (dressed ? TICKET_UI + (live ? "" : POINTER_TICKET_UI) : "");
+      (dressed ? TICKET_UI + (live ? "" : POINTER_TICKET_UI) + (geo.ticketCss ?? "") : "");
     d.head.append(style);
     /* No focus inside a copy. The confirmation focuses its first button on
        open and hands focus back on close, and focusing anything inside a
