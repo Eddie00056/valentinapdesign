@@ -5573,6 +5573,14 @@ const nt = (
     transition: transform 0.25s ease;
   }
 
+  /* No left/right chevrons and no progress bar anywhere in the deck (the
+     user, 2026-12-03); the edges still advance on click, and the keys
+     still work */
+  .gd-edge span,
+  .gd-progress {
+    display: none !important;
+  }
+
   /* The notes panel + sign-in card are built at runtime (deckNotes.ts) and
      appended straight into .gd-stage rather than written by this template,
      so they carry no astro-cid — these rules stay :global(). Living inside
