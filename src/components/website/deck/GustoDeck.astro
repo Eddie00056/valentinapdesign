@@ -652,6 +652,9 @@ const VEDA_PATCH: Record<number, Slide> = {
         vh: 900,
         fit: ".cs-laptop",
         mode: "width",
+        // the cut foot fades into the ground, as on the other MacBooks
+        // (gd-mac-fade), kept light over the snackbar (gd-mac-fade--toast)
+        fade: "toast",
         css:
           "body *{visibility:hidden!important}.cs-laptop,.cs-laptop *{visibility:visible!important}" +
           "[data-reveal],[data-r]{opacity:1!important;transform:none!important;translate:none!important}" +
@@ -1804,6 +1807,11 @@ const nt = (
                     </div>
                   );
                 })}
+                {(s.live || []).some((l: any) => l.fade) && (
+                  /* a live MacBook's cut foot fades into the ground, like
+                     the recorded ones (.gd-mac-fade), over the frame */
+                  <div class="gd-mac-fade gd-mac-fade--live" aria-hidden="true" />
+                )}
                 </>
                 )}
               </article>
@@ -5159,6 +5167,15 @@ const nt = (
     height: 300px;
     pointer-events: none;
     background: linear-gradient(to bottom, rgba(9, 9, 9, 0) 0%, rgba(9, 9, 9, 0.55) 55%, rgba(9, 9, 9, 0.92) 100%);
+  }
+  /* over a live frame (z 3). Slide 51's snackbar sits on the screen's
+     foot, its bottom ~50px above the slide's: the same gradient, but held
+     at 15% down to there (72% of 180px), so the toast reads and the
+     bezel still falls into the ground */
+  .gd-slide :global(.gd-mac-fade--live) {
+    z-index: 4;
+    height: 180px;
+    background: linear-gradient(to bottom, rgba(9, 9, 9, 0) 0%, rgba(9, 9, 9, 0.15) 72%, rgba(9, 9, 9, 0.92) 100%);
   }
   /* the MacBook around a recording (slide 16 in explorations) */
   .gd-slide :global(.gd-mac-v) {
