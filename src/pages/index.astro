@@ -46,6 +46,13 @@ import GustoDeck from "../components/website/deck/GustoDeck.astro";
     overflow: hidden;
     background: #000;
   }
+  /* the homepage presentation shows no left/right chevrons and no progress
+     bar (the user, 2026-12-03); the edges still advance on click, and the
+     keys still work */
+  .gp .gd-edge span,
+  .gp .gd-progress {
+    display: none !important;
+  }
 </style>
 
 <style>
