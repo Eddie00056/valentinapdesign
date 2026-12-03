@@ -384,6 +384,30 @@ const quote = (text || "").replace(/^[“"]|[”"]$/g, "");
   @keyframes vs-rise {
     from { opacity: 0; }
   }
+  /* the platforms (13 → 15; the user, 2026-12-03: "the transition from
+     slide 12 to 13 needs to be improved"): the flat all-at-once fade read
+     as a dip to black. The Taste deck's settle instead — the corner label
+     changes quietly (0.3s), and each MacBook settles in with its caption
+     (8px and a fade, 0.55s), both together (the user: "load together
+     rather than 1 at a time"); the dark MacBook's foot comes with it */
+  :global(.gd-slide.is-cur) .vs--platforms > .vs-macs,
+  :global(.gd-slide.is-cur) .vs--platforms > .vs-plat-fade {
+    animation: none;
+  }
+  :global(.gd-slide.is-cur) .vs--platforms > .vs-kicker {
+    animation-duration: 0.3s;
+  }
+  :global(.gd-slide.is-cur) .vs--platforms .vs-flat,
+  :global(.gd-slide.is-cur) .vs--platforms .vs-plat-l,
+  :global(.gd-slide.is-cur) .vs--platforms > .vs-plat-fade {
+    animation: vs-settle 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 60ms both;
+  }
+  @keyframes vs-settle {
+    from {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
 
   .vs-kicker,
   .vs-num {

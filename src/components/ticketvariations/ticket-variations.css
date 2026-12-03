@@ -1131,8 +1131,24 @@ html[data-tv-step] .wshell.wshell.wshell.wshell:not(.ob-modal) {
   /* its rim drawn over what scrolls inside it (an inset shadow sits under
      the widgets, which hid the foot of the stroke): an outline, inside */
   box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
-  outline: 1px solid rgba(255, 255, 255, 0.24);
-  outline-offset: -1px;
+}
+/* ...but an outline inside the box still sat under the widget cards that
+   scroll past its foot, which drew over the stroke (the user, 2026-12-03:
+   "these containers are going on top of the stroke they should be
+   behind"). So the rim is its own layer on the box's place — the box is
+   flush with its column's foot and sides — above the cards and the fade */
+.tv-deck[data-ws] .tv-one[data-pick="on"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 540px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: calc(32 / var(--k) * 1px);
+  pointer-events: none;
+  z-index: 3;
 }
 /* the focused workspace scrolls (an infinite vertical canvas): a thin bar */
 .tv-deck[data-ws] .tv-one[data-pick="on"] .tv-box {

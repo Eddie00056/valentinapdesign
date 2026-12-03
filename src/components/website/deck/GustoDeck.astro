@@ -3403,6 +3403,21 @@ const nt = (
         !matchMedia("(prefers-reduced-motion: reduce)").matches
       )
         flowIn(cur, slides[from - 1], CARRY[cur.dataset.n || ""]);
+      /* the ownership title (slides 2–10) is drawn settled — it stays put
+         while the boxes build — so arriving from the cover was a hard cut
+         (the user, 2026-12-03: "the transition between the first slide and
+         second is not smooth"). Where it first appears it is a text-only
+         page, so it settles in: 8px and a fade, 0.55s; a slide that
+         already had it leaves it still. */
+      const ownT = cur?.querySelector<HTMLElement>(".gd-own-title");
+      if (
+        arrived && from && ownT && !slides[from - 1]?.querySelector(".gd-own-title") &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        const t: KeyframeAnimationOptions = { duration: 550, delay: 60, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "backwards" };
+        ownT.animate([{ opacity: 0 }, { opacity: 1 }], t);
+        ownT.animate([{ translate: "0px 8px" }, { translate: "0px 0px" }], { ...t, composite: "add" });
+      }
       warm(i);
       warm(i + 1);
       warm(i + 2);
