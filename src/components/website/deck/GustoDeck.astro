@@ -637,16 +637,21 @@ const VEDA_PATCH: Record<number, Slide> = {
            loop stops and the chain and ticket take the real pointer, same
            placement. In the URL, so ChainLoop has them before it starts. */
         page: "../website/questrade-pro?ticket-ui&chain-live",
-        // a touch smaller than full bleed (the user): ~78% of the slide —
-        // then 10% bigger (2026-11-12): 85.8 × 88, about the same centre
-        // (50, 52)
-        x: 50 - 85.8 / 2,
-        y: 52 - 88 / 2,
-        w: 85.8,
-        h: 88,
+        /* bigger, its foot cut off (the user, 2026-12-02: "make this
+           bigger but cut the bottom … make sure I can still see the
+           snackbar"). Fitted by width from the picture's top: the lid
+           (y 129 of the 2170 × 1430 PNG) 120px down the slide, clear of
+           the label, and the slide's foot at y 1290, just inside the
+           bezel under the screen (1273), so the base goes and the toast,
+           pinned to the screen's foot, stays whole. ~1.25× the old size. */
+        x: (1920 - 2170 * (960 / 1161)) / 2 / 19.2,
+        y: (120 - 129 * (960 / 1161)) / 10.8,
+        w: (2170 * (960 / 1161)) / 19.2,
+        h: 100 - (120 - 129 * (960 / 1161)) / 10.8,
         vw: 1440,
         vh: 900,
         fit: ".cs-laptop",
+        mode: "width",
         css:
           "body *{visibility:hidden!important}.cs-laptop,.cs-laptop *{visibility:visible!important}" +
           "[data-reveal],[data-r]{opacity:1!important;transform:none!important;translate:none!important}" +
