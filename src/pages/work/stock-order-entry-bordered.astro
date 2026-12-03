@@ -1,0 +1,192 @@
+---
+/* A study (unlinked; the user, 2026-11-30): the stock ticket with borders
+   on its fields and its unit toggle. The live ticket, its theme and the
+   deck are untouched: everything that differs is in BORDERED below.
+
+   Side by side:
+   - before: the ticket as it was. LIGHTER was chosen and is the tickets'
+     own look now (ticketUi.ts, EDGES), so it is taken back off here
+   - light: its own colours, with light borders (the user: "keep these
+     colors but just add light borders")
+   - lighter (.sb-soft): the same, the borders softer ("even slightly
+     lighter stroke")
+   - tap, both (.sb-dark): the first pass, off their reference — a dark
+     well in a thin edge, the toggle's chip a solid key in its own — with
+     the one-tap plate, and with both options shown
+   ?only=current / light / lighter / tap / both shows one, centred. */
+import Bare from "../../layouts/Bare.astro";
+import { TICKET_PAGE } from "../../components/shared/ticketUi";
+import { StockTicket } from "../../components/stockticket/StockTicket";
+
+/* Edges and the chip's corner (2 → 4, the fields' own: the user,
+   "slightly more round"); on .sb-dark the fills too. Sizes and type stay
+   the ticket's. */
+const BORDERED = `
+.sb-one:not(.sb-new) .ob-stage .ob-field::before { display: none; }
+.sb-one:not(.sb-new) .ob-stage.ob-stage button.ob-field-k.ob-cycle-chip {
+  border-radius: 2px !important;
+  box-shadow: none;
+}
+/* White at a few percent, not a grey: over the ticket's own fills it stays
+   a step lighter than whatever the field is showing, hovered or not. */
+.sb-new .ob-stage {
+  --edge: rgba(255, 255, 255, 0.1);
+  --edge-hover: rgba(255, 255, 255, 0.16);
+  --key-edge: rgba(255, 255, 255, 0.14);
+  --key-edge-hover: rgba(255, 255, 255, 0.2);
+}
+.sb-soft .ob-stage.ob-stage {
+  --edge: rgba(255, 255, 255, 0.06);
+  --edge-hover: rgba(255, 255, 255, 0.1);
+  --key-edge: rgba(255, 255, 255, 0.09);
+  --key-edge-hover: rgba(255, 255, 255, 0.13);
+}
+html .sb-dark .ob-stage.ob-stage {
+  /* the well, darker than the card; hover and press lift it a little */
+  --chip: #070707 !important;
+  --chip-hover: #101010 !important;
+  --chip-press: #161616 !important;
+  --edge: #2b2b2b;
+  --edge-hover: #454545;
+  --key-edge: #4a4a4a;
+  --key-edge-hover: #5c5c5c;
+}
+/* The resting edge is an overlay under the selected one (the sheet's
+   green ::after, z 2), on the same pixel: no field changes size, and
+   focusing or opening one still turns its edge green. */
+.sb-new .ob-stage .ob-field { position: relative; }
+.sb-new .ob-stage .ob-field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 1px solid var(--edge);
+  border-radius: inherit;
+  pointer-events: none;
+  transition: border-color 0.15s ease;
+}
+.sb-new .ob-stage .ob-field:hover::before { border-color: var(--edge-hover); }
+/* a translucent edge would tint the green one over it */
+.sb-new .ob-stage .ob-field:is([data-open], :focus-visible, :focus-within)::before { border-color: transparent; }
+
+/* the toggle's chip, both kinds, in its own edge */
+.sb-new .ob-stage.ob-stage button.ob-field-k.ob-cycle-chip,
+.sb-new .ob-stage .ob-uswitch-pill {
+  border-radius: 4px !important;
+  box-shadow: inset 0 0 0 1px var(--key-edge);
+}
+.sb-new .ob-stage.ob-stage button.ob-field-k.ob-cycle-chip:hover {
+  box-shadow: inset 0 0 0 1px var(--key-edge-hover);
+}
+.sb-dark .ob-stage.ob-stage button.ob-field-k.ob-cycle-chip,
+.sb-dark .ob-stage .ob-uswitch-pill {
+  background: #2a2a2a !important;
+}
+.sb-dark .ob-stage.ob-stage button.ob-field-k.ob-cycle-chip:hover {
+  background: #343434 !important;
+}
+/* the option not picked: no plate, only its glyph */
+.sb-dark .ob-stage .ob-uswitch-seg:not([aria-checked="true"]):hover { background: none; }
+/* the keyboard's ring, over the chip's own edge */
+.sb-new .ob-stage .ob-uswitch-seg:focus-visible { border-radius: 4px; box-shadow: 0 0 0 1px var(--up); }
+`;
+---
+
+<Bare title="Stock order entry — bordered fields" bg="#0b0b0d">
+  <!-- the deck's instrument, unless the link asks for another: before the
+       widgets load, as they read it then -->
+  <script is:inline>
+    {
+      const q = new URLSearchParams(location.search);
+      if (!q.has("sym")) {
+        q.set("sym", "HOOD");
+        q.set("px", "87.41");
+        history.replaceState(null, "", "?" + q.toString());
+      }
+      const only = q.get("only");
+      if (only) document.documentElement.dataset.only = only;
+    }
+  </script>
+  <Fragment set:html={`<style>${TICKET_PAGE}${BORDERED}</style>`} />
+
+  <main class="sb">
+    <section class="sb-one" data-kind="current">
+      <h2>Before</h2>
+      <StockTicket client:only="react" variant="cycle" />
+    </section>
+    <section class="sb-one sb-new" data-kind="light">
+      <h2>Light borders</h2>
+      <StockTicket client:only="react" variant="cycle" />
+    </section>
+    <section class="sb-one sb-new sb-soft" data-kind="lighter">
+      <h2>Lighter borders (chosen)</h2>
+      <StockTicket client:only="react" variant="cycle" />
+    </section>
+    <section class="sb-one sb-new sb-dark" data-kind="tap">
+      <h2>Dark, one tap</h2>
+      <StockTicket client:only="react" variant="cycle" />
+    </section>
+    <section class="sb-one sb-new sb-dark" data-kind="both">
+      <h2>Dark, both options</h2>
+      <StockTicket client:only="react" variant="switch" />
+    </section>
+  </main>
+
+  <style is:global>
+    html,
+    body {
+      overflow-y: auto !important;
+    }
+    .sb {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 48px 32px;
+      min-height: 100dvh;
+      box-sizing: border-box;
+      /* whole pixels, here and the label's height: a card on a fraction of
+         one draws its type and edges soft, which would skew the comparison */
+      padding: max(48px, round(calc(38dvh - 200px), 1px)) 24px 48px;
+    }
+    html[data-only="current"] .sb-one:not([data-kind="current"]),
+    html[data-only="light"] .sb-one:not([data-kind="light"]),
+    html[data-only="lighter"] .sb-one:not([data-kind="lighter"]),
+    html[data-only="tap"] .sb-one:not([data-kind="tap"]),
+    html[data-only="both"] .sb-one:not([data-kind="both"]) {
+      display: none;
+    }
+    .sb-one {
+      width: 304px;
+    }
+    .sb-one h2 {
+      display: flex;
+      align-items: flex-end;
+      height: 9px;
+      margin: 0 0 6px;
+      font: 400 12px/1.3 "DM Sans", system-ui, sans-serif;
+      letter-spacing: 0.02em;
+      text-box: trim-both cap alphabetic;
+      color: rgba(254, 255, 253, 0.6);
+    }
+    /* each ticket is one of two here, not a page of its own */
+    .sb .ob-stage.st-stage.st-stage {
+      display: block !important;
+      min-height: 0 !important;
+      padding: 0 !important;
+      background: none !important;
+    }
+    /* as the ?bare, ?proposed ticket page: no inner panel, a rule over the
+       actions (stock-order-entry-cycle.astro) */
+    .sb .ob-shell.st-shell.ob-shell {
+      width: 304px !important;
+    }
+    .sb .st-body {
+      background: none !important;
+    }
+    .sb .wshell .ob-foot {
+      margin: -1.2px 6px 0;
+      padding: 12px 0 4px !important;
+      border-top: 1px solid var(--rule);
+    }
+  </style>
+</Bare>

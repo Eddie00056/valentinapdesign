@@ -1,0 +1,259 @@
+---
+/* LOCAL PROTOTYPE — not linked, not shipped. Logo lab round 2:
+   "VALENTINA" in Migha Black CNTR (the user's screenshot) with the user's
+   smoked-glass + mint icon set (~/Downloads/illustration, 120px exports).
+
+   Icon sizing: each PNG carries transparent padding, so an icon is sized
+   by its INK box (measured alpha bbox below), not its canvas — ink height
+   = Migha's cap height (838/1000) and ink bottom sits on the baseline. */
+import Bare from "../../layouts/Bare.astro";
+
+const CAP = 0.838;
+const SRC = 120;
+const INK = {
+  bell: [19, 9, 104, 111],
+  chart: [10, 3, 105, 105],
+  play: [8, 14, 115, 103],
+  plus: [6, 11, 111, 103],
+} as const;
+type Name = keyof typeof INK;
+
+/* scale = icon ink height as a fraction of cap height */
+const icon = (n: Name, scale = 1, extra = "") => {
+  const [x0, y0, x1, y1] = INK[n];
+  const h = ((CAP * scale) / (y1 - y0)) * SRC; // full canvas height in em
+  const px = h / SRC;
+  return {
+    src: `/work/logo-lab/i-${n}.png`,
+    alt: "",
+    style: `height:${h.toFixed(4)}em;vertical-align:${(-(SRC - y1) * px).toFixed(4)}em;margin-left:${(-x0 * px + 0.05).toFixed(4)}em;margin-right:${(-(SRC - x1) * px + 0.05).toFixed(4)}em;${extra}`,
+  };
+};
+---
+
+<Bare title="Logo lab 2" bg="#000">
+  <main class="lab" data-bg="black">
+    <header class="top">
+      <div>
+        <h1>Logo lab · round 2</h1>
+        <p>Migha Black CNTR + your smoked-glass icon set. Click a card to replay; move the cursor over 03.</p>
+      </div>
+      <div class="seg" role="group" aria-label="Background">
+        <button data-set="black" aria-pressed="true">Black</button>
+        <button data-set="graphite">Graphite</button>
+        <button data-set="paper">Paper</button>
+      </div>
+    </header>
+
+    <section class="grid">
+      <!-- ★ picked: letters replaced — A→alert, E→chart, last A→rocket -->
+      <article class="card pick" data-k="final">
+        <span class="tag">★ 01 · Empty glass — V·alert·L·chart·NTIN·rocket</span>
+        <div class="mark">
+          <span class="w">V</span><img class="ic pop ring mtl" src="/work/logo-lab/bell.png" alt="" style="height:1.1em;vertical-align:-.1em;margin:0 .02em 0 .03em;--d:.35s" /><span class="w">L</span><img class="ic pop mtl" {...icon("chart", 1, "--d:.5s")} /><span class="w">NTIN</span><img class="ic pop rkt mtl" src="/work/logo-lab/rocket.png" alt="" style="height:.99em;vertical-align:-.075em;margin:0 0 0 .02em;--d:.65s" />
+        </div>
+        <p class="note">First <b>A</b> is the alert, the <b>E</b> is the chart, the last <b>A</b> is the rocket, so the name ends on a launch.</p>
+      </article>
+
+      <!-- ★ picked: 01 + 03 — the replaced wordmark with the floating set around it -->
+      <article class="card tall pick" data-k="float2">
+        <span class="tag">★ 01 + 03 · Empty glass, floating set</span>
+        <div class="mark hero">
+          <span class="w">V</span><img class="ic pop ring mtl" src="/work/logo-lab/bell.png" alt="" style="height:1.1em;vertical-align:-.1em;margin:0 .02em 0 .03em;--d:.35s" /><span class="w">L</span><img class="ic pop mtl" {...icon("chart", 1, "--d:.5s")} /><span class="w">NTIN</span><img class="ic pop rkt mtl" src="/work/logo-lab/rocket.png" alt="" style="height:.99em;vertical-align:-.075em;margin:0 0 0 .02em;--d:.65s" />
+          <img class="fl mtl" data-z="0.8" src="/work/logo-lab/i-plus.png" alt="" style="--x:-13%;--y:-24%;--s:.5em;--r:-8deg;--f:0s" />
+          <img class="fl mtl" data-z="0.45" src="/work/logo-lab/i-play.png" alt="" style="--x:96%;--y:-50%;--s:.42em;--r:10deg;--f:-1.3s" />
+          <img class="fl mtl" data-z="0.6" src="/work/logo-lab/candles.png" alt="" style="--x:12%;--y:92%;--s:.5em;--r:-6deg;--f:-2.1s;object-fit:contain" />
+        </div>
+        <p class="note">The letter-replaced wordmark as the hero, with the remaining pieces (plus, play, candles) orbiting so every asset in the set appears once.</p>
+      </article>
+      <!-- R ─ the round-1 candles + rocket, restyled into the smoked-glass + mint set -->
+      <article class="card" data-k="r-ref">
+        <span class="tag">A · Your arrangement — restyled candles + rocket</span>
+        <div class="mark">
+          <span class="w">V</span><img class="ic pop cnd" src="/work/logo-lab/s-candles.png" alt="" style="height:1.0em;vertical-align:-.14em;margin:0 .03em;--d:.25s" /><span class="w">A</span><img class="ic pop ring" {...icon("bell", 1.15, "--d:.45s;margin-left:.06em;margin-right:.06em")} /><span class="w">E</span><img class="ic pop rkt" src="/work/logo-lab/s-rocket.png" alt="" style="height:.99em;vertical-align:-.13em;margin:0 .05em 0 .02em;--d:.6s" /><span class="w">TINA</span>
+        </div>
+        <p class="note">Same composition as your first screenshot, now in your icon material: smoked glass bodies, mint for the "up" parts (candles, fins, porthole, exhaust).</p>
+      </article>
+
+      <article class="card" data-k="r-true">
+        <span class="tag">B · Letter-true — candles are the L, rocket is the T</span>
+        <div class="mark">
+          <span class="w">VA</span><img class="ic pop cnd" src="/work/logo-lab/s-candles.png" alt="" style="height:1.0em;vertical-align:-.14em;margin:0 .03em;--d:.25s" /><span class="w">EN</span><img class="ic pop rkt" src="/work/logo-lab/s-rocket.png" alt="" style="height:.99em;vertical-align:-.13em;margin:0 .05em 0 .02em;--d:.45s" /><span class="w badge-host">INA<img class="ic bdg ring" {...icon("bell", 0.62)} /></span>
+        </div>
+        <p class="note">Spells VALENTINA in full; the bell becomes an alert badge on the last A.</p>
+      </article>
+
+      <article class="card" data-k="r-smoke">
+        <span class="tag">C · Smoked candles, mint only on the rocket</span>
+        <div class="mark">
+          <span class="w">V</span><img class="ic pop cnd" src="/work/logo-lab/s-candles-smoke.png" alt="" style="height:1.0em;vertical-align:-.14em;margin:0 .03em;--d:.25s" /><span class="w">A</span><img class="ic pop ring" {...icon("bell", 1.15, "--d:.45s;margin-left:.06em;margin-right:.06em")} /><span class="w">E</span><img class="ic pop rkt" src="/work/logo-lab/s-rocket.png" alt="" style="height:.99em;vertical-align:-.13em;margin:0 .05em 0 .02em;--d:.6s" /><span class="w">TINA</span>
+        </div>
+        <p class="note">Candles in smoked glass like your chart bars, so the mint is saved for the bell and the rocket: calmer, more like the icon set's ratio of dark to accent.</p>
+      </article>
+      <!-- 01 ─ syllable rebus: every letter kept, icons in the breaks -->
+      <article class="card" data-k="syll">
+        <span class="tag">01 · VAL · EN · TINA</span>
+        <div class="mark">
+          <span class="w">VAL</span><img class="ic pop" {...icon("chart", 1, "--d:.35s")} /><span class="w">EN</span><img class="ic pop ring" {...icon("bell", 1, "--d:.5s")} /><span class="w">TINA</span>
+        </div>
+        <p class="note">Your reference rhythm, but nothing is swapped out. The name still reads in full; the chart and bell sit in the syllable breaks at cap height.</p>
+      </article>
+
+      <!-- 02 ─ notification: wordmark + bell badge -->
+      <article class="card" data-k="badge">
+        <span class="tag">02 · Notification</span>
+        <div class="mark">
+          <span class="w badge-host">VALENTINA<img class="ic bdg ring" {...icon("bell", 0.62)} /></span>
+        </div>
+        <p class="note">The wordmark stays whole; the bell lands on the last <b>A</b> like an alert badge and rings once. Most "logo-like" of the set.</p>
+      </article>
+
+      <!-- 03 ─ floating hero -->
+      <article class="card tall" data-k="float">
+        <span class="tag">03 · Floating set (hero)</span>
+        <div class="mark hero">
+          <span class="w">VALENTINA</span>
+          <img class="fl" data-z="1.0" src="/work/logo-lab/i-chart.png" alt="" style="--x:-12%;--y:-48%;--s:.6em;--r:-8deg;--f:0s" />
+          <img class="fl" data-z="0.55" src="/work/logo-lab/i-bell.png" alt="" style="--x:84%;--y:-52%;--s:.48em;--r:10deg;--f:-1.3s" />
+          <img class="fl mtl" data-z="0.8" src="/work/logo-lab/i-plus.png" alt="" style="--x:100%;--y:62%;--s:.54em;--r:6deg;--f:-2.1s" />
+          <img class="fl" data-z="0.4" src="/work/logo-lab/i-play.png" alt="" style="--x:8%;--y:96%;--s:.42em;--r:-12deg;--f:-.7s" />
+        </div>
+        <p class="note">For the homepage header rather than the nav: the type is the logo, the icons orbit it at different depths and drift with the cursor.</p>
+      </article>
+
+      <!-- 04 ─ lead icon -->
+      <article class="card" data-k="lead">
+        <span class="tag">04 · Lead icon</span>
+        <div class="mark">
+          <img class="ic pop" {...icon("chart", 1.08, "--d:.1s")} /><span class="w">VALENTINA</span>
+        </div>
+        <p class="note">Classic horizontal lockup: the chart icon works as the standalone mark (favicon, avatar) and the name follows.</p>
+      </article>
+
+      <!-- 05 ─ in a nav bar at real size -->
+      <article class="card" data-k="nav">
+        <span class="tag">05 · At nav size</span>
+        <div class="navs">
+          <div class="nav"><span class="nm">VAL<img {...icon("chart")} />EN<img {...icon("bell")} />TINA</span><i>Work</i><i>About</i></div>
+          <div class="nav"><span class="nm badge-host">VALENTINA<img class="bdg" {...icon("bell", 0.62)} /></span><i>Work</i><i>About</i></div>
+          <div class="nav"><span class="nm"><img {...icon("chart", 1.08)} />VALENTINA</span><i>Work</i><i>About</i></div>
+        </div>
+        <p class="note">01, 02 and 04 at 28px cap-to-cap, the size they'd actually live at in the site header.</p>
+      </article>
+    </section>
+  </main>
+</Bare>
+
+<style is:global>
+  @font-face { font-family: "Migha CNTR"; src: url("/work/logo-lab/migha-black-cntr.otf") format("opentype"); font-weight: 900; font-display: block; }
+  html, body { overflow: auto !important; }
+</style>
+
+<style>
+  .lab {
+    --bg: #000; --card: #0a0b0b; --line: #1b1d1d; --ink: #fff; --sub: #8b918f; --mint: #5fd8a4;
+    min-height: 100dvh; background: var(--bg); color: var(--ink);
+    font-family: "DM Sans", system-ui, sans-serif; padding: 40px 32px 80px; box-sizing: border-box;
+    transition: background .3s, color .3s;
+  }
+  .lab[data-bg="graphite"] { --bg: #16191a; --card: #1d2122; --line: #2a2f30; }
+  .lab[data-bg="paper"] { --bg: #edefe6; --card: #f4f5ef; --line: #dfe2d4; --ink: #121513; --sub: #7b7d70; }
+
+  .top { max-width: 1240px; margin: 0 auto 28px; display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
+  h1 { font: 600 20px/1.2 "DM Sans"; margin: 0 0 4px; }
+  .top p { margin: 0; font-size: 14px; color: var(--sub); }
+  .seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--line); }
+  .seg button { all: unset; cursor: pointer; font: 500 13px "DM Sans"; padding: 6px 14px; border-radius: 999px; color: var(--sub); }
+  .seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / .3); }
+
+  .grid { max-width: 1240px; margin: 0 auto; display: grid; gap: 16px; }
+  .card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px 26px; cursor: pointer;
+          container-type: inline-size; display: flex; flex-direction: column; min-height: 360px; overflow: hidden; transition: background .3s, border-color .3s; }
+  .card.tall { min-height: 520px; }
+  .mtl-host { position: relative; display: inline-block; }
+  .mtl-host.fl { position: absolute; }
+  .mtl-src { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+  .mtl-host[data-metal="static"] .mtl-src { opacity: 1; }
+  .mtl-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .mtl-host:not([data-glass]) .mtl-gl { filter: drop-shadow(0 .04em .05em rgb(0 0 0 / .55)); }
+  .card.pick { border-color: color-mix(in srgb, var(--mint) 35%, var(--line)); }
+  .tag { font: 500 12px "DM Sans"; letter-spacing: .02em; color: var(--sub); }
+  .note { margin: 0; font-size: 13px; line-height: 1.45; color: var(--sub); max-width: 62ch; }
+  .note b { color: var(--ink); }
+
+  .mark { display: block; margin-block: auto; text-align: center; white-space: nowrap;
+          font: 900 clamp(44px, 12.5cqw, 190px)/1 "Migha CNTR", sans-serif; letter-spacing: 0; padding: .25em 0 .2em; }
+  .w { display: inline-block; }
+  .ic { display: inline-block; width: auto; position: relative; user-select: none; -webkit-user-drag: none; }
+
+  /* letters rise in, staggered via JS-set --i */
+  .play .w .ch { display: inline-block; animation: up .7s cubic-bezier(.2,.85,.25,1) both; animation-delay: calc(var(--i) * 35ms); }
+  @keyframes up { from { transform: translateY(.35em); opacity: 0; clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -10% 0); } }
+  .play .pop { animation: pop .6s cubic-bezier(.2,.9,.3,1.35) var(--d, .3s) both; }
+  @keyframes pop { from { transform: scale(.4) translateY(.2em); opacity: 0; } }
+  .play .ring { animation: pop .6s cubic-bezier(.2,.9,.3,1.35) var(--d, .55s) both, ring 1.1s ease-in-out calc(var(--d, .55s) + .45s) both; transform-origin: 50% 12%; }
+  .rkt { animation: bob 2.6s ease-in-out 1.4s infinite; }
+  .play .rkt { animation: launch 1s cubic-bezier(.2,.8,.2,1) var(--d) both, bob 2.6s ease-in-out 1.6s infinite; }
+  @keyframes launch { from { transform: translate(-.3em, .35em); opacity: 0; } }
+  @keyframes bob { 50% { transform: translate(.012em, -.025em); } }
+  .play .cnd { animation: grow .8s cubic-bezier(.2,.9,.25,1.12) var(--d) both; }
+  @keyframes grow { from { clip-path: inset(100% 0 0 0); transform: translateY(.08em); } to { clip-path: inset(-5% 0 0 0); } }
+  @keyframes ring { 0%,100% { rotate: 0deg } 15% { rotate: 14deg } 30% { rotate: -11deg } 45% { rotate: 8deg } 60% { rotate: -5deg } 75% { rotate: 2deg } }
+
+  .badge-host { position: relative; }
+  .bdg { position: absolute; right: -.26em; top: -.3em; margin: 0 !important; vertical-align: 0 !important; filter: drop-shadow(0 .03em .06em rgb(0 0 0 / .45)); }
+  .play .bdg { --d: .55s; }
+
+  /* floating hero */
+  .hero { position: relative; display: block; width: max-content; margin-inline: auto; font-size: clamp(44px, 13.5cqw, 200px); }
+  .fl { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); rotate: var(--r);
+        animation: drift 6s ease-in-out var(--f) infinite; translate: var(--px, 0) var(--py, 0); transition: translate .6s cubic-bezier(.2,.8,.2,1); }
+  .fl[data-z="0.4"], .fl[data-z="0.55"] { filter: blur(.6px) saturate(.9); opacity: .9; }
+  @keyframes drift { 50% { transform: translateY(-.06em) rotate(3deg); } }
+  .play .fl { animation: pop .8s cubic-bezier(.2,.9,.3,1.3) both, drift 6s ease-in-out .8s infinite; }
+  .play .fl:nth-of-type(2) { animation-delay: .35s, .8s; } .play .fl:nth-of-type(3) { animation-delay: .5s, .8s; } .play .fl:nth-of-type(4) { animation-delay: .65s, .8s; }
+
+  /* nav previews */
+  .navs { margin-block: auto; display: grid; gap: 14px; padding: 18px 0; }
+  .nav { display: flex; align-items: center; gap: 28px; padding: 14px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
+  .nav .nm { font: 900 calc(28px / .838)/1 "Migha CNTR"; margin-right: auto; position: relative; }
+  .nav .nm img { display: inline-block; }
+  .nav i { font: 500 14px "DM Sans"; font-style: normal; color: var(--sub); }
+
+  @media (max-width: 760px) { .lab { padding: 24px 16px 60px; } .nav i { display: none; } }
+</style>
+
+<script>
+  import { mountLiquidMetal } from "../../components/labs/liquidMetal";
+  mountLiquidMetal();
+  const lab = document.querySelector<HTMLElement>(".lab")!;
+  document.querySelectorAll<HTMLButtonElement>(".seg button").forEach((b) =>
+    b.addEventListener("click", () => {
+      lab.dataset.bg = b.dataset.set!;
+      document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    }),
+  );
+
+  /* split wordmark text into letters for the staggered rise */
+  document.querySelectorAll<HTMLElement>(".mark .w").forEach((w) => {
+    let i = 0;
+    w.childNodes.forEach((n) => {
+      if (n.nodeType !== 3) return;
+      const frag = document.createDocumentFragment();
+      for (const c of n.textContent!) { const s = document.createElement("span"); s.className = "ch"; s.style.setProperty("--i", String(i++)); s.textContent = c; frag.append(s); }
+      n.replaceWith(frag);
+    });
+  });
+
+  const play = (c: Element) => { c.classList.remove("play"); void (c as HTMLElement).offsetWidth; c.classList.add("play"); };
+  document.querySelectorAll(".card").forEach((c) => { play(c); c.addEventListener("click", () => play(c)); });
+
+  /* depth parallax on 03 */
+  document.querySelectorAll<HTMLElement>('[data-k="float"], [data-k="float2"]').forEach((hero) => {
+  hero.addEventListener("pointermove", (e) => {
+    const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    hero.querySelectorAll<HTMLElement>(".fl").forEach((f) => { const z = +f.dataset.z!; f.style.setProperty("--px", `${x * 40 * z}px`); f.style.setProperty("--py", `${y * 30 * z}px`); });
+  });
+  hero.addEventListener("pointerleave", () => hero.querySelectorAll<HTMLElement>(".fl").forEach((f) => { f.style.setProperty("--px", "0px"); f.style.setProperty("--py", "0px"); }));
+  });
+</script>

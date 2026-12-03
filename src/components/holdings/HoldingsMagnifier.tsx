@@ -48,7 +48,34 @@ export function HoldingsMagnifier({
   // One drift for the whole unit, off the frame clock rather than a
   // keyframe loop, so the real grid and the lit one can never be a frame
   // apart
-  const time = useTime();
+  /* the frame clock, holdable: the deck dims this page's goal when the other
+     one has the focus and sends `deck-pause` (detail true/false) — the glass
+     and the drift stop where they are and pick up from there, no jump (the
+     user, 2026-12-02: "stop the animation on the unfocused goal") */
+  const rawTime = useTime();
+  const time = useMotionValue(0);
+  useEffect(() => {
+    let paused = false;
+    let pausedAt = 0;
+    let offset = 0;
+    const unsub = rawTime.on("change", (now) => {
+      if (!paused) time.set(now - offset);
+    });
+    const onPause = (e: Event) => {
+      const p = !!(e as CustomEvent).detail;
+      if (p === paused) return;
+      const now = rawTime.get();
+      if (p) pausedAt = now;
+      else offset += now - pausedAt;
+      paused = p;
+    };
+    window.addEventListener("deck-pause", onPause);
+    return () => {
+      unsub();
+      window.removeEventListener("deck-pause", onPause);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const driftX = useTransform(time, (t) =>
     reduce ? 0 : Math.sin((t / DRIFT_MS) * Math.PI * 2) * 1.5
   );

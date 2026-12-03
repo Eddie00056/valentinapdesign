@@ -1,0 +1,25 @@
+---
+/* The presentation in the new UI (the theme in GustoDeck) — a preview
+   beside the live one at /. Unlinked. */
+import Website from "../layouts/Website.astro";
+import GustoDeck from "../components/website/deck/GustoDeck.astro";
+---
+
+<Website title="Presentation — new UI" description="The case study presentation in the new UI.">
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Inter:wght@400&family=DM+Mono:wght@400&display=swap"
+  />
+    <main class="gp">
+    <GustoDeck solo theme="new" />
+  </main>
+</Website>
+
+<style is:global>
+  html,
+  body {
+    overflow: hidden;
+    height: 100%;
+    background: #1e1e1e;
+  }
+</style>

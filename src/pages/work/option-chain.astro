@@ -43,6 +43,16 @@ import { ChainToTicket } from "../../components/chaintoticket/ChainToTicket";
       max-width: 100%;
     }
 
+    /* 120% on desktop (user, 2026-10-16). zoom, not transform, so the
+       piece takes its scaled room; the page height divides back out so
+       it still centres without a scrollbar. */
+    @media (min-width: 1200px) {
+      .oc-page {
+        zoom: 1.2;
+        min-height: calc(100dvh / 1.2);
+      }
+    }
+
     .oc-back {
       position: fixed;
       top: 18px;

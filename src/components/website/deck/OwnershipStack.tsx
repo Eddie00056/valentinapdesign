@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
 import "./ownership.css";
 
@@ -17,6 +17,17 @@ const OWN = "/website/case/gusto/own/tight/"; // the renders cropped to their in
 const RISE = { type: "spring", stiffness: 380, damping: 34 } as const;
 const POP = { type: "spring", stiffness: 420, damping: 26 } as const;
 const SNAP = [0.33, 1, 0.68, 1] as const;
+/* side (the explorations version): the motion study's entrance (the user,
+   2026-12-01: "i want the bento boxes to appear the same as here … i like
+   this animation") — a box fades in and rises 8px on the one curve, --land;
+   no spring, no blur, no icon pop, no count-up */
+const LAND = [0.2, 0.9, 0.3, 1] as const;
+const SideCtx = createContext(false);
+/* side: icons sized by their solid core, not their file — each `h` puts the
+   core in a 66px box; the side tiles want it in 56 ("the icons look like
+   they have different sizes": fitting whole files, glow and all, to 56 drew
+   the bell and Edge small) */
+const SIDE_K = 56 / 66;
 
 type RowProps = { fresh: boolean; dim?: boolean; className?: string; children: ReactNode };
 
@@ -42,6 +53,15 @@ function DimRow({ className, children }: { className?: string; children: ReactNo
     fades on the closing slide; otherwise just sits there. */
 function Row({ fresh, dim, className, children }: RowProps) {
   const reduce = useReducedMotion();
+  const side = useContext(SideCtx);
+  /* side: the entrance and the fade are CSS keyed off the slide being the
+     current one (.gd-slide.is-cur, ownership.css) — in-view fired while the
+     deck held the slide laid out but hidden as a neighbour, so the box had
+     finished arriving before anyone saw it */
+  if (side) {
+    const cls = [className, fresh && !dim && "gd-own-fresh", dim && "gd-own-dimmed"].filter(Boolean).join(" ");
+    return <div className={cls || undefined}>{children}</div>;
+  }
   if (dim) return <DimRow className={className}>{children}</DimRow>;
   if (reduce || !fresh) return <div className={className}>{children}</div>;
   return (
@@ -147,7 +167,7 @@ function Metric({ n, suffix = "", label, fresh }: { n: number; suffix?: string; 
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.2 });
-  const animate = fresh && !reduce;
+  const animate = fresh && !reduce && !useContext(SideCtx);
   const [shown, setShown] = useState(animate ? 0 : n);
   const [done, setDone] = useState(!animate);
   useEffect(() => {
@@ -201,22 +221,24 @@ function Tile({ img, h = 84, dx = 0, dy = 0, label, fresh, dim = false, delay = 
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const on = useInView(ref, { amount: 0.2 });
-  const pop = fresh && !reduce;
+  const side = useContext(SideCtx);
+  const pop = fresh && !reduce && !side;
+  const k = side ? SIDE_K : 1;
   /* `dim`: this tile fades on the closing slide while its neighbour stays
      lit (the focus is Questrade Pro and Fractional trading) — the same
      CSS-transition fade DimRow uses. */
-  const fade = dim ? { opacity: reduce || on ? 0.24 : 1, transition: reduce ? undefined : "opacity 0.6s ease" } : undefined;
+  const fade = dim && !side ? { opacity: reduce || on ? 0.24 : 1, transition: reduce ? undefined : "opacity 0.6s ease" } : undefined;
   /* No idle float: every slide renders its own stack, so a breathing icon
      restarted on each arrow and read as the icons moving between slides.
      The icon pops once, on the slide that brings it, and then sits. */
   return (
-    <div ref={ref} className="gd-own-card gd-own-icon" style={fade}>
+    <div ref={ref} className={`gd-own-card gd-own-icon${dim && side ? " gd-own-dimmed" : ""}`} style={fade}>
       {img ? (
-        <span className="gd-own-float" style={{ translate: `${dx}px ${dy}px` }}>
+        <span className="gd-own-float" style={{ translate: `${dx * k}px ${dy * k}px` }}>
           <motion.img
             src={img}
             alt=""
-            style={{ height: h }}
+            style={{ height: h * k }}
             initial={pop ? { scale: 0.72, y: 8, opacity: 0 } : false}
             whileInView={{ scale: 1, y: 0, opacity: 1 }}
             viewport={{ amount: 0.2 }}
@@ -233,19 +255,36 @@ function Tile({ img, h = 84, dx = 0, dy = 0, label, fresh, dim = false, delay = 
 
 /* ---- the stack ------------------------------------------------------- */
 
-export function OwnershipStack({ reveal, dim = false }: { reveal: number; dim?: boolean }) {
+/* `side` (the explorations version, the user 2026-12-01: "move everything
+   on the right side and keep the design ownership on the left side"): the
+   stack in the right column, its heading out of the head card as the
+   slide's title on the left; the boxes themselves unchanged. */
+export function OwnershipStack({ reveal, dim = false, side = false }: { reveal: number; dim?: boolean; side?: boolean }) {
   // row i is "fresh" on the slide that first shows it; on the dim slide nothing is new
   const fresh = (i: number) => !dim && reveal === i + 1;
   /* the closing slide fades every row but the two tile rows that hold the
      focus — Fractional trading (row 4) and Questrade Pro (row 5) — whose
      other tile fades on its own */
   const dimmed = (i: number) => dim && i !== 4 && i !== 5;
+  const HEAD = "Design ownership spread across highest revenue products";
+  // the side title's own wording (the user, 2026-12-01)
+  const TITLE = "Design ownership across highest revenue products";
   return (
-    <div className={`gd-own${dim ? " is-dim" : ""}`}>
-      {reveal >= 1 && (
+    <SideCtx.Provider value={side}>
+    {/* the title is already there when the slide lands — only the boxes
+        animate (the user, 2026-12-02: "i don't need the landing text to animate") */}
+    {side && reveal >= 1 && (
+      <Row fresh={false} className="gd-own-title">
+        <h2>{TITLE}</h2>
+      </Row>
+    )}
+    <div className={`gd-own${dim ? " is-dim" : ""}${side ? " is-side" : ""}`}>
+      {/* side: no head card — the price row went with its heading (the
+          user, 2026-12-01: "remove this and bring everything up") */}
+      {reveal >= 1 && !side && (
         <Row fresh={fresh(0)} dim={dimmed(0)} className="gd-own-card gd-own-head">
           <Pills live={!dim} />
-          <p>Design ownership spread across highest revenue products</p>
+          <p>{HEAD}</p>
         </Row>
       )}
       {reveal >= 2 && (
@@ -291,5 +330,6 @@ export function OwnershipStack({ reveal, dim = false }: { reveal: number; dim?: 
         </Row>
       )}
     </div>
+    </SideCtx.Provider>
   );
 }

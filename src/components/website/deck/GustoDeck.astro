@@ -49,8 +49,11 @@ const title = (s: Slide): string | undefined =>
    the deck's own (101…) and carry their Veda number as `vn`. The look is
    per slide: Veda slides carry .gd-v (and .gd-n, the new UI they build
    on), and every themed rule keys off those, never the section. */
-const { solo = false, theme, range } = Astro.props as {
+/* `explorations`: three slides after 32 (25 on the counter) — how its ticket
+   was arrived at (/presentation-explorations). Off everywhere else. */
+const { solo = false, theme, range, explorations = false } = Astro.props as {
   solo?: boolean;
+  explorations?: boolean;
   theme?: "new" | "veda" | "mixed";
   range?: [number, number];
 };
@@ -119,7 +122,7 @@ const FRAC_MEDIA: Record<number, { corner?: string; hide?: string[]; rows?: [str
 };
 /* mixed: fractional slides folded into another — 67's two platforms now
    sit under 66's personas (the user, 2026-11-04) */
-const FRAC_DROP = [58, 59, 67, 72];
+const FRAC_DROP = [58, 59, 67, 72, ...(explorations ? [88] : [])];
 /* a retired slide re-used out of its place: shown right after another.
    97 (the old award picture, folded into 96) is the section card
    "Navigating edge cases", after 85's "But there's more.." (2026-11-05) */
@@ -134,13 +137,46 @@ const vm = (s: Slide): { corner?: string; hide?: string[]; rows?: [string, strin
 /* 59 hidden (the user, 2026-11-19): 32 now builds the same eye path on
    the same ticket — the bracket opened by hand, 1 to 4 — so arriving on
    59 after it read as the path starting over */
-const VEDA_ORDER = [
+const VEDA_BASE = [
   11, 13, 14, 15, 16, 17, 18, 57, 19, 20, 58, 26, 30, 31, 32, 60, 67, 38, 61, 41,
   // hidden (the user, 2026-11-05): 42 the MVP widget, 71 the old 3-row table, 39 "80% of revenue"
   72, 73, 48, 50, 51, 52, 53,
 ];
+/* the explorations (74–76 are free Veda numbers) */
+const EXPLORE = explorations ? [74, 75, 76] : [];
+/* explorations: the bridge from the final ticket (32) into the three
+   explorations — the three areas mapped on the final widget, one per
+   click (the user, 2026-12-02, after the Wealthsimple "Taste" deck). 79
+   is a free Veda number. */
+const MAP = explorations ? [79] : [];
+// …and its returns, before the second and third explorations
+const MAP_AGAIN: Record<number, number> = explorations ? { 75: 81, 76: 82 } : {};
+/* explorations: the input fields in two — 75 stacked vs table rows (label
+   on top vs on the left: compact), 85 table rows vs final (the fields:
+   coherent) (the user, 2026-12-02). 85 is a free Veda number. */
+const FIELDS_B = explorations ? [85] : [];
+/* explorations: after 38 (the user moved it, 2026-12-02), a diagram — one widget holding stock and option
+   orders split into two experiences, each shaped to how its trader thinks
+   (the user, 2026-12-02). 83 is a free Veda number. */
+const SPLIT = explorations ? [83] : [];
+/* explorations: before 73 (the micro-interactions), its intro — "Quiet,
+   until it matters": the five interactions placed on one line from quiet
+   to moment (the user, 2026-12-02, after the Wealthsimple deck's "a login
+   can be quiet; an order going through deserves a moment"). 84 is a free
+   Veda number. */
+// (the title went onto 73 for a moment, then back here: "lets go back to two
+// slides", the user, 2026-12-02)
+const QUIET = explorations ? [84] : [];
+/* …and in that version the input field (72) comes after the MacBook (51):
+   the user's 34 after 38, 2026-12-01 */
+const VEDA_ORDER = explorations
+  ? /* …and 14, the Solution laptop, hidden (the user, 2026-12-01: "hide
+       slide 13"); 41, the strategy builder "Vision", hidden (2026-12-02:
+       "lets hide slide 35") */
+    VEDA_BASE.flatMap((n) => (n === 73 ? [...QUIET, n] : n === 38 ? [n, ...SPLIT] : n === 32 ? [n, ...MAP, ...EXPLORE.flatMap((e) => [...(MAP_AGAIN[e] ? [MAP_AGAIN[e]] : []), e, ...(e === 75 ? FIELDS_B : [])])] : n === 72 || n === 14 || n === 41 ? [] : n === 51 ? [n, 72] : [n]))
+  : VEDA_BASE;
 /* veda: a slide shown twice — the number it shows again */
-const VEDA_CLONE: Record<number, number> = { 59: 32, 61: 51, 62: 41 };
+const VEDA_CLONE: Record<number, number> = { 59: 32, 61: 51, 62: 41, 79: 32, 81: 32, 82: 32, 83: 32, 84: 32 };
 /* veda: a slide that continues the one before it (same widget, same
    place) — arriving from that slide it doesn't fade its contents in, so
    only what's new (30's and 59's eye-path dots) animates (the user: it
@@ -161,7 +197,10 @@ const vedaPage = (page: string) => page.replace(/^stock-order-entry(?=\?|$)/, "s
 const P1 = "Problem #1: Optimizing information hierarchy for faster scanning and quicker trade reactions.";
 const P2 = "Problem #2: Improving trade ergonomics";
 // the security-type menu and the widgets after it (19–22 in the show)
-const STYPE = "Simplified the experience by security type.";
+// explorations: no full stop, like 33's title (the user, 2026-12-02)
+// …then "Problem #2:" in front, as P1's run (the user, 2026-12-02: "slide
+// 32-35 should have problem #2 in front of each title")
+const STYPE = explorations ? "Problem #2: Simplified the experience by security type" : "Simplified the experience by security type.";
 /* veda: fields of a media slide replaced for this show only (gustoDeck.json
    stays the other decks' source). `marks` are plain rules in canvas px. */
 /* 32's ticket (and 59's, which continues it): the new ticket UI — the
@@ -192,6 +231,75 @@ const TICKET32 = {
   y: 28.46,
   h: (1000 - 307.4) / 10.8,
 };
+/* 79's map: the ticket's shift right, and its three areas in canvas px
+   (x, y, w, h) — the whole card, the order details, the bracket */
+const MAP_DX = 1340 - 960;
+/* measured on the slide (2026-12-02): card 1132.7, 307.4, 414.5 × 477.3;
+   inside it the quantity → duration fields 361.9–509.1 and the bracket
+   509.1–711.7, both 1146.4 + 387.3 wide. The whole card outlined 6 out,
+   the two areas 6 out from their content; every stop 23.7 left of the
+   card's edge (1109) */
+const MAP_BOX = [
+  [1126.7, 301.4, 426.5, 489.3],
+  [1140.4, 355, 399.3, 149],
+  [1140.4, 510, 399.3, 206],
+];
+const MAP_STOP = 1132.7 - 23.7;
+/* 79's slide (the map), and its returns before 75 and 76 (`lit`: the area
+   coming up, lit on arrival after the one before it) */
+const mapSlide = (lit?: number) => ({
+  /* the first showing keeps 24's small title, in place, so nothing at the
+     top changes on the way in (the user, 2026-12-02: "the page title needs
+     to stay where it is"); the returns have none */
+  // (27, the first return, too — "26-28 should match slide 24")
+  corner: !lit || lit === 2 ? P1 : undefined,
+  /* on its first showing one click lights 01, the area 74 takes up — the
+     returns (81, 82) light the next ones themselves */
+  /* first showing: one click — the first question lit, its part of the
+     widget outlined; then into it (the user, 2026-12-02: "highlight the
+     first question and then go into explaining it") */
+  steps: lit ? 0 : 1,
+  // …and 24's caption over the ticket, moved with it (the user: "keep the
+  // widget title too")
+  labels: lit ? [] : [{ ...slides[31].labels![0], gap: 17, x: slides[31].labels![0].x + MAP_DX / 19.2 }],
+  eye: undefined,
+  /* first showing: the ticket arrives where 24 left it (centred) and
+     glides to its place, the words coming in beside it (the user,
+     2026-12-02: "a disconnect going from slide 24 to 25") */
+  live: [{ ...TICKET32, x: TICKET32.x + MAP_DX / 19.2, step: undefined, unstep: undefined, init: "openBracket", glide: lit ? undefined : -MAP_DX }],
+  map: {
+    // the user, 2026-12-02: not "final design" (that was the slide
+    // before) — a walk behind the scenes of how it got there
+    // then (2026-12-02): "maybe long road to simple"
+    // then (2026-12-02): the title gone, the line rewritten as the heading
+    // ("True" dropped, the user, 2026-12-02)
+    // (then: "…shaped by the workspace around it", the user picked)
+    title: "Simplicity earned through iteration, shaped by the workspace around it",
+    // 01 renamed (the user, 2026-12-02)
+    // four decisions, one per slide (the user, 2026-12-02): layout, then
+    // the fields' label placement and control placement, then the extras
+    // then named for what was designed (the user picked, 2026-12-02)
+    // as the questions each answers (the user, 2026-12-02: set C)
+    items: ["How does it fit the workspace?", "How does it read?", "How do you interact with it?", "How does it scale with additional configurations?"],
+    // the two goals the four answer (the user, 2026-12-02): [caption, first item]
+    groups: [["Designing for the ecosystem", 0], ["Designing for ease and scale", 2]],
+    /* each decision's part of the widget, canvas px (measured on the slide,
+       the bracket open: card 1132.7 / 307.4 / 414.5 × 477.3), 6 out; the tag
+       on the side with the clear run (03's controls sit at the right) */
+    /* `co`: what to wrap, read off the live ticket as it is (the deck's
+       placeCo) — the outline always round its section, open or closed
+       (the user, 2026-12-02); `box` only the first paint */
+    callouts: [
+      { co: "card", box: [1126.7, 301.4, 426.5, 489.3] },
+      { co: "fields", box: [1140.4, 355.9, 399.3, 142.9] },
+      { co: "controls", box: [1336.7, 355.9, 202.9, 142.9] },
+      { co: "extras", box: [1140.4, 503.1, 399.3, 214.6] },
+    ],
+    // nothing marked on the widget (the user, 2026-12-02)
+    boxes: [],
+    lit,
+  },
+});
 /* 26 / 30 / 31's legacy TSLA widget — one place for all three, so the
    steps between them stay pixel-identical. 20% smaller (the user,
    2026-11-12) about its old centre: w 45.91 → 36.73; the picture is
@@ -204,15 +312,152 @@ const TSLA = { x: (100 - TSLA_W) / 2 + (27.08 + 45.91 / 2 - 50), y: 47.38 - TSLA
    taller of the two under it (ifs-rules, 2944 × 870, 788 wide) — the
    set's top when it is centred on the slide, 172.7 */
 const IFS_Y = (1080 - ((1600 * 879) / 2944 + 24 + (788 * 870) / 2944)) / 2;
+/* an exploration: one step of /work/stock-order-entry-variations, live, at
+   slide 32's scale with its cards' tops and captions on 32's lines (307.4;
+   the caption's 10 and its 17 above). Down to 1000, as 32's frame. */
+const exploration = (step: number, what: string): Slide => ({
+  kind: "media",
+  bg: "black",
+  // 26 and 28 take 24's title (the user, 2026-12-02: "the title on slides
+  // 26-28 should match slide 24") — and 28's second half (step 4)
+  corner: step <= 2 || step === 4 ? P1 : `Exploration: ${what}`,
+  /* all the boxes on arrival, then one brought forward per click, left to
+     right (the user, 2026-12-01: "at the start i want to show everything
+     but as i go through the story i want to focus on one box at a time") —
+     the page follows the build (DeckStep, "deck-build") */
+  /* 26: two clicks; the fields in two slides (the user, 2026-12-02): step
+     2 the compact test (one click), step 4 the coherent one, then Stop
+     limit (two) */
+  // (28 static now: no click — the user, 2026-12-02)
+  steps: step === 1 ? 2 : step === 2 ? 0 : step === 4 ? 2 : 3,
+  // each half's brief: the rule it was designed against
+  // (both halves' brief lines removed, the user, 2026-12-02)
+  shots: [],
+  labels: [],
+  boxes: [],
+  videos: [],
+  live: [
+    {
+      page: `stock-order-entry-variations?step=${step}`,
+      x: 56 / 19.2,
+      /* the boxes centred on the slide's height (the user, 2026-12-01:
+         "center align the boxes"): chips to box feet measure 715, so their
+         top is (1080 − 715) / 2 = 182.5 — the frame moved up from 280.4,
+         its height and scale unchanged */
+      /* 26 (step 1, the workspaces) is taller — 580 boxes, 607 page px with
+         the chip, 828 on the slide: top (1080 − 828) / 2 = 126 */
+      // (26 up a little more for its header line: 650 page px → 886 on the slide)
+      // (31, step 3, has a three-part header: up a little, as 26)
+      y: (step === 1 ? 150 : 182.5) / 10.8,
+      w: 1808 / 19.2,
+      h: step === 1 ? (1000 - 150) / 10.8 : (1000 - 280.4) / 10.8,
+      vw: 1400,
+      // 26's taller workspaces need the page taller too, or they're clipped
+      // (28, step 2, has three-line headers: room for them)
+      vh: step === 1 ? 640 : step === 2 || step === 3 || step === 4 ? 600 : 528,
+      fit: ".tv-deck",
+      mode: "width",
+      // the containers arrive like the ownership boxes (boxIn)
+      boxIn: ".tv-one",
+      follow: true,
+    },
+  ],
+});
+/* the eye paths' blue (the user, 2026-12-01: "lets make the lines blue"):
+   the line and the digit in it, the disc the same blue faint (`soft`) */
+const EYE_BLUE = "#4D8DF7";
+/* the blue lines' weight in canvas px: 1.1, the line slide 32 has always
+   drawn (a second style attribute had been dropping its 1.6) — the look the
+   user picked for every blue line (2026-12-01: "i like this UI lets apply
+   this to all the blue lines we have") */
+const EYE_LINE = 1.1;
+/* the faint disc made solid — 32's 18% blue as it reads on the ground
+   (sampled #1D283B on #121212) — for a stop over a picture, where the faint
+   one let the widget show through (the user, 2026-12-01: "make the opacity
+   higher") */
+const EYE_DISC = "#1D283B";
+/* a soft path's line stops at each disc's edge (r): the disc is faint, so
+   a line run to its centre would show through it */
+/* a polyline as a path whose inner corners are rounded to r */
+const roundLine = (pts: number[], r: number) => {
+  const P: number[][] = [];
+  for (let i = 0; i < pts.length; i += 2) P.push([pts[i], pts[i + 1]]);
+  let d = `M${P[0][0]} ${P[0][1]}`;
+  for (let i = 1; i < P.length - 1; i++) {
+    const [a, b, c] = [P[i - 1], P[i], P[i + 1]];
+    const t1 = Math.min(r, Math.hypot(b[0] - a[0], b[1] - a[1]) / 2) / (Math.hypot(b[0] - a[0], b[1] - a[1]) || 1);
+    const t2 = Math.min(r, Math.hypot(c[0] - b[0], c[1] - b[1]) / 2) / (Math.hypot(c[0] - b[0], c[1] - b[1]) || 1);
+    d += `L${b[0] - (b[0] - a[0]) * t1} ${b[1] - (b[1] - a[1]) * t1}Q${b[0]} ${b[1]} ${b[0] + (c[0] - b[0]) * t2} ${b[1] + (c[1] - b[1]) * t2}`;
+  }
+  const z = P[P.length - 1];
+  return d + `L${z[0]} ${z[1]}`;
+};
+const trim = (x1: number, y1: number, x2: number, y2: number, r: number) => {
+  const d = Math.hypot(x2 - x1, y2 - y1) || 1;
+  const ux = ((x2 - x1) / d) * r;
+  const uy = ((y2 - y1) / d) * r;
+  return { x1: x1 + ux, y1: y1 + uy, x2: x2 - ux, y2: y2 - uy };
+};
 const VEDA_PATCH: Record<number, Slide> = {
+  74: exploration(1, "vertical vs horizontal"),
+  75: exploration(2, "input field styling"),
+  76: exploration(3, "bracket order and special instructions"),
+  /* 85: the inputs' second half as an inventory, not tickets (the user,
+     2026-12-02: "lots of types of input fields with different logic …
+     the table doesn't explain it"): the same four inputs drawn each in its
+     own native pattern, then all in the final field's one shape */
+  // (the inventory was "really confusing" — back to the two real designs,
+  // static, the argument in their chips: the user, 2026-12-02)
+  85: { ...exploration(4, "input field styling"), steps: 0 },
   // 26 draws its widget exactly as 30 does (the crop + an empty path), not
   // the full-slide 026a, so the step to 30 is pixel-identical
   26: {
     corner: P1,
     shots: [{ src: "widget-tsla", ...TSLA, annot: { w: 609.41, h: 297.96, line: "#E03E1A", points: [] } }],
   },
-  30: { corner: P1, shots: [{ ...slides[29].shots![0], ...TSLA }] },
-  31: { corner: P1, shots: [{ ...slides[30].shots![0], ...TSLA }] },
+  /* 30 (23 on the counter): its path in the blue, drawn as 32's (soft) */
+  30: {
+    corner: P1,
+    shots: [
+      {
+        ...slides[29].shots![0],
+        ...TSLA,
+        annot: {
+          ...slides[29].shots![0].annot,
+          line: EYE_BLUE,
+          soft: true,
+          /* drawn at 32's sizes (the user, 2026-12-01: "make sure they match
+             the bigger ones"): 32's 1.6 line, 11.6 disc and 13.7 digit in
+             canvas px, over this picture's scale — 705.18 px for its
+             609.41 → 1.15715 */
+          dot: { r: 11.6 / 1.15715, line: EYE_LINE / 1.15715, font: 13.7 / 1.15715, dy: 4.8 / 1.15715, fill: EYE_DISC },
+          /* 1 and 2 sit off the widget at 32's padding: centred 23.7 canvas
+             px left of its edge (32: card 752.7, rule 729). The widget's
+             edge is 15.75 into the picture (px 63 of 2438) → 15.75 −
+             23.7 / 1.15715 = −4.73 */
+          points: slides[29].shots![0].annot.points.map((pt: any, k: number) => ({
+            ...pt,
+            c: EYE_BLUE,
+            at: k < 2 ? [15.75 - 23.7 / 1.15715, pt.at[1]] : pt.at,
+          })),
+        },
+      },
+    ],
+  },
+  /* 31 (24): its boxes and leader lines in the eye paths' blue */
+  31: {
+    corner: P1,
+    /* …at the eye paths' 1.6 line and with 2px corners, in canvas px over
+       the picture's 1.15715 (the user, 2026-12-01: "thicker than the other
+       ones … make the corners 2px radius") */
+    shots: [
+      {
+        ...slides[30].shots![0],
+        ...TSLA,
+        annot: { ...slides[30].shots![0].annot, line: EYE_BLUE, stroke: EYE_LINE / 1.15715, radius: 2 / 1.15715 },
+      },
+    ],
+  },
   /* 32, the proposed ticket (user, 2026-11-12, from the
      /work/stock-order-entry-review study): ?proposed — full-width Sell /
      Buy, quieter labels and steppers, coloured P&L, 324 wide, 8 corners —
@@ -237,30 +482,103 @@ const VEDA_PATCH: Record<number, Slide> = {
     // order" opens it (its own hover, its own unroll) and lands 3; the
     // next arrow lands 4 on Sell / Buy (the user, 2026-11-19: "dont show 3
     // and 4 at the same time")
-    clickStep: 3,
+    /* the explorations version (the user, 2026-12-01): the arrows take
+       step 3 too — a drawn cursor glides onto "+ Bracket order", lights it,
+       presses and opens it (clickBracket) — and coming back from the next
+       slide starts the slide over, no lines (backReset) */
+    ...(explorations ? { backReset: true } : { clickStep: 3 }),
     /* 1 pops at once (no line leads to it). On the bracket click the
        ticket opens first and alone (~0.25s), THEN the line to 3 from 0.45s
        and 3 pops at 0.7 (the user, 2026-11-19: "expand the widget and with
        a tiny delay add the dots"); 4 on its own arrow, timed as 2 */
     eye: {
-      line: "#E03E1A",
+      line: EYE_BLUE,
+      soft: true,
       x: 729,
       ys: [332, 436, 586, 748],
       at: [1, 2, 3, 4],
       delays: [0, 0.3, 0.7, 0.3],
-      lineDelays: [0, 0.45, 0],
+      // explorations: the line to 3 waits for the cursor's click and the unroll
+      lineDelays: [0, explorations ? 0.95 : 0.45, 0],
     },
+    /* the explorations version's ?eye=callout (the user, 2026-12-01: "lets
+       see both versions side by side"): the same four stops as numbered
+       notes beside the ticket, each drawing a leader line to its element.
+       Canvas px, measured with the bracket open: card 752.7–1167.2; the
+       symbol pill's left 767 (332), the fields' right 1153 (Order type,
+       427), the bracket title's left 766 (532), Buy's right 1153 (748).
+       `d`: held back on the way in — 3 waits for the bracket to open */
+    callouts: [
+      { n: "01", text: "Symbol and price", side: "left", at: [767, 332] },
+      { n: "02", text: "Order details", side: "right", at: [1153, 427] },
+      { n: "03", text: "Bracket order", side: "left", at: [760, 532], d: 0.45 },
+      { n: "04", text: "Sell / Buy", side: "right", at: [1153, 748] },
+    ],
     live: [
       {
         ...TICKET32,
         /* nothing played at the step (your click opened it); stepping back
            below it closes the bracket again */
-        step: "none",
+        step: explorations ? "clickBracket" : "none",
         unstep: "closeBracket",
         stepAt: 3,
       },
     ],
   },
+  /* 79 (explorations): the map — the final ticket, bracket open (59's),
+     moved right so the story reads on the left: a statement, its lede,
+     and the three areas the explorations answer. Each click focuses one:
+     its blue outline on the widget, its row lit, the others faded. Card
+     at canvas 752.7 + MAP_DX; boxes in canvas px (MAP_BOX, measured). */
+  79: mapSlide(),
+  /* 84: the micro-interactions' intro (see QUIET) — arrival: the title and
+     the line; each click places one interaction, quietest first */
+  84: {
+    // no small title either (the user, 2026-12-02: "remove the page title")
+    corner: undefined,
+    // the title and its line alone (the user, 2026-12-02: the quiet → moment
+    // line and its cards removed)
+    steps: 0,
+    labels: [],
+    eye: undefined,
+    live: [],
+    quiet: {
+      // explains itself (the user, 2026-12-02: "Quiet, until it matters"
+      // "doesnt actually explain anything")
+      // the title alone (the user, 2026-12-02: the line under it removed)
+      title: "Every second matters",
+      ends: ["Quiet", "Moment"],
+      // the next slide's five, in its own words, shortened
+      items: ["Dropdown responds", "Units switch", "Price lights up", "Bracket folds in", "Order placed"],
+    },
+  },
+  /* 83: one widget into two (see SPLIT) — on arrival the legacy widget
+     alone; the click draws the split and the two experiences arrive */
+  83: {
+    corner: STYPE,
+    /* before / after (the user, 2026-12-02, picked from three): on
+       arrival every entry point funnels into the one widget; the click
+       strikes it and draws the after — two lanes, one per trader */
+    steps: 1,
+    labels: [],
+    eye: undefined,
+    live: [],
+    /* the user's reference (2026-12-02, "here is an idea"): words, not
+       drawings — the old struck through in red, green lines to the new */
+    split: {
+      // the user's words (2026-12-02: "keep it simple")
+      from: "Stocks + options widget",
+      to: ["Stocks only widget", "Options only widget"],
+      starts: [["Watchlist", "Chart", "Level 2"], ["Option chain"]],
+    },
+  },
+  /* 81 / 82: the same slide again as a reminder between the explorations
+     (the user, 2026-12-02: "bring slide 25 back as a quick way to remind
+     the viewer that were moving on") — it lands on the area just covered,
+     and the light moves to the next one */
+  81: mapSlide(2),
+  // the last return lights 04, from 03 (control placement) before it
+  82: mapSlide(4),
   /* 59: the counterpart of 30's eye path. 30 zigzags across the legacy
      ticket; here the bracket is open on arrival and the eye runs straight
      down the new one in four stops, each centred on its section (the
@@ -284,15 +602,25 @@ const VEDA_PATCH: Record<number, Slide> = {
      order iq edge.mp4", 2026-11-04), in slide 16's box: the same top and
      height, centred, so the two legacy recordings sit alike */
   38: {
-    corner: P2,
-    videos: [
-      {
-        src: "iq-edge-option-order.mp4",
-        y: 14.72,
-        w: (74.65 * (1768 / 1080)) / (1828 / 1080),
-        x: (100 - (74.65 * (1768 / 1080)) / (1828 / 1080)) / 2,
-      },
-    ],
+    // explorations: its own title (the user, 2026-12-02)
+    corner: explorations ? STYPE : P2,
+    videos: explorations
+      ? /* explorations (the user, 2026-12-02: "remove the background and
+           inset the mockup as well"): 16's treatment — the Edge window only
+           (x 71–1696, y 72–1005 of 1768 × 1080, the wallpaper cut away) on
+           the MacBook's screen, filling its height, in 16's place */
+        /* …then bigger, its foot run off the slide under a dark fade (the
+           user, 2026-12-02: "slightly bigger, cut off the bottom and add a
+           shadow gradient"): 1800 wide, the lid's top 150 down */
+        [{ src: "iq-edge-option-order.mp4", mac: { x: 60 / 19.2, y: 43 / 10.8, w: 1800 / 19.2 }, crop: [71, 72, 1696, 1005], fill: true, vw: 1768, vh: 1080, fade: true }]
+      : [
+          {
+            src: "iq-edge-option-order.mp4",
+            y: 14.72,
+            w: (74.65 * (1768 / 1080)) / (1828 / 1080),
+            x: (100 - (74.65 * (1768 / 1080)) / (1828 / 1080)) / 2,
+          },
+        ],
   },
   /* 51: the Questrade Pro case study's hero (/website/questrade-pro): the
      MacBook with the chain-to-order workspace playing itself (ChainLoop),
@@ -431,19 +759,30 @@ const VEDA_PATCH: Record<number, Slide> = {
   /* 16: the widget-based system, re-recorded (the user's "iq edge widget
      system new.mp4", 2026-11-04) */
   16: {
+    // explorations: its title (the user, 2026-12-02)
+    ...(explorations && { corner: "Advanced trading legacy platform" }),
     /* the old recording's still (016a) goes: it is wider than the new
        video and showed down both sides */
     shots: [],
     /* 3536×2160, a touch squarer than the old 1828×1080: held to the old
        height (same top and bottom) and centred on the same axis */
-    videos: [
-      {
-        ...slides[15].videos[0],
-        src: "iq-edge-widget-system.mp4",
-        w: (74.65 * (3536 / 2160)) / (1828 / 1080),
-        x: 12.65 + (74.65 - (74.65 * (3536 / 2160)) / (1828 / 1080)) / 2,
-      },
-    ],
+    videos: explorations
+      ? /* explorations (the user, 2026-12-02: "add a laptop mockup inside
+           the video and remove the background"): the recording's desktop
+           wallpaper cut away — only the Edge window (x 139–3398, y 138–2022
+           of 3536 × 2160) — on the MacBook's screen. `fill`: the window
+           fills the screen's height from the left (no empty band — the user,
+           2026-12-02), its right edge running past the screen's */
+        // …then as 38's: bigger, its foot under the fade (the user, 2026-12-02)
+        [{ src: "iq-edge-widget-system.mp4", mac: { x: 60 / 19.2, y: 43 / 10.8, w: 1800 / 19.2 }, crop: [139, 138, 3398, 2019], fill: true, vw: 3536, vh: 2160, fade: true }]
+      : [
+          {
+            ...slides[15].videos[0],
+            src: "iq-edge-widget-system.mp4",
+            w: (74.65 * (3536 / 2160)) / (1828 / 1080),
+            x: 12.65 + (74.65 - (74.65 * (3536 / 2160)) / (1828 / 1080)) / 2,
+          },
+        ],
   },
   /* 72: after "Design system" — the input-field spec (/work/input-field-
      spec), its three boards captured at 2×: the states grid across the
@@ -474,6 +813,10 @@ const VEDA_PATCH: Record<number, Slide> = {
   73: {
     bg: "black",
     corner: "Design system: micro-interactions",
+    /* explorations: the intro (84) carries the title; the tiles keep the
+       whole slide (the user, 2026-12-02) */
+    // …and its small title, the section's (the user, 2026-12-02)
+    ...(explorations && { corner: "Every second counts" }),
     /* all five on arrival, then the story a part per click, that part
        sharp and playing and the rest back — the ticket; the dropdown and
        the unit; the light and the order placed — and all five again (the
@@ -496,6 +839,8 @@ const VEDA_PATCH: Record<number, Slide> = {
         mode: "width",
         arrive: "playMicro",
         follow: true,
+        // explorations: the tiles arrive like the ownership boxes (boxIn)
+        ...(explorations && { boxIn: ".mi-cell" }),
       },
     ],
   },
@@ -503,6 +848,15 @@ const VEDA_PATCH: Record<number, Slide> = {
      or ask opens the ticket in its reserved column, where it always sat */
   61: {
     live: [{ ...slides[50].live[0], page: "chain-to-order?static&bare&closed" }],
+    /* explorations (the user, 2026-12-01: "add a title that says final
+       design above the widget to match the other pages"): the deck's
+       caption, centred over the chain (315–1160 → 737.5), slide 32's 17
+       visible above it — the chain's card sits 5 under its frame's top,
+       so 12 from the frame */
+    // (the "Final design" caption came off again, the user, 2026-12-02)
+    ...(explorations && { labels: [] }),
+    // explorations: the title of 32 and 33 (the user, 2026-12-02)
+    ...(explorations && { corner: STYPE }),
   },
   /* 62: 41 split in two (the user, 2026-11-04) — the existing widget alone
      first, in its place, then 41 adds the final vision beside it */
@@ -574,7 +928,9 @@ const VEDA: Record<number, { kind: any; num?: string; text?: string; label?: str
      grey. Drawn for slide 1 in the mixed deck only. */
   1: { kind: "cover", text: "Valentina Padure", label: "Portfolio presentation" },
   // the opener: the title alone, centred — no "Case study 01" label, no 01 (the user)
-  11: { kind: "chapter", text: "Order entry<br />modernization", src: "/website/case/questrade/edge-web.webp" },
+  // explorations: one line (the user, 2026-12-01: "make it one line")
+  // explorations: "Questrade Pro" over it, as slide 1's "Portfolio presentation" (the user, 2026-12-02)
+  11: { kind: "chapter", text: explorations ? '<span class="vs-chap-eye">Questrade Pro</span>Order entry modernization' : "Order entry<br />modernization", src: "/website/case/questrade/edge-web.webp" },
   12: { kind: "section" },
   // 14: the new web platform (Edge web, Beta V0.8) front-on in the MacBook
   14: { kind: "laptop", src: "/website/case/questrade/edge-web.webp" },
@@ -627,7 +983,9 @@ const vslide = (s: Slide): Slide => {
   return { ...out, n: s.n, vn: (s as any).vn } as Slide;
 };
 /* mixed: the Veda show's numbers past 53, appended after the deck's own */
-const EXTRA = mixed ? VEDA_ORDER.filter((n) => n > 53) : [];
+/* (the explorations last, wherever they show, so no other slide's number
+   moves) */
+const EXTRA = mixed ? [...VEDA_BASE.filter((n) => n > 53), ...EXPLORE, ...MAP, ...Object.values(MAP_AGAIN), ...SPLIT, ...QUIET, ...FIELDS_B] : [];
 const mapN = (n: number) => (mixed && n > 53 ? slides.length + EXTRA.indexOf(n) + 1 : n);
 const ALL: Slide[] = mixed
   ? [...slides, ...EXTRA.map((n, k) => ({ ...slides[n - 1], n: slides.length + k + 1, vn: n }) as Slide)]
@@ -659,9 +1017,75 @@ const RUN_ORDER = veda
    rebuilt as live text in the statement template (data/deckNewText.json) */
 /* new UI: screenshots re-cut for it — src → its replacement, and where
    the crop moved, its new rect on the canvas */
+/* explorations: a fractional slide's live frame set up differently (merged
+   over its own). 70 (#86) ends on V1's error — Limit order, 0.5 typed on
+   arrival — so 71 only has to push it aside for V2 (the user, 2026-12-02:
+   "add the error message to the screen on page 70 and … the other screen
+   just slides in") */
+const LIVE_EXPLORE: Record<number, Record<string, unknown> | (Record<string, unknown> | undefined)[]> = explorations
+  ? {
+      /* 57 (#71), the Goal: one goal at a time (the user, 2026-12-02: "first
+         goal then first + second then show the focused one") — the second
+         comes in on click 1 and steps back on click 2 */
+      71: [undefined, { dim: undefined, s: 1, dimAt: 2 }],
+      86: {
+        /* 520 wide, already in its place on 71 (left, centred at 380): the
+           three are put down one after the other, nothing moves (the user,
+           2026-12-02: "when the first come in you can place it directly
+           where it goes in the end"). Its Review order button hidden: the
+           V1/V2 pictures' phones are taller, theirs falls below the slide */
+        w: 27.08,
+        x: 6.25,
+        css: '.fof-stage{background:none!important}.fof-screen button[style*="352.523"]{visibility:hidden!important}', page: "fractional-order-flow?static&fractionError=v1", init: "fracHintSetup", step: "fracErrType", unstep: "fracErrClear" } }
+  : {};
+/* …and its build: 70 lands on the empty Limit order labelled V1; one click
+   types 0.5 and V1's error comes up; the next goes on to 71, where V2
+   slides in (the user, 2026-12-02) */
+/* 53 (#66), the personas: a click per row, each one in focus as it's talked
+   about — Fractional shares, Goal, Knowledge of rules (the user, 2026-12-02) */
+const STEPS_EXPLORE: Record<number, number> = explorations ? { 86: 1, 71: 2, 66: 3, 87: 1 } : {};
+const LABELS_EXPLORE: Record<number, string[]> = explorations ? { 86: ["V1"] } : {};
+/* 71 (#87) takes 72's final phone as its third (the user, 2026-12-02:
+   "combine slide 71 and 72 so that in the end all 3 mockups are on one
+   slide"): V1 · V2 · Final content, the last added on the click — a build */
+const LIVE_ADD: Record<number, Record<string, unknown>[]> = explorations
+  ? {
+      87: [
+        {
+          page: "fractional-order-flow?fractionError=hint&hintShares=1.5&static",
+          x: 66.67,
+          y: 32.55,
+          w: 27.08,
+          h: 61.8,
+          vw: 1280,
+          vh: 1000,
+          css: '.fof-stage{background:none!important}.fof-screen button[style*="352.523"]{visibility:hidden!important}',
+          mode: "width",
+          fit: ".fof-frame",
+          init: "fracHintSetup",
+          step: "fracHintType",
+          s: 1,
+        },
+      ],
+    }
+  : {};
+const LABEL_ADD: Record<number, Record<string, unknown>[]> = explorations
+  ? { 87: [{ text: "Final content", x: 80.21, y: 34.74, size: "lg", tone: "dark", s: 1 }] }
+  : {};
+// a label's fields set differently, per index (57's second goal, as its frame)
+const LABEL_PATCH: Record<number, (Record<string, unknown> | undefined)[]> = explorations
+  ? { 71: [undefined, { dim: undefined, s: 1, dimAt: 2 }], 86: [{ x: 19.79 }] }
+  : {};
 const NEW_SHOTS: Record<string, { src: string; x?: number; y?: number; w?: number }> = {
   // the COIN legacy ticket without its window title bar or quote strip
   "049c": { src: "049c-body", x: 5.55 + 32.55 * (12 / 1670), y: 24.63 + (32.55 * (79 / 1670) * 1920) / 1080, w: 32.55 * (1646 / 1670) },
+  /* explorations: 64's and 65's flat wizard screens each in the suggested
+     design's iPhone, its own status bar (the user, 2026-12-02: "push
+     mockups around all the screens"); same canvas as the flats, each phone
+     centred on its screen, so the 64 → 65 glide still lines up */
+  ...(explorations
+    ? { "078a-wizard4": { src: "078a-wizard4-phones-cut" }, "079a-old-cut": { src: "079a-old-phones-cut" } }
+    : {}),
 };
 const nt = (
   s: Slide,
@@ -676,7 +1100,7 @@ const nt = (
 };
 ---
 
-<section class:list={["gd w-wrap", newUI && "gd-theme-new", veda && "gd-theme-veda"]}>
+<section class:list={["gd w-wrap", newUI && "gd-theme-new", veda && "gd-theme-veda", explorations && "gd-explore"]}>
   <div class="gd-stage" data-count={COUNT_ALL} data-overrides={JSON.stringify(veda ? vedaOverrides : overrides)} data-order={RUN_ORDER ? JSON.stringify(RUN_ORDER) : undefined} data-solo={solo ? "1" : undefined}>
     <button type="button" class="gd-play">
       <span class="gd-play-icon" aria-hidden="true">
@@ -714,6 +1138,7 @@ const nt = (
                   focusSol={VEDA[key(s)].focusSol}
                   label2={VEDA[key(s)].label2}
                   revealSol={VEDA[key(s)].revealSol}
+                  swap={explorations && VEDA[key(s)].kind === "platforms"}
                   src={VEDA[key(s)].src}
                 />
               </article>
@@ -721,8 +1146,9 @@ const nt = (
               <article
                 class:list={["gd-slide", `gd-slide--${nt(s)?.bg ?? s.bg}`, isV(s) && "gd-v", isN(s) && "gd-n", isF(s) && "gd-f"]}
                 data-n={s.n}
-                data-steps={s.steps || undefined}
+                data-steps={(isF(s) && STEPS_EXPLORE[s.n]) || s.steps || undefined}
                 data-click-step={s.clickStep || undefined}
+                data-back-reset={s.backReset ? "1" : undefined}
                 data-enter={s.enter ? JSON.stringify(s.enter) : undefined}
                 data-same={isV(s) && VEDA_SAME[key(s)] ? mapN(VEDA_SAME[key(s)]) : undefined}
                 hidden
@@ -973,19 +1399,52 @@ const nt = (
                       /* an eye path in canvas px (59), drawn like 30's: a line
                          per click, each stop's number popping in as it lands.
                          Sizes are 30's annotation at its 1.446× scale */
-                      <div class="gd-annot gd-annot--canvas">
+                      <div class:list={["gd-annot gd-annot--canvas", explorations && "gd-eye", s.eye.soft && "gd-annot--soft"]} style={s.eye.soft ? `--ac:${s.eye.line}` : undefined}>
                         <svg viewBox="0 0 1920 1080" aria-hidden="true">
                           {s.eye.ys.slice(1).map((y: number, k: number) => (
-                            <line class="gd-annot-line" style={s.eye.lineDelays ? `--d:${s.eye.lineDelays[k]}s` : undefined} data-s={s.eye.at ? s.eye.at[k + 1] : k + 1} x1={s.eye.x} y1={s.eye.ys[k]} x2={s.eye.x} y2={y} stroke={s.eye.line} pathLength="1" style="stroke-width:1.6" />
+                            <line class="gd-annot-line" style={`${s.eye.lineDelays ? `--d:${s.eye.lineDelays[k]}s;` : ""}stroke-width:${s.eye.soft ? EYE_LINE : 1.6}`} data-s={s.eye.at ? s.eye.at[k + 1] : k + 1} {...trim(s.eye.x, s.eye.ys[k], s.eye.x, y, s.eye.soft ? 11.6 : 0)} stroke={s.eye.line} pathLength="1" />
                           ))}
                           {s.eye.ys.map((y: number, k: number) => (
                             <g class="gd-annot-dot" data-s={s.eye.at ? s.eye.at[k] : k} transform={`translate(${s.eye.x} ${y})`}>
-                              <g class="gd-annot-pop" style={s.eye.delays ? `--d:${s.eye.delays[k]}s` : undefined}>
+                              <g
+                                class="gd-annot-pop"
+                                style={
+                                  [
+                                    s.eye.delays && `--d:${s.eye.delays[k]}s`,
+                                    /* soft: the dot lands as its line ends (0.35s) */
+                                    s.eye.soft && k > 0 && `--d2:${((s.eye.lineDelays || [])[k - 1] || 0) + 0.35}s`,
+                                  ].filter(Boolean).join(";") || undefined
+                                }
+                              >
                                 <circle r="11.6" fill={s.eye.line} />
                                 <text text-anchor="middle" dy="4.8" style="font-size:13.7px">{k + 1}</text>
                               </g>
                             </g>
                           ))}
+                        </svg>
+                      </div>
+                    )}
+                    {explorations && s.callouts && (
+                      /* ?eye=callout: numbered notes either side, a leader
+                         line drawn from each to its element and a dot where
+                         it lands — one per click, as the eye path */
+                      <div class="gd-annot gd-annot--canvas gd-co">
+                        <svg viewBox="0 0 1920 1080" aria-hidden="true">
+                          {s.callouts.map((c: any, k: number) => {
+                            const [ax, ay] = c.at;
+                            const L = c.side === "left";
+                            const x0 = L ? 652 : 1268; // the line leaves the note here
+                            return (
+                              <g class="gd-co-item" data-s={k + 1} style={`--d:${c.d || 0}s`}>
+                                <text class="gd-co-text" x={L ? x0 - 12 : x0 + 12} y={ay} text-anchor={L ? "end" : "start"} dominant-baseline="central">
+                                  <tspan class="gd-co-n">{c.n}</tspan>
+                                  <tspan dx="10">{c.text}</tspan>
+                                </text>
+                                <path class="gd-co-line" d={`M${x0} ${ay}H${ax}`} pathLength="1" />
+                                <circle class="gd-co-dot" cx={ax} cy={ay} r="3.4" />
+                              </g>
+                            );
+                          })}
                         </svg>
                       </div>
                     )}
@@ -1001,11 +1460,12 @@ const nt = (
                         otherwise shrinks to what is left of the slide right of
                         its `left`, so a caption centred at 72% wrapped at 28% of
                         the width; max-content frees it, the cap wraps it. */}
-                    {(s.labels || []).map((l: any) => (
+                    {[...(s.labels || []), ...((isF(s) && LABEL_ADD[s.n]) || [])].map((l0: any, li: number) => ({ ...l0, ...((isF(s) && LABEL_PATCH[s.n]?.[li]) || {}), text: (isF(s) && LABELS_EXPLORE[s.n]?.[li]) || l0.text })).map((l: any) => (
                       <p
                         class:list={["gd-media-l", l.size && `is-${l.size}`, l.tone && `tone-${l.tone}`, l.s && "gd-fade", l.dim != null && "gd-dim", l.wrap && "is-wrap", l.fresh && "gd-fresh"]}
                         data-s={l.s ?? l.dim ?? undefined}
                         data-gap={l.gap ?? undefined}
+                        data-dim-at={l.dimAt ?? undefined}
                         style={`left:${l.x}%;top:${l.y ?? 19}%${l.fs ? `;font-size:${l.fs}px` : ""}${l.mw ? `;width:max-content;max-width:${l.mw}em;text-align:center` : ""}${l.op != null ? `;opacity:${l.op}` : ""}`}
                       >
                         {l.text}
@@ -1018,8 +1478,8 @@ const nt = (
                           <section class:list={["gd-ptab", c === 0 && "is-tint"]}>
                             <div class="gd-pairs-txt">
                               <h3 class="gd-pairs-h">{h}</h3>
-                              {vm(s)!.pairs!.rows.map((r) => (
-                                <div class="gd-pairs-it">
+                              {vm(s)!.pairs!.rows.map((r, ri) => (
+                                <div class="gd-pairs-it" data-row={ri + 1}>
                                   <p class="gd-pairs-k">{r[0]}</p>
                                   <p class="gd-pairs-t">{r[c + 1]}</p>
                                 </div>
@@ -1066,34 +1526,36 @@ const nt = (
                       sh.annot ? (
                         /* an image with a drawn path over it, built one line per click */
                         <div
-                          class="gd-annot"
-                          style={`left:${sh.x}%;top:${sh.y}%;width:${sh.w}%;aspect-ratio:${sh.annot.w}/${sh.annot.h}`}
+                          class:list={["gd-annot", sh.annot.soft && "gd-annot--soft"]}
+                          style={`left:${sh.x}%;top:${sh.y}%;width:${sh.w}%;aspect-ratio:${sh.annot.w}/${sh.annot.h}${sh.annot.soft ? `;--ac:${sh.annot.line}` : ""}`}
                         >
                           <img class="gd-annot-img" src={`/website/case/gusto/v2/${sh.src}.webp`} alt="" draggable="false" />
                           <svg viewBox={`0 0 ${sh.annot.w} ${sh.annot.h}`} aria-hidden="true">
                             {(sh.annot.boxes || []).map(([x, y, w, h]: number[]) => (
-                              <rect class="gd-annot-box" x={x} y={y} width={w} height={h} stroke={sh.annot.line} />
+                              <rect class="gd-annot-box" x={x} y={y} width={w} height={h} rx={sh.annot.radius} stroke={sh.annot.line} style={sh.annot.stroke ? `stroke-width:${sh.annot.stroke}` : undefined} />
                             ))}
                             {(sh.annot.lines || []).map((pts: number[]) => (
-                              <polyline class="gd-annot-box" points={pts.join(" ")} stroke={sh.annot.line} />
+                              sh.annot.radius ? (
+                                <path class="gd-annot-box" d={roundLine(pts, sh.annot.radius)} stroke={sh.annot.line} style={`stroke-width:${sh.annot.stroke}`} />
+                              ) : (
+                                <polyline class="gd-annot-box" points={pts.join(" ")} stroke={sh.annot.line} />
+                              )
                             ))}
                             {(sh.annot.points || []).slice(1).map((pt: any, k: number) => (
                               <line
                                 class="gd-annot-line"
                                 data-s={k + 1}
-                                x1={sh.annot.points[k].at[0]}
-                                y1={sh.annot.points[k].at[1]}
-                                x2={pt.at[0]}
-                                y2={pt.at[1]}
+                                {...trim(sh.annot.points[k].at[0], sh.annot.points[k].at[1], pt.at[0], pt.at[1], sh.annot.soft ? (sh.annot.dot?.r ?? 8) : 0)}
+                                style={sh.annot.dot ? `stroke-width:${sh.annot.dot.line}` : undefined}
                                 stroke={sh.annot.line}
                                 pathLength="1"
                               />
                             ))}
                             {(sh.annot.points || []).map((pt: any, k: number) => (
                               <g class="gd-annot-dot" data-s={k} transform={`translate(${pt.at[0]} ${pt.at[1]})`}>
-                                <g class="gd-annot-pop">
-                                  <circle r="8" fill={pt.c} />
-                                  <text text-anchor="middle" dy="3.3">{pt.n}</text>
+                                <g class="gd-annot-pop" style={sh.annot.soft && k > 0 ? "--d2:0.35s" : undefined}>
+                                  <circle r={sh.annot.dot?.r ?? 8} fill={sh.annot.dot?.fill ?? pt.c} class:list={[sh.annot.dot?.fill && "is-solid"]} />
+                                  <text text-anchor="middle" dy={sh.annot.dot?.dy ?? 3.3} style={sh.annot.dot ? `font-size:${sh.annot.dot.font}px` : undefined}>{pt.n}</text>
                                 </g>
                               </g>
                             ))}
@@ -1111,7 +1573,44 @@ const nt = (
                         <Shot {...(isN(s) ? (NEW_SHOTS[sh.src] ? { ...sh, ...NEW_SHOTS[sh.src] } : sh) : sh)} />
                       ),
                     )}
-                    {(s.videos || []).map((v: any) => (
+                    {(s.videos || []).map((v: any) => v.mac ? (
+                      /* a recording on the MacBook's screen (macbook.png,
+                         2170 × 1430, screen x 221–1949, y 157–1273): `crop`
+                         the part of the video kept, its width the screen's,
+                         centred on the screen's height */
+                      (() => {
+                        const [l, t, r, b] = v.crop;
+                        const cw = r - l, ch = b - t;
+                        // the screen's size in video px: its width the window's,
+                        // or (fill) its height the window's
+                        const sw = v.fill ? (ch * 1728) / 1116 : cw;
+                        const sh = v.fill ? ch : (cw / 1728) * 1116;
+                        const top = (sh - ch) / 2 - t;
+                        return (
+                          <div class="gd-mac-v" style={`left:${v.mac.x}%;top:${v.mac.y}%;width:${v.mac.w}%`}>
+                            <div class="gd-mac-v-screen">
+                              <video
+                                style={`left:${(-l / sw) * 100}%;top:${(top / sh) * 100}%;width:${(v.vw / sw) * 100}%;clip-path:inset(${(t / v.vh) * 100}% ${((v.vw - r) / v.vw) * 100}% ${((v.vh - b) / v.vh) * 100}% ${(l / v.vw) * 100}%)`}
+                                src={`/website/case/gusto/videos/${v.src}`}
+                                autoplay
+                                loop
+                                muted
+                                playsinline
+                              />
+                            </div>
+                            <img src="/website/case/questrade/macbook.png" alt="" draggable="false" />
+                          </div>
+                        );
+                      })()
+                    ) : null)}
+                    {(s.videos || []).some((v: any) => v.mac && v.fade) && (
+                      /* the laptop's foot fades into the ground (the deck's
+                         MacBook heroes' fade, VedaSlide .vs-laptop-fade) */
+                      <div class="gd-mac-fade" aria-hidden="true" />
+                    )}
+                    {(s.videos || []).map((v: any) => v.mac ? (
+                      null
+                    ) : (
                       <video
                         class="gd-media-shot"
                         style={`left:${v.x}%;top:${v.y}%;width:${v.w}%${v.clip ? `;clip-path:inset(${v.clip.join("% ")}%)` : ""}`}
@@ -1122,6 +1621,119 @@ const nt = (
                         playsinline
                       />
                     ))}
+                    {(s as any).lede && (
+                      /* a slide's one-line brief, over its picture (28) */
+                      <p class="gd-brief">{(s as any).lede}</p>
+                    )}
+                    {(s as any).head && (
+                      /* a title over the slide's picture: the statement and
+                         its line, left on the picture's edge */
+                      <div class="gd-head">
+                        <h2>{(s as any).head.title}</h2>
+                        <p>{(s as any).head.lede}</p>
+                      </div>
+                    )}
+                    {(s as any).quiet && (
+                      /* 84: one line from quiet to moment; each click lands
+                         an interaction on it, its marker growing with how
+                         much the moment matters. Canvas px: the line 260–
+                         1660 at 690 (the group centred on the slide), the cards' centres 380 … 1560 */
+                      <div class="gd-quiet">
+                        <h2>{(s as any).quiet.title}</h2>
+                        {(s as any).quiet.lede && <p class="gd-quiet-lede">{(s as any).quiet.lede}</p>}
+                      </div>
+                    )}
+                    {(s as any).inventory && (
+                      /* 85: two cards, four inputs each — left every type its
+                         own control, right one field shape with the type's
+                         part always on the right. Canvas px: cards 640 × 404,
+                         24 apart, centred (308 / 972), tops at 360 */
+                      <div class="gd-inv">
+                        <p class="gd-inv-chip is-lost" style="left:308px"><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3 3 9" /></svg>Each type, its own pattern</p>
+                        <p class="gd-inv-chip is-won" style="left:972px"><svg viewBox="0 0 12 12"><path d="M2.2 6.4 4.9 9 9.8 3.4" /></svg>Final<span>One field, different logic</span></p>
+                        <div class="gd-inv-card" style="left:308px">
+                          <div class="gd-inv-row"><span>Quantity</span><div class="m-step"><b>−</b><i>10</i><b>+</b></div></div>
+                          <div class="gd-inv-row"><span>Order type</span><div class="m-seg"><b class="on">Market</b><b>Limit</b><b>Stop</b><b>Stop limit</b></div></div>
+                          <div class="gd-inv-row"><span>Limit price</span><div class="m-price"><i>87.41</i><div class="m-radio"><b class="on">$</b><b>%</b></div></div></div>
+                          <div class="gd-inv-row"><span>Duration</span><div class="m-select">Good for day<em>▾</em></div></div>
+                        </div>
+                        <div class="gd-inv-card" style="left:972px">
+                          <div class="gd-inv-row"><span>Quantity</span><div class="f-field">10<em class="f-chip"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="4.2" rx="5" ry="2.2" /><path d="M3 4.2v7.6c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2V4.2M3 8c0 1.2 2.2 2.2 5 2.2s5-1 5-2.2" /></svg></em></div></div>
+                          <div class="gd-inv-row"><span>Order type</span><div class="f-field">Market<em class="f-chev"><svg viewBox="0 0 12 12"><path d="M3 4.5 6 7.5 9 4.5" /></svg></em></div></div>
+                          <div class="gd-inv-row"><span>Limit price</span><div class="f-field">87.41<em class="f-chip">$</em></div></div>
+                          <div class="gd-inv-row"><span>Duration</span><div class="f-field">Good for day<em class="f-chev"><svg viewBox="0 0 12 12"><path d="M3 4.5 6 7.5 9 4.5" /></svg></em></div></div>
+                        </div>
+                      </div>
+                    )}
+                    {(s as any).split && (
+                      /* 83: one into two (the user, 2026-12-02: "bring the
+                         diagram before of 1 going into 2 — Options +
+                         Strategies as one thing"): the one widget, its three
+                         chips, forks into Stocks and Options + Strategies.
+                         Canvas px: the group 896 wide, centred — the widget
+                         512–888, the fork 898–1090, the two 1100–1420 */
+                      <div class="gd-split">
+                        <div class="gd-split-box is-old" style="left:512px;top:540px">
+                          {/* no name (the user, 2026-12-02: "we dont need to say
+                              one widget") — the strike runs through the chips */}
+                          <ul class="gd-split-tags">
+                            {["Stocks", "Options", "Strategy"].map((t) => <li>{t}</li>)}
+                            <i class="gd-fade" data-s="1" />
+                          </ul>
+                        </div>
+                        <svg class="gd-split-lines gd-fade" data-s="1" viewBox="0 0 1920 1080" aria-hidden="true">
+                          <path pathLength="1" d="M898 540 C 995 540, 995 460, 1090 460" />
+                          <path pathLength="1" d="M898 540 C 995 540, 995 620, 1090 620" />
+                        </svg>
+                        {["Stocks", "Options + Strategies"].map((t, k) => (
+                          <p class="gd-split-box is-new gd-fade" data-s="1" style={`left:1100px;top:${460 + k * 160}px;--d:${450 + k * 120}`}>{t}</p>
+                        ))}
+                      </div>
+                    )}
+                    {(s as any).map && (
+                      /* the map (79): the story on the left, the areas on
+                         the widget; one [data-s] per click, the newest on
+                         is the focus (CSS: .is-on with no later .is-on) */
+                      <div class="gd-map" data-lit={(s as any).map.lit || undefined}>
+                        <div class="gd-map-text">
+                          {/* a title only breaks between its phrases (the Taste deck's
+                              copy rule): each clause an inline block */}
+                          <h2>{(s as any).map.title.split(/(?<=,) /).map((ph: string) => <span class="gd-map-phrase">{ph} </span>)}</h2>
+                          {(s as any).map.lede && <p class="gd-map-lede">{(s as any).map.lede}</p>}
+                          <ol>
+                            {(s as any).map.items.map((t: string, k: number) => [
+                              ((s as any).map.groups || []).filter((g: [string, number]) => g[1] === k).map((g: [string, number]) => (
+                                <li class="gd-map-group" aria-hidden="true">{g[0]}</li>
+                              )),
+                              <li
+                                class:list={["gd-map-item", (s as any).map.lit === k + 1 && "is-lit", (s as any).map.lit === k + 2 && "is-was"]}
+                                data-s={(s as any).map.lit ? undefined : k + 1}
+                              ><span>{String(k + 1).padStart(2, "0")}</span>{t}</li>,
+                            ])}
+                          </ol>
+                        </div>
+                        {((s as any).map.callouts || []).map((c: any, k: number) => {
+                          const [x, y, w, h] = c.box;
+                          const lit = (s as any).map.lit;
+                          return (
+                            <div
+                              class:list={["gd-map-co", lit === k + 1 && "is-lit"]}
+                              data-s={lit ? undefined : k + 1}
+                              data-co={c.co}
+                            >
+                              {/* just the section's stroke (the user, 2026-12-02: "just
+                                  highlight the stroke of the section instead") */}
+                              <i class="gd-map-co-box" style={`left:${x}px;top:${y}px;width:${w}px;height:${h}px`} />
+                            </div>
+                          );
+                        })}
+                        {(s as any).map.boxes.map((b: number[], k: number) => (
+                          <div class="gd-map-box" data-s={k + 1} style={`left:${b[0] / 19.2}%;top:${b[1] / 10.8}%;width:${b[2] / 19.2}%;height:${b[3] / 10.8}%`}>
+                            <i class="gd-map-dot" style={`left:${MAP_STOP - b[0]}px`}>{k + 1}</i>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                     {s.connectors && (
                       <svg class="gd-connectors" viewBox="0 0 1920 1080" aria-hidden="true">
                         {s.connectors.map((c: any) => (
@@ -1142,25 +1754,31 @@ const nt = (
                     ))}
                   </div>
                 ) : s.kind === "ownership" ? (
-                  <OwnershipStack client:load reveal={s.reveal} dim={!!s.dim} />
+                  <OwnershipStack client:load reveal={s.reveal} dim={!!s.dim} side={explorations} />
                 ) : null}
-                {(s.live || []).map((l: any) => {
+                {[...(s.live || []), ...((isF(s) && LIVE_ADD[s.n]) || [])].map((l0: any, li: number) => {
+                  const px = isF(s) ? LIVE_EXPLORE[s.n] : undefined;
+                  const patch = Array.isArray(px) ? px[li] : px;
+                  const l = patch ? { ...l0, ...patch } : l0;
                   const bw = (l.w / 100) * W;
                   const bh = (l.h / 100) * H;
                   const k = bw / l.vw;
                   const vh = l.fit ? l.vh : Math.round(bh / k);
                   return (
                     <div
-                      class:list={["gd-live", { "is-clip": l.clip, "gd-fade": l.s != null, "gd-dim": l.dim != null, "is-rise": l.rise }]}
+                      class:list={["gd-live", { "is-clip": l.clip, "gd-fade": l.s != null, "gd-dim": l.dim != null, "is-rise": l.rise, "is-glide": l.glide != null }]}
                       data-s={l.s ?? l.dim ?? undefined}
                       data-stack={l.stack ? "" : undefined}
                       data-page={l.page.split("?")[0]}
                       style={`left:${l.x}%;top:${l.y}%;width:${l.w}%;height:${l.h}%${l.op != null ? `;opacity:${l.op}` : ""}`}
+                      data-glide={l.glide ?? undefined}
+                      data-dim-at={l.dimAt ?? undefined}
                     >
                       <iframe
                         title={l.page}
                         data-src={`/work/${isV(s) ? vedaPage(l.page) : l.page}${isV(s) ? (l.page.includes("?") ? "&" : "?") + VEDA_QUOTE : ""}`}
                         data-css={l.css || ""}
+                        data-box-in={l.boxIn || undefined}
                         data-css-last={l.cssLast || ""}
                         data-fit={l.fit || ""}
                         data-pad={l.pad || 0}
@@ -1319,7 +1937,11 @@ const nt = (
         } catch {}
         if (!d) return;
         // a board of widgets on its own panels (73): no card lifts off the slide
-        if (d.querySelector(".mi")) return;
+        // …nor the exploration slides' boxes (25–27): the ticket draws its own
+        // depth inside its box, so it fades with it when the box steps back
+        // (the user, 2026-12-01: "we dont need to make the shadow more
+        // proeminent when a box is hidden")
+        if (d.querySelector(".mi, .tv-deck")) return;
         d.querySelectorAll<HTMLElement>(".wshell").forEach((w) => {
           if (w.closest(".ob-modal-wrap, .ob-toast-wrap")) return;
           if (!w.getBoundingClientRect().width) return;
@@ -1380,6 +2002,26 @@ const nt = (
       old.slice(used).forEach((n) => n.remove());
     };
 
+    /* where an element RESTS: its running animations (an arrival's rise or
+       glide) jumped to their end for the measure, then put back — so a
+       caption is seated over where the screen lands, not where it is mid-
+       rise (it had sat 8px low, over the screen, and jumped up 900ms later) */
+    const atRest = <T,>(els: Element[], read: () => T): T => {
+      const held = els.flatMap((e) => e.getAnimations()).filter((a) => a.playState === "running" || a.playState === "paused");
+      const back = held.map((a) => [a, a.currentTime, a.playState] as const);
+      held.forEach((a) => {
+        const t = a.effect?.getComputedTiming();
+        if (t?.endTime != null && Number.isFinite(Number(t.endTime))) a.currentTime = Number(t.endTime);
+      });
+      try {
+        return read();
+      } finally {
+        back.forEach(([a, t, st]) => {
+          a.currentTime = t;
+          if (st === "running") a.play();
+        });
+      }
+    };
     const tighten = (slide?: HTMLElement) => {
       if (!slide) return;
       shade(slide);
@@ -1388,14 +2030,14 @@ const nt = (
       const c = canvasEl.getBoundingClientRect();
       const k = c.width / 1920;
       if (!k) return;
-      const media = [...slide.querySelectorAll<HTMLElement>("img, .gd-live")]
-        .filter((m) => !m.closest(".gd-media-l"))
-        .map((m) => ({ el: m, b: m.getBoundingClientRect() }))
-        .filter(({ b }) => b.width > 40 && b.height > 40);
+      const mediaEls = [...slide.querySelectorAll<HTMLElement>("img, .gd-live")].filter((m) => !m.closest(".gd-media-l") && !m.classList.contains("gd-ghost"));
+      const media = atRest(mediaEls, () => mediaEls.map((m) => ({ el: m, b: m.getBoundingClientRect() }))).filter(
+        ({ b }) => b.width > 40 && b.height > 40,
+      );
       slide.querySelectorAll<HTMLElement>(".gd-media-l").forEach((l) => {
         if (!l.dataset.top) l.dataset.top = l.style.top;
         l.style.top = l.dataset.top;
-        const r = l.getBoundingClientRect();
+        const r = atRest([l], () => l.getBoundingClientRect());
         const cx = (r.left + r.right) / 2;
         // the first content under the title: a live frame or image box
         // starting below it, or an image's own pixels when it spans the title
@@ -1489,13 +2131,43 @@ const nt = (
       const w = f.contentWindow as (Window & typeof globalThis) | null;
       if (w) w.dispatchEvent(new w.CustomEvent("deck-build", { detail: build }));
     };
+    /* a dimmed live frame holds still (the Goal slides, 57 and 63: the
+       goal without the focus stops moving — the user, 2026-12-02). Dimmed =
+       its build dim is on, or it is set below full opacity. The page is
+       told with `deck-pause` (detail true/false); pages that move on their
+       own (the magnifier, the order-placed check) listen for it */
+    const dimPause = (slide?: HTMLElement) =>
+      slide?.querySelectorAll<HTMLElement>(".gd-live").forEach((live) => {
+        const f = live.querySelector<HTMLIFrameElement>("iframe");
+        const w = f?.contentWindow as (Window & typeof globalThis) | null | undefined;
+        if (!f?.dataset.loaded || !w) return;
+        const dim =
+          (live.classList.contains("gd-dim") && live.classList.contains("is-on")) ||
+          live.classList.contains("is-dim") ||
+          (live.style.opacity !== "" && parseFloat(live.style.opacity) < 1);
+        if (dim === !!f.dataset.paused) return;
+        if (dim) f.dataset.paused = "1";
+        else delete f.dataset.paused;
+        try {
+          w.dispatchEvent(new w.CustomEvent("deck-pause", { detail: dim }));
+        } catch {
+          /* same-origin always */
+        }
+      });
     const setBuild = (n: number, v: number) => {
       build = v;
+      // the click a slide is on, for styles keyed to it (53's row focus)
+      if (slides[n - 1]) slides[n - 1].dataset.build = String(v);
       slides[n - 1]?.querySelectorAll<HTMLIFrameElement>(".gd-live iframe[data-follow]").forEach(tellBuild);
       slides[n - 1]?.querySelectorAll<HTMLElement | SVGElement>("[data-s]").forEach((el) =>
         el.classList.toggle("is-on", parseInt(el.dataset.s || "0", 10) <= v),
       );
       slides[n - 1]?.querySelectorAll<HTMLIFrameElement>(".gd-live iframe[data-step]").forEach(applyStep);
+      // shown on one click, stepped back on a later one (57's second goal)
+      slides[n - 1]?.querySelectorAll<HTMLElement>("[data-dim-at]").forEach((el) =>
+        el.classList.toggle("is-dim", v >= parseInt(el.dataset.dimAt || "0", 10)),
+      );
+      dimPause(slides[n - 1]);
     };
     /* a slide's `clickStep`: the build step reached only by clicking in its
        prototype (slide 15's "+ Bracket order" — the user, 2026-11-19: "i
@@ -1512,7 +2184,11 @@ const nt = (
       const at = o.indexOf(i);
       const idx = at < 0 ? o.findIndex((x) => x > i) - (dir > 0 ? 0 : 1) : at + dir;
       const to = o[Math.max(0, Math.min(o.length - 1, idx))] ?? i;
-      nextBuild = dir > 0 ? 0 : steps(to);
+      /* a slide may start over when you come back to it (data-back-reset);
+         in the explorations version every slide does (the user, 2026-12-01:
+         "when going back always have the rule that we are resetting i
+         should land on the design that shows all versions") */
+      nextBuild = dir > 0 || slides[to - 1]?.dataset.backReset || stage.closest(".gd-explore") ? 0 : steps(to);
       show(to);
     };
 
@@ -1553,6 +2229,13 @@ const nt = (
                  side i cannot see the stroke"); 0.75px lands at ≥1 device
                  px on every edge without reading heavier */
               "html.is-bare .wshell.wshell{border-width:0.75px!important}" +
+              /* explorations: the option ticket's foot matched to its head
+                 (the user, 2026-12-01: "the top and bottom padding here isnt
+                 the same. match to the top padding") — 11 from its top edge
+                 to the first line, 7 from Submit to its bottom edge; +4 at
+                 the foot. The stock tickets (.st-shell) keep theirs: slide
+                 25's stops are measured off them. */
+              (stage.closest(".gd-explore") ? ".ob-shell:not(.st-shell) > .ob-card{padding-bottom:12px!important}" : "") +
               (f.dataset.css || "") +
               /* new UI: the widget card from the user's Figma — #010101 at
                  50% under a 20% black wash, a 10% white edge. After the
@@ -1592,7 +2275,27 @@ const nt = (
           } catch {
             /* cross-origin never happens here; the page just keeps its ground */
           }
+          /* boxIn (explorations, the user 2026-12-01: "apply this to the
+             other bento boxes"): the frame's boxes wait unseen, then fade in
+             and rise 8px one after another (presentation-motion slide 2's
+             entrance) when their slide is the one shown */
+          if (f.dataset.boxIn && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            try {
+              const sel = f.dataset.boxIn;
+              const st = f.contentDocument!.createElement("style");
+              st.textContent =
+                `html:not(.gd-box-in) ${sel}{opacity:0}` +
+                // backwards, not both: once in, the box is the page's again (a focus
+                // fade on it must not be held at the entrance's full opacity)
+                `html.gd-box-in ${sel}{animation:gd-box-fade .45s cubic-bezier(.2,.9,.3,1) backwards,gd-box-rise .65s cubic-bezier(.2,.9,.3,1) backwards;animation-delay:calc(var(--gd-i,0) * 70ms + 60ms)}` +
+                `@keyframes gd-box-fade{from{opacity:0}to{opacity:1}}@keyframes gd-box-rise{from{translate:0 8px}to{translate:0 0}}`;
+              f.contentDocument!.head.appendChild(st);
+            } catch {
+              /* same-origin always */
+            }
+          }
           f.dataset.loaded = "1";
+          if (f.dataset.boxIn && f.closest(".gd-slide") === slides[i - 1] && started) boxIn(f);
           if (f.dataset.init === "mute") runInit(f);
           reveal(f);
         },
@@ -1789,7 +2492,52 @@ const nt = (
         btn?.click();
       },
       // ...and taken off again (the build step going back)
-      closeBracket: (_w, d) => d.querySelector<HTMLElement>('[aria-label="Remove bracket order"]')?.click(),
+      closeBracket: (_w, d) => {
+        d.getElementById("gd-cursor")?.remove();
+        d.querySelector<HTMLElement>('[aria-label="Remove bracket order"]')?.click();
+      },
+      /* explorations, slide 32's step 3 on the arrow (the user, 2026-12-01:
+         "show the focus as if I am actually clicking on it with the mouse"):
+         the macOS arrow (scripts/record.mjs's) glides in from below-right
+         onto "+ Bracket order", the label lights as a hover would, the
+         button presses, the bracket opens, and the arrow fades away. */
+      clickBracket: (w, d) => {
+        const btn = [...d.querySelectorAll<HTMLElement>(".ob-add button")].find((b) => b.textContent?.trim() === "Bracket order");
+        if (!btn) return;
+        d.getElementById("gd-cursor")?.remove();
+        const r = btn.getBoundingClientRect();
+        const tx = r.left + Math.min(r.width * 0.55, 62);
+        const ty = r.top + r.height * 0.6;
+        const el = d.createElement("div");
+        el.id = "gd-cursor";
+        el.style.cssText = "position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none;will-change:transform,opacity";
+        el.innerHTML =
+          '<svg width="17" height="21" viewBox="0 0 24 30" fill="none" style="display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35)) drop-shadow(0 0 .5px rgba(0,0,0,.25))"><path d="M5.5 3.21V22.8c0 .45.54.67.85.36l4.88-4.86 3.02 6.48c.13.28.47.4.75.27l1.85-.86c.28-.13.4-.47.27-.75l-3.01-6.42h6.9c.45 0 .67-.55.35-.86L6.35 2.85c-.31-.31-.85-.09-.85.36Z" fill="#000" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+        d.documentElement.appendChild(el);
+        // the tip is at (5.5, 3.2) of the 24 × 30 box drawn 17 × 21
+        const at = (x: number, y: number) => `translate(${x - 3.9}px, ${y - 2.24}px)`;
+        const ease = "cubic-bezier(.65,0,.35,1)";
+        el.animate(
+          [
+            { transform: at(tx + 70, ty + 64), opacity: 0 },
+            { transform: at(tx + 52, ty + 48), opacity: 1, offset: 0.25 },
+            { transform: at(tx, ty), opacity: 1 },
+          ],
+          { duration: 460, easing: ease, fill: "forwards" },
+        );
+        w.setTimeout(() => (btn.style.color = "#ffffff"), 400); // the hover it lands on
+        w.setTimeout(() => {
+          el.animate([{ transform: at(tx, ty) }, { transform: `${at(tx, ty)} scale(.88)` }, { transform: at(tx, ty) }], { duration: 170, easing: "ease-out" });
+          btn.animate([{ transform: "scale(1)" }, { transform: "scale(.96)" }, { transform: "scale(1)" }], { duration: 170, easing: "ease-out" });
+        }, 520);
+        w.setTimeout(() => {
+          btn.style.color = "";
+          btn.click();
+        }, 600);
+        w.setTimeout(() => {
+          el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: "ease-out", fill: "forwards" }).finished.then(() => el.remove());
+        }, 1150);
+      },
       /* slide 79, "Beta release": the entry's css hides the open banner
          (the state stays open, so the chip never mounts — the tag is the
          fractional affordance here) and this sets a "Fractional" tag beside
@@ -1921,6 +2669,17 @@ const nt = (
       },
       /* ...and on arrival 1.5 is typed at a readable pace: the "." brings up
          the hint, the blue field and the pill ring together */
+      /* explorations' 70: 0.5 typed into the Limit order's quantity, V1's
+         error ("Please use market order to trade 0.5 shares") comes up */
+      fracErrType: (w) =>
+        [["0", 0], [".", 380], ["5", 760]].forEach(([key, ms]) =>
+          w.setTimeout(() => w.dispatchEvent(new w.KeyboardEvent("keydown", { key, bubbles: true })), ms as number),
+        ),
+      // …and wiped again going back a click
+      fracErrClear: (w) =>
+        [0, 60, 120].forEach((ms) =>
+          w.setTimeout(() => w.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Backspace", bubbles: true })), ms),
+        ),
       fracHintType: (w) =>
         [["1", 0], [".", 380], ["5", 860]].forEach(([key, ms]) =>
           w.setTimeout(() => w.dispatchEvent(new w.KeyboardEvent("keydown", { key, bubbles: true })), ms),
@@ -2149,6 +2908,8 @@ const nt = (
         if (f.dataset.follow) tellBuild(f);
         f.dataset.initAt = String(performance.now());
         f.classList.add("is-in");
+        // a frame that loads already dimmed (63's faded goal) starts held
+        dimPause(f.closest<HTMLElement>(".gd-slide") ?? undefined);
         if (f.closest(".gd-slide") === slides[i - 1]) runArrive(f);
         /* its shadow now, while the slide is still a neighbour being
            preloaded — not a beat after you arrive (the user saw the ground
@@ -2229,6 +2990,309 @@ const nt = (
       });
     };
 
+    /* 25's callouts: each outline wraps its section of the live ticket as
+       it is — the card, the fields, their controls, the extras — measured
+       in the frame, 6 out, and again whenever the ticket changes size */
+    const CO: Record<string, (c: Element) => Element[]> = {
+      card: (c) => [c],
+      fields: (c) => [...c.querySelectorAll(".st-body > :nth-child(2)")],
+      controls: (c) => [...c.querySelectorAll(".st-body > :nth-child(2) .ob-field")].filter((e) => !e.parentElement?.closest(".ob-field")),
+      extras: (c) => [...c.querySelectorAll(".st-body > :nth-child(3)")],
+    };
+    const CX = 485, CY = 0;
+    // 72's final phone's centre less V1's (605): measured
+    const G88 = 960 - 605;
+    type FEl = ["shot" | "cap" | "live", number];
+    type Carry = {
+      from?: number;
+      /* a thing on both pages but somewhere else: where it starts (canvas px
+         from its place — on top of where the last page had it) */
+      move?: [...FEl, number, number][];
+      // things the sameness test would call new but are the same phone
+      stay?: FEl[];
+      // the grey panel slides in from the right
+      panel?: boolean;
+      /* the last page's pictures, carried out as ghosts: [its shot index,
+         dx, dy] — they travel and fade as the new page settles */
+      ghost?: [number, number, number][];
+      /* the new page comes up *under* a landed ghost (no rise, no washed
+         frame where both are half there): it fades in as the ghost lands,
+         and only then does the ghost go */
+      under?: boolean;
+      /* the page's own grey ground fades in as a panel from this x (%), over
+         a ground that starts as the last page's white */
+      ground?: number;
+      /* a page drawn as one block (53's persona pairs): settle these parts
+         of it instead of the block, in order */
+      parts?: string;
+      // grounds inside the page that fade in from the last page's colour
+      tint?: string;
+    };
+    const CARRY: Record<string, Carry> = {
+      // 64 → 65: the wizard row slides left (its screens on 64's), the grey
+      // panel comes in from the right, then the suggested phone rises
+      "82": { from: 81, move: [["shot", 0, CX, CY], ["cap", 0, 415, 0]], panel: true },
+      // 70 → 71: 70's phone (V1's error on it) is pushed left into V1's
+      // place, V2 slides in from off the right edge; its label rises
+      // 70 → 71: a build — V1 stays exactly where it is, V2 settles in beside
+      // it (and Final content on the click)
+      "87": { from: 86, stay: [["shot", 0], ["cap", 0]] },
+      // 71 → 72: V1 glides back to the centre and becomes the final content
+      // (the final phone comes up under it); V2 slides off the way it came
+      // (the final screen from the first frame, no beat on the old one — the
+      // user: "should right away switch to the new screen"): the final
+      // phone itself starts on V1's place and glides to the centre
+      "88": { from: 87, move: [["live", 0, -G88, 0], ["cap", 0, -G88, 0]], ghost: [[1, 860, 0]] },
+      // 47 → 48 (the user, 2026-12-02: "smooth and not hurt my eyes", then
+      // "extremely subtle and coherent"): nothing travels — the grey half
+      // fades in under the page, the phone and My role settle like every
+      // other new thing
+      "60": { from: 57, ground: 50 },
+      // 52 → 53, the same (the user: "lets do the same to slide 53"): the
+      // grey half fades in, each persona's text and phone settle, left then right
+      "66": { from: 65, parts: ".gd-pairs-txt, .gd-pairs-ph", tint: ".gd-ptab.is-tint" },
+      // 78 → 79: the original quote page is the same phone (another crop)
+      "79": { from: 78, stay: [["shot", 0]] },
+    };
+    // a unit's identity across two pages: what it is, where, and what it shows
+    const unitKey = (el: Element) => {
+      const cls = [...el.classList].filter((c) => !/^(is-on|is-in|is-same|is-lit|is-was|gd-fresh)$/.test(c)).join(".");
+      const f = el.querySelector("iframe");
+      const what = f ? f.dataset.src || f.getAttribute("src") || "" : el.tagName === "IMG" ? el.getAttribute("src") || "" : (el.textContent || "").trim();
+      /* a caption's height is seated at run time (tighten), so it can read
+         differently on the two pages before that has run: compare its
+         column and words, not its top — or a kept caption counted as new
+         and rose 8px each time a screen was added */
+      // (one spelling: a style the page has rewritten reads "left: 1%;", the
+      // markup's own "left:1%" — the same place)
+      const style = (el.getAttribute("style") || "")
+        .split(";")
+        .map((d) => d.replace(/\s+/g, ""))
+        .filter((d) => d && !(el.matches(".gd-media-l") && d.startsWith("top:")))
+        .join(";");
+      return `${el.tagName}|${cls}|${style}|${what}`;
+    };
+    // a page's units: its corner, captions, statements, cells, frames, pictures
+    const unitsOf = (slide: HTMLElement) => {
+      const skip = (e: HTMLElement) => e.matches(".gd-media, .gd-statement, .gd-live-sh, .gd-shade, .gd-mac-fade, .gd-ghost, script, style") || e.hidden;
+      /* an unpositioned wrapper (.gd-nt) is not a unit but its children are:
+         a translate on it would make it the containing block of its absolute
+         text, and top: 50% of a box with no height is the top of the page */
+      const open = (e: HTMLElement): HTMLElement[] =>
+        getComputedStyle(e).position === "static" && e.children.length
+          ? [...(e.children as HTMLCollectionOf<HTMLElement>)].filter((k) => !skip(k)).flatMap(open)
+          : [e];
+      return [...slide.querySelectorAll<HTMLElement>(":scope > *, :scope > .gd-media > *, :scope > .gd-statement > *")]
+        .filter((e) => !skip(e))
+        .flatMap(open);
+    };
+    // a frame and the shadow drawn for it just before it
+    const withShade = (el: HTMLElement) => {
+      const out = [el];
+      let p = el.previousElementSibling as HTMLElement | null;
+      while (p && p.matches(".gd-live-sh, .gd-shade")) {
+        out.push(p);
+        p = p.previousElementSibling as HTMLElement | null;
+      }
+      return out;
+    };
+    const flowIn = (cur: HTMLElement, prev: HTMLElement | undefined, c?: Carry) => {
+      if (c?.from && prev?.dataset.n !== String(c.from)) c = undefined;
+      const land = "cubic-bezier(0.2, 0.9, 0.3, 1)";
+      const rise = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+      const pick = ([k, n]: FEl) =>
+        cur.querySelectorAll<HTMLElement>(k === "shot" ? ".gd-media-shot" : k === "cap" ? ".gd-media-l" : ".gd-live")[n];
+      const handled = new Set<HTMLElement>();
+      (c?.move || []).forEach(([k, n, dx, dy]) => {
+        const el = pick([k, n]);
+        if (!el) return;
+        handled.add(el);
+        // added to the element's own translate (some pages centre with it)
+        (k === "live" ? withShade(el) : [el]).forEach((t) =>
+          t.animate([{ translate: `${dx}px ${dy}px` }, { translate: "0px 0px" }], { duration: 700, easing: land, fill: "backwards", composite: "add" }),
+        );
+      });
+      (c?.stay || []).forEach((e) => {
+        const el = pick(e);
+        if (el) handled.add(el);
+      });
+      if (c?.ground != null) {
+        const grey = getComputedStyle(cur).backgroundColor;
+        const panel = document.createElement("div");
+        panel.style.cssText = `position:absolute;top:0;bottom:0;left:${c.ground}%;right:0;background:${grey};pointer-events:none`;
+        cur.style.backgroundColor = prev ? getComputedStyle(prev).backgroundColor : "#fff";
+        cur.prepend(panel);
+        const done = () => {
+          cur.style.backgroundColor = "";
+          panel.remove();
+        };
+        // a fade, not a slide: the quiet way grounds change
+        panel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: "ease-out", fill: "backwards" }).finished.then(done, done);
+      }
+      if (c?.tint) {
+        const from0 = prev ? getComputedStyle(prev).backgroundColor : "#fff";
+        cur.querySelectorAll<HTMLElement>(c.tint).forEach((el) =>
+          el.animate([{ backgroundColor: from0 }, { backgroundColor: getComputedStyle(el).backgroundColor }], {
+            duration: 450,
+            easing: "ease-out",
+            fill: "backwards",
+          }),
+        );
+      }
+      if (c?.panel)
+        cur.querySelectorAll<HTMLElement>(".gd-panel").forEach((el) => {
+          handled.add(el);
+          el.animate([{ translate: "100% 0" }, { translate: "0 0" }], { duration: 700, easing: land, fill: "backwards" });
+        });
+      // ghosts of the last page's pictures, travelling out over the new one
+      const media = cur.querySelector<HTMLElement>(".gd-media") ?? cur;
+      (c?.ghost || []).forEach(([n, dx, dy]) => {
+        const src = prev?.querySelectorAll<HTMLElement>(".gd-media-shot")[n];
+        if (!src) return;
+        const g = src.cloneNode(true) as HTMLElement;
+        // where its own page put it (that page's overrides don't reach here)
+        const cs = getComputedStyle(src);
+        g.style.top = cs.top;
+        g.style.scale = cs.scale;
+        g.style.transformOrigin = cs.transformOrigin;
+        g.classList.add("gd-ghost");
+        g.style.pointerEvents = "none";
+        media.appendChild(g);
+        // the curve on the glide alone: the hold and the fade keep their times
+        g.animate([{ translate: "0 0", opacity: 1, easing: land }, { translate: `${dx}px ${dy}px`, opacity: 1, offset: 0.6 }, { translate: `${dx}px ${dy}px`, opacity: 1, offset: 0.82, easing: "ease-out" }, { translate: `${dx}px ${dy}px`, opacity: 0 }], {
+          duration: 1100,
+          easing: "linear",
+          fill: "forwards",
+        }).finished.then(() => g.remove(), () => g.remove());
+      });
+      /* a table that gains its last column (54 → 55, the scope table's MVP
+         column; the user: "shouldn't reload the entire table but … only show
+         the added column"): the table and its first columns hold still, the
+         column — its cells and its lifted ground — settles in */
+      const ct = cur.querySelector<HTMLElement>(".gd-tbl");
+      const pt = prev?.querySelector<HTMLElement>(".gd-tbl");
+      if (ct && pt?.classList.contains("is-partial") && !ct.classList.contains("is-partial")) {
+        handled.add(ct);
+        const timing = (d: number): KeyframeAnimationOptions => ({ duration: 550, delay: d, easing: rise, fill: "backwards" });
+        // the lifted ground is the table's own background: lent to a layer
+        const bg = getComputedStyle(ct).backgroundImage;
+        const ground = document.createElement("div");
+        ground.style.cssText = `position:absolute;inset:0;background-image:${bg};pointer-events:none;z-index:0`;
+        ct.style.backgroundImage = "none";
+        ct.prepend(ground);
+        ground.animate([{ opacity: 0 }, { opacity: 1 }], timing(60)).finished.then(
+          () => {
+            ct.style.backgroundImage = "";
+            ground.remove();
+          },
+          () => {
+            ct.style.backgroundImage = "";
+            ground.remove();
+          },
+        );
+        ct.querySelectorAll<HTMLElement>(".gd-tbl-row > span:last-child").forEach((cell, r) => {
+          cell.style.position ||= "relative";
+          cell.animate([{ opacity: 0 }, { opacity: 1 }], timing(60 + r * 35));
+          cell.animate([{ translate: "0px 8px" }, { translate: "0px 0px" }], { ...timing(60 + r * 35), composite: "add" });
+        });
+      }
+      /* WHEN it animates (the user, 2026-12-02: "having that animation for
+         every page hurts my eyes … apply the animation to specific
+         scenarios"). Only three; any other page change is a plain cut:
+           1. a build — something besides the corner is on both pages (a
+              screen added: Original → Beta → Public, Old → Updated): what
+              stays holds still, the new screen and its caption settle in;
+           2. a text-only page ("1 Feature. 2 Personas.", "Traders need
+              affordable…", "Navigating edge cases"): its new lines settle in,
+              whatever page came before;
+           3. a hand-made carry (CARRY: 64→65, 70→71, 71→72). */
+      const prevUnits = prev ? unitsOf(prev) : [];
+      const curUnits = unitsOf(cur);
+      const had = new Set(prevUnits.map(unitKey));
+      const body = (us: HTMLElement[]) => us.filter((e) => !e.matches(".gd-corner"));
+      const isBuild = body(curUnits).some((e) => had.has(unitKey(e)));
+      const TEXT = ".gd-nt-text, .gd-nt-label, .gd-statement-t";
+      const textOnly = (us: HTMLElement[]) => body(us).length > 0 && body(us).every((e) => e.matches(TEXT));
+      // (any page that is only text — the user: "slide 49 needs to be
+      // animated like the other slides with text only on them")
+      const isText = textOnly(curUnits);
+      if (!c && !isBuild && !isText) return;
+      const base = c?.move || c?.ghost || c?.panel ? 300 : 60;
+      let k = 0;
+      // a block settled by its parts: the parts stand in for it
+      const parts = c?.parts ? [...cur.querySelectorAll<HTMLElement>(c.parts)] : [];
+      parts.forEach((p) => {
+        const block = curUnits.find((u) => u.contains(p));
+        if (block) handled.add(block);
+      });
+      [...curUnits, ...parts].forEach((el) => {
+        // the corner never animates: it either stays or simply changes
+        if (handled.has(el) || had.has(unitKey(el)) || el.matches(".gd-corner")) return;
+        // the element's own resting opacity (a dimmed goal stays dimmed)
+        const to = getComputedStyle(el).opacity;
+        (el.matches(".gd-live") ? withShade(el) : [el]).forEach((t) => {
+          const timing: KeyframeAnimationOptions = c?.under
+            ? { duration: 220, delay: 600 + k * 70, easing: "ease-out", fill: "backwards" }
+            : { duration: 550, delay: base + k * 70, easing: rise, fill: "backwards" };
+          t.animate([{ opacity: 0 }, { opacity: t === el ? to : getComputedStyle(t).opacity }], timing);
+          // the 8px is added to the element's own translate (centred pages)
+          if (!c?.under) t.animate([{ translate: "0px 8px" }, { translate: "0px 0px" }], { ...timing, composite: "add" });
+        });
+        k++;
+      });
+    };
+    const placeCo = (slide?: HTMLElement) => {
+      const cos = slide?.querySelectorAll<HTMLElement>(".gd-map-co[data-co]");
+      const f = slide?.querySelector<HTMLIFrameElement>(".gd-live iframe");
+      if (!slide || !cos?.length || !f) return;
+      let card: Element | null = null;
+      try {
+        card = f.contentDocument!.querySelector(".ob-card");
+      } catch {
+        return;
+      }
+      if (!card) return;
+      const map = slide.querySelector(".gd-map")!.getBoundingClientRect();
+      const k = slide.getBoundingClientRect().width / 1920;
+      const fr = f.getBoundingClientRect();
+      const z = fr.width / (f.contentWindow?.innerWidth || fr.width);
+      cos.forEach((co) => {
+        const els = CO[co.dataset.co!]?.(card!) ?? [];
+        if (!els.length) return;
+        const rs = els.map((e) => e.getBoundingClientRect());
+        const l = Math.min(...rs.map((r) => r.left)), t = Math.min(...rs.map((r) => r.top));
+        const r = Math.max(...rs.map((r) => r.right)), b = Math.max(...rs.map((r) => r.bottom));
+        const box = co.querySelector<HTMLElement>(".gd-map-co-box");
+        if (!box) return;
+        box.style.left = `${(fr.left + l * z - map.left) / k - 6}px`;
+        box.style.top = `${(fr.top + t * z - map.top) / k - 6}px`;
+        box.style.width = `${((r - l) * z) / k + 12}px`;
+        box.style.height = `${((b - t) * z) / k + 12}px`;
+      });
+      // follow the ticket as it grows or shrinks (the bracket, an order type)
+      if (!(f as any).__coRo) {
+        try {
+          const ro = new ResizeObserver(() => placeCo(f.closest(".gd-slide") as HTMLElement));
+          ro.observe(card);
+          (f as any).__coRo = ro;
+        } catch {
+          /* same-origin always */
+        }
+      }
+    };
+    // after the arrival's glide has settled, and once more for a late load
+    const placeCoSoon = (slide?: HTMLElement) => [60, 800, 1600].forEach((ms) => setTimeout(() => placeCo(slide), ms));
+
+    const boxIn = (f: HTMLIFrameElement) => {
+      try {
+        const d = f.contentDocument!;
+        if (d.documentElement.classList.contains("gd-box-in")) return;
+        d.querySelectorAll<HTMLElement>(f.dataset.boxIn!).forEach((el, k) => el.style.setProperty("--gd-i", String(k)));
+        d.documentElement.classList.add("gd-box-in");
+      } catch {
+        /* same-origin always */
+      }
+    };
     const show = (n: number) => {
       const next = nearest(Math.min(count, Math.max(1, n)));
       // ?edit can hold a slide change (unsaved edits) and resume it later
@@ -2264,12 +3328,75 @@ const nt = (
         });
       });
       if (arrived) keep(from, i);
+      if (arrived) placeCoSoon(slides[i - 1]);
+      /* a frame with data-glide arrives where the slide before left it and
+         moves to its place, its drawn shade with it — only coming forward
+         from the slide just before (25's ticket from 24's centre: the user,
+         2026-12-02, "it needs to fade into this slide rather than feel like
+         its a new slide entirely"). WAAPI, so no stylesheet rule outranks it */
+      if (arrived && from && o[at - 1] === from) {
+        const cur = slides[i - 1];
+        cur?.querySelectorAll<HTMLElement>(".gd-live[data-glide]").forEach((el) => {
+          const dx = parseFloat(el.dataset.glide || "0") * (cur.getBoundingClientRect().width / 1920);
+          /* the Taste deck's recipes (the user, 2026-12-02: "feels amateur …
+             read the pdf"): what moves into place uses its one curve, --land
+             (fast start, soft landing, no bounce), 0.7s; what enters is a
+             staggered rise — 8px and a fade, 0.55s, 70ms apart, "the page
+             settling, not sliding in" — begun as the widget lands */
+          const land = "cubic-bezier(0.2, 0.9, 0.3, 1)";
+          const opts: KeyframeAnimationOptions = { duration: 700, easing: land, fill: "backwards" };
+          if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          // the same widget, still on screen: no arrival fade on it
+          el.getAnimations().forEach((a) => (a as CSSAnimation).animationName === "gd-veda-in" && a.cancel());
+          [el, ...cur.querySelectorAll<HTMLElement>(".gd-shade, .gd-media-l")].forEach((t) =>
+            // `translate`, not transform: the caption centres itself with
+            // its transform, which a transform keyframe would replace
+            t.animate([{ translate: `${dx}px 0` }, { translate: "0 0" }], opts),
+          );
+          // the words' own rise replaces the slide's blanket arrival fade
+          cur.querySelectorAll<HTMLElement>(".gd-map").forEach((m) =>
+            m.getAnimations().forEach((a) => (a as CSSAnimation).animationName === "gd-veda-in" && a.cancel()),
+          );
+          cur.querySelectorAll<HTMLElement>(".gd-map-text").forEach((t) => {
+            t.getAnimations().forEach((a) => a.cancel());
+            [...t.querySelectorAll<HTMLElement>("h2, .gd-map-lede, .gd-map-group, .gd-map-item")].forEach((e, k) =>
+              e.animate([{ opacity: 0, translate: "0 8px" }, { opacity: 1, translate: "0 0" }], {
+                duration: 550,
+                delay: 220 + k * 70,
+                easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+                fill: "backwards",
+              }),
+            );
+          });
+        });
+      }
+      /* the fractional case study's transitions (explorations; the user,
+         2026-12-02: "all the screens are just phones so there should be a
+         better transition between them … review the pdf"). The Taste deck's
+         rules, on every page of the case study, coming forward:
+           · what is on both pages is one object — it stays exactly where it
+             is (the build pages: Original → Beta → Public, Old → Updated,
+             the bento's cells, a corner title that doesn't change);
+           · what moves into place uses --land, 0.7s (CARRY's moves);
+           · what is new settles in: 8px and a fade, 0.55s, 70ms apart —
+             "the page settling, not sliding in";
+           · what goes, goes at once (the line swap: the old never overlaps
+             the new); a corner title that changes fades in, quiet, 0.3s;
+           · a phone that is retired leaves as a ghost of itself (CARRY's
+             ghosts: V1 into the final content). */
+      const cur = slides[i - 1];
+      if (
+        arrived && from && o[at - 1] === from && cur?.classList.contains("gd-f") && stage.closest(".gd-explore") &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+      )
+        flowIn(cur, slides[from - 1], CARRY[cur.dataset.n || ""]);
       warm(i);
       warm(i + 1);
       warm(i + 2);
       warm(i - 1);
       syncLive();
       if (arrived) slides[i - 1]?.querySelectorAll<HTMLIFrameElement>(".gd-live iframe[data-arrive]").forEach(runArrive);
+      if (arrived) slides[i - 1]?.querySelectorAll<HTMLIFrameElement>(".gd-live iframe[data-box-in]").forEach((f) => f.dataset.loaded && boxIn(f));
       // backstop: anything that finished loading without being placed
       slides[i - 1]
         ?.querySelectorAll<HTMLIFrameElement>(".gd-live iframe")
@@ -3243,6 +4370,17 @@ const nt = (
     line-height: 1.1;
     color: #fff;
   }
+  /* Veda: a note reads as the caption over its widget (the user,
+     2026-12-01: "match the color and font to the one of the label on top
+     of the widget") — Geist 14, caps, 0.02em, white at 50% */
+  .gd-slide.gd-v .gd-annot-note {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+  }
   .gd-annot-note.is-right {
     translate: -100% -50%;
     text-align: right;
@@ -3290,6 +4428,902 @@ const nt = (
       transition: none !important;
     }
   }
+  /* explorations, Impact: the 85% in the deck's own green — the chips',
+     lines' and "order placed"'s #7ED68C — not the bright mint → emerald
+     it had (#8AFFD2 → #00E88F), which no other slide uses (the user,
+     2026-12-02: "the value colors … feel different") */
+  .gd-explore :global(.vs-fig--accent b) {
+    /* lighter (the user, 2026-12-02: the Buy button's green, "but
+       lighter"): a pale green at the top down to the Buy text's #7ED68C,
+       never darker than it */
+    background-image: linear-gradient(180deg, #e2f8e5 5%, #b2eabb 45%, #7ed68c 98%);
+  }
+  .gd-slide :global(.gd-brief) {
+    position: absolute;
+    left: 56px;
+    top: 112px;
+    margin: 0;
+    font: 400 24px/1.35 "Geist", system-ui, sans-serif;
+    letter-spacing: -0.01em;
+    color: rgba(255, 255, 255, 0.62);
+  }
+  /* ---- a title over a slide's picture (73 in explorations) ---------- */
+  .gd-slide :global(.gd-head) {
+    position: absolute;
+    left: 160px;
+    top: 140px;
+    font-family: "Geist", system-ui, sans-serif;
+  }
+  .gd-slide :global(.gd-head h2) {
+    margin: 0;
+    font: 500 64px/1.1 "Geist", system-ui, sans-serif;
+    letter-spacing: -0.025em;
+    color: #fff;
+  }
+  .gd-slide :global(.gd-head p) {
+    margin: 14px 0 0;
+    font-size: 28px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: rgba(255, 255, 255, 0.55);
+  }
+  /* ---- 85, the inputs' inventory (explorations) --------------------- */
+  .gd-slide :global(.gd-inv) {
+    position: absolute;
+    inset: 0;
+    font-family: "Geist", system-ui, sans-serif;
+    color: #fff;
+  }
+  /* the explorations' status chips (ticket-variations .tv-chip), slide px */
+  .gd-slide :global(.gd-inv-chip) {
+    position: absolute;
+    top: 314px;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font: 400 14px/1.3 "Geist", system-ui, sans-serif;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .gd-slide :global(.gd-inv-chip svg) {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .gd-slide :global(.gd-inv-chip span) {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    opacity: 0.75;
+  }
+  .gd-slide :global(.gd-inv-chip span::before) {
+    content: "";
+    width: 1px;
+    height: 11px;
+    background: currentColor;
+    opacity: 0.45;
+  }
+  .gd-slide :global(.gd-inv-chip.is-won) { color: #7ed68c; background: rgba(126, 214, 140, 0.12); }
+  .gd-slide :global(.gd-inv-chip.is-lost) { color: #f07161; background: rgba(240, 113, 97, 0.12); }
+  /* the cards: the explorations' boxes (#141414, a 7% rim) */
+  .gd-slide :global(.gd-inv-card) {
+    position: absolute;
+    top: 360px;
+    box-sizing: border-box;
+    width: 640px;
+    padding: 28px 36px;
+    border-radius: 32px;
+    background: #141414;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+      0 18px 40px -18px rgba(0, 0, 0, 0.6);
+  }
+  .gd-slide :global(.gd-inv-row) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 76px;
+    font-size: 20px;
+  }
+  .gd-slide :global(.gd-inv-row + .gd-inv-row) {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .gd-slide :global(.gd-inv-row > span) {
+    color: rgba(255, 255, 255, 0.6);
+  }
+  /* left: each type its native control */
+  .gd-slide :global(.m-step) {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .gd-slide :global(.m-step b) {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #2a2a2a;
+    font-weight: 400;
+    font-size: 22px;
+  }
+  .gd-slide :global(.m-step i) {
+    min-width: 36px;
+    text-align: center;
+    font-style: normal;
+  }
+  .gd-slide :global(.m-seg) {
+    display: flex;
+    padding: 3px;
+    border-radius: 10px;
+    background: #0c0c0c;
+    box-shadow: inset 0 0 0 1px #262626;
+  }
+  .gd-slide :global(.m-seg b) {
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-weight: 400;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.55);
+  }
+  .gd-slide :global(.m-seg b.on) {
+    background: #333;
+    color: #fff;
+  }
+  .gd-slide :global(.m-price) {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .gd-slide :global(.m-price i) {
+    font-style: normal;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  }
+  .gd-slide :global(.m-radio) {
+    display: flex;
+    gap: 6px;
+  }
+  .gd-slide :global(.m-radio b) {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+    font-weight: 400;
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.6);
+  }
+  .gd-slide :global(.m-radio b.on) {
+    background: #fff;
+    color: #111;
+  }
+  .gd-slide :global(.m-select) {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: #262626;
+  }
+  .gd-slide :global(.m-select em) {
+    font-style: normal;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+  }
+  /* right: one field — the final ticket's (a #1E1E1E fill, a #2E2E2E rim,
+     8 corners), the type's part always at its right end */
+  .gd-slide :global(.f-field) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 250px;
+    height: 44px;
+    padding: 0 8px 0 14px;
+    border-radius: 8px;
+    background: #1e1e1e;
+    box-shadow: inset 0 0 0 1px #2e2e2e;
+  }
+  .gd-slide :global(.f-field em) {
+    display: grid;
+    place-items: center;
+    font-style: normal;
+  }
+  .gd-slide :global(.f-chip) {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    background: #333;
+    font-size: 16px;
+  }
+  .gd-slide :global(.f-chip svg) {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.3;
+  }
+  .gd-slide :global(.f-chev) {
+    width: 30px;
+    height: 30px;
+  }
+  .gd-slide :global(.f-chev svg) {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.75);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  /* ---- 84, quiet → moment (explorations) ---------------------------- */
+  .gd-slide :global(.gd-quiet) {
+    position: absolute;
+    inset: 0;
+    font-family: "Geist", system-ui, sans-serif;
+  }
+  .gd-slide :global(.gd-quiet h2) {
+    position: absolute;
+    left: 0;
+    right: 0;
+    /* alone, centred on the slide's height: 540 − 83 / 2 */
+    top: 499px;
+    margin: 0;
+    text-align: center;
+    /* the statements' size (vs-head / the map's title) */
+    font: 500 72px/1.15 "Geist", system-ui, sans-serif;
+    letter-spacing: -0.025em;
+    color: #fff;
+    /* two balanced lines, centred over the line below */
+    max-width: 1300px;
+    margin: 0 auto;
+    text-wrap: balance;
+  }
+  .gd-slide :global(.gd-quiet-lede) {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 571px;
+    margin: 0;
+    text-align: center;
+    font-size: 28px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: rgba(255, 255, 255, 0.55);
+  }
+  .gd-slide :global(.gd-quiet-line) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  /* the line's two ends: the deck's caption type, under it */
+  .gd-slide :global(.gd-quiet-end) {
+    position: absolute;
+    top: 710px;
+    margin: 0;
+    font: 400 14px/1.3 "Geist", system-ui, sans-serif;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+  }
+  .gd-slide :global(.gd-quiet-end.is-right) {
+    color: #7ed68c;
+  }
+  /* an interaction: its card over the line, a stem down to its marker */
+  .gd-slide :global(.gd-quiet-pt) {
+    position: absolute;
+    top: 690px;
+    width: 0;
+    height: 0;
+  }
+  .gd-slide :global(.gd-quiet-card) {
+    position: absolute;
+    left: 0;
+    bottom: 56px;
+    translate: -50% 0;
+    margin: 0;
+    padding: 12px 20px;
+    border: 1px solid #262626;
+    border-radius: 14px;
+    background: #141414;
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
+    font-size: 20px;
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .gd-slide :global(.gd-quiet-stem) {
+    position: absolute;
+    left: -0.5px;
+    bottom: 0;
+    width: 1px;
+    height: 56px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .gd-slide :global(.gd-quiet-dot) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: #7ed68c;
+  }
+  /* the quiet ones barely lit; the moment in the deck's success green —
+     the order-placed snackbar's tint and rim */
+  .gd-slide :global(.gd-quiet-pt:nth-of-type(n) .gd-quiet-dot) {
+    opacity: calc(0.35 + var(--o, 0));
+  }
+  .gd-slide :global(.gd-quiet-pt.is-moment .gd-quiet-card) {
+    border-color: rgba(126, 214, 140, 0.55);
+    background: rgba(126, 214, 140, 0.12);
+    color: #7ed68c;
+  }
+  .gd-slide :global(.gd-quiet-pt.is-moment .gd-quiet-dot) {
+    opacity: 1;
+    box-shadow: 0 0 0 6px rgba(126, 214, 140, 0.16);
+  }
+  /* each lands: a short rise, the deck's land curve */
+  .gd-slide :global(.gd-quiet-pt.gd-fade .gd-quiet-card) {
+    translate: -50% 8px;
+    transition: translate 0.65s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  .gd-slide :global(.gd-quiet-pt.gd-fade.is-on .gd-quiet-card) {
+    translate: -50% 0;
+  }
+  /* ---- 83, before / after (explorations): one container for every box
+     (24 / 1.3 type, 17 × 26 padding, 66 tall, 16 corners, #141414 /
+     #262626), the deck's red strike and green lines ---- */
+  .gd-slide :global(.gd-split) {
+    position: absolute;
+    inset: 0;
+    font-family: "Geist", system-ui, sans-serif;
+    /* the group (512–1372 with the cards hugging) centred on the slide */
+    translate: 18px 0;
+  }
+  .gd-slide :global(.gd-split-cap) {
+    position: absolute;
+    margin: 0;
+    font: 400 14px/1.3 "Geist", system-ui, sans-serif;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+  }
+  .gd-slide :global(.gd-split-rule) {
+    position: absolute;
+    left: 960px;
+    top: 404px;
+    width: 1px;
+    height: 248px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .gd-slide :global(.gd-split-box) {
+    position: absolute;
+    box-sizing: border-box;
+    translate: 0 -50%;
+    margin: 0;
+    padding: 17px 26px;
+    border: 1px solid #262626;
+    border-radius: 16px;
+    background: #141414;
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    color: #fff;
+  }
+  .gd-slide :global(.gd-split-box.is-entry) { width: 220px; }
+  .gd-slide :global(.gd-split-box.is-widget) { width: 320px; }
+  /* a widget's contents: small tags under its name, wrapping — the old one
+     runs long, the new ones stay short */
+  .gd-slide :global(.gd-split-box > span) {
+    display: inline-block;
+  }
+  .gd-slide :global(.gd-split-tags) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0 2px;
+    padding: 0;
+    list-style: none;
+    white-space: normal;
+  }
+  /* the chips inside the one widget: what it held, by security type */
+  .gd-slide :global(.gd-split-tags li) {
+    padding: 8px 16px;
+    border-radius: 10px;
+    background: #1e1e1e;
+    box-shadow: inset 0 0 0 1px #2c2c2c;
+    font-size: 20px;
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+    color: rgba(255, 255, 255, 0.85);
+    transition: opacity 0.4s ease;
+  }
+  /* hugging their words (the user, 2026-12-02: "wrap the containers
+     around the content") */
+  /* …then the two the same width: Options + Strategies' (272) for both
+     (the user, 2026-12-02: "make stocks the same width") */
+  .gd-slide :global(.gd-split-box.is-new) { width: 272px; }
+  /* struck, its contents step back with its name */
+  .gd-slide :global(.gd-split-box.is-old:has(i.is-on) .gd-split-tags li),
+  .gd-slide :global(.gd-split-tags:has(i.is-on) li) {
+    opacity: 0.45;
+  }
+  /* the old one: struck on the click, its words stepping back */
+  .gd-slide :global(.gd-split-box.is-old span) {
+    position: relative;
+    transition: color 0.4s ease;
+  }
+  .gd-slide :global(.gd-split-box.is-old .gd-split-tags) {
+    position: relative;
+    margin: 0;
+  }
+  .gd-slide :global(.gd-split-box.is-old i) {
+    /* on the words, not the box: just past each end of them */
+    position: absolute;
+    left: -3px;
+    right: -3px;
+    top: 54%;
+    height: 2px;
+    border-radius: 1px;
+    background: #f07161;
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    transition: transform 0.45s cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  .gd-slide :global(.gd-split-box.is-old i.is-on) {
+    transform: scaleX(1);
+  }
+  .gd-slide :global(.gd-split-box.is-old span:has(i.is-on)) {
+    color: rgba(255, 255, 255, 0.4);
+  }
+  .gd-slide :global(.gd-split-lines) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  /* before: everything funnels into one — grey */
+  .gd-slide :global(.gd-split-lines.is-before path) {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.22);
+    stroke-width: 1.5;
+  }
+  /* after: each trader's own path — the deck's green, drawn out */
+  .gd-slide :global(.gd-split-lines:not(.is-before) path) {
+    fill: none;
+    stroke: rgba(126, 214, 140, 0.6);
+    stroke-width: 1.5;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.5s cubic-bezier(0.33, 1, 0.68, 1) 0.35s;
+  }
+  .gd-slide :global(.gd-split-lines.is-on path) {
+    stroke-dashoffset: 0;
+  }
+  .gd-slide :global(.gd-split .gd-fade.gd-split-box.is-on) {
+    transition-delay: calc(var(--d, 0) * 1ms);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gd-slide :global(.gd-split *) {
+      transition: none !important;
+    }
+  }
+  /* ---- 79, the map (explorations) ---------------------------------- */
+  .gd-slide :global(.gd-map) {
+    position: absolute;
+    inset: 0;
+    /* over the live ticket, so the outlines inside the card show */
+    z-index: 20;
+    pointer-events: none;
+  }
+  .gd-slide :global(.gd-map-text) {
+    position: absolute;
+    left: 50px;
+    top: 50%;
+    width: 760px;
+    translate: 0 -50%;
+    color: #fff;
+    font-family: "Geist", system-ui, sans-serif;
+  }
+  /* the heading (the Taste deck's type rule: tracking tightens as it
+     grows, (56 − 16) × −0.05 = −2px; balanced lines) */
+  .gd-slide :global(.gd-map-phrase) {
+    display: inline-block;
+  }
+  .gd-slide :global(.gd-map-text h2) {
+    /* wide enough for a clause a line (the column itself stays 760) */
+    width: 960px;
+    margin: 0;
+    font: 500 56px/1.16 "Geist", system-ui, sans-serif;
+    letter-spacing: -2px;
+    text-wrap: balance;
+  }
+  .gd-slide :global(.gd-map-lede) {
+    margin: 28px 0 0;
+    font-size: 28px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: rgba(255, 255, 255, 0.55);
+    text-wrap: pretty;
+  }
+  .gd-slide :global(.gd-map-text ol) {
+    margin: 56px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0;
+  }
+  /* the problem / solution slides' rows (the user, 2026-12-02: "two
+     styles of the left aligned text … more coherent"): a rule over each,
+     30 / 34 around it, Geist 30 / 400 / 1.3 in the problems' 62% white;
+     the area in focus white, as a solution there */
+  .gd-slide :global(.gd-map-item) {
+    display: flex;
+    gap: 8px;
+    padding: 30px 0 34px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: rgba(255, 255, 255, 0.62);
+    transition: opacity 0.45s cubic-bezier(0.2, 0.9, 0.3, 1), color 0.45s ease;
+  }
+  .gd-slide :global(.gd-map .gd-map-item.is-on:not(:has(~ .gd-map-item.is-on))),
+  .gd-slide :global(.gd-map[data-lit] .gd-map-item.is-lit) {
+    color: #fff;
+  }
+  .gd-slide :global(.gd-map-item span) {
+    /* the number: .vs-pn — 14 / 39, 0.02em, 50% white, a 40 column */
+    font: 400 14px/39px "Geist", system-ui, sans-serif;
+    letter-spacing: 0.02em;
+    /* no blue in the text (the user, 2026-12-02) */
+    color: rgba(255, 255, 255, 0.5);
+    /* one width for every number, so the names start on one line */
+    flex: none;
+    width: 40px;
+    font-variant-numeric: tabular-nums;
+  }
+  /* the widget's callouts (the user's reference, 2026-12-02): the part
+     tinted, a numbered tag beside the widget, a line to the part ending in
+     a ring — the deck's eye-path blue; only the decision in hand shows.
+     The line draws (0.35s, out), then the ring and tag land (0.2s) */
+  .gd-slide :global(.gd-map-co) {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .gd-slide :global(.gd-map .gd-map-co.is-on:not(:has(~ .gd-map-co.is-on))),
+  .gd-slide :global(.gd-map .gd-map-co.is-lit) {
+    opacity: 1;
+  }
+  .gd-slide :global(.gd-map-co > *) {
+    position: absolute;
+  }
+  .gd-slide :global(.gd-map-co-box) {
+    border-radius: 8px;
+    /* the stroke alone, the deck's line blue at its 1.1 */
+    box-shadow: inset 0 0 0 1.1px #4d8df7;
+  }
+  .gd-slide :global(.gd-map-co-line) {
+    height: 1.1px;
+    translate: 0 -50%;
+    background: #4d8df7;
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    transition: transform 0.35s cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  .gd-slide :global(.gd-map-co.is-right .gd-map-co-line) {
+    transform-origin: 100% 50%;
+  }
+  .gd-slide :global(.gd-map-co-ring) {
+    width: 8px;
+    height: 8px;
+    box-sizing: border-box;
+    translate: -50% -50%;
+    border: 1.5px solid #4d8df7;
+    border-radius: 50%;
+    background: #121212;
+    opacity: 0;
+    transition: opacity 0.2s ease 0.3s;
+  }
+  .gd-slide :global(.gd-map-co-tag) {
+    width: 44px;
+    height: 30px;
+    translate: 0 -50%;
+    border-radius: 7px;
+    background: rgba(77, 141, 247, 0.18);
+    font: 500 15px/30px "Geist", system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    text-align: center;
+    color: #4d8df7;
+  }
+  .gd-slide :global(.gd-map .gd-map-co.is-on .gd-map-co-line),
+  .gd-slide :global(.gd-map .gd-map-co.is-lit .gd-map-co-line) {
+    transform: scaleX(1);
+  }
+  .gd-slide :global(.gd-map .gd-map-co.is-on .gd-map-co-ring),
+  .gd-slide :global(.gd-map .gd-map-co.is-lit .gd-map-co-ring) {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gd-slide :global(.gd-map-co),
+    .gd-slide :global(.gd-map-co > *) {
+      transition: none !important;
+    }
+  }
+  /* the goal a pair of rows answers: the deck's caption, over its rows */
+  .gd-slide :global(.gd-map-group) {
+    padding: 0 0 12px;
+    font: 400 14px/1.3 "Geist", system-ui, sans-serif;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+  }
+  .gd-slide :global(.gd-map-item + .gd-map-group) {
+    margin-top: 36px;
+  }
+  /* a click in: the newest row on is the focus, the rest fade */
+  .gd-slide :global(.gd-map:has(.gd-map-item.is-on) .gd-map-item) {
+    opacity: 0.3;
+  }
+  .gd-slide :global(.gd-map .gd-map-item.is-on:not(:has(~ .gd-map-item.is-on))) {
+    opacity: 1;
+  }
+  /* a return of the map (81, 82): the rows rest faded, the coming area
+     lit; on arrival the light moves to it from the one just covered */
+  .gd-slide :global(.gd-map[data-lit] .gd-map-item) {
+    opacity: 0.3;
+  }
+  .gd-slide :global(.gd-map[data-lit] .gd-map-item.is-lit) {
+    opacity: 1;
+  }
+  :global(.gd-slide.is-cur) :global(.gd-map[data-lit] .gd-map-item.is-was) {
+    animation: gd-map-out 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) 0.45s backwards;
+  }
+  :global(.gd-slide.is-cur) :global(.gd-map[data-lit] .gd-map-item.is-lit) {
+    animation: gd-map-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) 0.45s backwards;
+  }
+  @keyframes gd-map-out {
+    from { opacity: 1; }
+  }
+  @keyframes gd-map-in {
+    from { opacity: 0.3; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.gd-slide.is-cur) :global(.gd-map .gd-map-item) {
+      animation: none !important;
+    }
+  }
+  /* the area on the widget: a blue 1.1 outline, 2px corners, its stop
+     23.7 left of the card's edge (the eye-path rules) */
+  .gd-slide :global(.gd-map-box) {
+    position: absolute;
+    border: 1.1px solid #4d8df7;
+    border-radius: 2px;
+    opacity: 0;
+    transition: opacity 0.35s cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  .gd-slide :global(.gd-map .gd-map-box.is-on:not(:has(~ .gd-map-box.is-on))) {
+    opacity: 1;
+  }
+  .gd-slide :global(.gd-map-dot) {
+    position: absolute;
+    top: 50%;
+    translate: -50% -50%;
+    width: 23.2px;
+    height: 23.2px;
+    border-radius: 50%;
+    background: #1d283b;
+    color: #4d8df7;
+    font: 500 13.7px/23.2px "Geist", system-ui, sans-serif;
+    font-style: normal;
+    text-align: center;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gd-slide :global(.gd-map-item),
+    .gd-slide :global(.gd-map-box) {
+      transition: none;
+    }
+  }
+  .gd-slide :global(.gd-mac-fade) {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 300px;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(9, 9, 9, 0) 0%, rgba(9, 9, 9, 0.55) 55%, rgba(9, 9, 9, 0.92) 100%);
+  }
+  /* the MacBook around a recording (slide 16 in explorations) */
+  .gd-slide :global(.gd-mac-v) {
+    position: absolute;
+    aspect-ratio: 2170 / 1430;
+  }
+  .gd-slide :global(.gd-mac-v > img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .gd-slide :global(.gd-mac-v-screen) {
+    position: absolute;
+    left: calc(221 / 2170 * 100%);
+    top: calc(157 / 1430 * 100%);
+    width: calc(1728 / 2170 * 100%);
+    height: calc(1116 / 1430 * 100%);
+    overflow: hidden;
+    background: #000;
+  }
+  .gd-slide :global(.gd-mac-v-screen video) {
+    position: absolute;
+    display: block;
+    height: auto;
+  }
+  /* ---- explorations: the opening's big words at the statement size —
+     the cover's name and "Order entry modernization" at 72 / 1.15 /
+     −0.025em, as "Make order placement fast and seamless." (the user,
+     2026-12-01; slides 2–10's title is ownership.css's, the same) ---- */
+  /* explorations: the ownership slides (2–10) on the Veda ground like the
+     slides around them — they are the deck's own, so they kept the flat
+     #010101 (the user, 2026-12-01: "the color of this slide doesn't match") */
+  :global(.gd-explore .gd-slide.gd-slide--black:has(.gd-own)) {
+    background: radial-gradient(120% 95% at 50% 50%, #141414 0%, #0c0c0c 55%, #070707 100%);
+  }
+  /* explorations, slide 11 (the user, 2026-12-01, after four options: "lets
+     just remove the image and center align the title"): the chapter title
+     alone, centred on the slide like the other section titles */
+  .gd-explore :global(.gd-slide[data-n="11"] .vs-peek) {
+    display: none;
+  }
+  .gd-explore :global(.gd-slide[data-n="11"] .vs-giant--mid) {
+    white-space: nowrap;
+    left: 50%;
+    max-width: none;
+    width: max-content;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+  /* explorations, slide 1 (the user, 2026-12-02: "center align it. make my
+     name the focus and portfolio presentation can go above"): centred on
+     the slide; "Portfolio presentation" moves above as the deck's small
+     label (the kicker's Geist 16 caps, 50% white), the name under it */
+  .gd-explore :global(.vs-cover) {
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .gd-explore :global(.vs-cover .vs-cover-sub) {
+    margin: 0 0 10px !important;
+    font: 400 16px/1.3 "Geist", system-ui, sans-serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+  }
+  /* slide 11's eyebrow: slide 1's — the kicker's Geist 16 caps at 50%,
+     10 above the title, centred over it */
+  .gd-explore :global(.vs-chap-eye) {
+    display: block;
+    margin: 0 0 10px;
+    font: 400 16px/1.3 "Geist", system-ui, sans-serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+  }
+  .gd-explore :global(.vs-cover-name),
+  .gd-explore :global(.vs-giant--mid) {
+    font-size: 72px;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+  /* the name a step up from the 72 statements (the user, 2026-12-02:
+     "make the name even bigger"), the label 10px above it */
+  .gd-explore :global(.vs-cover .vs-cover-name) {
+    font-size: 104px;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+  /* ---- slide 32's two line studies (explorations only, ?eye=…) ---- */
+  .gd-co {
+    display: none;
+  }
+  :global(html[data-eye="callout"]) .gd-co {
+    display: block;
+  }
+  :global(html[data-eye="callout"]) .gd-eye {
+    display: none;
+  }
+  /* B — callouts: the note fades in (0.2s), then its line draws (0.35s,
+     ease-out), then the dot shows; going back, all at once */
+  /* .gd-co ahead: .gd-annot text (the eye path's digits) would win */
+  .gd-co .gd-co-text {
+    font: 400 17px var(--gd-font);
+    fill: #a3a3a3;
+    letter-spacing: 0.01em;
+  }
+  .gd-co .gd-co-n {
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    fill: #6b6b6b;
+  }
+  .gd-co-line {
+    fill: none;
+    stroke: rgba(163, 163, 163, 0.4);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .gd-co-dot {
+    fill: rgba(163, 163, 163, 0.4);
+  }
+  .gd-co-text,
+  .gd-co-dot {
+    opacity: 0;
+  }
+  .gd-co-item:global(.is-on) .gd-co-text {
+    opacity: 1;
+    transition: opacity 0.2s ease var(--d);
+  }
+  .gd-co-item:global(.is-on) .gd-co-line {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.35s cubic-bezier(0.33, 1, 0.68, 1) calc(var(--d) + 0.2s);
+  }
+  .gd-co-item:global(.is-on) .gd-co-dot {
+    opacity: 1;
+    transition: opacity 0.15s ease calc(var(--d) + 0.55s);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gd-co-item * {
+      transition: none !important;
+    }
+  }
+  /* ---- a soft eye path (30 and 32, the user's pick 2026-12-01) ----
+     Each line draws out and eases to a stop, then its stop fades in where
+     it ends — no pop. The disc is the line's blue, faint; its digit the
+     blue itself. */
+  .gd-annot--soft .gd-annot-line {
+    transition-duration: 0.35s;
+    transition-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  .gd-annot--soft .gd-annot-pop {
+    transform: none;
+    transition: opacity 0.2s ease;
+  }
+  .gd-annot--soft .gd-annot-dot:global(.is-on) .gd-annot-pop {
+    transition-delay: var(--d2, 0s);
+  }
+  .gd-annot--soft .gd-annot-pop circle:not(.is-solid) {
+    fill-opacity: 0.18;
+  }
+  .gd-annot.gd-annot--soft text {
+    fill: var(--ac);
+  }
   /* build parts that simply fade in on their click (slide 44) */
   .gd-slide :global(.gd-fade[data-s]:not(.is-on)) {
     opacity: 0;
@@ -3308,6 +5342,25 @@ const nt = (
     transition: opacity 0.5s ease;
   }
   .gd-slide :global(.gd-dim[data-s].is-on) {
+    opacity: 0.24 !important;
+  }
+  /* 53's rows, one in focus per click (explorations): the rest step back */
+  .gd-explore .gd-slide.gd-f[data-n="66"] :global(.gd-pairs-it) {
+    transition: opacity 0.35s ease;
+  }
+  .gd-explore .gd-slide.gd-f[data-n="66"]:is([data-build="1"], [data-build="2"], [data-build="3"]) :global(.gd-pairs-it) {
+    opacity: 0.3;
+  }
+  .gd-explore .gd-slide.gd-f[data-n="66"][data-build="1"] :global(.gd-pairs-it[data-row="1"]),
+  .gd-explore .gd-slide.gd-f[data-n="66"][data-build="2"] :global(.gd-pairs-it[data-row="2"]),
+  .gd-explore .gd-slide.gd-f[data-n="66"][data-build="3"] :global(.gd-pairs-it[data-row="3"]) {
+    opacity: 1;
+  }
+  /* in on one click, back on a later one (`dimAt`: 57's second goal) */
+  .gd-slide :global([data-dim-at]) {
+    transition: opacity 0.5s ease;
+  }
+  .gd-slide :global([data-dim-at].is-dim) {
     opacity: 0.24 !important;
   }
   /* ...and ones that also rise into place, top to bottom (slide 32) */
@@ -4301,6 +6354,73 @@ const nt = (
      the white (the user: "this one should be white"), so they go without */
   .gd-slide.gd-f :global(img[src*="079a-old-cut"]) {
     filter: none !important;
+  }
+  /* explorations: 64's and 65's wizard row one height, up level with 65's
+     suggested phone, its caption on the phone caption's line (the user,
+     2026-12-02: "align the placement … so the transition is smooth",
+     "bring this higher on both pages") — so 64 → 65 is one horizontal
+     glide (see CARRY) */
+  .gd-explore .gd-slide.gd-f[data-n="81"] :global(img[src*="078a-wizard4"]) {
+    top: 16.76% !important;
+  }
+  .gd-explore .gd-slide.gd-f[data-n="82"] :global(img[src*="079a-old-phones-cut"]) {
+    top: -3.611% !important;
+  }
+  /* explorations: 64 on 65's white (the user, 2026-12-02: "make slide 64
+     white so that the transition going into slide 65 is smoother"); 65's
+     suggested design keeps its grey panel ("keep the suggested design as a
+     grey background"), which still slides in */
+  .gd-explore .gd-slide.gd-f[data-n="81"] {
+    background: #fff;
+  }
+  /* explorations: 71's V1/V2 phones at 70's phone height (58px up), their
+     labels with them, so 70 → 71 is one sideways split (see CARRY) */
+  .gd-explore .gd-slide.gd-f[data-n="87"] :global(img[src*="090-limit-error"]) {
+    top: 32.31% !important;
+    /* 70's live phone's size (now 520 wide), from the top centre */
+    scale: 0.874;
+    transform-origin: 50% 0;
+  }
+  /* three across: V1 centred at 380, V2 at 960, the final phone at 1540 */
+  .gd-explore .gd-slide.gd-f[data-n="87"] :global(img[src*="090-limit-error-v1"]) {
+    left: 4.29% !important;
+  }
+  .gd-explore .gd-slide.gd-f[data-n="87"] :global(img[src*="090-limit-error-v2"]) {
+    left: 34.49% !important;
+  }
+  .gd-explore .gd-slide.gd-f[data-n="87"] .gd-media-l {
+    top: 334px !important;
+  }
+  .gd-explore .gd-slide.gd-f[data-n="87"] .gd-media-l:nth-of-type(1) {
+    left: 19.79% !important;
+  }
+  .gd-explore .gd-slide.gd-f[data-n="87"] .gd-media-l:nth-of-type(2) {
+    left: 50% !important;
+  }
+  /* the added screen settles like every new thing: 8px and a fade */
+  .gd-explore .gd-slide.gd-f[data-n="87"] :global(.gd-fade[data-s]) {
+    transition:
+      opacity 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+      translate 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .gd-explore .gd-slide.gd-f[data-n="87"] :global(.gd-fade[data-s]:not(.is-on)) {
+    translate: 0 8px;
+  }
+  /* 72's final phone at 70/71's height and size (V1 merges into it) */
+  .gd-explore .gd-slide.gd-f[data-n="88"] .gd-live,
+  /* …and its drawn shadow with it (it reads the frame's data top, not this) */
+  .gd-explore .gd-slide.gd-f[data-n="88"] :global(.gd-live-sh) {
+    top: 32.55% !important;
+    scale: 0.97;
+    transform-origin: 50% 0;
+  }
+  .gd-explore .gd-slide.gd-f[data-n="88"] .gd-media-l {
+    top: 334px !important;
+  }
+  /* the three captions on one line, 165 canvas px: 6px over the phone's
+     top edge (it had sat on it), and over the row's screens */
+  .gd-explore .gd-slide.gd-f:is([data-n="81"], [data-n="82"]) .gd-media-l {
+    top: 165px !important;
   }
   .gd-slide.gd-f :global(:is(img[src*="090-limit-error"], img[src*="-cut"])) {
     filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.1)) drop-shadow(0 12px 28px rgba(0, 0, 0, 0.16)) drop-shadow(0 30px 64px rgba(0, 0, 0, 0.1));

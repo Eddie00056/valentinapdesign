@@ -6,7 +6,10 @@
    is the current one (.gd-slide.is-cur). Numbers marked illustrative are
    placeholders until the real series arrive. */
 type Kind = "chapter" | "section" | "chart" | "quote" | "journey" | "bars" | "dots" | "impact" | "peek" | "platforms" | "points" | "laptop" | "ps" | "cover";
-const { kind, label, text, num, items = [], solutions = [], lit = [], src, build = false, focus, hideSol = false, focusSol = false, label2, revealSol } = Astro.props as {
+const { kind, label, text, num, items = [], solutions = [], lit = [], src, build = false, focus, hideSol = false, focusSol = false, label2, revealSol, swap = false } = Astro.props as {
+  /* platforms: the advanced one first, the regular one second (the
+     explorations deck, the user, 2026-12-02: "reorder the two platforms") */
+  swap?: boolean;
   kind: Kind;
   /* points: reveal on clicks — headers + problem 1 on the first, then
      each solution and the next problem in turn (the deck's data-s build) */
@@ -195,10 +198,10 @@ const quote = (text || "").replace(/^[“"]|[”"]$/g, "");
 
   {kind === "platforms" && (
     <div class="vs-macs">
-      {PLATFORMS.map((pl, k) => (
+      {(swap ? [...PLATFORMS].reverse() : PLATFORMS).map((pl, k) => (
         <p class:list={["vs-plat-l", k ? "is-right" : "is-left"]}>{pl.label}</p>
       ))}
-      {PLATFORMS.map((pl) => (
+      {(swap ? [...PLATFORMS].reverse() : PLATFORMS).map((pl) => (
         <figure class="vs-flat">
           <div class="vs-flat-mac">
             <div class="vs-mac-screen">
@@ -285,7 +288,7 @@ const quote = (text || "").replace(/^[“"]|[”"]$/g, "");
   {/* the platforms: only the advanced (dark) MacBook takes slide 3's fade —
       the regular platform's white screen has none (the user tried white,
       then grey, and preferred it clean) */}
-  {kind === "platforms" && <div class="vs-plat-fade is-dark" aria-hidden="true" />}
+  {kind === "platforms" && <div class:list={["vs-plat-fade is-dark", swap && "is-first"]} aria-hidden="true" />}
 
   {kind === "points" && (
     /* the goal as the slide's headline, then a table: Problem | Solution,
@@ -911,6 +914,11 @@ const quote = (text || "").replace(/^[“"]|[”"]$/g, "");
     left: 50%;
     right: 0;
     background: linear-gradient(to bottom, rgba(9, 9, 9, 0) 0%, rgba(9, 9, 9, 0.55) 55%, rgba(9, 9, 9, 0.92) 100%);
+  }
+  /* swapped: the dark one is on the left, its fade with it */
+  .vs-plat-fade.is-dark.is-first {
+    left: 0;
+    right: 50%;
   }
   .vs-laptop > img {
     position: absolute;

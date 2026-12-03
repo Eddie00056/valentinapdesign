@@ -1,0 +1,1455 @@
+/* Variations on slide 32's ticket. The controls, colours and card are the
+   tickets' own (TICKET_PAGE, injected by the page); this only lays them
+   out. Content sits on the live ticket's line, 10 in from the card. */
+
+/* ---- the page ---- */
+html,
+body {
+  overflow: auto !important;
+}
+.tv {
+  box-sizing: content-box;
+  min-height: calc(100dvh - 192px);
+  font: 400 12px/1.3 "DM Sans", system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+.tv-all {
+  display: grid;
+  gap: 96px;
+  max-width: 960px;
+  margin-inline: auto;
+  padding: 72px 24px 120px;
+}
+.tv-row > h2 {
+  margin: 0 0 32px;
+  font: inherit;
+  font-size: 16px;
+  text-box: trim-both cap alphabetic;
+  color: #fefffd;
+}
+.tv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 304px);
+  justify-content: center;
+  align-items: start;
+  gap: 72px 24px;
+}
+.tv-one {
+  min-width: 0;
+}
+.tv-one h3 {
+  display: flex;
+  align-items: flex-end;
+  height: 9px;
+  margin: 0 0 6px;
+  font: inherit;
+  text-box: trim-both cap alphabetic;
+}
+.tv-one h3 a,
+.tv-nav a {
+  color: rgba(254, 255, 253, 0.6);
+  text-decoration: none;
+  border-radius: 2px;
+  transition: color 0.15s ease;
+}
+.tv-one h3 a:hover,
+.tv-nav a:hover,
+.tv-nav a[aria-current] {
+  color: #fefffd;
+}
+.tv-one h3 a:focus-visible,
+.tv-nav a:focus-visible {
+  outline: 1px solid #7ed68c;
+  outline-offset: 4px;
+}
+.tv-framed {
+  display: flex;
+  justify-content: center;
+  padding: 0 24px 72px;
+  min-height: 0;
+}
+html[data-embed][data-tv-frame],
+html[data-embed][data-tv-frame] body {
+  background: #0b0b0d !important;
+}
+/* the dev server's own toolbar, already on the page around it */
+html[data-tv-frame] astro-dev-toolbar {
+  display: none !important;
+}
+.tv-single {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  font: 400 12px/1.3 "DM Sans", system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+/* a tall ticket scrolls in here, never under the links */
+.tv-stage {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.tv-stage iframe {
+  display: block;
+  border: 0;
+  transform-origin: 0 0;
+}
+.tv-nav {
+  flex: none;
+  display: grid;
+  gap: 12px;
+  padding: 16px 24px 32px;
+}
+.tv-nav div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+}
+
+/* ---- every ticket here is one of several, not a page of its own ---- */
+.tv .ob-stage.st-stage.st-stage {
+  display: block !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+}
+.tv .st-body {
+  background: none !important;
+}
+.tv .ob-stage .wshell:not(.ob-modal) .ob-foot {
+  margin: -1.2px 6px 0;
+  padding: 12px 0 4px !important;
+  border-top: 1px solid var(--rule);
+}
+/* the confirmation's actions on its text's line, as on the slide */
+.tv .ob-stage .ob-modal .ob-foot {
+  margin-inline: 6px;
+}
+.tv .ob-stage .ob-toast-wrap {
+  position: absolute;
+  top: calc(100% + 16px);
+  bottom: auto;
+}
+.tv [data-tone="up"]:not(.ob-line-label) {
+  color: var(--up);
+}
+.tv [data-tone="down"]:not(.ob-line-label) {
+  color: var(--down);
+}
+.tv-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  /* a field with a banner in it grows; the one beside it does not */
+  align-items: start;
+  gap: 6px;
+}
+
+/* Sideways arrivals. The 6 between two is padding inside each, so it opens
+   and closes with the width instead of jumping in. */
+.tv-slide {
+  flex: 0 1 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.tv-slides {
+  display: flex;
+  align-items: flex-start;
+  margin: 0 -3px;
+}
+.tv-slides .tv-slide-in {
+  padding: 0 3px;
+}
+
+/* ---- 1: a label inside its field ---- */
+.tv-cell {
+  position: relative;
+  min-width: 0;
+}
+.tv-cell-k {
+  position: absolute;
+  z-index: 3;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  gap: 5px;
+  font-size: 11px;
+  line-height: 1;
+  color: rgba(254, 255, 253, 0.6);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.tv .ob-stage .tv-cell .ob-field {
+  width: 100%;
+}
+.tv .ob-stage.tv-inside .tv-cell .ob-field {
+  height: 46px;
+  padding: 18px 8px 0;
+}
+.tv .ob-stage.tv-inside .tv-cell .ob-stepper {
+  padding-inline: 2px 3px;
+}
+.tv .ob-stage.tv-inside .tv-cell button.ob-field-k.ob-cycle-chip {
+  margin: 0;
+}
+.tv .ob-attach .ob-params > .tv-pair {
+  width: 100%;
+}
+
+/* The unit's list, off its label (UnitMenu): the trigger covers the field
+   and draws the label and a chevron after it, which are all it takes the
+   pointer on. The cell's own label steps aside for it. */
+.tv-cell:has(.tv-unit) .tv-cell-name {
+  visibility: hidden;
+}
+.tv .ob-stage .tv-unit {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: flex-start;
+  padding: 0;
+  border-radius: 4px;
+  background: none;
+  /* the picked unit's name, not shown: its spacing counts at any size */
+  font-size: 0;
+  letter-spacing: 0;
+  color: rgba(254, 255, 253, 0.6);
+  pointer-events: none;
+  transition: color 0.15s ease;
+}
+.tv .ob-stage .tv-unit::before {
+  content: var(--label);
+  padding: 8px 0 3px 8px;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.24px; /* the other labels' */
+  cursor: pointer;
+  pointer-events: auto;
+}
+.tv .ob-stage .tv-unit .ob-chevron {
+  box-sizing: content-box;
+  margin: 0;
+  padding: 8px 4px 2px 2px;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.tv .ob-stage .tv-unit:is(:hover, :focus-visible, [data-open]) {
+  color: #fff;
+}
+.tv .ob-stage .tv-unit:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--up);
+}
+.tv-f-row:has(> .tv-unit:is([data-open], :focus-visible)) > .ob-stepper.ob-stepper {
+  background: var(--chip-sel);
+}
+.tv-f .ob-uswitch {
+  display: none;
+}
+/* as wide as what is typed (the field sizes it by a guess per character),
+   so a "%" stays against its figure */
+.tv .ob-stage.tv-inside .ob-stepper-num--editing {
+  gap: 0;
+}
+.tv .ob-stage.tv-inside .ob-stepper-num--editing input {
+  width: auto !important;
+  min-width: 1ch;
+  field-sizing: content;
+}
+
+/* ---- 6: a label on top of its field ---- */
+/* 6 from the label to its field, 12 to the next label: each pair reads as
+   one. The fields are the live ticket's, untouched. */
+.tv .tv-top .tv-cell-k {
+  /* a block, not a flex row: only a block's own text can be trimmed, and
+     the estimate shares the label's baseline */
+  position: static;
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  line-height: 1.3;
+  text-box: trim-both cap alphabetic;
+}
+.tv .tv-top .tv-cell-k > [data-tone] {
+  margin-left: 5px;
+}
+.tv .ob-stage.tv-top .ob-attach-head {
+  margin-bottom: 12px;
+}
+.tv .ob-stage.tv-top .ob-params {
+  gap: 12px;
+}
+.tv .tv-top .tv-pair {
+  gap: 12px 6px;
+}
+.tv .tv-top [data-columns="1"] .tv-pair {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* labels inside, one column too (slide 28 holds the layout equal, the
+   user, 2026-12-02): every pair stacks */
+.tv .ob-stage.tv-inside [data-columns="1"] .tv-pair {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ---- 2: lines, not boxes ---- */
+.tv .ob-stage.tv-ledger .wshell:not(.ob-modal) > .ob-card {
+  padding: 4px 0 8px;
+}
+.tv .tv-ledger .st-quote {
+  padding: 4px 10px 12px;
+}
+.tv-band {
+  position: relative;
+  border-top: 1px solid var(--rule);
+}
+.tv-band-k {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 10px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(254, 255, 253, 0.6);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.tv .ob-stage .tv-band .ob-field {
+  --chip: transparent !important;
+  width: 100%;
+  height: 34px;
+  border-radius: 0 !important;
+  padding: 0 10px;
+}
+.tv .ob-stage .tv-band .ob-field:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.tv .ob-stage .tv-band .ob-field:is([data-open], :focus-visible, :focus-within:not(:has(button:focus))) {
+  background: var(--chip-sel);
+}
+.tv .ob-stage .tv-band .ob-field::before {
+  display: none;
+}
+/* values end on one line, 36 in; what changes them sits in a 20 column
+   after it, centred: a unit's chip or a chevron */
+.tv .ob-stage .tv-band button.ob-field.ob-field--switch {
+  justify-content: flex-end;
+  gap: 10px;
+}
+.tv .ob-stage .tv-band .ob-field--switch .ob-chevron {
+  margin-right: 4px;
+}
+.tv .ob-stage .tv-band .ob-stepper-num {
+  justify-content: flex-end;
+  text-align: right;
+}
+.tv .ob-stage .tv-band .ob-stepper-num--editing input,
+.tv .ob-stage .tv-band .ob-roll-wrap input {
+  text-align: right;
+}
+.tv .ob-stage .tv-band .ob-roll-over {
+  justify-content: flex-end;
+}
+.tv .ob-stage .tv-band button.ob-field-k.ob-cycle-chip {
+  margin: 0;
+}
+/* Quantity's chevron (UnitMenu): laid over the line, only the chevron
+   live; the figure's field under it paints both their states */
+.tv .ob-stage .tv-band .ob-stepper + button.ob-field {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 0;
+  background: none !important;
+  font-size: 0;
+  pointer-events: none;
+}
+.tv .ob-stage .tv-band .ob-stepper + button.ob-field .ob-chevron {
+  box-sizing: content-box;
+  margin: 0;
+  padding: 11px 14px 11px 10px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.tv .ob-stage .tv-f-row:hover > .ob-stepper:has(+ button) {
+  background: rgba(255, 255, 255, 0.05);
+}
+.tv .ob-stage .tv-f-row > .ob-stepper:has(+ button:is([data-open], :focus-visible)) {
+  background: var(--chip-sel);
+}
+/* typed right-aligned, its "$" stays against the figure */
+.tv .ob-stage .tv-band .ob-stepper-num--editing input {
+  width: auto;
+  min-width: 1ch;
+  field-sizing: content;
+}
+/* no chip: its column stays */
+.tv .ob-stage .tv-band .ob-stepper:not(:has(.ob-cycle-chip)) {
+  padding-right: 30px;
+}
+.tv .ob-stage .tv-band-add {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 35px;
+  padding: 0 10px;
+  border-top: 1px solid var(--rule);
+  background: none;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+.tv .ob-stage .tv-band-add:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+.tv .ob-stage .tv-band-add:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--up);
+}
+.tv-band-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.tv .ob-stage.tv-ledger .wshell:not(.ob-modal) .ob-foot {
+  margin: 0;
+  padding: 12px 10px 4px !important;
+}
+
+/* ---- Now, copied: see SideCell ---- */
+.tv .tv-side .tv-pair {
+  grid-template-columns: minmax(0, 1fr);
+}
+.tv .ob-stage.tv-side .tv-pair > .ob-line {
+  min-height: var(--field-h);
+}
+
+/* ---- errors ----
+   The input field spec's error state: a tinted plate in a soft rim that
+   turns solid while the field is in use, the value in red. Its pink
+   (#f55278) predates the tickets' palette, so the red is theirs: the
+   negative text, and Sell's label for the rim. */
+.tv,
+.tv-tip {
+  --err: #e5837a;
+  --err-rim: rgba(240, 113, 97, 0.55);
+  --err-rim-on: #f07161;
+  --err-plate: #2a1b19;
+  --err-strip: #472722;
+}
+.tv-err-icon {
+  flex: none;
+  color: var(--err);
+}
+.tv-f {
+  position: relative;
+  min-width: 0;
+  container-type: inline-size;
+}
+.tv-f-row {
+  position: relative;
+}
+.tv .ob-stage .tv-f .ob-stepper {
+  width: 100%;
+}
+.tv .ob-line > .tv-f {
+  flex: none;
+  width: var(--line-w);
+}
+.tv-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* one rim round the field and whatever is in it, in place of the field's
+   resting edge and its green one */
+.tv-f[data-err]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 1px solid var(--err-rim);
+  border-radius: 4px;
+  pointer-events: none;
+  transition: border-color 0.15s ease;
+}
+.tv-f[data-err]:focus-within::after {
+  border-color: var(--err-rim-on);
+}
+.tv .ob-stage .tv-f[data-err] .ob-stepper::before,
+.tv .ob-stage .tv-f[data-err] .ob-stepper::after {
+  display: none;
+}
+.tv .ob-stage .tv-f[data-err] .tv-f-row .ob-stepper.ob-stepper {
+  background: var(--err-plate);
+}
+.tv .ob-stage .tv-f[data-err] :is(input, .ob-stepper-num, .ob-roll-over, .ob-unit) {
+  color: var(--err);
+}
+.tv .tv-band .tv-f[data-err]::after {
+  border-radius: 0;
+}
+
+/* a banner over the actions: flat, no rim, or over Sell it reads as one
+   more red button */
+.tv-banner {
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--err-plate);
+}
+.tv .ob-stage .tv-banner button {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  width: 100%;
+  padding: 7px 8px;
+  background: none;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: left;
+  color: #fefffd;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.tv-banner .tv-err-icon {
+  margin-top: 1px;
+}
+.tv .ob-stage .tv-banner button:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.tv .ob-stage .tv-banner button:focus-visible {
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px var(--err-rim-on);
+}
+.tv-banner > div + div > button {
+  border-top: 1px solid rgba(240, 113, 97, 0.2) !important;
+}
+
+/* a banner inside the field */
+.tv-f[data-err="field"] {
+  overflow: hidden;
+  border-radius: 4px;
+}
+.tv .tv-band .tv-f[data-err="field"] {
+  border-radius: 0;
+}
+.tv .ob-stage .tv-f[data-err="field"] .ob-stepper.ob-stepper {
+  border-radius: 0 !important;
+}
+.tv-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 4px 6px 5px;
+  background: var(--err-strip);
+  font-size: 11px;
+  line-height: 14px;
+  color: #fefffd;
+  font-variant-numeric: tabular-nums;
+}
+.tv-inside .tv-strip {
+  padding-inline: 8px;
+}
+.tv-band .tv-strip {
+  padding-inline: 10px;
+}
+.tv-strip .tv-err-icon {
+  margin-top: 1px;
+}
+.tv-strip-full {
+  display: none;
+}
+@container (min-width: 240px) {
+  .tv-strip-full {
+    display: inline;
+  }
+  .tv-strip-short {
+    display: none;
+  }
+}
+/* the label stays on the field's line, not the middle of the two */
+.tv .ob-stage.tv-side .ob-line:has(.tv-strip) {
+  align-items: flex-start;
+}
+.tv .tv-side .ob-line:has(.tv-strip) .ob-line-k {
+  justify-content: center;
+  min-height: var(--field-h);
+}
+
+/* an icon inside the field, by its unit if it has one */
+.tv-f-icon {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  height: 28px;
+  pointer-events: none;
+}
+.tv-f-row:has(.ob-cycle-chip) > .tv-f-icon {
+  right: 30px;
+}
+.tv-inside .tv-f-icon {
+  top: 18px;
+}
+/* by the label there: see Band */
+.tv-band .tv-f-icon {
+  display: none;
+}
+
+/* ---- the extras: see extras.tsx ---- */
+.tv-toggle {
+  display: block;
+  flex: none;
+  box-sizing: border-box;
+  width: 28px;
+  height: 16px;
+  padding: 2px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+.tv-toggle > span {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #a9abaa;
+  transition: background-color 0.16s ease;
+}
+.tv-toggle[data-on] {
+  background: rgba(126, 214, 140, 0.3);
+  box-shadow: inset 0 0 0 1px rgba(126, 214, 140, 0.45);
+}
+.tv-toggle[data-on] > span {
+  background: #7ed68c;
+}
+:hover > .tv-toggle:not([data-on]) > span {
+  background: #fefffd;
+}
+
+/* a line each, the add row's type, between the card's rules */
+.tv-toggles > div {
+  border-top: 1px solid var(--rule);
+}
+.tv .ob-stage .tv-toggle-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 35px;
+  padding: 0;
+  border-radius: 4px;
+  background: none;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+.tv .ob-stage .tv-toggle-line:is(:hover, [aria-checked="true"]) {
+  color: #fff;
+}
+.tv .ob-stage .tv-toggle-line:focus-visible {
+  box-shadow: 0 0 0 1px var(--up);
+}
+/* its fields close up under it: the line's own air is above them */
+.tv .ob-stage .tv-toggle-fields {
+  padding: 1px 0 12px;
+}
+
+/* the menu, on the symbol's line and the fields' right edge */
+.tv .st-quote:has(.tv-more) {
+  justify-content: space-between;
+}
+.tv .ob-stage .tv-more {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.tv .ob-stage .tv-more:is(:hover, [aria-expanded="true"]) {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+.tv .ob-stage .tv-more:focus-visible {
+  box-shadow: 0 0 0 1px var(--up);
+}
+.ob-dd-menu.tv-more-menu {
+  width: 188px;
+}
+.tv-more-menu .ob-dd-item {
+  height: 32px !important;
+}
+/* nothing added, nothing to divide: the actions' rule is the next one */
+.tv .st-attach-stack[data-at="more"]:empty {
+  border-top: 0;
+}
+
+/* each step in one row, from the left: Horizontal widens into the room kept
+   at the end, and what is after it moves along (see BOARD) */
+@media (min-width: 1294px) {
+  .tv-all {
+    max-width: 1242px;
+  }
+  .tv-grid {
+    display: flex;
+    justify-content: flex-start;
+  }
+  .tv-grid > .tv-one {
+    flex: none;
+  }
+  .tv-grid > .tv-one:not([data-id="wide"]) {
+    width: 304px;
+  }
+}
+
+/* ---- horizontal: a line of its own only where the cards wrap ---- */
+.tv-one[data-id="wide"] {
+  grid-column: 1 / -1;
+  width: min(606px, calc(100vw - 48px));
+}
+/* the sheet centres the card's box, which would size it to the card */
+.tv .ob-stage.tv-wide {
+  justify-items: stretch;
+}
+.tv .ob-stage.tv-wide .ob-shell:not(.ob-modal) {
+  width: 100% !important;
+}
+.tv .ob-stage.tv-wide .wshell:not(.ob-modal) > .ob-card {
+  padding-bottom: 10px;
+}
+.tv .tv-wide .st-quote {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tv-wide-add {
+  display: flex;
+  gap: 12px;
+}
+.tv .ob-stage .tv-wide-add button {
+  display: flex;
+  align-items: center;
+  gap: 1.2px;
+  height: 20px;
+  padding: 0;
+  border-radius: 2px;
+  background: none;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+.tv .ob-stage .tv-wide-add button:is(:hover, [aria-expanded="true"]) {
+  color: #fff;
+}
+.tv .ob-stage .tv-wide-add button:focus-visible {
+  box-shadow: 0 0 0 1px var(--up);
+}
+.tv-wide-add button > span {
+  display: flex;
+  margin-left: -2.8px;
+}
+.tv-wide-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+/* every field one length: 148 where there is room, the least that holds the
+   longest choice on one line ("Immediate or cancel", 118.5; at the live
+   ticket's 140 it wraps) */
+.tv-wide-cols {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 0;
+}
+/* the actions are the fields' height here: they end the same line */
+.tv .ob-stage.tv-wide .wshell:not(.ob-modal) .ob-ctas {
+  flex: none;
+  width: 118px;
+}
+.tv .ob-stage.tv-wide .wshell:not(.ob-modal) .ob-cta {
+  height: var(--field-h) !important;
+}
+/* under the fields only: the actions' 118 and the gap before them */
+.tv-wide-more {
+  margin-right: 130px;
+  padding-top: 12px;
+}
+@media (max-width: 653px) {
+  .tv-grid > [data-id="wide"] {
+    justify-self: center;
+  }
+  /* the actions go last, under whatever has opened */
+  .tv-wide .st-body {
+    display: flex;
+    flex-direction: column;
+  }
+  .tv-wide-row {
+    display: contents;
+  }
+  .tv .ob-stage.tv-wide .wshell:not(.ob-modal) .ob-ctas {
+    order: 1;
+    width: 100%;
+    margin-top: 12px;
+  }
+  .tv-wide-more {
+    margin-right: 0;
+  }
+  /* no room for three of them: two, the third under the first */
+  .tv-wide-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 12px;
+  }
+  .tv-wide-more > :has([aria-label="Condition"]) {
+    grid-column: auto !important;
+  }
+}
+@media (max-width: 369px) {
+  .tv-wide-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tv-wide-more > * {
+    grid-column: auto !important;
+  }
+}
+/* Room for the longest row: the card is as wide as its row, which a price
+   makes longer (Join). On the board its left edge stays; alone, it stays
+   centred. */
+@media (min-width: 962px) {
+  .tv-one[data-id="wide"] {
+    width: auto;
+  }
+  .tv .ob-stage.tv-wide {
+    justify-items: start;
+  }
+  .tv .ob-stage.tv-wide .ob-shell:not(.ob-modal) {
+    width: max-content !important;
+  }
+  .tv-wide-line {
+    flex: none;
+    display: flex;
+    gap: 0;
+  }
+  .tv-wide-line > .tv-cell {
+    flex: none;
+    width: 148px;
+  }
+  .tv-wide-line > .tv-cell:not(:first-child) {
+    margin-left: 6px;
+  }
+  .tv-join {
+    flex: none;
+    overflow: hidden;
+  }
+  /* what opens below keeps to the resting row's columns, and stays there */
+  .tv-wide-more {
+    grid-template-columns: repeat(3, 148px);
+    margin-right: 0;
+  }
+}
+/* the confirmation opens under the buttons that asked for it */
+.tv .ob-stage.tv-wide .ob-modal-wrap {
+  top: calc(100% + 8px);
+  bottom: auto;
+  justify-content: flex-end;
+}
+
+/* ---- a step on its slide (GustoDeck, `explorations`) ----
+   Laid out at the tickets' own scale, as the micro-interactions board is:
+   1px here is --k slide px, slide 32's. 1808 of the slide wide, its 56 off
+   each side. */
+.tv-deck {
+  --k: 1.3636;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: calc(24 / var(--k) * 1px);
+  box-sizing: border-box;
+  width: calc(1808 / var(--k) * 1px);
+  min-height: 0;
+  margin: 0;
+}
+/* The row shrinks to its boxes and its columns are 1fr, so every column is
+   as wide as the widest box; rows stretch, so every box is as tall as the
+   tallest. The deck still fits .tv-deck (fixed width): the scale is the
+   same on all three slides. */
+.tv-deck .tv-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: calc(24 / var(--k) * 1px);
+  /* every slide's row as wide as the two-box slide's (638 + gap + 638),
+     so three boxes get the same breathing room instead of hugging their
+     tickets (the user, 2026-12-01: "the ones with 3 looks tight") */
+  width: 1318px;
+  margin: 0 auto;
+}
+/* 26: the horizontal design's box holds it at its widest (Stop limit:
+   its box measures 964); the vertical one takes the rest (336). Every
+   row is 1318 wide, so all three slides share their edges. */
+.tv-deck .tv-row:has(> [data-id="wide"]) {
+  grid-auto-columns: auto;
+  grid-template-columns: max-content 1fr;
+}
+.tv-deck .tv-one {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: calc(304px + 2 * 22 / var(--k) * 1px);
+}
+.tv-deck .tv-one > .tv-box {
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* A fixed box: as big as its ticket ever gets — the tallest is Toggles on
+     Stop limit with the bracket and special instructions open, 468 + the
+     padding, to the frame's foot — so opening things inside never moves a
+     box (the user, 2026-12-01: "this will make the containers move too
+     much"). Every box on all three slides the same height. */
+  box-sizing: border-box;
+  height: 498px;
+  flex: none;
+}
+.tv-deck .tv-box > * {
+  width: 304px;
+  max-width: none;
+}
+.tv-deck .tv-one[data-id="wide"] .tv-box > * {
+  width: auto;
+}
+/* each design in its own box — #141414, 32 corners, a 1px inner rim and a
+   very soft shadow; every box the same (the user, 2026-12-01) */
+.tv-deck .tv-box {
+  padding: calc(22 / var(--k) * 1px);
+  border-radius: calc(32 / var(--k) * 1px);
+  background: #141414;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 18px 40px -18px rgba(0, 0, 0, 0.6);
+}
+/* the status chip above its box: tinted, monospace, icon + the design's name */
+.tv-deck .tv-one > .tv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(7 / var(--k) * 1px);
+  /* 6 above its box, the house title-to-image gap ("the titles are too far") */
+  margin: 0 0 calc(6 / var(--k) * 1px);
+  padding: calc(6 / var(--k) * 1px) calc(11 / var(--k) * 1px);
+  border-radius: calc(8 / var(--k) * 1px);
+  /* the deck's label type (.gd-media-l, the captions over every widget):
+     Geist 14 slide px, caps, 0.02em (the user, 2026-12-01) */
+  font: 400 calc(14 / var(--k) * 1px) / 1.3 "Geist", system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tv-chip svg {
+  width: calc(13 / var(--k) * 1px);
+  height: calc(13 / var(--k) * 1px);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tv-chip.is-won {
+  color: #7ed68c;
+  background: rgba(126, 214, 140, 0.12);
+}
+.tv-chip.is-lost {
+  color: #f07161;
+  background: rgba(240, 113, 97, 0.12);
+}
+/* as wide as its row, which its neighbour moves along with */
+
+
+html[data-tv-step],
+html[data-tv-step] body {
+  overflow: hidden !important;
+}
+/* Clip, not hidden: a hidden box still scrolls to what takes focus, and a
+   confirmation taking it dragged the slide's tickets up out of their frame.
+   A clipped one cannot scroll at all. */
+html[data-tv-step] .tv-deck {
+  height: 100dvh;
+  overflow: clip;
+}
+/* Slide 31's shadow, exactly (the user, 2026-12-01: "i think the best
+   shadow is on page 31"): the deck's .gd-shade.is-ticket, layered and
+   no-bleed — in slide px. These tickets are drawn 1.3636× (--k), so each
+   length is divided back out; at 1:1 it came out 1.36× deeper here than
+   there, which is what read as bleeding below. The deck draws none here.
+   Its layers at 0.6 of slide 31's opacity: these cards sit on a box at
+   #141414, lighter than 31's near-black ground, where the same shadow
+   darkened ~1.6× more and still read as a pool ("on the lighter background
+   they look like they are bleeding"); 0.6 gives the same visible step. */
+html[data-tv-step] .wshell.wshell.wshell.wshell:not(.ob-modal) {
+  /* …and slide 31's clear edge: there the card's rim reads +22 over its
+     ground; on the box it read +8, so the darker card and its shadow ran
+     together into one dark shape — the bleed. A 1px ring at 7% white puts
+     the rim back at +16, the card defined, its shadow beneath it */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 calc(2px / 1.3636) calc(2px / 1.3636) calc(-2px / 1.3636) rgba(0, 0, 0, 0.3),
+    /* only slide 31's two closest layers, the 12 one a touch deeper: its
+       28 and 56 layers left long faint tails on the lighter box, the part
+       still read as a spread — now the depth ends ~10px under the card */
+    0 calc(12px / 1.3636) calc(12px / 1.3636) calc(-12px / 1.3636) rgba(0, 0, 0, 0.5) !important;
+}
+
+/* ---- the slides' storytelling (DeckStep, [data-focus]) ----
+   1. the quote holds still and says only HOOD and its price; the estimated
+      total goes (it repeats in every box) */
+.tv-deck .tpill-chg,
+.tv-deck .ob-cost {
+  display: none !important;
+}
+/* …and its pill hugs what's left: the fixed width only ever kept a walking
+   price from jostling, and this one holds still */
+.tv-deck .tpill.st-id {
+  --tpill-w: auto !important;
+}
+/* 2. only the header (the quote row) and the Sell / Buy buttons fade, and
+      only slightly — the same in every box, so they step back while the
+      fields and the extras stay as they are (the user, 2026-12-01: "only
+      slightly fading the header + the CTA buttons"). More menu's ⋮ lives in
+      the header but is one of slide 28's choices, so it stays lit. */
+/* (the horizontal one keeps its Sell / Buy in its row, not a foot, and its
+   + links in its quote row — those stay lit) */
+.tv-deck .tv-box :is(.st-quote > :not(.tv-more, .tv-wide-add), .ob-foot, .tv-wide-row > .ob-ctas) {
+  opacity: 0.6;
+}
+
+/* one box brought forward (a click of the deck): the rest go back, chips
+   with them — slightly, so the whole set is still there — and out of
+   reach. The micro-interactions slide's own values (.mi-cell[data-focus]). */
+.tv-deck .tv-one {
+  transition:
+    filter 0.5s cubic-bezier(0.2, 0, 0, 1),
+    opacity 0.5s cubic-bezier(0.2, 0, 0, 1);
+}
+/* (the blur didn't read as "set aside" — the user, 2026-12-01: "i cannot
+   tell right away that ones are hidden"): no blur; the others drop far
+   back, and the one in focus gets a lit rim */
+.tv-deck .tv-one[data-pick="off"] {
+  opacity: 0.18;
+  pointer-events: none;
+}
+.tv-deck .tv-one[data-pick="on"] .tv-box {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.24),
+    0 18px 40px -18px rgba(0, 0, 0, 0.6);
+}
+.tv-deck .tv-box {
+  transition: box-shadow 0.5s cubic-bezier(0.2, 0, 0, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tv-deck .tv-one { transition: none; }
+}
+
+/* ---- slide 26 as workspaces ([data-ws], TicketVariations WsBoxes) ----
+   the two boxes placed by hand so they can travel: from the start, the
+   focused one takes the whole row (1318) and the other is pushed off its
+   side; between the two designs ([data-swap]) it is one workspace — both
+   boxes in the same place, the tickets cross-fade and the same widgets
+   move from one layout to the other. 0.7s on the deck's land curve. */
+.tv-deck[data-ws] .tv-row {
+  display: block;
+  position: relative;
+  /* taller than the other two slides' boxes (the user, 2026-12-02: "make
+     the workspace taller"): 580 + the chip and its line (the header) */
+  height: 610px;
+}
+.tv-deck[data-ws] .tv-one {
+  position: absolute;
+  top: 0;
+  min-width: 0;
+  transition:
+    left 0.7s cubic-bezier(0.2, 0.9, 0.3, 1),
+    width 0.7s cubic-bezier(0.2, 0.9, 0.3, 1),
+    opacity 0.45s ease;
+}
+/* each box's place in the row (--l, --w: WS_BASE); the focused one takes
+   the row; one set aside after it is pushed off the right, one before it
+   stays where the workspace is and fades */
+.tv-deck[data-ws] .tv-one { left: var(--l); width: var(--w); }
+.tv-deck[data-ws] .tv-one[data-pick="on"] { left: 0; width: 1318px; }
+.tv-deck[data-ws] .tv-one[data-side="after"] { left: 1400px; opacity: 0; }
+.tv-deck[data-ws] .tv-one[data-side="before"] { left: 0; width: 1318px; opacity: 0; }
+/* a switch between the two: nothing slides — the leaving one fades out
+   (0.2s) and only then jumps; the arriving one is already in place */
+.tv-deck[data-ws][data-swap] .tv-one {
+  transition:
+    opacity 0.2s ease,
+    left 0s linear 0.2s,
+    width 0s linear 0.2s;
+}
+.tv-deck[data-ws][data-swap] .tv-one[data-pick="on"] {
+  transition: opacity 0.3s ease;
+}
+.tv-deck[data-ws] .tv-box {
+  position: relative;
+  /* 540 (from 580) so the header line fits with room under the slide's
+     title (the user, 2026-12-02: "too close to the title") */
+  height: 540px;
+  overflow: hidden;
+  align-items: flex-start;
+  transition: background-color 0.5s ease, box-shadow 0.5s cubic-bezier(0.2, 0, 0, 1);
+}
+/* a focused workspace is the app's ground, a step darker than the box, so
+   its widgets read as cards on it (the workspace mock's #0b0b0b) */
+/* (the box keeps its own #141414 — the user, 2026-12-02: "maintain the
+   same color of the container"; the widgets step lighter instead) */
+.tv-deck[data-ws] .tv-one[data-pick="on"] .tv-box {
+  /* its rim drawn over what scrolls inside it (an inset shadow sits under
+     the widgets, which hid the foot of the stroke): an outline, inside */
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
+  outline: 1px solid rgba(255, 255, 255, 0.24);
+  outline-offset: -1px;
+}
+/* the focused workspace scrolls (an infinite vertical canvas): a thin bar */
+.tv-deck[data-ws] .tv-one[data-pick="on"] .tv-box {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+.tv-deck[data-ws] .tv-box > :first-child {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  margin-left: calc((100% - var(--tw, 0px)) / 2);
+  transition: margin-left 0.7s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.tv-deck[data-ws] .tv-one[data-pick] .tv-box > :first-child {
+  margin-left: 0;
+}
+.tv-deck[data-ws][data-swap] .tv-box > :first-child {
+  transition: none;
+}
+/* the canvas runs on below: a fade at the workspace's foot, over the
+   widgets as they scroll by (on the box's place, not its content) */
+.tv-deck[data-ws] .tv-one::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  bottom: 1px;
+  height: 120px;
+  border-radius: 0 0 calc(31 / var(--k) * 1px) calc(31 / var(--k) * 1px);
+  background: linear-gradient(to bottom, rgba(20, 20, 20, 0), #141414 88%);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.tv-deck[data-ws] .tv-one[data-pick="on"]::after {
+  opacity: 1;
+}
+/* the other widgets: plain boxes, greyed — a dark card with only a trace
+   of the mint (the user, 2026-12-02: "even more grey-ish") */
+.tv-deck .tv-box > .tv-ws {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* not the ticket's 304 (.tv-box > *): the whole box */
+  width: 100%;
+  height: 0;
+  pointer-events: none;
+}
+.tv-ws > i {
+  position: absolute;
+  box-sizing: border-box;
+  /* the workspace mock's cards again (the user, 2026-12-02: "bring back
+     the original grey … the stroke … doesn't feel sharp enough"): #141414
+     with a solid #262626 rim, on the darker ground */
+  /* a step lighter than the mock's #141414 / #262626, so they stand off
+     the darker ground (the user: "a bit blended with the background") */
+  /* a step above the box's #141414, so they read as cards on it */
+  border: 1px solid #333;
+  border-radius: 10px;
+  background: #1d1d1d;
+  opacity: 0;
+  transition:
+    left 0.6s cubic-bezier(0.2, 0.9, 0.3, 1),
+    top 0.6s cubic-bezier(0.2, 0.9, 0.3, 1),
+    width 0.6s cubic-bezier(0.2, 0.9, 0.3, 1),
+    height 0.6s cubic-bezier(0.2, 0.9, 0.3, 1),
+    opacity 0.15s ease;
+}
+.tv-deck[data-ws] .tv-one[data-pick="on"] .tv-ws > i:not([style*="opacity: 0"]) {
+  opacity: 1;
+  transition:
+    left 0.6s cubic-bezier(0.2, 0.9, 0.3, 1),
+    top 0.6s cubic-bezier(0.2, 0.9, 0.3, 1),
+    width 0.6s cubic-bezier(0.2, 0.9, 0.3, 1),
+    height 0.6s cubic-bezier(0.2, 0.9, 0.3, 1),
+    opacity 0.4s ease 0.45s;
+}
+/* in a switch the widgets are the same ones: there at once, then moving */
+.tv-deck[data-ws][data-swap] .tv-one[data-pick="on"] .tv-ws > i:not([style*="opacity: 0"]) {
+  transition-delay: 0s;
+  transition-duration: 0.6s, 0.6s, 0.6s, 0.6s, 0s;
+}
+.tv-ws.is-still > i {
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tv-deck[data-ws] .tv-one,
+  .tv-deck[data-ws] .tv-box > :first-child,
+  .tv-ws > i {
+    transition: none;
+  }
+}
+
+/* ---- 27: the order type menu kept out of sight while the deck works it
+   (driveFields) ---- */
+html.tv-quiet .ob-dd-menu {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+/* …and the field's open state (its green rim) with it */
+html.tv-quiet .ob-stage [data-open]::after {
+  display: none !important;
+}
+
+/* the reason in a set-aside design's chip: after its name, a hairline
+   apart, a step quieter */
+.tv-chip-why {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(7 / var(--k) * 1px);
+  opacity: 0.75;
+}
+.tv-chip-why::before {
+  content: "";
+  width: 1px;
+  height: calc(11 / var(--k) * 1px);
+  background: currentColor;
+  opacity: 0.45;
+}
+
+/* the widgets arrive (the user, 2026-12-02: "animate the widgets in"): the
+   Taste deck's staggered rise — 8px and a fade, 0.55s, 70ms apart — once
+   the workspace has opened (0.45s); in a switch between designs they are
+   the same widgets, already there, and only move */
+.tv-deck[data-ws] .tv-one[data-pick="on"] .tv-ws > i:not([style*="opacity: 0"]) {
+  animation: tv-ws-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms + 450ms);
+}
+.tv-deck[data-ws][data-swap] .tv-one[data-pick="on"] .tv-ws > i {
+  animation: none;
+}
+@keyframes tv-ws-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tv-deck[data-ws] .tv-one[data-pick="on"] .tv-ws > i {
+    animation: none;
+  }
+}
+
+/* ---- 28's two tests (FieldMarks) ----
+   compact: a measure beside each ticket, top to foot, its height in px;
+   coherent: a small tag on each control naming its type. Caption type,
+   quiet; they land as the Taste deck's labels do (0.25–0.3s, ease-out) */
+.tv-deck .tv-box:has(> .tv-marks) {
+  position: relative;
+}
+.tv-deck .tv-box > .tv-marks {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  pointer-events: none;
+  z-index: 2;
+}
+.tv-measure {
+  position: absolute;
+  width: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-left: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+.tv-measure > span {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  translate: 0 -50%;
+  white-space: nowrap;
+  font: 400 calc(14 / var(--k) * 1px) / 1.3 "Geist", system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.6);
+}
+.tv-measure.is-on {
+  opacity: 1;
+}
+.tv-ctl {
+  position: absolute;
+  box-sizing: border-box;
+  border: 1px dashed rgba(255, 255, 255, 0.55);
+  border-radius: calc(6 / var(--k) * 1px);
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+}
+.tv-ctl.is-on {
+  opacity: 1;
+  transition-delay: calc(var(--d, 0) * 50ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tv-measure,
+  .tv-ctl {
+    transition: none;
+  }
+}
+
+/* Table rows: a unit switched off its label (the user, 2026-12-02: "remove
+   the icons on the right and have chevrons next to labels") — the band's
+   own name steps aside for the switch, which draws it, then its chevron */
+.tv-band:has(> * .tv-unit, > .tv-unit) .tv-band-name {
+  visibility: hidden;
+}
+.tv .ob-stage .tv-band .tv-unit {
+  inset: 0 auto auto 0;
+  height: 34px;
+  align-items: center;
+  font-size: 0;
+}
+.tv .ob-stage .tv-band .tv-unit::before {
+  padding: 0 0 0 10px;
+  font-size: 12px; /* the band labels' */
+  line-height: 34px;
+  letter-spacing: inherit;
+}
+.tv .ob-stage .tv-band .tv-unit .ob-chevron {
+  padding: 0 4px 0 3px;
+}
+
+/* …and with no chip there now, the figures run to the line's right edge,
+   ending where the chevrons and the + do (the user: "align everything") */
+.tv .ob-stage.tv-ledger .tv-band .ob-stepper {
+  padding-right: 11px !important;
+}
+
+/* 28's right design: the final fields with no chevrons or icons — only
+   where the label sits is compared */
+/* …and its left one too (the user: "get rid of the chevrons as well"):
+   both sides equally plain */
+.tv-one:is([data-id="plain"], [data-id="1"]) .ob-stage :is(.ob-chevron, .ob-cycle-chip, .tv-band-mark) {
+  display: none !important;
+}
+.tv-one:is([data-id="plain"], [data-id="1"]) .ob-stage .st-ext svg,
+.tv-one:is([data-id="plain"], [data-id="1"]) .ob-stage button:has(> svg:first-child) > svg:first-child {
+  display: none !important;
+}
+
+/* 29's left design: the final fields, the dropdowns as they are, but a
+   unit's switch is a chevron by the label instead of the chip in the field
+   (the user, 2026-12-02) — the chip gone, a chevron after the name */
+.tv-one[data-id="out"] .ob-stage .ob-cycle-chip {
+  display: none !important;
+}
+.tv-one[data-id="out"] .ob-stage .ob-line:has(.ob-cycle-chip) .ob-line-label::after {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-left: 4px;
+  vertical-align: -1px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* 28's header over each design (the user's reference, 2026-12-02): a
+   status caption, the design's name, what it put first — slide px / --k */
+.tv-deck .tv-one > .tv-head {
+  margin: 0 0 calc(14 / var(--k) * 1px);
+  font-family: "Geist", system-ui, sans-serif;
+}
+.tv-head > .tv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(7 / var(--k) * 1px);
+  margin: 0 0 calc(10 / var(--k) * 1px);
+  padding: calc(6 / var(--k) * 1px) calc(11 / var(--k) * 1px);
+  border-radius: calc(8 / var(--k) * 1px);
+  font: 400 calc(14 / var(--k) * 1px) / 1.3 "Geist", system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tv-head-k {
+  margin: 0 0 calc(6 / var(--k) * 1px);
+  font: 400 calc(14 / var(--k) * 1px) / 1.3 "Geist", system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+.tv-head.is-won .tv-head > .tv-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(7 / var(--k) * 1px);
+  margin: 0 0 calc(10 / var(--k) * 1px);
+  padding: calc(6 / var(--k) * 1px) calc(11 / var(--k) * 1px);
+  border-radius: calc(8 / var(--k) * 1px);
+  font: 400 calc(14 / var(--k) * 1px) / 1.3 "Geist", system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.tv-head-k {
+  color: #7ed68c;
+}
+.tv-head-t {
+  margin: 0;
+  font: 600 calc(22 / var(--k) * 1px) / 1.3 "Geist", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.tv-head-d {
+  margin: 0;
+  font: 400 calc(20 / var(--k) * 1px) / 1.35 "Geist", system-ui, sans-serif;
+  letter-spacing: -0.005em;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* the verdict, bold, between a chip and its description (31) */
+.tv-head > .tv-head-t {
+  margin: 0 0 calc(4 / var(--k) * 1px);
+  font: 600 calc(20 / var(--k) * 1px) / 1.3 "Geist", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.tv-head > .tv-head-d {
+  text-wrap: pretty;
+}

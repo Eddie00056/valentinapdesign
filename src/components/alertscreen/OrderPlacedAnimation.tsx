@@ -65,6 +65,28 @@ export function OrderPlacedAnimation({
 
   const dur = Math.min(6000, Math.max(600, durationMs));
 
+  /* held by the deck (`deck-pause`, detail true/false) while its goal is
+     dimmed: the check stops where it is and the loop waits; let go, it
+     plays again from the top, quietly (the user, 2026-12-02) */
+  const paused = useRef(false);
+  useEffect(() => {
+    const onPause = (e: Event) => {
+      const p = !!(e as CustomEvent).detail;
+      if (p === paused.current) return;
+      paused.current = p;
+      if (p) {
+        window.clearTimeout(loopTimer.current);
+        window.clearTimeout(chimeTimer.current);
+        document.getAnimations().forEach((a) => a.pause());
+      } else {
+        withSound.current = false;
+        setRun((n) => n + 1);
+      }
+    };
+    window.addEventListener("deck-pause", onPause);
+    return () => window.removeEventListener("deck-pause", onPause);
+  }, []);
+
   const replay = useCallback(() => {
     withSound.current = true;
     setRun((n) => n + 1);
@@ -84,6 +106,7 @@ export function OrderPlacedAnimation({
     }
     if (loop) {
       loopTimer.current = window.setTimeout(() => {
+        if (paused.current) return;
         withSound.current = false;
         setRun((n) => n + 1);
       }, dur + 2600);

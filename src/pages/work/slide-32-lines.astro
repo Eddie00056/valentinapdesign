@@ -1,0 +1,144 @@
+---
+/* Slide 32's lines, two ways, side by side (local, unlinked — the user,
+   2026-12-01): A keeps the red eye path with new motion, B is numbered
+   callouts with leader lines. Each panel is the explorations deck itself
+   on slide 32 (?eye=…), so what plays here is what the slide would do.
+   The buttons drive both at once; you can also click inside either. */
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Slide 32 lines</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <main class="sl">
+      <div class="sl-row">
+        <figure>
+          <figcaption>A · Blue path (applied)</figcaption>
+          <iframe src="/presentation-explorations?eye=red#slide-32" title="Version A"></iframe>
+        </figure>
+        <figure>
+          <figcaption>B · Callouts</figcaption>
+          <iframe src="/presentation-explorations?eye=callout#slide-32" title="Version B"></iframe>
+        </figure>
+      </div>
+      <div class="sl-bar">
+        <button data-act="back" type="button">Back</button>
+        <span class="sl-at" aria-live="polite">0 / 4</span>
+        <button data-act="next" type="button">Next</button>
+        <button data-act="play" type="button">Play all</button>
+      </div>
+    </main>
+    <script is:inline>
+      const frames = [...document.querySelectorAll("iframe")];
+      const at = document.querySelector(".sl-at");
+      let build = 0;
+      let timers = [];
+      const stage = (f) => [...f.contentDocument.querySelectorAll(".gd-stage")].find((e) => e.__step);
+      const ticket = (f) => f.contentDocument.querySelector(".gd-slide.is-cur .gd-live iframe")?.contentDocument;
+      const bracket = (f) =>
+        [...(ticket(f)?.querySelectorAll(".ob-add button") || [])].find((b) => /Bracket order/.test(b.textContent));
+      const show = () => (at.textContent = build + " / 4");
+      // 3 is the bracket: opened by clicking it in the ticket, as on the slide
+      const next = () => {
+        if (build >= 4) return;
+        frames.forEach((f) => (build === 2 ? bracket(f)?.click() : stage(f)?.__step(1)));
+        build++;
+        show();
+      };
+      const back = () => {
+        if (build <= 0) return;
+        frames.forEach((f) => stage(f)?.__step(-1));
+        build--;
+        show();
+      };
+      const clear = () => (timers.forEach(clearTimeout), (timers = []));
+      document.querySelector(".sl-bar").addEventListener("click", (e) => {
+        const act = e.target.closest("button")?.dataset.act;
+        if (!act) return;
+        clear();
+        if (act === "next") next();
+        if (act === "back") back();
+        if (act === "play") {
+          while (build > 0) back();
+          [600, 1500, 2400, 3500].forEach((t) => timers.push(setTimeout(next, t)));
+        }
+      });
+      addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") (clear(), next());
+        if (e.key === "ArrowLeft") (clear(), back());
+      });
+    </script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #000;
+        color: #a3a3a3;
+        font-family: "Geist", system-ui, sans-serif;
+      }
+      .sl {
+        box-sizing: border-box;
+        min-height: 100vh;
+        display: grid;
+        align-content: center;
+        gap: 28px;
+        padding: 32px 16px;
+      }
+      .sl-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+        gap: 20px;
+      }
+      figure {
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+      figcaption {
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-align: center;
+      }
+      iframe {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border: 1px solid #1f1f1f;
+        border-radius: 8px;
+        background: #000;
+      }
+      .sl-bar {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+      }
+      .sl-bar button {
+        font: 500 13px "Geist", system-ui, sans-serif;
+        color: #e5e5e5;
+        background: #171717;
+        border: 1px solid #2a2a2a;
+        border-radius: 999px;
+        padding: 8px 16px;
+        cursor: pointer;
+      }
+      .sl-bar button:hover {
+        background: #222;
+      }
+      .sl-at {
+        min-width: 44px;
+        text-align: center;
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+    </style>
+  </body>
+</html>

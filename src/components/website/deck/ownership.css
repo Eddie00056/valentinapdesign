@@ -164,3 +164,100 @@
   height: 84px; /* every tile's icon box, whatever its ink height */
   will-change: transform;
 }
+
+/* side (the explorations version): two columns, centred as a pair — the
+   title 640 on the left, 120 apart, the stack's 858 on the right
+   ((1920 − 1618) / 2 = 151) */
+.gd-own.is-side {
+  left: 911px;
+  /* centred on the slide when full (slide 10: 773 tall at the study's sizes
+     → (1080 − 773) / 2);
+     the same top on every slide, so the rows never move as the stack grows
+     (the user, 2026-12-01: "just center this") */
+  top: 153.5px;
+  transform: none;
+}
+.gd-own-title {
+  position: absolute;
+  /* on the cover's line: its name sits 50 from the left, centred on the
+     height (the user, 2026-12-01: "make the spacing aligned with the
+     slide before it") */
+  left: 50px;
+  top: 50%;
+  width: 780px;
+  translate: 0 -50%;
+}
+.gd-own-title h2 {
+  margin: 0;
+  /* the deck's statement size (vs-head), up from 56 ("make this font bigger") */
+  font: 500 72px/1.15 "Geist", system-ui, sans-serif;
+  letter-spacing: -0.025em;
+  color: #fff;
+  text-wrap: balance;
+}/* side: the type and icon sizes of the motion study's cards (the user,
+   2026-12-01: "i do like the sizes of the text and icons here") — numbers
+   56 / 600, labels 20 / 500, every icon's solid core in a 56px box, the streaming
+   chip's pill at 18. Colours, cards and motion stay the stack's own. */
+.gd-own.is-side .gd-own-n {
+  font-size: 56px;
+  font-weight: 600;
+  letter-spacing: -0.036em; /* (56 − 16) × −0.05 = −2px */
+}
+.gd-own.is-side .gd-own-metric-in {
+  gap: 18px;
+}
+.gd-own.is-side .gd-own-l,
+.gd-own.is-side .gd-own-icon > span:last-child,
+.gd-own.is-side .gd-own-team p {
+  font-size: 20px;
+  font-weight: 500;
+}
+.gd-own.is-side .gd-own-float {
+  height: 56px;
+}
+.gd-own.is-side .gd-own-chip {
+  height: 56px;
+}
+.gd-own.is-side .gd-own-chip .gd-pill {
+  font-size: 18px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+.gd-own.is-side .gd-own-icon {
+  gap: 12px;
+}
+/* side: the boxes on the presentation's bento material — the micro-
+   interactions tiles' #141414 fill and #262626 rim — keeping only a trace
+   of this page's green (the user, 2026-12-01: "a bit too green … a slight
+   green tint as this is a special page but lets make them feel more
+   aligned"). Was #0c110e → #030504 with a 6% white rim. */
+.gd-own.is-side .gd-own-card {
+  background: linear-gradient(180deg, #151715 0%, #121412 100%);
+  border-color: #262926;
+}
+
+/* side: presentation-motion slide 2's entrance — the newest box fades in
+   (0.45s) and rises 8px (0.65s) on --land, from the moment its slide is
+   the one shown; the closing slide's fade goes the same way */
+.gd-slide.is-cur .gd-own-fresh {
+  animation:
+    gd-own-fade 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) both,
+    gd-own-rise 0.65s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes gd-own-fade {
+  from { opacity: 0; }
+}
+@keyframes gd-own-rise {
+  from { translate: 0 8px; }
+}
+.gd-own-dimmed {
+  transition: opacity 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.gd-slide.is-cur .gd-own-dimmed {
+  opacity: 0.24;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gd-slide.is-cur .gd-own-fresh { animation: none; }
+  .gd-own-dimmed { transition: none; }
+}

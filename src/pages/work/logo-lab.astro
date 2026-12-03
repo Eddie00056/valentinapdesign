@@ -1,0 +1,331 @@
+---
+/* LOCAL PROTOTYPE — not linked, not shipped. Portfolio logo directions:
+   "valentina" in Elza Text with trading glyphs standing in for letters.
+
+   Every glyph is drawn in Elza's own font units (1000/em, baseline y=0,
+   up is negative) so it lands on the real metrics: x-height 515,
+   ascender 752, stem 74→184 on a 258 advance. `box()` turns a glyph's
+   advance / height-above / depth-below into the inline-SVG sizing that
+   puts its y=0 exactly on the text baseline. */
+import Bare from "../../layouts/Bare.astro";
+
+const box = (w: number, top: number, bot = 0, x0 = 0) => ({
+  viewBox: `${x0} ${-top} ${w} ${top + bot}`,
+  style: `width:${w / 1000}em;height:${(top + bot) / 1000}em;vertical-align:${-bot / 1000}em`,
+  "aria-hidden": "true",
+});
+---
+
+<Bare title="Logo lab" bg="#edefe6">
+  <!-- Shared paint: glass green, chrome, flame. Defs in one hidden SVG are
+       reachable by id from every inline SVG on the page. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="glassG" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#138a2c" />
+        <stop offset=".28" stop-color="#55db6f" />
+        <stop offset=".55" stop-color="#2cb548" />
+        <stop offset="1" stop-color="#0f6f24" />
+      </linearGradient>
+      <linearGradient id="glassHi" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".75" />
+        <stop offset="1" stop-color="#fff" stop-opacity=".1" />
+      </linearGradient>
+      <linearGradient id="chrome" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0" stop-color="#fbfbf9" />
+        <stop offset=".3" stop-color="#b4b8b8" />
+        <stop offset=".48" stop-color="#f1f2f1" />
+        <stop offset=".7" stop-color="#868c8d" />
+        <stop offset="1" stop-color="#d7dada" />
+      </linearGradient>
+      <linearGradient id="chromeH" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#8b9192" />
+        <stop offset=".22" stop-color="#f4f5f4" />
+        <stop offset=".45" stop-color="#b9bdbd" />
+        <stop offset=".8" stop-color="#e8eaea" />
+        <stop offset="1" stop-color="#7b8183" />
+      </linearGradient>
+      <radialGradient id="flame" cx=".5" cy=".15" r=".9">
+        <stop offset="0" stop-color="#fff6c8" />
+        <stop offset=".35" stop-color="#ffc531" />
+        <stop offset="1" stop-color="#ff6a00" />
+      </radialGradient>
+      <linearGradient id="vRec" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#e0473a" />
+        <stop offset=".5" stop-color="#b9a32a" />
+        <stop offset=".62" stop-color="#2cb548" />
+        <stop offset="1" stop-color="#1f9e3c" />
+      </linearGradient>
+      <filter id="lift" x="-30%" y="-30%" width="160%" height="170%">
+        <feDropShadow dx="0" dy="22" stdDeviation="16" flood-color="#3b3d10" flood-opacity=".22" />
+      </filter>
+    </defs>
+  </svg>
+
+  <main class="lab" data-bg="cream">
+    <header class="top">
+      <div>
+        <h1>Logo lab</h1>
+        <p>"valentina" with trading glyphs, set in Elza Text 500. Click a card to replay its motion.</p>
+      </div>
+      <div class="seg" role="group" aria-label="Background">
+        <button data-set="cream" aria-pressed="true">Cream</button>
+        <button data-set="white">White</button>
+        <button data-set="ink">Ink</button>
+      </div>
+    </header>
+
+    <section class="grid">
+      <!-- 01 ─ Real rendered objects, cut from the reference PNG -->
+      <article class="card wide g3d" data-k="glass">
+        <span class="tag">01a · Your arrangement — real assets</span>
+        <div class="mark press">v<img class="obj cnd" src="/work/logo-lab/candles.png" alt="" style="height:.796em;vertical-align:-.113em;margin:0 .01em 0 .02em">a<img class="obj bel" src="/work/logo-lab/bell.png" alt="" style="height:.935em;vertical-align:-.12em;margin:0 .015em 0 .04em">e<img class="obj rkt" src="/work/logo-lab/rocket.png" alt="" style="height:.785em;vertical-align:-.109em;margin:0 .06em 0 .03em">tina</div>
+        <p class="note">Your screenshot's objects, cut out with transparent backgrounds, set against live Elza type at the same scale as the reference.</p>
+      </article>
+
+      <article class="card wide g3d" data-k="glass2">
+        <span class="tag">01b · Letter-true — real assets</span>
+        <div class="mark press">va<img class="obj cnd" src="/work/logo-lab/candles.png" alt="" style="height:.796em;vertical-align:-.113em;margin:0 .02em">en<img class="obj rkt" src="/work/logo-lab/rocket.png" alt="" style="height:.785em;vertical-align:-.109em;margin:0 .02em 0 0"><span class="i-host" style="margin-left:.07em">ı<img class="obj bel tit-img" src="/work/logo-lab/bell.png" alt=""></span>na</div>
+        <p class="note">Same objects, but the word still spells "valentina": candles are the <b>l</b>, the rocket takes the <b>t</b>, the bell is the <b>i</b>'s dot.</p>
+      </article>
+
+      <!-- 02 ─ Candle stems: flat, the l is a candlestick -->
+      <article class="card" data-k="stems">
+        <span class="tag">02 · Candle stem</span>
+        <div class="mark flat">
+          <span>va</span><svg class="g-stem" {...box(258, 752)}>
+            <rect x="118" y="-752" width="22" height="752" rx="11" class="up" />
+            <rect class="body" x="74" y="-620" width="110" height="420" rx="10" />
+          </svg><span>ent</span><span class="i-host">ı<svg class="tit" viewBox="0 -752 258 752" style="width:.258em;height:.752em">
+              <circle class="pulse" cx="129" cy="-686" r="62" />
+            </svg></span><span>na</span>
+        </div>
+        <p class="note">One move: the <b>l</b> is a green candle sitting on the baseline. The <b>i</b>'s dot is a live tick.</p>
+      </article>
+
+      <!-- 03 ─ V-shaped recovery -->
+      <article class="card" data-k="vrec">
+        <span class="tag">03 · V-shaped recovery</span>
+        <div class="mark flat">
+          <svg class="g-v" {...box(620, 650, 50)}>
+            <path class="vline" pathLength="1"
+              d="M50,-500 L140,-300 L185,-345 L270,-40 L360,-260 L400,-215 L540,-590"
+              fill="none" stroke="url(#vRec)" stroke-width="88" stroke-linecap="round" stroke-linejoin="round" />
+            <circle class="pulse vdot" cx="540" cy="-590" r="52" />
+          </svg><span>alentina</span>
+        </div>
+        <p class="note">The <b>v</b> is a price line: sells off, bottoms on the baseline, recovers above where it started.</p>
+      </article>
+
+      <!-- 04 ─ Live sparkline underline -->
+      <article class="card wide" data-k="spark">
+        <span class="tag">04 · Live sparkline</span>
+        <div class="mark flat spark-host">
+          <span>valentina</span>
+          <span class="spk"><svg class="spark" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+            <path class="sp-fill" d="" />
+            <path class="sp-line" d="" vector-effect="non-scaling-stroke" />
+          </svg><i class="sp-dot"></i><span class="chip"><i>▲</i> <b class="pct">+18.42%</b></span></span>
+        </div>
+        <p class="note">Wordmark stays pure; a live line runs under the descender zone and ends in a quote chip. Works as a header that's literally "live".</p>
+      </article>
+
+      <!-- 05 ─ Uptick tittle -->
+      <article class="card" data-k="tick">
+        <span class="tag">05 · Uptick</span>
+        <div class="mark flat">
+          <span>valent</span><span class="i-host">ı<svg class="tit" viewBox="0 -820 258 820" style="width:.258em;height:.82em">
+              <path class="tri" d="M129,-800 L205,-650 C212,-636 204,-620 188,-620 L70,-620 C54,-620 46,-636 53,-650 Z" />
+            </svg></span><span>na</span>
+        </div>
+        <p class="note">Quietest version: the <b>i</b>'s dot becomes an up-tick. Scales down to a favicon without losing it.</p>
+      </article>
+
+      <!-- 06 ─ Alert bell tittle (flat) -->
+      <article class="card" data-k="bell">
+        <span class="tag">06 · Price alert</span>
+        <div class="mark flat">
+          <span>valent</span><span class="i-host">ı<svg class="tit" viewBox="-200 -900 400 900" style="width:.4em;height:.9em">
+              <g class="bell"><g transform="translate(0,40) scale(1.15)">
+                <path class="ink" d="M-100,-640 C-102,-740 -84,-830 0,-840 C84,-830 102,-740 100,-640 L126,-610 L-126,-610 Z" />
+                <circle class="ink" cx="0" cy="-580" r="28" />
+              </g></g>
+              <circle class="badge" cx="104" cy="-860" r="44" />
+            </svg></span><span>na</span>
+        </div>
+        <p class="note">The <b>i</b> wears a ringing bell with a green badge: alerts are your signature work.</p>
+      </article>
+
+      <!-- 07 ─ Monograms -->
+      <article class="card wide" data-k="mono">
+        <span class="tag">07 · Monograms / favicon</span>
+        <div class="monos">
+          <div class="tile"><svg viewBox="0 0 100 100"><path class="vline" pathLength="1" d="M18,30 L30,48 L38,42 L50,76 L60,58 L68,64 L84,22" fill="none" stroke="url(#vRec)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /><circle class="pulse" cx="84" cy="22" r="6" /></svg><span>V recovery</span></div>
+          <div class="tile"><svg viewBox="0 0 100 100"><g class="up">
+            <rect x="26.5" y="30" width="5" height="46" rx="2.5" /><rect x="22" y="40" width="14" height="26" rx="3" />
+            <rect x="47.5" y="16" width="5" height="54" rx="2.5" /><rect x="43" y="24" width="14" height="32" rx="3" />
+            <rect x="68.5" y="24" width="5" height="50" rx="2.5" /><rect x="64" y="32" width="14" height="28" rx="3" /></g></svg><span>Candles</span></div>
+          <div class="tile"><svg viewBox="0 0 100 100"><text x="50" y="72" text-anchor="middle" class="mono-v">v</text><rect x="70" y="20" width="4" height="56" rx="2" class="up" /><rect x="66" y="30" width="12" height="30" rx="3" class="up" /></svg><span>v + candle</span></div>
+          <div class="tile"><svg viewBox="0 0 100 100"><text x="44" y="74" text-anchor="middle" class="mono-v">v</text><path class="tri" d="M76,18 L88,40 L64,40 Z" /></svg><span>v + uptick</span></div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+</Bare>
+
+<style is:global>
+  @font-face { font-family: "Elza Text"; src: url("/website/fonts/elza-500.woff2") format("woff2"); font-weight: 500; font-display: block; }
+  @font-face { font-family: "Elza Text"; src: url("/website/fonts/elza-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+  html, body { overflow: auto !important; }
+</style>
+
+<style>
+  .lab {
+    --bg: #edefe6; --card: #f4f5ef; --ink: #46470f; --sub: #7b7d5c; --line: #dfe2d4;
+    --up: #23a842; --down: #e0473a;
+    min-height: 100dvh; background: var(--bg); color: var(--ink);
+    font-family: "DM Sans", system-ui, sans-serif;
+    padding: 40px 32px 80px; box-sizing: border-box;
+    transition: background .3s, color .3s;
+  }
+  .lab[data-bg="white"] { --bg: #ffffff; --card: #ffffff; --line: #ececec; --ink: #121212; --sub: #8a8a8a; }
+  .lab[data-bg="ink"] { --bg: #0e0f0c; --card: #15170f; --line: #24261c; --ink: #eef0e2; --sub: #8d907a; --up: #34c759; }
+
+  .top { max-width: 1240px; margin: 0 auto 28px; display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
+  h1 { font: 600 20px/1.2 "DM Sans"; margin: 0 0 4px; letter-spacing: -.01em; }
+  .top p { margin: 0; font-size: 14px; color: var(--sub); }
+  .seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--line); }
+  .seg button { all: unset; cursor: pointer; font: 500 13px "DM Sans"; padding: 6px 14px; border-radius: 999px; color: var(--sub); }
+  .seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+
+  .grid { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .card { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px 26px 22px; cursor: pointer; container-type: inline-size; display: flex; flex-direction: column; min-height: 300px; transition: background .3s, border-color .3s; }
+  .card.wide { grid-column: 1 / -1; min-height: 380px; }
+  .tag { font: 500 12px "DM Sans"; letter-spacing: .02em; color: var(--sub); }
+  .note { margin: 0; font-size: 13px; line-height: 1.45; color: var(--sub); max-width: 62ch; }
+  .note b { color: var(--ink); font-weight: 600; }
+
+  .mark {
+    display: block; margin-block: auto; text-align: center; white-space: nowrap;
+    font: 500 clamp(40px, 14cqw, 168px)/1 "Elza Text", sans-serif; letter-spacing: -.01em;
+    padding: .3em 0 .25em;
+  }
+  .card.wide .mark { font-size: clamp(48px, 11.5cqw, 200px); }
+  .mark > .line { display: block; }
+  .tit { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); }
+  .mark svg { overflow: visible; display: inline-block; }
+  .i-host { position: relative; display: inline-block; }
+
+  /* flat paints follow the theme */
+  .up, .body { fill: var(--up); }
+  .ink { fill: var(--ink); }
+  .pulse, .badge { fill: var(--up); }
+  .tri { fill: var(--up); }
+  .mono-v { font: 500 64px "Elza Text"; fill: var(--ink); }
+
+  /* ── motion (replays when .play is re-added) ── */
+  .play .cdl { animation: rise .7s cubic-bezier(.2,.9,.25,1.15) both; animation-delay: calc(var(--i) * 90ms); transform-box: fill-box; transform-origin: 50% 100%; }
+  @keyframes rise { from { transform: scaleY(0); opacity: 0; } }
+  .play .g-rocket > g { animation: launch .9s cubic-bezier(.2,.8,.2,1) .25s both; }
+  @keyframes launch { from { transform: translateY(220px); opacity: 0; } }
+  .flm { transform-box: fill-box; transform-origin: 50% 0; animation: flick .12s ease-in-out infinite alternate; }
+  @keyframes flick { to { transform: scaleY(.82) scaleX(1.06); } }
+  .play .bell { animation: ring 1.1s ease-in-out .5s both; transform-box: view-box; transform-origin: 0 -900px; }
+  @keyframes ring { 0%,100% { rotate: 0deg } 15% { rotate: 16deg } 30% { rotate: -13deg } 45% { rotate: 9deg } 60% { rotate: -6deg } 75% { rotate: 3deg } }
+  .rings { opacity: 0; }
+  .play .rings { animation: rings 1.1s ease .55s both; }
+  @keyframes rings { 0%,100% { opacity: 0 } 20%,70% { opacity: 1 } }
+
+  .play .g-stem .body { animation: rise .7s cubic-bezier(.2,.9,.25,1.15) both; transform-box: fill-box; transform-origin: 50% 100%; }
+  .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .55; transform: scale(.82); } }
+
+  .play .vline { stroke-dasharray: 1; animation: draw 1.2s cubic-bezier(.5,0,.2,1) both; }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .play .vdot { animation: pop .3s 1.1s both, pulse 1.6s 1.4s ease-in-out infinite; }
+  @keyframes pop { from { transform: scale(0); } }
+
+  .play .tri { animation: tickup .6s cubic-bezier(.2,.9,.3,1.4) .2s both; transform-box: fill-box; transform-origin: 50% 100%; }
+  @keyframes tickup { from { transform: translateY(60%) scale(.4); opacity: 0; } }
+
+  .badge { transform-box: fill-box; transform-origin: center; }
+  .play .badge { animation: pop .35s cubic-bezier(.2,.9,.3,1.5) 1.1s both; }
+
+  /* sparkline */
+  .spk { position: relative; display: block; width: 4.4em; height: .42em; margin: -.12em auto 0; }
+  .mark .spark { width: 100%; height: 100%; display: block; overflow: visible; }
+  .sp-dot { position: absolute; right: 0; width: .07em; height: .07em; border-radius: 50%; background: var(--up); transform: translate(50%, -50%); box-shadow: 0 0 0 .03em color-mix(in srgb, var(--up) 22%, transparent); }
+  .sp-line { fill: none; stroke: var(--up); stroke-width: 3px; stroke-linejoin: round; stroke-linecap: round; }
+  .sp-fill { fill: var(--up); opacity: .1; }
+  .chip { position: absolute; left: 100%; margin-left: 1.1em; transform: translateY(-50%); font: 600 .1em/1 "DM Sans"; color: var(--up); background: color-mix(in srgb, var(--up) 12%, transparent); padding: .45em .7em; border-radius: 99px; font-variant-numeric: tabular-nums; }
+  .chip i { font-style: normal; font-size: .8em; }
+
+  .monos { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: center; padding: 20px 0 6px; }
+  .card[data-k="mono"] { min-height: 0; }
+  .tile { display: grid; justify-items: center; gap: 10px; font-size: 12px; color: var(--sub); }
+  .tile svg { width: min(140px, 100%); aspect-ratio: 1; background: var(--bg); border: 1px solid var(--line); border-radius: 28%; }
+
+  @media (max-width: 760px) {
+    .lab { padding: 24px 16px 60px; }
+    .grid { grid-template-columns: 1fr; }
+    .monos { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ── 01 · 3D glass ── */
+  .g3d { overflow: hidden; }
+  .g3d::before { /* paper grain */
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .35; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .45 0 0 0 0 .38 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .press { font-weight: 400; letter-spacing: 0; color: #4a4b10; text-shadow: 0 .012em 0 rgb(255 255 255 / .75), 0 -.006em .004em rgb(40 40 0 / .35); }
+  .lab[data-bg="ink"] .press { color: var(--ink); text-shadow: none; }
+  .g3d .mark { perspective: 6em; }
+  .obj { display: inline-block; width: auto; position: relative; z-index: 1; user-select: none; -webkit-user-drag: none;
+         transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .tit-img { position: absolute; left: 50%; bottom: .5em; height: .42em; translate: -46% 0; }
+  .play .cnd { animation: grow .8s cubic-bezier(.2,.9,.25,1.12) both; }
+  @keyframes grow { from { clip-path: inset(100% 0 0 0); transform: translateY(.08em); } to { clip-path: inset(0 0 0 0); } }
+  .play .bel { animation: ring 1.2s ease-in-out .45s both; transform-origin: 36% 16%; }
+  .rkt { animation: bob 2.6s ease-in-out 1.2s infinite; }
+  .play .rkt { animation: launch 1s cubic-bezier(.2,.8,.2,1) .2s both, bob 2.6s ease-in-out 1.2s infinite; }
+  @keyframes launch { from { transform: translate(-.25em, .3em); opacity: 0; } }
+  @keyframes bob { 50% { transform: translate(.012em, -.022em); } }
+  .g3d:hover .obj.cnd { transform: translateY(-.02em); }
+</style>
+
+<script>
+  const lab = document.querySelector<HTMLElement>(".lab")!;
+  document.querySelectorAll<HTMLButtonElement>(".seg button").forEach((b) =>
+    b.addEventListener("click", () => {
+      lab.dataset.bg = b.dataset.set!;
+      document.querySelectorAll(".seg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    }),
+  );
+
+  const play = (c: Element) => { c.classList.remove("play"); void (c as HTMLElement).offsetWidth; c.classList.add("play"); };
+  document.querySelectorAll(".card").forEach((c) => { play(c); c.addEventListener("click", () => play(c)); });
+
+  /* sparkline: upward-drifting walk; last point ticks every 900ms */
+  const line = document.querySelector<SVGPathElement>(".sp-line")!;
+  const fill = document.querySelector<SVGPathElement>(".sp-fill")!;
+  const pct = document.querySelector<HTMLElement>(".pct")!;
+  const dot = document.querySelector<HTMLElement>(".sp-dot")!;
+  const chip = document.querySelector<HTMLElement>(".chip")!;
+  const N = 60;
+  let pts: number[] = [];
+  let v = 0;
+  for (let i = 0; i < N; i++) { v += (Math.random() - 0.4) * 1.2; pts.push(v); }
+  const draw = () => {
+    const lo = Math.min(...pts), hi = Math.max(...pts);
+    const xy = pts.map((p, i) => [(i / (N - 1)) * 1000, 190 - ((p - lo) / (hi - lo || 1)) * 180]);
+    const d = xy.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join("");
+    line.setAttribute("d", d);
+    fill.setAttribute("d", `${d}L1000,200L0,200Z`);
+    const ey = xy[N - 1][1] / 2 + "%";
+    dot.style.top = ey; chip.style.top = ey;
+    pct.textContent = `+${(12 + (pts[N - 1] - pts[0]) * 0.9).toFixed(2)}%`;
+  };
+  draw();
+  setInterval(() => { pts.shift(); v += (Math.random() - 0.38) * 1.2; pts.push(v); draw(); }, 900);
+</script>
