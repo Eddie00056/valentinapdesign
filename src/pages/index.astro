@@ -16,8 +16,18 @@ import GustoDeck from "../components/website/deck/GustoDeck.astro";
   description="The portfolio presentation — three active-trader case studies at Questrade, end to end."
 >
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=DM+Mono:wght@400&display=swap" />
+  <script is:inline>
+    /* ?eye=red | callout — slide 32's two line studies (/work/slide-32-lines) */
+    {
+      const q = new URLSearchParams(location.search);
+      const eye = q.get("eye");
+      if (eye) document.documentElement.dataset.eye = eye;
+    }
+  </script>
   <main class="gp">
-    <GustoDeck solo theme="mixed" />
+    <!-- the explorations version since 2026-12-02 (the user: "this should
+         be the most up to date live version"), as /presentation-explorations -->
+    <GustoDeck solo theme="mixed" explorations />
     <nav class="gp-nav" aria-label="Site">
       <span class="gp-nav-handle" aria-hidden="true"></span>
       <div class="gp-nav-panel">
