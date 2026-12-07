@@ -1487,8 +1487,12 @@ html.tv-quiet .ob-stage [data-open]::after {
    alone at full strength (the user, 2026-12-03: "emphasize the buttons and
    lower the opacity on the other components within the widget"): the
    body's parts but the toggle, the foot's but the CTAs */
-/* (2026-12-06: the fade removed — the user, "remove these focused states";
-   restore: .st-body > :not(.st-side) and .ob-foot > :not(.ob-ctas) at 0.3) */
+/* (2026-12-07: back — the user meant the side-by-side focus, not this) */
+.tv-deck[data-focus="5"] .tv-box .ob-stage .st-body > :not(.st-side),
+.tv-deck[data-focus="5"] .tv-box .ob-stage .ob-foot > :not(.ob-ctas) {
+  opacity: 0.3;
+  transition: opacity 0.3s ease;
+}
 
 /* the horizontal design's Buy / Sell toggle (?sides=toggle, 2026-12-03):
    small, on the fields' line before Quantity — as wide as its two words,
