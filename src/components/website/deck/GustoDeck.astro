@@ -2349,6 +2349,13 @@ const nt = (
     const steps = (n: number) => parseInt(slides[n - 1]?.dataset.steps || "0", 10);
     let build = 0;
     let nextBuild: number | null = null;
+    /* presenting (the user, 2026-12-06): the notes copy drives any other
+       copy of the deck open in the same browser — share the window without
+       notes, click through in the one with them. The notes copy sends where
+       it is (slide + click) on every change; the others follow. */
+    const presenter = stage.dataset.notesOpen === "1";
+    const link = "BroadcastChannel" in window ? new BroadcastChannel("gd-present") : null;
+    const tell = (n: number, v: number) => presenter && link?.postMessage({ i: n, b: v });
     /* A live frame can take part in a build: `step` is the INIT that plays
        when the build reaches 1 (slide 32's bracket order attaching, at the
        click, so it animates in), `unstep` the one that undoes it going back.
@@ -2400,6 +2407,7 @@ const nt = (
       });
     const setBuild = (n: number, v: number) => {
       build = v;
+      tell(n, v);
       // the click a slide is on, for styles keyed to it (53's row focus)
       if (slides[n - 1]) slides[n - 1].dataset.build = String(v);
       slides[n - 1]?.querySelectorAll<HTMLIFrameElement>(".gd-live iframe[data-follow]").forEach(tellBuild);
@@ -3814,6 +3822,18 @@ const nt = (
       const h = /^#slide-(\d+)$/.exec(location.hash);
       if (h && started && parseInt(h[1], 10) !== i) show(nearest(parseInt(h[1], 10)));
     });
+    // the followers: go where the notes copy is, and ask it on opening
+    if (link) {
+      link.onmessage = (e) => {
+        const d = e.data || {};
+        if (presenter) { if (d.hello && started) tell(i, build); return; }
+        if (typeof d.i !== "number") return;
+        if (!started) startShow(d.i);
+        if (d.i !== i) { nextBuild = d.b; show(d.i); }
+        else if (d.b !== build) setBuild(i, d.b);
+      };
+      if (!presenter) link.postMessage({ hello: 1 });
+    }
     // ?edit — local dev server only; the import is dropped from production builds
     (stage as any).__show = show;
     (stage as any).__step = step;
