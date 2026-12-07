@@ -1233,7 +1233,7 @@ const LIVE_EXPLORE: Record<number, Record<string, unknown> | (Record<string, unk
    slides in (the user, 2026-12-02) */
 /* 53 (#66), the personas: a click per row, each one in focus as it's talked
    about — Fractional shares, Goal, Knowledge of rules (the user, 2026-12-02) */
-const STEPS_EXPLORE: Record<number, number> = explorations ? { 86: 1, 71: 2, 66: 3, 87: 1 } : {};
+const STEPS_EXPLORE: Record<number, number> = explorations ? { 86: 1, 71: 2, 66: 3, 87: 0 } : {};
 const LABELS_EXPLORE: Record<number, string[]> = explorations ? { 86: ["V1"] } : {};
 /* 71 (#87) takes 72's final phone as its third (the user, 2026-12-02:
    "combine slide 71 and 72 so that in the end all 3 mockups are on one
@@ -1252,15 +1252,14 @@ const LIVE_ADD: Record<number, Record<string, unknown>[]> = explorations
           css: '.fof-stage{background:none!important}.fof-screen button[style*="352.523"]{visibility:hidden!important}',
           mode: "width",
           fit: ".fof-frame",
-          init: "fracHintSetup",
-          step: "fracHintType",
-          s: 1,
+          // on arrival, its hint already up (2026-12-07 — was typed in on a click)
+          init: "fracHintReady",
         },
       ],
     }
   : {};
 const LABEL_ADD: Record<number, Record<string, unknown>[]> = explorations
-  ? { 87: [{ text: "Final content", x: 80.21, y: 34.74, size: "lg", tone: "dark", s: 1 }] }
+  ? { 87: [{ text: "Final content", x: 80.21, y: 34.74, size: "lg", tone: "dark" }] }
   : {};
 // a label's fields set differently, per index (57's second goal, as its frame)
 const LABEL_PATCH: Record<number, (Record<string, unknown> | undefined)[]> = explorations
@@ -2941,7 +2940,8 @@ const nt = (
       /* explorations' 70: 0.5 typed into the Limit order's quantity, V1's
          error ("Please use market order to trade 0.5 shares") comes up */
       fracErrType: (w) =>
-        [["0", 0], [".", 380], ["5", 760]].forEach(([key, ms]) =>
+        // cleared first, so going back and forth never types it twice
+        [["Backspace", 0], ["Backspace", 0], ["Backspace", 0], ["Backspace", 0], ["0", 0], [".", 380], ["5", 760]].forEach(([key, ms]) =>
           w.setTimeout(() => w.dispatchEvent(new w.KeyboardEvent("keydown", { key, bubbles: true })), ms as number),
         ),
       // …and wiped again going back a click
@@ -2949,6 +2949,25 @@ const nt = (
         [0, 60, 120].forEach((ms) =>
           w.setTimeout(() => w.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Backspace", bubbles: true })), ms),
         ),
+      /* 66 (2026-12-07, the user: "the last message doesn't appear by default for
+         the 3rd screen"): the final phone is ready before you get there —
+         set up, cleared, 1.5 typed, the hint up — no click, nothing timed */
+      fracHintReady: (w, d) => {
+        INIT.fracHintSetup(w, d);
+        let tries = 0;
+        const key = (k: string) => w.dispatchEvent(new w.KeyboardEvent("keydown", { key: k, bubbles: true }));
+        const go = () => {
+          const field = [...d.querySelectorAll<HTMLElement>("span")].find((e) => e.textContent === "Share quantity")?.parentElement;
+          const ready = field && [...d.querySelectorAll<HTMLElement>("span")].some((e) => e.textContent === "Limit price");
+          if (!ready) return tries++ < 120 && w.setTimeout(go, 50);
+          if ((field!.textContent || "").includes("1.5")) return;
+          for (let k = 0; k < 6; k++) key("Backspace");
+          ["1", ".", "5"].forEach((k) => key(k));
+          // not taken yet (the field still settling): try again
+          w.setTimeout(() => !(field!.textContent || "").includes("1.5") && tries++ < 120 && go(), 400);
+        };
+        w.setTimeout(go, 300);
+      },
       fracHintType: (w) =>
         [["1", 0], [".", 380], ["5", 860]].forEach(([key, ms]) =>
           w.setTimeout(() => w.dispatchEvent(new w.KeyboardEvent("keydown", { key, bubbles: true })), ms),
