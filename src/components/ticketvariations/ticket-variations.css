@@ -697,6 +697,14 @@ html[data-tv-frame] astro-dev-toolbar {
 .ob-dd-menu.tv-more-menu {
   width: 188px;
 }
+/* inside the ticket (see MoreMenu): placed off the quote row */
+.tv .st-quote:has(.tv-more) {
+  position: relative;
+}
+.ob-dd-menu.tv-more-menu.is-inline {
+  position: absolute;
+  color: #fff;
+}
 .tv-more-menu .ob-dd-item {
   height: 32px !important;
 }
@@ -1043,7 +1051,7 @@ html[data-tv-step] .wshell.wshell.wshell.wshell:not(.ob-modal) {
       the header but is one of slide 28's choices, so it stays lit. */
 /* (the horizontal one keeps its Sell / Buy in its row, not a foot, and its
    + links in its quote row — those stay lit) */
-.tv-deck .tv-box :is(.st-quote > :not(.tv-more, .tv-wide-add), .ob-foot, .tv-wide-row > .ob-ctas) {
+.tv-deck .tv-box :is(.st-quote > :not(.tv-more, .tv-more-menu, .tv-wide-add), .ob-foot, .tv-wide-row > .ob-ctas) {
   opacity: 0.6;
 }
 
@@ -1468,4 +1476,71 @@ html.tv-quiet .ob-stage [data-open]::after {
 }
 .tv-head > .tv-head-d {
   text-wrap: pretty;
+}
+
+/* the Buy and Sell slide (step 5): the CTAs and the toggle are what is
+   being compared, so its foot stays lit where the other slides fade it */
+.tv-deck[data-focus="5"] .tv-box .ob-foot {
+  opacity: 1;
+}
+/* …and everything else in the ticket steps back, the Buy / Sell controls
+   alone at full strength (the user, 2026-12-03: "emphasize the buttons and
+   lower the opacity on the other components within the widget"): the
+   body's parts but the toggle, the foot's but the CTAs */
+/* (2026-12-06: the fade removed — the user, "remove these focused states";
+   restore: .st-body > :not(.st-side) and .ob-foot > :not(.ob-ctas) at 0.3) */
+
+/* the horizontal design's Buy / Sell toggle (?sides=toggle, 2026-12-03):
+   small, on the fields' line before Quantity — as wide as its two words,
+   the fields' height, no band of its own */
+.tv-wide-line > .tv-cell.tv-side-cell {
+  flex: none;
+  width: auto !important;
+}
+.tv-side-cell .st-side {
+  display: inline-flex;
+  margin: 0;
+  height: var(--field-h);
+  padding: 2px;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+.tv-side-cell .st-side-seg {
+  flex: none;
+  height: 100%;
+  padding: 0 11px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+/* 30's "Distributed controls": the unit menu off the label's chevron
+   (TicketVariations, closeUnitMenu) — the shared menu, sized to its words */
+.ob-dd-menu.tv-unit-menu {
+  min-width: 128px;
+}
+/* (data-menu, not data-open: the shared sheet greens any [data-open]) */
+.tv-one[data-id="out"] .ob-stage .ob-line-label:is(:hover, [data-menu]) {
+  color: #fff;
+}
+
+/* the distributed vs integrated controls slide (step 4): the fields are
+   what is being compared, so the rest steps back — the search, the Buy /
+   Sell toggle, the bracket and special instructions, Submit (the user,
+   2026-12-06: "so that the viewer can focus on the input fields") */
+.tv-deck[data-focus="4"] .tv-box .ob-stage .st-body > :not(:has(.ob-params)),
+.tv-deck[data-focus="4"] .tv-box .ob-stage .ob-foot {
+  opacity: 0.3;
+  transition: opacity 0.3s ease;
+}
+
+/* the bracket order and special instructions slide (step 3): only how each
+   design offers the two stays lit — the toggles, the ⋮ menu, the "+" links
+   (and whatever they open); the search, Buy / Sell, the fields and Submit
+   step back (the user, 2026-12-06: "only keep the focus on the bracket and
+   special instructions") */
+.tv-deck[data-focus="3"] .tv-box .ob-stage .st-body > :not(.st-quote, .tv-toggles, .st-attach-stack, :has(.st-attach-stack)),
+.tv-deck[data-focus="3"] .tv-box .ob-stage .st-quote > :not(.tv-more, .tv-more-menu),
+.tv-deck[data-focus="3"] .tv-box .ob-stage .ob-foot {
+  opacity: 0.3;
+  transition: opacity 0.3s ease;
 }

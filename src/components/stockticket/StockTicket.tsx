@@ -277,11 +277,35 @@ const total = (x: number) =>
     trading UI uses. */
 const pct = (x: number) => `${x < 0 ? "−" : "+"}${Math.abs(x).toFixed(2)}%`;
 
+/* ?sides=toggle: every ticket on the page wears the toggle exploration
+   (the deck's exploration slides 27–32, the user, 2026-12-03: "change the
+   buy and sell to be a toggle within all the designs and have the generic
+   CTA instead"); a ticket given `sides` keeps its own */
+/* The bracket's Est. profit / Est. loss, hidden in every prototype for now
+   (the user, 2026-12-03) — kept for a slide of its own after 44, "Post
+   beta enhancements": ?est brings them back on any page */
+export const SHOW_EST = typeof location !== "undefined" && new URLSearchParams(location.search).has("est");
+
+/* The order's estimated total as a line of its own over Sell / Buy, so the
+   figure is read before the trade is placed — the post-beta slide (the
+   user, 2026-12-03: "add a field for Estimated order total and show the
+   value before placing the trade itself"): ?total */
+export const SHOW_TOTAL = typeof location !== "undefined" && new URLSearchParams(location.search).has("total");
+
+const SIDES_URL: "buttons" | "toggle" =
+  typeof location !== "undefined" && new URLSearchParams(location.search).get("sides") === "toggle" ? "toggle" : "buttons";
+
 export function StockTicket({
   onClose,
   onGrip,
   variant,
+  sides = SIDES_URL,
 }: {
+  /** "toggle": an exploration the user set aside (the deck's Buy and Sell
+      slide, 2026-12-03) — the side chosen up front on a Buy / Sell toggle
+      over the fields, and the order sent with one generic green Submit.
+      The default ("buttons") is the ticket as shipped. */
+  sides?: "buttons" | "toggle";
   /** "switch": units picked by a docked switch rather than a prefix
       picker, on every field that has one (see UNIT_SWITCH_OPTS). */
   variant?: "switch" | "cycle";
@@ -407,6 +431,8 @@ export function StockTicket({
   /* Which direction is waiting on a confirmation. The buttons no longer
      place anything: they ask, and the modal is where the order is sent. */
   const [confirming, setConfirming] = useState<Side | null>(null);
+  // the toggle exploration's side, picked before the order is written
+  const [side, setSide] = useState<Side>("buy");
   const subT = useRef<number | undefined>(undefined);
 
   const wantsLimit = type === "Limit" || type === "Stop limit";
@@ -721,6 +747,25 @@ export function StockTicket({
               className="st-id"
             />
           </div>
+
+          {/* ---- the toggle exploration: the side, asked first ---- */}
+          {sides === "toggle" && (
+            <div className="st-side" role="radiogroup" aria-label="Side">
+              {(["buy", "sell"] as const).map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  role="radio"
+                  aria-checked={side === s}
+                  className="st-side-seg"
+                  data-side={s}
+                  onClick={() => setSide(s)}
+                >
+                  {s === "buy" ? "Buy" : "Sell"}
+                </button>
+              ))}
+            </div>
+          )}
 
           {/* ---- what you set ----
               A list of questions, one per line, each with its name on the
@@ -1173,6 +1218,7 @@ export function StockTicket({
                                       Ask are: what the market says about
                                       the number beside it — here, what
                                       this leg comes to if it fills. */}
+                                  {SHOW_EST && (
                                   <span className="ob-line-sub">
                                     <span className="ob-sub">
                                       <span className="ob-sub-k">
@@ -1181,6 +1227,7 @@ export function StockTicket({
                                       <span className="ob-sub-v">{total(est)}</span>
                                     </span>
                                   </span>
+                                  )}
                                 </span>
                                 <PriceField
                                   ariaLabel={b.aria}
@@ -1350,6 +1397,12 @@ export function StockTicket({
               would cost" giving way to "this is what happened" is the
               right substitution anyway: the estimate has been answered. */}
           <div className="ob-foot">
+            {SHOW_TOTAL && (
+              <div className="st-total">
+                <span className="ob-line-label">Estimated order total</span>
+                <span className="st-total-v">{total(cost)}</span>
+              </div>
+            )}
             <span className="ob-cost">
               <span className="ob-cost-k">
                 {dollars ? "Estimated shares" : "Estimated total"}
@@ -1366,7 +1419,20 @@ export function StockTicket({
                   just come down the column of fields — which is the same
                   reason a dialog ends in its affirmative rather than
                   opening with it. */}
-              {(["sell", "buy"] as const).map((s) => (
+              {sides === "toggle" ? (
+                <motion.button
+                  type="button"
+                  className="ob-cta st-cta"
+                  data-side="submit"
+                  onClick={() => setConfirming(side)}
+                  whileTap={reduce ? undefined : { scale: 0.97 }}
+                  transition={spring}
+                >
+                  <span className="ob-cta-label">
+                    <span>Submit</span>
+                  </span>
+                </motion.button>
+              ) : (["sell", "buy"] as const).map((s) => (
                 <motion.button
                   key={s}
                   type="button"

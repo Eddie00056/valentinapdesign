@@ -6,7 +6,7 @@ import { Close } from "../shared/WidgetShell";
 import { ErrorBanner, ErrorIcon } from "./errors";
 import { EXTRAS, MoreMenu, ToggleLine } from "./extras";
 import type { ExtrasAt } from "./extras";
-import { StockTicket } from "../stockticket/StockTicket";
+import { SHOW_EST, StockTicket } from "../stockticket/StockTicket";
 import {
   Actions,
   ConditionField,
@@ -17,6 +17,8 @@ import {
   ProfitField,
   profitOf,
   QtyField,
+  SideToggle,
+  SIDES_TOGGLE,
   StopField,
   TicketStage,
   TifField,
@@ -174,7 +176,7 @@ function TopCell({ label, est, tone, children }: CellProps) {
     <div className="tv-cell" style={{ "--label": JSON.stringify(label) } as CSSProperties}>
       <span className="tv-cell-k" aria-hidden="true">
         <span className="tv-cell-name">{label}</span>
-        {est && <span data-tone={tone}>{signed(est, tone)}</span>}
+        {SHOW_EST && est && <span data-tone={tone}>{signed(est, tone)}</span>}
       </span>
       {children}
     </div>
@@ -183,7 +185,7 @@ function TopCell({ label, est, tone, children }: CellProps) {
 
 /** The live ticket's line, for its copy with errors. */
 function SideCell({ label, est, tone, sub, children }: CellProps) {
-  const under = est ? <Reading k={`Est. ${label.toLowerCase()}`} v={est} /> : sub;
+  const under = est ? (SHOW_EST ? <Reading k={`Est. ${label.toLowerCase()}`} v={est} /> : null) : sub;
   return (
     <div className="ob-line">
       <span className="ob-line-k">
@@ -249,6 +251,7 @@ function Labelled({
           <Pill t={t} />
           {extras === "more" && <MoreMenu t={t} />}
         </div>
+        {SIDES_TOGGLE && <SideToggle t={t} />}
         <div className="ob-params">
           <div className="tv-pair">
             <Cell label={t.dollars ? "Amount" : "Quantity"}>
@@ -408,6 +411,18 @@ function Horizontal() {
         </div>
         <div className="tv-wide-row">
           <div className="tv-wide-cols tv-wide-line">
+            {/* the horizontal one's toggle: small, first on the fields' line
+                (the user, 2026-12-03: "a small toggle before quantity and
+                keep them on the same line") — a label's room kept over it,
+                empty, so it sits on the fields' line */}
+            {SIDES_TOGGLE && (
+              <div className="tv-cell tv-side-cell">
+                <span className="tv-cell-k" aria-hidden="true">
+                  <span className="tv-cell-name">{"\u00a0"}</span>
+                </span>
+                <SideToggle t={t} />
+              </div>
+            )}
             <TopCell label={t.dollars ? "Amount" : "Quantity"}>
               <QtyField t={t} />
             </TopCell>
@@ -495,7 +510,7 @@ function Band({
     <div className="tv-band" style={{ "--label": JSON.stringify(label) } as CSSProperties}>
       <span className="tv-band-k" aria-hidden="true">
         <span className="tv-band-name">{label}</span>
-        {est && <span data-tone={tone}>{signed(est, tone)}</span>}
+        {SHOW_EST && est && <span data-tone={tone}>{signed(est, tone)}</span>}
         {name && t?.treatment === "icon" && t.errors[name] && <ErrorIcon />}
       </span>
       {children}
@@ -640,6 +655,17 @@ const STEPS: Step[] = [
       { id: "now", name: "Now", view: () => <StockTicket variant="cycle" /> },
     ],
   },
+  /* 5: the Buy and Sell buttons (the user, 2026-12-03: "the red is a
+     variation where buy and sell are a toggle on top of the input fields
+     and the CTA is a generic green submit"; green the final) — after 32,
+     the bracket order */
+  {
+    name: "5. Buy and sell buttons",
+    tickets: [
+      { id: "side-toggle", name: "Side toggle", view: () => <StockTicket variant="cycle" sides="toggle" /> },
+      { id: "now-sides", name: "Now", view: () => <StockTicket variant="cycle" sides="buttons" /> },
+    ],
+  },
 ];
 
 /* One error is the same market order with too many shares; the second
@@ -782,7 +808,7 @@ function Scaled({ src, title, scale }: { src: string; title: string; scale: numb
 /* the design that shipped, in each step (the user, 2026-12-01: "i want the
    people seeing this to quickly understand which design won … NOW is the
    design that i went with") */
-const CHOSEN = new Set(["vertical", "now", "now-add"]);
+const CHOSEN = new Set(["vertical", "now", "now-add", "now-sides"]);
 /* why each design set aside didn't work, in the chip beside its name — a
    few words someone reading the deck alone can follow (the user,
    2026-12-02; the reasons are the user's own, from the walkthrough) */
@@ -946,9 +972,16 @@ const WS_BASE: Record<string, [number, number]> = {
    what's the most coherent way of showing them"): click 1 measures each
    widget (compact), click 2 names its control types (coherent), click 3
    takes all three to Stop limit (it scales). No box brought forward. */
+/* the units a hidden switch moves between (StockTicket's UNITS, LEG_UNITS) */
+const UNIT_SETS = [["Shares", "Dollars"], ["Dollar amount", "Percentage"]] as const;
+const CHECK_SVG = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6 9.5 3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let unitMenuOff: (() => void) | null = null;
+function closeUnitMenu() {
+  document.querySelectorAll(".tv-unit-menu").forEach((m) => m.remove());
+  unitMenuOff?.();
+  unitMenuOff = null;
+}
 const FIELDS_PICK = [-1, -1, -1];
-// the Stop limit click: 2b's second (step index 3)
-const fieldsLevel = (f: number) => (f >= 2 ? 1 : 0);
 /* the names a reader can follow, and each one's verdict with its test */
 const FIELDS_NAME: Record<string, string> = { "1": "Stacked fields", "2": "Table rows", out: "Split controls", now: "Final" };
 // 2a compares where the label sits (the user, 2026-12-02: "top or horizontal")
@@ -973,6 +1006,11 @@ const FIELDS_HEAD: Record<number, Record<string, [string, string, string, boolea
     "now-toggles": ["", "Inline toggles", "High visibility, limited scalability", false],
     "now-more": ["", "Overflow menu", "Compact, less discoverable", false],
     "now-add": ["", "Progressive disclosure", "Visible, accessible and adaptable", true],
+  },
+  // the Buy and Sell slide (the user's wording, 2026-12-03)
+  4: {
+    "side-toggle": ["", "Embedded selection", "Defining trade intent before execution", false],
+    "now-sides": ["", "Dedicated actions", "Defining trade intent at execution", true],
   },
   // 29 the same (the user, 2026-12-02)
   3: {
@@ -1085,6 +1123,42 @@ function driveFields(main: HTMLElement | null) {
   })();
 }
 
+/* Slide 27 by keyboard (the user, 2026-12-03): six clicks — the horizontal
+   design brought forward, then Market → Limit → Stop limit on it; then the
+   vertical one, and the same three on it. Each change is made on the live
+   ticket, so it grows as it would and the workspace around it moves. */
+const WS_PICK = (f: number) => (f <= 0 ? -1 : f <= 3 ? 0 : 1);
+const WS_TYPE = ["Market", "Limit", "Stop limit"] as const;
+const ORDER_TYPES = ["Market", "Limit", "Stop", "Stop limit"];
+/** Set one ticket's order type by working its own menu, out of sight. */
+async function setTypeOn(sec: Element | undefined, to: string) {
+  if (!sec) return;
+  const b = [...sec.querySelectorAll<HTMLElement>("button")].find((e) => ORDER_TYPES.includes(e.textContent?.trim() ?? ""));
+  if (!b || b.textContent?.trim() === to) return;
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  const root = document.documentElement;
+  root.classList.add("tv-quiet");
+  // the field keeps its resting look while its menu is worked (driveFields)
+  const chev = b.querySelector<HTMLElement>(".ob-chevron");
+  const rest = getComputedStyle(b).background;
+  const cs = chev && getComputedStyle(chev);
+  b.style.setProperty("background", rest, "important");
+  if (chev && cs) {
+    chev.style.setProperty("opacity", cs.opacity, "important");
+    chev.style.setProperty("color", cs.color, "important");
+  }
+  b.click();
+  await wait(30);
+  const m = [...document.querySelectorAll(".ob-dd-menu")].pop();
+  [...(m?.querySelectorAll<HTMLElement>("[role=option]") ?? [])].find((e) => e.textContent?.trim() === to)?.click();
+  b.blur();
+  await wait(300);
+  b.style.removeProperty("background");
+  chev?.style.removeProperty("opacity");
+  chev?.style.removeProperty("color");
+  root.classList.remove("tv-quiet");
+}
+
 function DeckStep({ step }: { step: Step }) {
   const idx = STEPS.indexOf(step);
   // 26 only: 27 keeps its single widgets (the user, 2026-12-02)
@@ -1104,24 +1178,33 @@ function DeckStep({ step }: { step: Step }) {
   const [focus, setFocus] = useState(0);
   // the click it came from, so a switch between designs happens in place
   const [from, setFrom] = useState(0);
+  /* slide 27: in a switch between the two designs (data-swap) — set when
+     the design changes in place, kept while the clicks stay on it (an
+     order type), so its widgets don't replay their way in */
+  const [wsSwap, setWsSwap] = useState(false);
   useEffect(() => {
     const on = (e: Event) =>
       setFocus((f) => {
         const n = (e as CustomEvent<number>).detail || 0;
         if (n !== f) setFrom(f);
+        if (!f || !n) setWsSwap(false);
+        else if (WS_PICK(f) !== WS_PICK(n)) setWsSwap(true);
         return n;
       });
     window.addEventListener("deck-build", on);
     return () => window.removeEventListener("deck-build", on);
   }, []);
   // the box a click brings forward (27: none on 4 and 5 — all three act)
-  const fields = idx === 1 || idx === 3;
-  const pick = !focus ? -1 : fields ? FIELDS_PICK[focus - 1] ?? -1 : focus - 1;
-  const swap = ws && from && focus && from !== focus;
+  // (30, step index 3, now brings each design forward in turn, as 32 —
+  // the user, 2026-12-03: "show both but then allow me to focus on one at
+  // a time"; its Stop limit click dropped)
+  const fields = idx === 1;
+  const pick = !focus ? -1 : fields ? FIELDS_PICK[focus - 1] ?? -1 : ws ? WS_PICK(focus) : focus - 1;
+  const swap = ws && wsSwap;
   /* 27: how far the tickets have been taken (0 as they are, 1 Stop limit,
      2 + bracket); a click back below that starts them over (remount) and
      takes them to where the click is */
-  const want = idx === 3 ? fieldsLevel(focus) : 0;
+  const want = 0;
   const have = useRef(0);
   const [rk, setRk] = useState(0);
   const mainRef = useRef<HTMLElement>(null);
@@ -1152,7 +1235,48 @@ function DeckStep({ step }: { step: Step }) {
         const chip = line.querySelector<HTMLElement>(".ob-cycle-chip");
         const label = line.querySelector<HTMLElement>(".ob-line-label");
         if (!chip || !label) return;
-        const go = () => chip.click();
+        /* a dropdown, not a switch (the user, 2026-12-03: "clicking on the
+           quantity chevron should trigger a dropdown") — the shared menu's
+           look (.ob-dd-menu), under the label; picking the other unit
+           works the field's own (hidden) switch */
+        const go = (ev: Event) => {
+          ev.stopPropagation();
+          if (document.querySelector(".tv-unit-menu")) return closeUnitMenu();
+          const now = /: (.+)\. Click to switch$/.exec(chip.getAttribute("aria-label") ?? "")?.[1] ?? "";
+          const opts = (UNIT_SETS.find((u) => u.includes(now)) ?? [now]) as readonly string[];
+          const r = label.getBoundingClientRect();
+          const m = document.createElement("div");
+          m.className = "ob-dd-menu tv-unit-menu";
+          m.setAttribute("role", "listbox");
+          m.style.left = `${r.left - 10}px`;
+          m.style.top = `${r.bottom + 6}px`;
+          for (const o of opts) {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "ob-dd-item";
+            b.setAttribute("role", "option");
+            b.setAttribute("aria-selected", String(o === now));
+            b.innerHTML = `<span>${o}</span>${o === now ? CHECK_SVG : ""}`;
+            b.addEventListener("click", () => {
+              closeUnitMenu();
+              if (o !== now) chip.click();
+            });
+            m.appendChild(b);
+          }
+          document.body.appendChild(m);
+          label.setAttribute("data-menu", "");
+          const away = (e: Event) => {
+            if (!m.contains(e.target as Node) && e.target !== label) closeUnitMenu();
+          };
+          const key = (e: KeyboardEvent) => e.key === "Escape" && closeUnitMenu();
+          document.addEventListener("pointerdown", away, true);
+          document.addEventListener("keydown", key, true);
+          unitMenuOff = () => {
+            document.removeEventListener("pointerdown", away, true);
+            document.removeEventListener("keydown", key, true);
+            label.removeAttribute("data-menu");
+          };
+        };
         label.style.cursor = "pointer";
         label.addEventListener("click", go);
         offs.push(() => label.removeEventListener("click", go));
@@ -1167,8 +1291,22 @@ function DeckStep({ step }: { step: Step }) {
       t.forEach(clearTimeout);
       mo.disconnect();
       offs.forEach((f) => f());
+      closeUnitMenu();
     };
   }, [idx, rk]);
+  // slide 27: each click's order type on the design in front (all back to
+  // Market with none in front)
+  useEffect(() => {
+    if (!ws) return;
+    const secs = [...(mainRef.current?.querySelectorAll(".tv-one") ?? [])];
+    if (!focus) {
+      secs.forEach((sec) => void setTypeOn(sec, "Market"));
+      return;
+    }
+    // a beat after the click, so the deck's own step has landed first
+    const t = window.setTimeout(() => void setTypeOn(secs[WS_PICK(focus)], WS_TYPE[(focus - 1) % 3]), 350);
+    return () => clearTimeout(t);
+  }, [focus, ws]);
   return (
     <main ref={mainRef} className="tv tv-deck" data-focus={idx + 1} data-ws={ws ? "" : undefined} data-swap={swap ? "" : undefined}>
       {/* one row, every box the size of the largest (the user, 2026-12-01:

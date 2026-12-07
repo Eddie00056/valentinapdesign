@@ -51,8 +51,13 @@ const title = (s: Slide): string | undefined =>
    on), and every themed rule keys off those, never the section. */
 /* `explorations`: three slides after 32 (25 on the counter) — how its ticket
    was arrived at (/presentation-explorations). Off everywhere else. */
-const { solo = false, theme, range, explorations = false } = Astro.props as {
+/* `notes`: the private per-slide notes (deckNotes.ts) — "open" shows the
+   panel on load (/presentation-notes, the practice copy), false leaves no
+   notes button or N key at all (the homepage, the copy that is presented:
+   the user, 2026-12-03, "i will present in the version with no notes") */
+const { solo = false, theme, range, explorations = false, notes = true } = Astro.props as {
   solo?: boolean;
+  notes?: boolean | "open";
   explorations?: boolean;
   theme?: "new" | "veda" | "mixed";
   range?: [number, number];
@@ -78,7 +83,7 @@ const VEDA_MEDIA: Record<number, { corner?: string; hide?: string[]; rows?: [str
     hide: ["017c"],
     rows: [
       ["Team", ["2 Engineering teams", "1 DS Designer", "1 UX Researcher"]],
-      ["Design timeline", ["6 months"]],
+      ["Design timeline", ["5 months"]],
     ],
   },
 };
@@ -150,7 +155,15 @@ const EXPLORE = explorations ? [74, 75, 76] : [];
    is a free Veda number. */
 const MAP = explorations ? [79] : [];
 // …and its returns, before the second and third explorations
-const MAP_AGAIN: Record<number, number> = explorations ? { 75: 81, 76: 82 } : {};
+/* (2026-12-03: 75 hidden — "lets hide slide 29" — so the second return
+   comes before 85 instead, the third before 76, and a fourth, 80, before
+   the Buy and Sell slide, 78: "i need to introduce the last point here
+   before that slide". 80 is a free Veda number.) */
+// (the second return now before 87, the inputs, which leads into 85)
+/* (2026-12-04: 82, the return before the bracket slide, out — with 02
+   and 03 one question it only repeated 81; kept in EXTRA, so restore
+   with `76: 82`) */
+const MAP_AGAIN: Record<number, number> = explorations ? { 87: 81 } : {};
 /* explorations: the input fields in two — 75 stacked vs table rows (label
    on top vs on the left: compact), 85 table rows vs final (the fields:
    coherent) (the user, 2026-12-02). 85 is a free Veda number. */
@@ -167,21 +180,69 @@ const SPLIT = explorations ? [83] : [];
 // (the title went onto 73 for a moment, then back here: "lets go back to two
 // slides", the user, 2026-12-02)
 const QUIET = explorations ? [84] : [];
+/* explorations: a section title before the map (79) — its heading moved
+   off the map onto a slide of its own (the user, 2026-12-03). 77 is a free
+   Veda number: a statement (VEDA_TEXT), on 18's slide as its base. */
+const SHAPE = explorations ? [77] : [];
+/* explorations: after the bracket order (76, 32 on the counter), the Buy
+   and Sell buttons — the final's pair against a Buy / Sell toggle over the
+   fields with one generic Submit (the user, 2026-12-03). 78 is a free Veda
+   number: step 5 of /work/stock-order-entry-variations. */
+const SIDES = explorations ? [78] : [];
+/* explorations: after 72 (the design system's input field, 44 on the
+   counter), "Post beta enhancements" — the live ticket, bracket open, with
+   the Est. profit / Est. loss that every other slide now hides (the user,
+   2026-12-03; StockTicket's SHOW_EST, ?est). 86 is a free Veda number. */
+const POST = explorations ? [86] : [];
+/* explorations: before 85 (distributed vs integrated controls, 29 on the
+   counter), the many kinds of input order entry holds — 83's diagram, one
+   into four (the user, 2026-12-03: "dropdowns, text fields, fields where
+   traders can adjust numerical values or switch between different
+   units"). 87 is a free Veda number. */
+const INPUTS = explorations ? [87] : [];
+/* explorations: after 20 (the research), the roadmap — the two
+   opportunities found, then beta's focus and what public launch builds on
+   (the user, 2026-12-03: "a new slide after slide 18 that should show the
+   roadmap"). 92 is a free Veda number. */
+const ROADMAP = explorations ? [92] : [];
+/* (hidden for now, the user, 2026-12-04: "lets hide slide 19" — out of
+   VEDA_ORDER, kept in EXTRA so its #slide-122 and note stay; to show it
+   again, put `n === 20 ? [n, ...ROADMAP] :` back in VEDA_ORDER) */
 /* …and in that version the input field (72) comes after the MacBook (51):
    the user's 34 after 38, 2026-12-01 */
 const VEDA_ORDER = explorations
   ? /* …and 14, the Solution laptop, hidden (the user, 2026-12-01: "hide
        slide 13"); 41, the strategy builder "Vision", hidden (2026-12-02:
-       "lets hide slide 35") */
-    VEDA_BASE.flatMap((n) => (n === 73 ? [...QUIET, n] : n === 38 ? [n, ...SPLIT] : n === 32 ? [n, ...MAP, ...EXPLORE.flatMap((e) => [...(MAP_AGAIN[e] ? [MAP_AGAIN[e]] : []), e, ...(e === 75 ? FIELDS_B : [])])] : n === 72 || n === 14 || n === 41 ? [] : n === 51 ? [n, 72] : [n]))
+       "lets hide slide 35"); 57, "Make order placement fast and seamless."
+       (2026-12-03: "i want to hide slide 17") */
+    VEDA_BASE.flatMap((n) => (n === 73 ? [...QUIET, n] : n === 38 ? [n, ...SPLIT] : n === 32 ? [...MAP, ...[...EXPLORE.flatMap((e) => (e === 75 ? [...INPUTS, ...FIELDS_B] : e === 76 ? [...SIDES] : [e]))].flatMap((e) => [...(MAP_AGAIN[e] ? [MAP_AGAIN[e]] : []), e])] : n === 72 || n === 14 || n === 41 || n === 57 || n === 13 ? [] : n === 51 ? [n, 72, ...POST] : [n]))
   : VEDA_BASE;
 /* veda: a slide shown twice — the number it shows again */
-const VEDA_CLONE: Record<number, number> = { 59: 32, 61: 51, 62: 41, 79: 32, 81: 32, 82: 32, 83: 32, 84: 32 };
+/* (flow B, 2026-12-06: 32, the updated widget, hidden — the user, "hide
+   slide 28"; put `, n` back after the explorations' flatMap to bring it
+   back) */
+/* (flow B, 2026-12-06: 77, "Shaping simplicity within complexity",
+   hidden — the user, "remove slide 22"; put `...SHAPE, ` back before
+   `...MAP` to bring it back) */
+/* (flow B, 2026-12-06: 76, the bracket order and special instructions,
+   skipped "for now" — the user; `[...SIDES]` back to `[e, ...SIDES]` to
+   bring it back) */
+/* (flow B, 2026-12-06: 78, the Buy and Sell buttons, hidden and then
+   restored the same day — the user) */
+/* (flow B, 2026-12-06: 13, the Problem statement, hidden — the user,
+   "remove slide 12"; drop `|| n === 13` to bring it back) */
+/* (flow B, 2026-12-04: 32, the updated widget, moved from before 77 to
+   after the explorations, before the Problem + Solution — the user) */
+const VEDA_CLONE: Record<number, number> = { 77: 18, 59: 32, 61: 51, 62: 41, 79: 32, 80: 32, 86: 32, 87: 32, 92: 32, 81: 32, 82: 32, 83: 32, 84: 32 };
 /* veda: a slide that continues the one before it (same widget, same
    place) — arriving from that slide it doesn't fade its contents in, so
    only what's new (30's and 59's eye-path dots) animates (the user: it
    "looks like a new page") */
 const VEDA_SAME: Record<number, number> = { 30: 26, 59: 32 };
+/* a crossfade in from the slide named — the one left fades out over the
+   one arriving (the user, 2026-12-03: "i want transitions going through
+   slide 25 and 26"): 24 the ticket → 25 the title → 26 the map */
+const VEDA_XFADE: Record<number, number> = { 77: 32, 79: 77 };
 /* veda: every live widget quotes one instrument (the user, 2026-11-04):
    HOOD at $87.41 — passed to each embedded page as ?sym=&px= (see
    shared/quoteOverride); the website's own pages keep DASH / PLTR */
@@ -195,6 +256,9 @@ const PAIR_W = ((25.68 * 19.2 - 12) * (304 / 357) + 12) / 19.2;
 const vedaPage = (page: string) => page.replace(/^stock-order-entry(?=\?|$)/, "stock-order-entry-cycle");
 // the user's Figma (2026-11-04): the Problem #1 run carries its solution
 const P1 = "Problem #1: Optimizing information hierarchy for faster scanning and quicker trade reactions.";
+// the two questions, also the titles of the slides that answer them (the user, 2026-12-06)
+const Q1 = "How do we create an experience that adapts to the trader\u2019s workspace?";
+const Q2 = "How do we create an order entry experience that is both cohesive and scalable?";
 const P2 = "Problem #2: Improving trade ergonomics";
 // the security-type menu and the widgets after it (19–22 in the show)
 // explorations: no full stop, like 33's title (the user, 2026-12-02)
@@ -252,13 +316,19 @@ const mapSlide = (lit?: number) => ({
      top changes on the way in (the user, 2026-12-02: "the page title needs
      to stay where it is"); the returns have none */
   // (27, the first return, too — "26-28 should match slide 24")
-  corner: !lit || lit === 2 ? P1 : undefined,
+  // (2026-12-06: the first showing titled "Design challenges" — the user)
+  // (2026-12-06: the return, 24, "Design challenges" too — was P1)
+  corner: !lit || lit === 2 ? "Design challenges" : undefined,
   /* on its first showing one click lights 01, the area 74 takes up — the
      returns (81, 82) light the next ones themselves */
   /* first showing: one click — the first question lit, its part of the
      widget outlined; then into it (the user, 2026-12-02: "highlight the
      first question and then go into explaining it") */
-  steps: lit ? 0 : 1,
+  // (then 2026-12-03: "i dont want all the questions to appear at once.
+  // show one at a time" — a click per question, then the click lighting 01)
+  // (2026-12-06: the last click, the whole-widget outline, gone — the user;
+  // restore with 3 and the card callout in the render)
+  steps: lit ? 0 : 2,
   // …and 24's caption over the ticket, moved with it (the user: "keep the
   // widget title too")
   labels: lit ? [] : [{ ...slides[31].labels![0], gap: 17, x: slides[31].labels![0].x + MAP_DX / 19.2 }],
@@ -266,7 +336,9 @@ const mapSlide = (lit?: number) => ({
   /* first showing: the ticket arrives where 24 left it (centred) and
      glides to its place, the words coming in beside it (the user,
      2026-12-02: "a disconnect going from slide 24 to 25") */
-  live: [{ ...TICKET32, x: TICKET32.x + MAP_DX / 19.2, step: undefined, unstep: undefined, init: "openBracket", glide: lit ? undefined : -MAP_DX }],
+  live: [{ ...TICKET32, x: TICKET32.x + MAP_DX / 19.2, step: undefined, unstep: undefined, init: "openBracket", glide: undefined }],
+  // (no glide from 24's centre since 25, the title, came between: the two
+  // crossfade instead — VEDA_XFADE)
   map: {
     // the user, 2026-12-02: not "final design" (that was the slide
     // before) — a walk behind the scenes of how it got there
@@ -274,15 +346,23 @@ const mapSlide = (lit?: number) => ({
     // then (2026-12-02): the title gone, the line rewritten as the heading
     // ("True" dropped, the user, 2026-12-02)
     // (then: "…shaped by the workspace around it", the user picked)
-    title: "Simplicity earned through iteration, shaped by the workspace around it",
+    // (2026-12-03: the heading moved to its own slide before, 77 — "Shaping
+    // simplicity within complexity"; the map keeps the questions alone)
+    title: undefined,
     // 01 renamed (the user, 2026-12-02)
     // four decisions, one per slide (the user, 2026-12-02): layout, then
     // the fields' label placement and control placement, then the extras
     // then named for what was designed (the user picked, 2026-12-02)
     // as the questions each answers (the user, 2026-12-02: set C)
-    items: ["How does it fit the workspace?", "How does it read?", "How do you interact with it?", "How does it scale with additional configurations?"],
-    // the two goals the four answer (the user, 2026-12-02): [caption, first item]
-    groups: [["Designing for the ecosystem", 0], ["Designing for ease and scale", 2]],
+    // reworded (the user, 2026-12-03)
+    // (2026-12-03, the user's copy: 02 and 03 folded into one, 04 the Buy
+    // and Sell slide's question)
+    // (2026-12-04: the group captions gone, 02 and 03 one question — the
+    // fields (slide 30) and the extras (32) both answer it)
+    items: [Q1, Q2],
+    // (2026-12-06: 03, "How does it balance modernization with established
+    // trading behaviours?", removed — the user; its return before the Buy
+    // and Sell slide, 80, out with it)
     /* each decision's part of the widget, canvas px (measured on the slide,
        the bracket open: card 1132.7 / 307.4 / 414.5 × 477.3), 6 out; the tag
        on the side with the clear run (03's controls sit at the right) */
@@ -290,10 +370,11 @@ const mapSlide = (lit?: number) => ({
        placeCo) — the outline always round its section, open or closed
        (the user, 2026-12-02); `box` only the first paint */
     callouts: [
-      { co: "card", box: [1126.7, 301.4, 426.5, 489.3] },
-      { co: "fields", box: [1140.4, 355.9, 399.3, 142.9] },
-      { co: "controls", box: [1336.7, 355.9, 202.9, 142.9] },
-      { co: "extras", box: [1140.4, 503.1, 399.3, 214.6] },
+      // `q`: the question (0-based) the area answers
+      { co: "card", q: 0, box: [1126.7, 301.4, 426.5, 489.3] },
+      // the fields (slide 30) and the extras (32) both 02, the Buy and Sell 03
+      { co: "fields", q: 1, box: [1140.4, 355.9, 399.3, 142.9] },
+      { co: "extras", q: 1, box: [1140.4, 503.1, 399.3, 214.6] },
     ],
     // nothing marked on the widget (the user, 2026-12-02)
     boxes: [],
@@ -320,7 +401,9 @@ const exploration = (step: number, what: string): Slide => ({
   bg: "black",
   // 26 and 28 take 24's title (the user, 2026-12-02: "the title on slides
   // 26-28 should match slide 24") — and 28's second half (step 4)
-  corner: step <= 2 || step === 4 ? P1 : `Exploration: ${what}`,
+  // (2026-12-06: titled by the question each answers — 01 the layout, 02 the
+  // fields; was P1 for steps 1, 2 and 4 — the user)
+  corner: step === 1 ? Q1 : step === 2 || step === 4 ? Q2 : step === 5 ? what : `Exploration: ${what}`,
   /* all the boxes on arrival, then one brought forward per click, left to
      right (the user, 2026-12-01: "at the start i want to show everything
      but as i go through the story i want to focus on one box at a time") —
@@ -329,7 +412,12 @@ const exploration = (step: number, what: string): Slide => ({
      2 the compact test (one click), step 4 the coherent one, then Stop
      limit (two) */
   // (28 static now: no click — the user, 2026-12-02)
-  steps: step === 1 ? 2 : step === 2 ? 0 : step === 4 ? 2 : 3,
+  // (5, the Buy and Sell buttons: static, both on arrival)
+  // 27 (step 1): six — each design brought forward, then Limit and Stop
+  // limit on it (the user, 2026-12-03, by keyboard)
+  // (2026-12-04: 29 and 30 — steps 4 and 3 — static again, no focus: the
+  // user, "remove the focus for the individual containers")
+  steps: step === 1 ? 6 : 0,
   // each half's brief: the rule it was designed against
   // (both halves' brief lines removed, the user, 2026-12-02)
   shots: [],
@@ -338,7 +426,10 @@ const exploration = (step: number, what: string): Slide => ({
   videos: [],
   live: [
     {
-      page: `stock-order-entry-variations?step=${step}`,
+      /* 27–32 (steps 1–4): every design with the side on a toggle and one
+         generic Submit (the user, 2026-12-03); 33 (step 5) is that toggle
+         against the final's Buy and Sell, and passes its own */
+      page: `stock-order-entry-variations?step=${step}${step <= 4 ? "&sides=toggle" : ""}`,
       x: 56 / 19.2,
       /* the boxes centred on the slide's height (the user, 2026-12-01:
          "center align the boxes"): chips to box feet measure 715, so their
@@ -354,7 +445,7 @@ const exploration = (step: number, what: string): Slide => ({
       vw: 1400,
       // 26's taller workspaces need the page taller too, or they're clipped
       // (28, step 2, has three-line headers: room for them)
-      vh: step === 1 ? 640 : step === 2 || step === 3 || step === 4 ? 600 : 528,
+      vh: step === 1 ? 640 : step >= 2 ? 600 : 528,
       fit: ".tv-deck",
       mode: "width",
       // the containers arrive like the ownership boxes (boxIn)
@@ -402,13 +493,19 @@ const VEDA_PATCH: Record<number, Slide> = {
   74: exploration(1, "vertical vs horizontal"),
   75: exploration(2, "input field styling"),
   76: exploration(3, "bracket order and special instructions"),
+  // a click per design, as 76 and 85 (the user, 2026-12-03: "again allow
+  // me to also focus on one at a time")
+  // (2026-12-06: no click focusing each side — the user; was steps: 2)
+  78: { ...exploration(5, "Buy and Sell buttons"), steps: 0 },
   /* 85: the inputs' second half as an inventory, not tickets (the user,
      2026-12-02: "lots of types of input fields with different logic …
      the table doesn't explain it"): the same four inputs drawn each in its
      own native pattern, then all in the final field's one shape */
   // (the inventory was "really confusing" — back to the two real designs,
   // static, the argument in their chips: the user, 2026-12-02)
-  85: { ...exploration(4, "input field styling"), steps: 0 },
+  // …then a click per design, as 76 does (the user, 2026-12-03: "show both
+  // but then allow me to focus on one at a time")
+  85: exploration(4, "input field styling"),
   // 26 draws its widget exactly as 30 does (the crop + an empty path), not
   // the full-slide 026a, so the step to 30 is pixel-identical
   26: {
@@ -454,7 +551,17 @@ const VEDA_PATCH: Record<number, Slide> = {
       {
         ...slides[30].shots![0],
         ...TSLA,
-        annot: { ...slides[30].shots![0].annot, line: EYE_BLUE, stroke: EYE_LINE / 1.15715, radius: 2 / 1.15715 },
+        annot: {
+          ...slides[30].shots![0].annot,
+          /* (2026-12-04: the Qty and Limit/Dur outlines and the bracket to
+             "These values cannot be changed…" gone, the note kept — the user,
+             "lets remove these blue lines") */
+          boxes: slides[30].shots![0].annot.boxes.slice(0, 1),
+          lines: slides[30].shots![0].annot.lines.slice(0, 1),
+          // (2026-12-06: its note gone too — the user)
+          notes: slides[30].shots![0].annot.notes.slice(0, 1),
+          line: EYE_BLUE, stroke: EYE_LINE / 1.15715, radius: 2 / 1.15715,
+        },
       },
     ],
   },
@@ -577,8 +684,49 @@ const VEDA_PATCH: Record<number, Slide> = {
      the viewer that were moving on") — it lands on the area just covered,
      and the light moves to the next one */
   81: mapSlide(2),
+  80: mapSlide(4),
+  /* the post-beta bracket: 24's ticket (59's frame), opened on arrival,
+     with its estimates (?est) and the estimated order total over Sell /
+     Buy (?total) — nothing to step through */
+  86: {
+    corner: "Post beta enhancements",
+    steps: 0,
+    backReset: undefined,
+    clickStep: undefined,
+    labels: [],
+    eye: undefined,
+    live: [{ ...TICKET32, page: `${TICKET32.page}&est&total`, step: undefined, unstep: undefined, init: "openBracket" }],
+  } as Slide,
   // the last return lights 04, from 03 (control placement) before it
-  82: mapSlide(4),
+  82: mapSlide(3),
+  /* the inputs (see INPUTS): order entry on arrival; the click draws it
+     out into the four kinds of field it holds */
+  87: {
+    // (2026-12-06: question 02 as its title — the user; was P1)
+    corner: Q2,
+    // one input per click (the first on arrival), then the merge, then the
+    // (the question after it dropped — the user, 2026-12-03: "i dont need
+    // this anymore")
+    steps: 4,
+    backReset: undefined,
+    clickStep: undefined,
+    labels: [],
+    eye: undefined,
+    live: [],
+    /* (2026-12-03, rethought: "the different input types first but then
+       they merge into order entry … only dropdowns, text fields, text fields
+       with controls in them … the actual components from the original
+       designs") — each cut from the existing widget (widget-tsla.webp):
+       [label, picture, its width × height in the picture] */
+    // + numeric fields (the user: "there are text fields but also numeric
+    // fields"), the bracket's Qty
+    inputs: [
+      ["Dropdown", "input-dropdown", 498, 101],
+      ["Text field", "input-text", 374, 83],
+      ["Numeric field", "input-numeric", 362, 102],
+      ["Text field with controls", "input-controls", 674, 101],
+    ],
+  } as Slide,
   /* 59: the counterpart of 30's eye path. 30 zigzags across the legacy
      ticket; here the bracket is open on arrival and the eye runs straight
      down the new one in four stops, each centred on its section (the
@@ -829,7 +977,8 @@ const VEDA_PATCH: Record<number, Slide> = {
        sharp and playing and the rest back — the ticket; the dropdown and
        the unit; the light and the order placed — and all five again (the
        user, 2026-11-30) */
-    steps: 4,
+    // (2026-12-06: no per-tile focus, all five on arrival — the user; was 4)
+    steps: 0,
     shots: [],
     labels: [],
     boxes: [],
@@ -898,10 +1047,13 @@ const VEDA_PATCH: Record<number, Slide> = {
 /* veda: the copy as the user rewrote it in the Figma — label / text per
    slide, over deckNewText.json (which /presentation-new still reads).
    `fs` a type size of its own, `note` the user's red note-to-self. */
-const VEDA_TEXT: Record<number, { label?: string; text?: string; fs?: number; note?: boolean; bg?: string; none?: boolean }> = {
+/* `by`: who said it — a small line under a quote */
+const VEDA_TEXT: Record<number, { label?: string; text?: string; fs?: number; note?: boolean; bg?: string; none?: boolean; by?: string }> = {
   13: { fs: 64, text: "Questrade saw a 20% decline in active traders since 2021." },
   18: { text: "Design process" },
-  19: { text: "“No one complains about order entry.\nDon’t fix what isn’t broken.”" },
+  // who said it (the user, 2026-12-03: "add a small note that this was
+  // said by the head of trade desk")
+  19: { text: "“No one complains about order entry.\nDon’t fix what isn’t broken.”", by: "Head of Trade Desk at Questrade" },
   21: { text: "The current order placement is slow." },
   22: { label: "Goal", text: "Make trade submission fast and frictionless." },
   25: { label: P1, text: "How do we show our data?" },
@@ -915,12 +1067,16 @@ const VEDA_TEXT: Record<number, { label?: string; text?: string; fs?: number; no
      user, 2026-11-05) — taken off the Problem / Solution slides' head */
   57: { label: "Design strategy", text: "Make order placement fast and seamless.", bg: "black" },
   40: { text: "Simplify the experience by security type." },
+  /* the map's own statement (explorations; see SHAPE) — set as the other
+     one-message slides ("Make order placement fast and seamless.", 72 / 500),
+     not as a section title (the user, 2026-12-03) */
+  77: { text: "Shaping simplicity within complexity", bg: "black" },
 };
 /* the problem slides' four points (55, then 58 / 60 lighting one row each);
    the copy is the Figma's placeholder until the real points arrive */
 // the user's three problems (2026-11-04); the solutions are still to come
 const POINTS = [
-  "Information layout isn’t optimized for trade ergonomics.",
+  "The relevance and organization of information do not support fast, efficient order placement.",
   "Options workflows don’t align with how traders evaluate and build strategies.",
   "The option chain lacks a direct path to trade execution.",
 ];
@@ -929,7 +1085,7 @@ const SOLUTIONS: string[] = [
   "Simplified the experience by security type.",
   "Enabled trade execution directly from the option chain.",
 ];
-const VEDA: Record<number, { kind: any; num?: string; text?: string; label?: string; items?: string[]; solutions?: string[]; lit?: number[]; src?: string; steps?: number; focus?: number; hideSol?: boolean; focusSol?: boolean; label2?: string; revealSol?: number }> = {
+const VEDA: Record<number, { kind: any; num?: string; text?: string; label?: string; items?: string[]; solutions?: string[]; lit?: number[]; phases?: [string, "go" | "next"][]; src?: string; steps?: number; focus?: number; hideSol?: boolean; focusSol?: boolean; label2?: string; revealSol?: number }> = {
   /* the deck's cover (the user, 2026-11-05: "prettier and more aligned
      with the other slides") — order entry's opener type on its ground:
      the name at the chapter size, the line under it in the captions'
@@ -961,12 +1117,31 @@ const VEDA: Record<number, { kind: any; num?: string; text?: string; label?: str
      solutions held back, then the first problem in focus; Solution: the
      same table with its solutions, the first solution in focus on its
      click */
-  55: { kind: "ps", label: "Problem", text: "", items: POINTS.slice(0, 2), solutions: SOLUTIONS, hideSol: true, focus: 0, steps: 3 },
+  55: { kind: "ps", label: "User problems", text: "", items: POINTS.slice(0, 2), solutions: SOLUTIONS, hideSol: true, focus: 0, steps: 3 },
   /* (later the same day) the Problem slide is cut, and the Solution
      slide gives only the first problem its solution */
   /* on the last click the solution lands, the title becomes "Problem +
      Solution" and the second problem steps back to 10% (focus: row 1) */
-  58: { kind: "ps", label: "Problem", label2: "Problem + Solution", text: "", items: POINTS.slice(0, 2), solutions: SOLUTIONS.slice(0, 1), focus: 0, steps: 2 },
+  /* 92, the roadmap (see ROADMAP), as the Problem slides' table (the
+     user, 2026-12-03: "align the UI with … the other pages"): the two
+     opportunities one a click, then each one's phase beside it, beta's in
+     focus */
+  92: {
+    kind: "plan",
+    label: "Roadmap",
+    text: "",
+    // (2026-12-03, the user's table: opportunities → strategy → release
+    // plan, the releases as chips, no line under them)
+    items: ["Simplify the experience and make order placement more efficient.", "Enable faster, more informed trading decisions."],
+    // (the strategy column dropped, the user, 2026-12-03: "only keep the
+    // release plan" — it read "Establish a strong foundation and accelerate
+    // time to market." / "Build upon the foundation without delaying the
+    // initial platform release.")
+    phases: [["Beta", "go"], ["Public launch", "next"]],
+    steps: 1,
+  },
+  // (2026-12-06: "User problems", the user)
+  58: { kind: "ps", label: "User problems", label2: "Problem + Solution", text: "", items: POINTS.slice(0, 2), solutions: SOLUTIONS.slice(0, 1), focus: 0, steps: 2 },
   /* 21's table again (the user, 2026-11-05; the Impact statement before
      it is cut): both solutions in, the second pair bright with its arrow,
      the first stepped back — shown so on arrival */
@@ -993,7 +1168,9 @@ const vslide = (s: Slide): Slide => {
 /* mixed: the Veda show's numbers past 53, appended after the deck's own */
 /* (the explorations last, wherever they show, so no other slide's number
    moves) */
-const EXTRA = mixed ? [...VEDA_BASE.filter((n) => n > 53), ...EXPLORE, ...MAP, ...Object.values(MAP_AGAIN), ...SPLIT, ...QUIET, ...FIELDS_B] : [];
+const EXTRA = mixed ? [...VEDA_BASE.filter((n) => n > 53), ...EXPLORE, ...MAP, ...(explorations ? [81, 82] : []), ...SPLIT, ...QUIET, ...FIELDS_B, ...SHAPE, ...SIDES, ...(explorations ? [80] : []), ...POST, ...INPUTS, ...ROADMAP] : [];
+/* (80 last: every slide added later goes at the end, so the slide numbers
+   in links and notes already made never shift) */
 const mapN = (n: number) => (mixed && n > 53 ? slides.length + EXTRA.indexOf(n) + 1 : n);
 const ALL: Slide[] = mixed
   ? [...slides, ...EXTRA.map((n, k) => ({ ...slides[n - 1], n: slides.length + k + 1, vn: n }) as Slide)]
@@ -1109,7 +1286,7 @@ const nt = (
 ---
 
 <section class:list={["gd w-wrap", newUI && "gd-theme-new", veda && "gd-theme-veda", explorations && "gd-explore"]}>
-  <div class="gd-stage" data-count={COUNT_ALL} data-overrides={JSON.stringify(veda ? vedaOverrides : overrides)} data-order={RUN_ORDER ? JSON.stringify(RUN_ORDER) : undefined} data-solo={solo ? "1" : undefined}>
+  <div class="gd-stage" data-count={COUNT_ALL} data-overrides={JSON.stringify(veda ? vedaOverrides : overrides)} data-order={RUN_ORDER ? JSON.stringify(RUN_ORDER) : undefined} data-solo={solo ? "1" : undefined} data-notes-open={notes === "open" ? "1" : undefined}>
     <button type="button" class="gd-play">
       <span class="gd-play-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"
@@ -1139,6 +1316,7 @@ const nt = (
                   text={VEDA[key(s)].text ?? nt(s)?.text}
                   items={VEDA[key(s)].items}
                   solutions={VEDA[key(s)].solutions}
+                  phases={VEDA[key(s)].phases}
                   build={VEDA[key(s)].kind === "ps" ? (VEDA[key(s)].steps ?? 0) > 1 : !!VEDA[key(s)].steps}
                   lit={VEDA[key(s)].lit}
                   focus={VEDA[key(s)].focus}
@@ -1159,12 +1337,13 @@ const nt = (
                 data-back-reset={s.backReset ? "1" : undefined}
                 data-enter={s.enter ? JSON.stringify(s.enter) : undefined}
                 data-same={isV(s) && VEDA_SAME[key(s)] ? mapN(VEDA_SAME[key(s)]) : undefined}
+                data-xfade={isV(s) && VEDA_XFADE[key(s)] ? mapN(VEDA_XFADE[key(s)]) : undefined}
                 hidden
               >
                 {nt(s) ? (
                   <div class="gd-nt">
                     {nt(s)!.label && <p class="gd-nt-label">{nt(s)!.label}</p>}
-                    {nt(s)!.text && <h2 class:list={["gd-nt-text", nt(s)!.note && "is-note"]} style={nt(s)!.fs ? `font-size:${nt(s)!.fs}px;line-height:1.2` : undefined}>{nt(s)!.text}</h2>}
+                    {nt(s)!.text && <h2 class:list={["gd-nt-text", nt(s)!.note && "is-note"]} style={nt(s)!.fs ? `font-size:${nt(s)!.fs}px;line-height:1.2` : undefined}>{nt(s)!.text}{(nt(s) as any).by && <span class="gd-nt-by">— {(nt(s) as any).by}</span>}</h2>}
                     {nt(s)!.table && (
                       <div class:list={["gd-tbl", nt(s)!.table!.hideLast && "is-partial"]} role="table">
                         <div class="gd-tbl-row gd-tbl-head" role="row">
@@ -1698,6 +1877,46 @@ const nt = (
                         ))}
                       </div>
                     )}
+                    {(s as any).inputs && (
+                      /* 87: the existing widget's kinds of input, as they
+                         were (pictures cut from it), each with a small
+                         label — the first on arrival, then one per click;
+                         then all drawn together into order entry; then the
+                         question that leaves. Canvas px: the inputs from
+                         260 at 0.475 of the picture, 120 apart; the join
+                         into 820; the box 830–1090; the line 1100–1230;
+                         the question from 1250. The whole is centred on the
+                         slide by its measured width (.gd-inputs) */
+                      <div class="gd-split gd-inputs">
+                        {(s as any).inputs.map(([label, src, w, h]: [string, string, number, number], k: number) => {
+                          const y = 540 + (k - 1.5) * 120;
+                          return (
+                            <div class:list={["gd-inputs-item", k > 0 && "gd-fade"]} data-s={k > 0 ? k : undefined} style={`left:260px;top:${y}px`}>
+                              <span class="gd-inputs-label">{label}</span>
+                              <img src={`/website/case/gusto/v2/${src}.webp`} alt={label} width={Math.round(w * 0.475)} height={Math.round(h * 0.475)} />
+                            </div>
+                          );
+                        })}
+                        <svg class="gd-split-lines gd-fade" data-s={(s as any).inputs.length} viewBox="0 0 1920 1080" aria-hidden="true">
+                          {(s as any).inputs.map(([, , w, h]: [string, string, number, number], k: number) => {
+                            // the line leaves the picture's middle (under its label)
+                            const y = 540 + (k - 1.5) * 120 + 13;
+                            const x = 260 + Math.round(w * 0.475) + 14;
+                            const m = (x + 820) / 2;
+                            return <path pathLength="1" d={`M${x} ${y} C ${m} ${y}, ${m} 540, 820 540`} />;
+                          })}
+                        </svg>
+                        <p class="gd-split-box is-new gd-fade" data-s={(s as any).inputs.length} style="left:830px;top:540px;width:auto;--d:600">Order entry</p>
+                        {(s as any).inputsAsk && (
+                          <>
+                            <svg class="gd-split-lines gd-inputs-join gd-fade" data-s={(s as any).inputs.length + 1} viewBox="0 0 1920 1080" aria-hidden="true">
+                              <path pathLength="1" d="M1100 540 L 1230 540" />
+                            </svg>
+                            <p class="gd-inputs-ask gd-fade" data-s={(s as any).inputs.length + 1} style="left:1250px;top:540px;--d:500">{(s as any).inputsAsk}</p>
+                          </>
+                        )}
+                      </div>
+                    )}
                     {(s as any).map && (
                       /* the map (79): the story on the left, the areas on
                          the widget; one [data-s] per click, the newest on
@@ -1706,27 +1925,30 @@ const nt = (
                         <div class="gd-map-text">
                           {/* a title only breaks between its phrases (the Taste deck's
                               copy rule): each clause an inline block */}
-                          <h2>{(s as any).map.title.split(/(?<=,) /).map((ph: string) => <span class="gd-map-phrase">{ph} </span>)}</h2>
+                          {(s as any).map.title && <h2>{(s as any).map.title.split(/(?<=,) /).map((ph: string) => <span class="gd-map-phrase">{ph} </span>)}</h2>}
                           {(s as any).map.lede && <p class="gd-map-lede">{(s as any).map.lede}</p>}
                           <ol>
-                            {(s as any).map.items.map((t: string, k: number) => [
-                              ((s as any).map.groups || []).filter((g: [string, number]) => g[1] === k).map((g: [string, number]) => (
-                                <li class="gd-map-group" aria-hidden="true">{g[0]}</li>
-                              )),
+                            {(s as any).map.items.map((t: string, k: number) => {
+                              /* the lit area's question; the one before it
+                                 was lit unless the same question answers both */
+                              const ml = (s as any).map.lit, co = (s as any).map.callouts || [];
+                              const q = ml ? co[ml - 1]?.q ?? -1 : -1, qb = ml > 1 ? co[ml - 2]?.q ?? -1 : -1;
+                              return [
                               <li
-                                class:list={["gd-map-item", (s as any).map.lit === k + 1 && "is-lit", (s as any).map.lit === k + 2 && "is-was"]}
+                                class:list={["gd-map-item", k === 0 && "is-one", q === k && "is-lit", qb === k && qb !== q && "is-was"]}
                                 data-s={(s as any).map.lit ? undefined : k + 1}
                               ><span>{String(k + 1).padStart(2, "0")}</span>{t}</li>,
-                            ])}
+                            ];})}
                           </ol>
                         </div>
                         {((s as any).map.callouts || []).map((c: any, k: number) => {
+                          return null; // (2026-12-06: no outlines on the widget at all — the user; drop this line to restore)
                           const [x, y, w, h] = c.box;
                           const lit = (s as any).map.lit;
                           return (
                             <div
                               class:list={["gd-map-co", lit === k + 1 && "is-lit"]}
-                              data-s={lit ? undefined : k + 1}
+                              data-s={lit || k ? undefined : (s as any).map.items.length + 1}
                               data-co={c.co}
                             >
                               {/* just the section's stroke (the user, 2026-12-02: "just
@@ -1829,13 +2051,15 @@ const nt = (
       <div class="gd-bar">
         <span class="gd-count" aria-live="polite">1 / {COUNT}</span>
         <div class="gd-bar-actions">
+          {notes && (
           <button class="gd-notes" type="button" aria-label="Slide notes (private)" aria-pressed="false">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round"
-              stroke-linejoin="round"
-              ><path d="M6 3h8l5 5v13H6z"></path><path d="M14 3v5h5"></path><path d="M9 12h6M9 16h4"></path></svg
-            >
-          </button>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round"
+                ><path d="M6 3h8l5 5v13H6z"></path><path d="M14 3v5h5"></path><path d="M9 12h6M9 16h4"></path></svg
+              >
+            </button>
+          )}
           <button class="gd-fs" type="button" aria-label="Toggle fullscreen">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none"
               stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -2078,8 +2302,12 @@ const nt = (
     const fsBtn = stage.querySelector<HTMLButtonElement>(".gd-fs")!;
     const prevBtn = stage.querySelector<HTMLButtonElement>(".gd-edge--prev")!;
     const nextBtn = stage.querySelector<HTMLButtonElement>(".gd-edge--next")!;
-    const notesBtn = stage.querySelector<HTMLButtonElement>(".gd-notes")!;
-    const notesUI = mountNotes(stage);
+    // (absent where the deck is presented without notes: GustoDeck `notes`)
+    const notesBtn = stage.querySelector<HTMLButtonElement>(".gd-notes");
+    /* the practice copy (/presentation-notes): notes pinned beside the slide */
+    const pinnedNotes = !!stage.dataset.notesOpen;
+    if (pinnedNotes) stage.classList.add("has-notes");
+    const notesUI = mountNotes(stage, { pinned: pinnedNotes });
 
     const W = 1920;
     const H = 1080;
@@ -2089,7 +2317,10 @@ const nt = (
     const fit = () => {
       const fs = document.fullscreenElement === stage;
       const solo = stage.classList.contains("is-solo");
-      const bw = fs || solo ? window.innerWidth : frame.clientWidth;
+      // the practice copy's notes column takes its width off the slide's room
+      const nw = stage.classList.contains("has-notes") ? Math.min(380, window.innerWidth * 0.3) : 0;
+      stage.style.setProperty("--notes-w", `${nw}px`);
+      const bw = (fs || solo ? window.innerWidth : frame.clientWidth) - nw;
       const bh = fs || solo ? window.innerHeight : frame.clientWidth * (H / W);
       const s = Math.min(bw / W, bh / H);
       canvas.style.transform = `translate(${(bw - W * s) / 2}px, ${
@@ -2498,11 +2729,23 @@ const nt = (
       openFractional: (_w, d) =>
         d.querySelector<HTMLElement>('[aria-label="Fractional shares"]')?.click(),
       // slide 32: the stock ticket with its bracket order already attached
-      openBracket: (_w, d) => {
-        const btn = [...d.querySelectorAll<HTMLElement>("button")].find((b) =>
-          b.textContent?.includes("Bracket order"),
-        );
-        btn?.click();
+      /* (2026-12-06) a click before the page has hydrated can be lost to
+         React's re-render, leaving it closed — so it retries until it has
+         held open twice in a row (250ms × 20 at most, then leaves it be) */
+      openBracket: (w, d) => {
+        const open = () => !!d.querySelector('[aria-label="Remove bracket order"]');
+        const tap = () =>
+          [...d.querySelectorAll<HTMLElement>("button")].find((b) => b.textContent?.includes("Bracket order"))?.click();
+        tap();
+        let n = 0, held = 0;
+        const t = w.setInterval(() => {
+          if (open()) held++;
+          else {
+            held = 0;
+            tap();
+          }
+          if (held >= 2 || ++n >= 20) w.clearInterval(t);
+        }, 250);
       },
       // ...and taken off again (the build step going back)
       closeBracket: (_w, d) => {
@@ -3011,6 +3254,7 @@ const nt = (
       fields: (c) => [...c.querySelectorAll(".st-body > :nth-child(2)")],
       controls: (c) => [...c.querySelectorAll(".st-body > :nth-child(2) .ob-field")].filter((e) => !e.parentElement?.closest(".ob-field")),
       extras: (c) => [...c.querySelectorAll(".st-body > :nth-child(3)")],
+      ctas: (c) => [...c.querySelectorAll(".ob-foot .ob-ctas")],
     };
     const CX = 485, CY = 0;
     // 72's final phone's centre less V1's (605): measured
@@ -3341,6 +3585,19 @@ const nt = (
         });
       });
       if (arrived) keep(from, i);
+      /* a crossfade (data-xfade): coming forward from the slide it names,
+         that slide fades out over this one as this one's own arrival fade
+         runs beneath it */
+      if (arrived && from && slides[i - 1]?.dataset.xfade === String(from) && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const left = slides[from - 1];
+        if (left) {
+          left.classList.add("gd-leaving");
+          left
+            .animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, easing: "ease-in-out" })
+            .finished.catch(() => {})
+            .finally(() => left.classList.remove("gd-leaving"));
+        }
+      }
       if (arrived) placeCoSoon(slides[i - 1]);
       /* a frame with data-glide arrives where the slide before left it and
          moves to its place, its drawn shade with it — only coming forward
@@ -3539,7 +3796,7 @@ const nt = (
       } else if (k === "f" || k === "F") {
         fsBtn.click();
       } else if (k === "n" || k === "N") {
-        notesBtn.click();
+        notesBtn?.click();
       }
     });
 
@@ -3551,6 +3808,12 @@ const nt = (
     if (solo || edit) stage.classList.add("is-solo");
     const m = /^#slide-(\d+)$/.exec(location.hash);
     if (m || solo || edit) startShow(m ? parseInt(m[1], 10) : 1);
+    /* a #slide-N typed into the address bar of an open deck goes there too
+       (the hash alone doesn't reload the page) */
+    addEventListener("hashchange", () => {
+      const h = /^#slide-(\d+)$/.exec(location.hash);
+      if (h && started && parseInt(h[1], 10) !== i) show(nearest(parseInt(h[1], 10)));
+    });
     // ?edit — local dev server only; the import is dropped from production builds
     (stage as any).__show = show;
     (stage as any).__step = step;
@@ -3660,6 +3923,16 @@ const nt = (
   }
   .gd-slide.is-near * {
     visibility: hidden !important;
+  }
+  /* a crossfade (data-xfade): the slide left stays over the new one while
+     it fades out */
+  .gd-slide.is-near.gd-leaving,
+  .gd-slide.is-near.gd-leaving * {
+    visibility: visible !important;
+  }
+  .gd-slide.gd-leaving {
+    z-index: 3;
+    pointer-events: none;
   }
 
   /* a slide hidden from the show, as edit mode displays it */
@@ -4945,6 +5218,55 @@ const nt = (
   .gd-slide :global(.gd-split-lines.is-on path) {
     stroke-dashoffset: 0;
   }
+  /* 87's second click: the four drawn back in, neutral (a question, not a
+     new path), and the question itself in the statements' type, smaller */
+  .gd-slide :global(.gd-inputs-join path) {
+    stroke: rgba(255, 255, 255, 0.35) !important;
+  }
+  /* centred on the slide by its measured extent (2026-12-03: 278–1596 at
+     the inputs' 260, the question's two lines included — its middle 937
+     less 83's 18 = 919, so 41 right); re-measure if anything here moves */
+  .gd-slide :global(.gd-split.gd-inputs) {
+    /* (the question dropped, the box hugging "Order entry": measured
+       545–1292 at 285, middle 918 → 327) */
+    translate: 327px 0;
+  }
+  /* each input: its name small over it (the slides' small-label grey),
+     the picture under, the pair centred on its row */
+  .gd-slide :global(.gd-inputs-item) {
+    position: absolute;
+    translate: 0 -50%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .gd-slide :global(.gd-inputs-label) {
+    font-size: 16px;
+    line-height: 1.3;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+  }
+  .gd-slide :global(.gd-inputs-item img) {
+    display: block;
+    border-radius: 4px;
+  }
+  .gd-slide :global(.gd-inputs-ask) {
+    position: absolute;
+    translate: 0 -50%;
+    width: max-content;
+    max-width: 440px;
+    margin: 0;
+    font-size: 36px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: #fff;
+  }
+  .gd-slide :global(.gd-split .gd-fade.gd-inputs-ask.is-on) {
+    transition-delay: calc(var(--d, 0) * 1ms);
+  }
   .gd-slide :global(.gd-split .gd-fade.gd-split-box.is-on) {
     transition-delay: calc(var(--d, 0) * 1ms);
   }
@@ -5012,11 +5334,21 @@ const nt = (
     line-height: 1.3;
     letter-spacing: -0.01em;
     color: rgba(255, 255, 255, 0.62);
-    transition: opacity 0.45s cubic-bezier(0.2, 0.9, 0.3, 1), color 0.45s ease;
+    transition: opacity 0.45s cubic-bezier(0.2, 0.9, 0.3, 1), color 0.45s ease, translate 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  .gd-slide :global(.gd-map .gd-map-item.is-on:not(:has(~ .gd-map-item.is-on))),
+  /* the first showing's last click: 01 lit with its outline */
+  .gd-slide :global(.gd-map:not([data-lit]):has(.gd-map-co.is-on) .gd-map-item.is-one),
   .gd-slide :global(.gd-map[data-lit] .gd-map-item.is-lit) {
     color: #fff;
+  }
+  /* the first showing: the questions come in one a click, each group's
+     caption with its first — the deck's rise (8px and a fade) */
+  .gd-slide :global(.gd-map:not([data-lit]) :is(.gd-map-item, .gd-map-group):not(.is-on)) {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  .gd-slide :global(.gd-map-group) {
+    transition: opacity 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), translate 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .gd-slide :global(.gd-map-item span) {
     /* the number: .vs-pn — 14 / 39, 0.02em, 50% white, a 40 column */
@@ -5111,12 +5443,9 @@ const nt = (
   .gd-slide :global(.gd-map-item + .gd-map-group) {
     margin-top: 36px;
   }
-  /* a click in: the newest row on is the focus, the rest fade */
-  .gd-slide :global(.gd-map:has(.gd-map-item.is-on) .gd-map-item) {
+  /* the last click: 01 the focus, the rest fade */
+  .gd-slide :global(.gd-map:not([data-lit]):has(.gd-map-co.is-on) .gd-map-item:not(.is-one)) {
     opacity: 0.3;
-  }
-  .gd-slide :global(.gd-map .gd-map-item.is-on:not(:has(~ .gd-map-item.is-on))) {
-    opacity: 1;
   }
   /* a return of the map (81, 82): the rows rest faded, the coming area
      lit; on arrival the light moves to it from the one just covered */
@@ -5601,6 +5930,38 @@ const nt = (
      so they carry no astro-cid — these rules stay :global(). Living inside
      .gd-stage keeps them on screen through both native fullscreen and
      ?solo (anything outside the fullscreened element just isn't rendered). */
+  /* the practice copy: the panel is a column the slide sits beside, open
+     from the start, full height; the bar keeps to the slide's side */
+  .gd-stage.has-notes :global(.gd-notes-panel) {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: var(--notes-w);
+    border-radius: 0;
+    border-width: 0 0 0 1px;
+    background: #0c0d10;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    padding: 1.1rem 1.1rem 1.2rem;
+    animation: none;
+  }
+  .gd-stage.has-notes :global(.gd-notes-panel .gd-notes-field) {
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+  /* …and the slide keeps to its own room: a picture that runs past the
+     slide's edge (the platforms' MacBooks) is cut there rather than
+     running on under the notes */
+  .gd-stage.has-notes .gd-frame {
+    clip-path: inset(0 var(--notes-w) 0 0);
+  }
+  .gd-stage.has-notes .gd-bar {
+    right: var(--notes-w);
+  }
+  .gd-stage.has-notes .gd-notes {
+    display: none;
+  }
   :global(.gd-notes-panel) {
     position: absolute;
     top: 0.75rem;
@@ -6237,6 +6598,18 @@ const nt = (
     font-weight: 500;
     line-height: 1.15;
     letter-spacing: -0.025em;
+  }
+  /* a quote's speaker, small under it (19: the head of trade desk) — the
+     slides' small-label grey, in sentence case at a reading size; inside
+     the statement so the two stay centred as one */
+  .gd-v .gd-nt-text .gd-nt-by {
+    display: block;
+    margin-top: 36px;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0;
+    color: rgba(255, 255, 255, 0.5);
   }
   /* the user's note-to-self (33), red as they set it in the Figma */
   .gd-v .gd-nt-text.is-note {

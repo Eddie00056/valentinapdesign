@@ -42,6 +42,11 @@ async function sha256(s) {
 }
 
 function isOwner(req, env) {
+  /* local only: `wrangler dev` with LOCAL_OWNER=1 in .dev.vars (gitignored,
+     never set on Cloudflare) treats every request as the owner — no passcode
+     to practise with the notes on your own machine (the user, 2026-12-03:
+     "why do i even need to unlock this?") */
+  if (env.LOCAL_OWNER === "1") return true;
   const given = req.headers.get("x-owner-passcode");
   if (!env.OWNER_PASSCODE || !given) return false;
   const a = enc.encode(given);

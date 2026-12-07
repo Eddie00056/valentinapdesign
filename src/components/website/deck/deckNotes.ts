@@ -68,7 +68,11 @@ async function call<T>(input: string, init: RequestInit = {}): Promise<T> {
   return data;
 }
 
-export function mountNotes(stage: HTMLElement) {
+/* `pinned` (/presentation-notes, the practice copy): the panel is open from
+   the start as a column beside the slide, with no close; it never takes
+   focus on its own, so the arrows keep driving the deck until you click
+   into the note, and Escape hands them back (blurs) rather than closing */
+export function mountNotes(stage: HTMLElement, { pinned = false }: { pinned?: boolean } = {}) {
   const btn = stage.querySelector<HTMLButtonElement>(".gd-notes");
   if (!btn) return { setSlide() {} };
 
@@ -179,14 +183,14 @@ export function mountNotes(stage: HTMLElement) {
         { class: "gd-notes-head" },
         h("span", { class: "gd-notes-title" }, "Notes"),
         h("span", { class: "gd-notes-lock" }, "Only you can see these"),
-        h("button", { type: "button", class: "gd-notes-close", "aria-label": "Close notes", onclick: closePanel }, "×"),
+        pinned ? null : h("button", { type: "button", class: "gd-notes-close", "aria-label": "Close notes", onclick: closePanel }, "×"),
       ),
       textarea,
       statusEl,
     );
     stage.appendChild(panel);
     renderStatus();
-    requestAnimationFrame(() => textarea?.focus());
+    if (!pinned) requestAnimationFrame(() => textarea?.focus());
   }
 
   function renderOpen() {
@@ -233,7 +237,7 @@ export function mountNotes(stage: HTMLElement) {
         "div",
         { class: "gd-notes-head" },
         h("span", { class: "gd-notes-title" }, "Notes"),
-        h("button", { type: "button", class: "gd-notes-close", "aria-label": "Close", onclick: closePanel }, "×"),
+        pinned ? null : h("button", { type: "button", class: "gd-notes-close", "aria-label": "Close", onclick: closePanel }, "×"),
       ),
       h("p", { class: "gd-notes-blurb" }, "Private, per-slide — sign in as the owner to read or write them."),
       pass,
@@ -251,10 +255,13 @@ export function mountNotes(stage: HTMLElement) {
     renderOpen();
   }
 
-  btn.addEventListener("click", () => (open ? closePanel() : void openPanel()));
+  btn.addEventListener("click", () => (pinned ? undefined : open ? closePanel() : void openPanel()));
   document.addEventListener("keydown", (e) => {
-    if (open && e.key === "Escape") closePanel();
+    if (!open || e.key !== "Escape") return;
+    if (pinned) (document.activeElement as HTMLElement | null)?.blur();
+    else closePanel();
   });
+  if (pinned) void openPanel();
 
   return {
     setSlide(v: number) {

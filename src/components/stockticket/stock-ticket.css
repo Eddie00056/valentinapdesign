@@ -498,3 +498,63 @@
    the banner lower… more like a bottom snackbar": on its own page the
    window's foot, as ever; a slide sets its own place near the frame's
    foot, the window there being taller than the slide shows) */
+
+/* The toggle exploration (sides="toggle"; the deck's Buy and Sell slide,
+   the user, 2026-12-03): the side asked first, a two-way toggle on the
+   card's chip ground between the quote and the fields, 12 under it as the
+   quote has. The picked half wears its CTA's own colours (ticketUi's
+   --rim / --body / --ink for Buy and Sell), so the toggle is the pair of
+   buttons moved to the top. */
+.st-side {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  margin: 0 0 12px;
+  border-radius: 4px;
+  background: var(--chip);
+}
+.st-side-seg {
+  appearance: none;
+  flex: 1 1 0;
+  height: 22px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: rgba(254, 255, 253, 0.6);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.st-side-seg[data-side="buy"] {
+  --rim: rgba(100, 180, 110, 0.6);
+  --body: rgba(86, 146, 86, 0.35);
+  --ink: #7ed68c;
+}
+.st-side-seg[data-side="sell"] {
+  --rim: rgba(255, 120, 100, 0.68);
+  --body: rgba(205, 62, 41, 0.33);
+  --ink: #f07161;
+}
+.st-side-seg[aria-checked="true"] {
+  background: var(--body);
+  box-shadow: inset 0 0 0 1px var(--rim);
+  color: var(--ink);
+}
+
+/* ?total (the post-beta slide, 2026-12-03): the estimated order total as a
+   line over Sell / Buy — the field rows' pattern (muted name left, value on
+   the shared right edge), the value in ink with tabular figures so it
+   holds still as the price walks */
+.st-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 20px;
+}
+.st-total-v {
+  color: rgba(254, 255, 253, 0.92);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}

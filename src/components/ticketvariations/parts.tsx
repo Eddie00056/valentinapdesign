@@ -227,8 +227,51 @@ export const ConditionField = ({ t }: { t: Ticket }) => (
   <Pick aria="Condition" value={t.instruction} options={INSTRUCTIONS} onSelect={t.setInstruction} />
 );
 
+/* ?sides=toggle (the deck's exploration slides, the user, 2026-12-03): the
+   side picked on a toggle over the fields, the order sent with one generic
+   Submit — StockTicket's sides="toggle", in these layouts */
+export const SIDES_TOGGLE =
+  typeof location !== "undefined" && new URLSearchParams(location.search).get("sides") === "toggle";
+
+export function SideToggle({ t }: { t: Ticket }) {
+  return (
+    <div className="st-side" role="radiogroup" aria-label="Side">
+      {(["buy", "sell"] as const).map((s) => (
+        <button
+          key={s}
+          type="button"
+          role="radio"
+          aria-checked={t.side === s}
+          className="st-side-seg"
+          data-side={s}
+          onClick={() => t.setSide(s)}
+        >
+          {s === "buy" ? "Buy" : "Sell"}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function Actions({ t }: { t: Ticket }) {
   const { spring, tap } = usePress();
+  if (SIDES_TOGGLE)
+    return (
+      <div className="ob-ctas">
+        <motion.button
+          type="button"
+          className="ob-cta st-cta"
+          data-side="submit"
+          onClick={(e) => submit(t, t.side, e.currentTarget)}
+          whileTap={tap}
+          transition={spring}
+        >
+          <span className="ob-cta-label">
+            <span>Submit</span>
+          </span>
+        </motion.button>
+      </div>
+    );
   return (
     <div className="ob-ctas">
       {(["sell", "buy"] as const).map((s) => (

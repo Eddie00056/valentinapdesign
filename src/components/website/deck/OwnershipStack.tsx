@@ -305,11 +305,9 @@ export function OwnershipStack({ reveal, dim = false, side = false }: { reveal: 
       )}
       {reveal >= 5 && (
         <Row fresh={fresh(4)} dim={dimmed(4)} className="gd-own-icons">
-          <Tile label="Real time streaming" fresh={fresh(4)} dim={dim}>
-            <span className="gd-own-chip">
-              <Pills live={!dim} count={1} />
-            </span>
-          </Tile>
+          {/* the user's own render (2026-12-03), in place of the live
+              price pill — "a different style than the rest of the icons" */}
+          <Tile img={`${OWN}rt-streaming.webp`} h={61} label="Real time streaming" fresh={fresh(4)} dim={dim} />
           <Tile img={`${OWN}frac-trading.webp`} h={61} label="Fractional trading" fresh={fresh(4)} delay={0.08} />
         </Row>
       )}

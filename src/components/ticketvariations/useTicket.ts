@@ -71,6 +71,8 @@ export function useTicket(start?: Start) {
   const [attached, setAttached] = useState<Attachment[]>([]);
   const [instruction, setInstruction] = useState<(typeof INSTRUCTIONS)[number]>(INSTRUCTIONS[0]);
   const [confirming, setConfirming] = useState<Side | null>(null);
+  // the side, when it is picked on a toggle (?sides=toggle)
+  const [side, setSide] = useState<Side>("buy");
   const [placed, setPlaced] = useState<number | null>(null);
 
   /* Set by a click on Quantity's unit, for the render that swaps the count
@@ -182,6 +184,8 @@ export function useTicket(start?: Start) {
   useEffect(() => () => window.clearTimeout(placedT.current), []);
 
   return {
+    side,
+    setSide,
     last,
     change: last - PREV_CLOSE,
     changePct: (last - PREV_CLOSE) / PREV_CLOSE,

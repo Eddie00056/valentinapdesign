@@ -5,8 +5,10 @@
    the tops, one red dot where it ends up. Animations run when the slide
    is the current one (.gd-slide.is-cur). Numbers marked illustrative are
    placeholders until the real series arrive. */
-type Kind = "chapter" | "section" | "chart" | "quote" | "journey" | "bars" | "dots" | "impact" | "peek" | "platforms" | "points" | "laptop" | "ps" | "cover";
-const { kind, label, text, num, items = [], solutions = [], lit = [], src, build = false, focus, hideSol = false, focusSol = false, label2, revealSol, swap = false } = Astro.props as {
+type Kind = "chapter" | "section" | "chart" | "quote" | "journey" | "bars" | "dots" | "impact" | "peek" | "platforms" | "points" | "laptop" | "ps" | "cover" | "plan";
+const { kind, label, text, num, items = [], solutions = [], phases = [], lit = [], src, build = false, focus, hideSol = false, focusSol = false, label2, revealSol, swap = false } = Astro.props as {
+  /** plan: each row's release — [name, tone] */
+  phases?: [string, "go" | "next"][];
   /* platforms: the advanced one first, the regular one second (the
      explorations deck, the user, 2026-12-02: "reorder the two platforms") */
   swap?: boolean;
@@ -345,6 +347,29 @@ const quote = (text || "").replace(/^[“"]|[”"]$/g, "");
       ))}
     </div>
     </>
+  )}
+
+  {kind === "plan" && (
+    /* the roadmap (the user's table, 2026-12-03): opportunities, the
+       strategy for each, its release as a chip — the opportunities on
+       arrival, the strategy a click, the releases the next */
+    /* (2026-12-03: the strategy column dropped — "only keep the release
+       plan"; with no solutions given, two columns and one click) */
+    <div class:list={["vs-plan", !solutions.length && "is-two"]}>
+      <p class="vs-phead">Opportunities</p>
+      {solutions.length > 0 && <p class:list={["vs-phead", build && "gd-fade"]} data-s={build ? 1 : undefined}>Strategy</p>}
+      <p class:list={["vs-phead", build && "gd-fade"]} data-s={build ? (solutions.length ? 2 : 1) : undefined}>Release plan</p>
+      {items.map((t, r) => (
+        <div class="vs-prow">
+          {/* no numbers (the user, 2026-12-03: "drop the numbers altogether") */}
+          <p class="vs-pt vs-plan-opp">{t}</p>
+          {solutions.length > 0 && <p class:list={["vs-pt vs-pt--sol", build && "gd-fade"]} data-s={build ? 1 : undefined}>{solutions[r] ?? ""}</p>}
+          <p class:list={["vs-pt", build && "gd-fade"]} data-s={build ? (solutions.length ? 2 : 1) : undefined}>
+            {phases[r] && <span class:list={["vs-chip", `is-${phases[r][1]}`]}>{phases[r][0]}</span>}
+          </p>
+        </div>
+      ))}
+    </div>
   )}
 
   {kind === "impact" && (
@@ -840,6 +865,52 @@ const quote = (text || "").replace(/^[“"]|[”"]$/g, "");
   }
   .vs-ps.is-sol.is-on .vs-prow.is-focus > .vs-pt--sol {
     opacity: 1;
+  }
+  /* the roadmap: three columns, the heads over a rule, each row's cells
+     under their own rule; the opportunity's number over its words */
+  .vs-plan {
+    position: absolute;
+    left: 56px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    grid-template-columns: 560px 560px 400px;
+    column-gap: 72px;
+  }
+  .vs-plan.is-two {
+    grid-template-columns: 560px 400px;
+  }
+  .vs-plan .vs-plan-opp {
+    display: block;
+  }
+  /* the chip's cell: the chip its own height, on the row's first line */
+  .vs-plan .vs-pt:has(> .vs-chip) {
+    align-items: flex-start;
+  }
+  /* every column starts on one line (the user, 2026-12-03: "everything
+     needs to be aligned") — the rows' own padding, no number over the
+     first */
+  .vs-plan .vs-prow > * {
+    transition: opacity 0.5s ease;
+  }
+  /* the release: a chip, green for the one now, yellow for the one next */
+  .vs-chip {
+    display: inline-block;
+    /* one line of the table's text tall: 28.6 + 2 × 5.2 = 39 */
+    padding: 5.2px 14px;
+    border-radius: 8px;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+  }
+  .vs-chip.is-go {
+    background: rgba(126, 214, 140, 0.14);
+    color: #7ed68c;
+  }
+  .vs-chip.is-next {
+    background: rgba(240, 196, 92, 0.14);
+    color: #f0c45c;
   }
   .vs-phead {
     margin: 0 0 18px !important;

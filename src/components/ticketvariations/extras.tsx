@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { MENU_MOTION, MENU_MOTION_REDUCED, portal } from "../shared/TicketControls";
+import { MENU_MOTION, MENU_MOTION_REDUCED } from "../shared/TicketControls";
 import type { Attachment, Ticket } from "./useTicket";
 
 /* Where the bracket and the special instructions are turned on:
@@ -62,21 +62,45 @@ export function MoreMenu({ t }: { t: Ticket }) {
 
   const items = () => [...(list.current?.querySelectorAll<HTMLButtonElement>("button") ?? [])];
 
-  const show = () => {
-    const r = trigger.current?.getBoundingClientRect();
-    if (!r) return;
-    setAt({ top: r.bottom + 4, right: document.documentElement.clientWidth - r.right });
-    setOpen(true);
+  // opened by the trigger (focus into the list) or on its own (no focus)
+  const byHand = useRef(false);
+  /* drawn inside the ticket, under the trigger (2026-12-06: portalled to
+     the page it stayed put while the deck brought the ticket in — "it
+     kinda just stays on the page instead of appearing with the rest of
+     the widget"); offsets against the quote row, its positioned parent */
+  const place = () => {
+    const b = trigger.current;
+    const row = b?.offsetParent as HTMLElement | null;
+    if (!b || !row) return false;
+    setAt({ top: b.offsetTop + b.offsetHeight + 4, right: row.clientWidth - (b.offsetLeft + b.offsetWidth) });
+    return true;
   };
+  const show = () => {
+    if (place()) setOpen(true);
+  };
+
+  /* open on arrival (the user, 2026-12-06: "make this one open by
+     default") — after the first layout, so it lands under the trigger;
+     no focus, so the deck's arrow keys stay the deck's */
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      byHand.current = false;
+      show();
+    }, 120);
+    return () => window.clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
-    const frame = requestAnimationFrame(() => items()[0]?.focus({ preventScroll: true }));
+    const frame = requestAnimationFrame(() => {
+      if (byHand.current) items()[0]?.focus({ preventScroll: true });
+    });
     const away = (e: Event) => {
       const n = e.target as Node;
       if (!list.current?.contains(n) && !trigger.current?.contains(n)) setOpen(false);
     };
-    const gone = () => setOpen(false);
+    // a resize (the deck scaling its frame) moves it with the trigger
+    const gone = () => place();
     document.addEventListener("pointerdown", away, true);
     document.addEventListener("wheel", away, { capture: true, passive: true });
     addEventListener("resize", gone);
@@ -98,17 +122,21 @@ export function MoreMenu({ t }: { t: Ticket }) {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={open ? id : undefined}
-        onClick={() => (open ? setOpen(false) : show())}
+        onClick={() => {
+          byHand.current = true;
+          if (open) setOpen(false);
+          else show();
+        }}
       >
         <MoreIcon />
       </button>
-      {portal(
+      {(
         <AnimatePresence>
           {open && (
             <motion.div
               ref={list}
               id={id}
-              className="ob-dd-menu tv-more-menu"
+              className="ob-dd-menu tv-more-menu is-inline"
               role="menu"
               aria-label="More order options"
               style={{ ...at, transformOrigin: "top right", transformPerspective: 800 }}
@@ -147,7 +175,7 @@ export function MoreMenu({ t }: { t: Ticket }) {
               ))}
             </motion.div>
           )}
-        </AnimatePresence>,
+        </AnimatePresence>
       )}
     </>
   );
