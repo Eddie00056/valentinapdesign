@@ -180,6 +180,8 @@ const SPLIT = explorations ? [83] : [];
 // (the title went onto 73 for a moment, then back here: "lets go back to two
 // slides", the user, 2026-12-02)
 const QUIET = explorations ? [84] : [];
+// (2026-12-07: "Every second matters" (84) out of the run — the user; it stays
+// in EXTRA, its link and note kept. Restore: `n === 73 ? [...QUIET, n]` in VEDA_ORDER)
 /* explorations: a section title before the map (79) — its heading moved
    off the map onto a slide of its own (the user, 2026-12-03). 77 is a free
    Veda number: a statement (VEDA_TEXT), on 18's slide as its base. */
@@ -215,7 +217,7 @@ const VEDA_ORDER = explorations
        slide 13"); 41, the strategy builder "Vision", hidden (2026-12-02:
        "lets hide slide 35"); 57, "Make order placement fast and seamless."
        (2026-12-03: "i want to hide slide 17") */
-    VEDA_BASE.flatMap((n) => (n === 73 ? [...QUIET, n] : n === 38 ? [n, ...SPLIT] : n === 32 ? [...MAP, ...[...EXPLORE.flatMap((e) => (e === 75 ? [...INPUTS, ...FIELDS_B] : e === 76 ? [...SIDES] : [e]))].flatMap((e) => [...(MAP_AGAIN[e] ? [MAP_AGAIN[e]] : []), e])] : n === 72 || n === 14 || n === 41 || n === 57 || n === 13 ? [] : n === 51 ? [n, 72, ...POST] : [n]))
+    VEDA_BASE.flatMap((n) => (n === 73 ? [n] : n === 38 ? [n, ...SPLIT] : n === 32 ? [...MAP, ...[...EXPLORE.flatMap((e) => (e === 75 ? [...INPUTS, ...FIELDS_B] : e === 76 ? [...SIDES] : [e]))].flatMap((e) => [...(MAP_AGAIN[e] ? [MAP_AGAIN[e]] : []), e])] : n === 72 || n === 14 || n === 41 || n === 57 || n === 13 ? [] : n === 51 ? [n, 72, ...POST] : [n]))
   : VEDA_BASE;
 /* veda: a slide shown twice — the number it shows again */
 /* (flow B, 2026-12-06: 32, the updated widget, hidden — the user, "hide
