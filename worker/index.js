@@ -13,8 +13,8 @@
      keeps, stored here only as a SHA-256);
    - the owner, holding OWNER_PASSCODE (a Worker secret), can delete any
      comment and clear a page. With no secret set, owner actions are refused.
-   - deck notes are owner-only for BOTH read and write — nothing there is
-     ever served to a request without the passcode.
+   - deck notes: anyone may read them (since 2026-12-07); only the owner writes — nothing there is
+     written by a request without the passcode.
 */
 
 const PAGE = /^\/work\/[a-z0-9-]+$/;
@@ -84,14 +84,16 @@ async function api(req, env, url) {
   }
 
   if (url.pathname === "/api/deck-notes") {
-    if (!owner) return json({ error: "owner only" }, 403);
-
+    /* reading is open (the user, 2026-12-07: "remove the password for the
+       live with notes link") — anyone with the link reads them; writing
+       still needs the owner */
     if (req.method === "GET") {
       const { results } = await db.prepare("SELECT n, body, updated_at FROM deck_notes ORDER BY n ASC").all();
       const notes = {};
       for (const r of results) notes[r.n] = { body: r.body, updatedAt: r.updated_at };
-      return json({ notes });
+      return json({ notes, owner });
     }
+    if (!owner) return json({ error: "owner only" }, 403);
 
     if (req.method === "PUT") {
       const b = await readJson(req);

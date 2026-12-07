@@ -79,6 +79,8 @@ export function mountNotes(stage: HTMLElement, { pinned = false }: { pinned?: bo
   let n = 1;
   let open = false;
   let owner = false;
+  // reading needs no passcode now (2026-12-07); writing still does
+  let canEdit = false;
   let notes = new Map<number, string>();
   let panel: HTMLElement | null = null;
   let textarea: HTMLTextAreaElement | null = null;
@@ -143,9 +145,10 @@ export function mountNotes(stage: HTMLElement, { pinned = false }: { pinned?: bo
 
   async function load() {
     try {
-      const d = await call<{ notes: Record<string, { body: string }> }>("/api/deck-notes", { headers: headers() });
+      const d = await call<{ notes: Record<string, { body: string }>; owner?: boolean }>("/api/deck-notes", { headers: headers() });
       notes = new Map(Object.entries(d.notes).map(([k, v]) => [Number(k), v.body]));
       owner = true;
+      canEdit = !!d.owner;
     } catch {
       owner = false;
     }
@@ -173,6 +176,7 @@ export function mountNotes(stage: HTMLElement, { pinned = false }: { pinned?: bo
       oninput: scheduleSave,
       onblur: flush,
     });
+    textarea.readOnly = !canEdit;
     textarea.value = notes.get(n) ?? "";
     statusEl = h("span", { class: "gd-notes-status" });
     panel = h(
@@ -182,7 +186,7 @@ export function mountNotes(stage: HTMLElement, { pinned = false }: { pinned?: bo
         "div",
         { class: "gd-notes-head" },
         h("span", { class: "gd-notes-title" }, "Notes"),
-        h("span", { class: "gd-notes-lock" }, "Only you can see these"),
+        h("span", { class: "gd-notes-lock" }, canEdit ? "Only you can edit these" : ""),
         pinned ? null : h("button", { type: "button", class: "gd-notes-close", "aria-label": "Close notes", onclick: closePanel }, "×"),
       ),
       textarea,
