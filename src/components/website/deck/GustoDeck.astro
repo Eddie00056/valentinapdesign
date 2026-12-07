@@ -191,6 +191,9 @@ const SHAPE = explorations ? [77] : [];
    fields with one generic Submit (the user, 2026-12-03). 78 is a free Veda
    number: step 5 of /work/stock-order-entry-variations. */
 const SIDES = explorations ? [78] : [];
+// (2026-12-07: the Buy and Sell slide moved to where "Every second counts"
+// (73) was, and 73 hidden — the user: "hide 33 for now and replace it with
+// slide 27". Restore: `e === 76 ? [...SIDES]` and `n === 73 ? [n]`)
 /* explorations: after 72 (the design system's input field, 44 on the
    counter), "Post beta enhancements" — the live ticket, bracket open, with
    the Est. profit / Est. loss that every other slide now hides (the user,
@@ -217,7 +220,7 @@ const VEDA_ORDER = explorations
        slide 13"); 41, the strategy builder "Vision", hidden (2026-12-02:
        "lets hide slide 35"); 57, "Make order placement fast and seamless."
        (2026-12-03: "i want to hide slide 17") */
-    VEDA_BASE.flatMap((n) => (n === 73 ? [n] : n === 38 ? [n, ...SPLIT] : n === 32 ? [...MAP, ...[...EXPLORE.flatMap((e) => (e === 75 ? [...INPUTS, ...FIELDS_B] : e === 76 ? [...SIDES] : [e]))].flatMap((e) => [...(MAP_AGAIN[e] ? [MAP_AGAIN[e]] : []), e])] : n === 72 || n === 14 || n === 41 || n === 57 || n === 13 ? [] : n === 51 ? [n, 72, ...POST] : [n]))
+    VEDA_BASE.flatMap((n) => (n === 73 ? (explorations ? [...SIDES] : [n]) : n === 38 ? [n, ...SPLIT] : n === 32 ? [...MAP, ...[...EXPLORE.flatMap((e) => (e === 75 ? [...INPUTS, ...FIELDS_B] : e === 76 ? [] : [e]))].flatMap((e) => [...(MAP_AGAIN[e] ? [MAP_AGAIN[e]] : []), e])] : n === 72 || n === 14 || n === 41 || n === 57 || n === 13 ? [] : n === 51 ? [n, 72, ...POST] : [n]))
   : VEDA_BASE;
 /* veda: a slide shown twice — the number it shows again */
 /* (flow B, 2026-12-06: 32, the updated widget, hidden — the user, "hide
