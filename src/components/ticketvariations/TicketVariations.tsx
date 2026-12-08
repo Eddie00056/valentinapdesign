@@ -651,8 +651,10 @@ const STEPS: Step[] = [
          user, 2026-12-02: "bring back the version that has the input fields
          but the controls outside") — the dropdowns inside, the unit's
          switch a chevron by the label (ticket-variations.css, "out") */
-      { id: "out", name: "Split controls", view: () => <StockTicket variant="cycle" /> },
-      { id: "now", name: "Now", view: () => <StockTicket variant="cycle" /> },
+      /* (2026-12-08: both in Dollars at $10 — the slide is about where the
+         unit is read, so the order is one where the unit matters) */
+      { id: "out", name: "Split controls", view: () => <StockTicket variant="cycle" startUnit="Dollars" startAmount={10} /> },
+      { id: "now", name: "Now", view: () => <StockTicket variant="cycle" startUnit="Dollars" startAmount={10} /> },
     ],
   },
   /* 5: the Buy and Sell buttons (the user, 2026-12-03: "the red is a
@@ -884,6 +886,106 @@ function wsLayout(kind: string, tw: number, th: number): R[] {
     [x + a + g, 290 + g + 300 + g, b, 260],
   ];
 }
+/* the workspace's widgets as faded skeletons (the user, 2026-12-08: "mimic
+   the idea of a workspace … a chart, option chain, tables like watchlist
+   positions, news"). One kind per widget index, so a widget keeps what it
+   is as it moves between the two layouts. Drawn to fill whatever size the
+   box is: rows run on and are cut by the card. */
+const WS_KIND = ["news", "chart", "chain", "watch", "positions", "candles", "orders", "movers"] as const;
+const WS_TITLE: Record<string, string> = {
+  news: "News", chart: "Chart", chain: "Option chain", watch: "Watchlist",
+  positions: "Positions", candles: "Chart", orders: "Orders", movers: "Market movers",
+};
+// a fixed walk, so every render draws the same skeleton
+const wsRand = (n: number) => {
+  const x = Math.sin(n * 12.9898) * 43758.5453;
+  return x - Math.floor(x);
+};
+const WS_LINE = (() => {
+  let y = 26;
+  const pts: string[] = [];
+  for (let k = 0; k <= 40; k++) {
+    y = Math.max(6, Math.min(36, y + (wsRand(k + 3) - 0.56) * 6));
+    pts.push(`${(k * 2.5).toFixed(1)},${y.toFixed(1)}`);
+  }
+  return pts;
+})();
+const WS_CANDLES = Array.from({ length: 28 }, (_, k) => {
+  const mid = 20 - k * 0.35 + (wsRand(k + 9) - 0.5) * 8;
+  const body = 2 + wsRand(k + 31) * 5;
+  const up = wsRand(k + 57) > 0.42;
+  return { x: k * 3.6 + 1, top: mid - body / 2, body, wick: body + 2 + wsRand(k + 71) * 4, up };
+});
+const WS_COLS: Record<string, number[]> = {
+  watch: [0.34, 0.22, 0.2, 0.18],
+  positions: [0.26, 0.14, 0.2, 0.2, 0.2],
+  orders: [0.2, 0.12, 0.16, 0.16, 0.2],
+  movers: [0.3, 0.24, 0.2],
+};
+function WsSkel({ kind }: { kind: string }) {
+  const rows = Array.from({ length: 14 }, (_, r) => r);
+  const bar = (w: number, k: number) => <b style={{ width: `${Math.round(w * (0.55 + wsRand(k) * 0.4) * 100)}%` }} />;
+  return (
+    <span className={`tv-skel is-${kind}`}>
+      <span className="tv-skel-head">
+        {/* (2026-12-08: the titles off — the user; was <em>{WS_TITLE[kind]}</em>) */}
+        <span />
+        <span className="tv-skel-dots"><b /><b /><b /></span>
+      </span>
+      {kind === "chart" && (
+        <svg className="tv-skel-plot" viewBox="0 0 100 40" preserveAspectRatio="none">
+          {[10, 20, 30].map((y) => <line key={y} x1="0" x2="100" y1={y} y2={y} />)}
+          <polygon className="tv-skel-area" points={`0,40 ${WS_LINE.join(" ")} 100,40`} />
+          <polyline points={WS_LINE.join(" ")} />
+        </svg>
+      )}
+      {kind === "candles" && (
+        <svg className="tv-skel-plot" viewBox="0 0 100 40" preserveAspectRatio="none">
+          {[10, 20, 30].map((y) => <line key={y} x1="0" x2="100" y1={y} y2={y} />)}
+          {WS_CANDLES.map((c, k) => (
+            <g key={k} className={c.up ? "is-up" : "is-dn"}>
+              <rect x={c.x + 1.05} y={c.top + c.body / 2 - c.wick / 2} width="0.3" height={c.wick} />
+              <rect x={c.x} y={c.top} width="2.4" height={c.body} rx="0.3" />
+            </g>
+          ))}
+        </svg>
+      )}
+      {kind === "news" && (
+        <span className="tv-skel-list">
+          {rows.map((r) => (
+            <span key={r} className="tv-skel-news">
+              <i />
+              <span>{bar(1, r * 3 + 1)}{bar(0.7, r * 3 + 2)}</span>
+            </span>
+          ))}
+        </span>
+      )}
+      {kind === "chain" && (
+        <span className="tv-skel-list">
+          <span className="tv-skel-row is-th"><span><b style={{ width: "40%" }} /></span><span className="tv-skel-strike" /><span><b style={{ width: "40%", marginLeft: "auto" }} /></span></span>
+          {rows.map((r) => (
+            <span key={r} className={`tv-skel-row${r === 5 ? " is-atm" : ""}`}>
+              <span>{bar(0.3, r * 5 + 1)}{bar(0.3, r * 5 + 2)}{bar(0.3, r * 5 + 3)}</span>
+              <span className="tv-skel-strike"><b /></span>
+              <span>{bar(0.3, r * 5 + 4)}{bar(0.3, r * 5 + 5)}{bar(0.3, r * 5 + 6)}</span>
+            </span>
+          ))}
+        </span>
+      )}
+      {WS_COLS[kind] && (
+        <span className="tv-skel-list">
+          <span className="tv-skel-row is-th is-table">{WS_COLS[kind].map((w, c) => <span key={c} style={{ flex: w }}><b style={{ width: "50%" }} /></span>)}</span>
+          {rows.map((r) => (
+            <span key={r} className="tv-skel-row is-table">
+              {WS_COLS[kind].map((w, c) => <span key={c} style={{ flex: w }}>{c === 0 && kind !== "orders" ? <><i className="tv-skel-logo" />{bar(0.75, r * 7 + c)}</> : bar(0.8, r * 7 + c)}</span>)}
+            </span>
+          ))}
+        </span>
+      )}
+    </span>
+  );
+}
+
 /* the focused workspace's widgets, for the other design to start from when
    the deck switches between them in place */
 const wsLast: { kind: string; rects: R[] } = { kind: "", rects: [] };
@@ -941,7 +1043,9 @@ function WsBoxes({ kind, on, ver = "" }: { kind: string; on: boolean; ver?: stri
         <i
           key={i}
           style={{ left: WS_P + r[0], top: WS_P + r[1], width: r[2], height: r[3], opacity: r[2] < 48 ? 0 : undefined, ["--i" as any]: i }}
-        />
+        >
+          <WsSkel kind={WS_KIND[i % WS_KIND.length]} />
+        </i>
       ))}
     </div>
   );
@@ -974,10 +1078,36 @@ const WS_BASE: Record<string, [number, number]> = {
    takes all three to Stop limit (it scales). No box brought forward. */
 /* the units a hidden switch moves between (StockTicket's UNITS, LEG_UNITS) */
 const UNIT_SETS = [["Shares", "Dollars"], ["Dollar amount", "Percentage"]] as const;
-const CHECK_SVG = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.2 5 8.6 9.5 3.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// the shared menu's own check (Order type's), so the two menus match (2026-12-08)
+const CHECK_SVG = '<svg width="10" height="8" viewBox="0 0 12 10" fill="none" aria-hidden="true"><path d="M1 5.2 4.4 8.6 11 1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 let unitMenuOff: (() => void) | null = null;
+/* the unit menu moves as the shared menus do (TicketControls' MENU_MOTION,
+   2026-12-08 — the user, "optimizing the animation of the dropdown"): it
+   unfolds from its top-left — 0.96, 4px up, tipped −4° — on the house
+   overshoot in 0.2s, the fade in 0.1s; it folds back in 0.1s, then goes.
+   Reduced motion: the fade alone. */
+const UNIT_FOLD = "perspective(800px) translateY(-4px) scale(0.96) rotateX(-4deg)";
+const UNIT_OPEN = "perspective(800px) translateY(0) scale(1) rotateX(0deg)";
+const unitReduce = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+function openUnitMenuMotion(m: HTMLElement) {
+  m.style.transformOrigin = "left top";
+  if (unitReduce()) {
+    m.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 100 });
+    return;
+  }
+  m.animate([{ transform: UNIT_FOLD }, { transform: UNIT_OPEN }], { duration: 200, easing: "cubic-bezier(0.22, 1.6, 0.36, 1)" });
+  m.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 100, easing: "ease-out" });
+}
 function closeUnitMenu() {
-  document.querySelectorAll(".tv-unit-menu").forEach((m) => m.remove());
+  document.querySelectorAll<HTMLElement>(".tv-unit-menu:not(.is-closing)").forEach((m) => {
+    m.classList.add("is-closing");
+    m.style.pointerEvents = "none";
+    const r = unitReduce();
+    const a = r
+      ? m.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 80, fill: "forwards" })
+      : m.animate([{ transform: UNIT_OPEN, opacity: 1 }, { transform: UNIT_FOLD, opacity: 0 }], { duration: 100, easing: "ease-in", fill: "forwards" });
+    a.onfinish = () => m.remove();
+  });
   unitMenuOff?.();
   unitMenuOff = null;
 }
@@ -1014,8 +1144,12 @@ const FIELDS_HEAD: Record<number, Record<string, [string, string, string, boolea
   },
   // 29 the same (the user, 2026-12-02)
   3: {
-    out: ["", "Distributed controls", "Actions are separated from the values they modify.", false],
-    now: ["", "Integrated controls", "A consistent interaction pattern across input types.", true],
+    /* (2026-12-08, the user's brief: one point — the control that changes
+       a value lives inside it; was "Distributed controls" / "Actions are
+       separated from the values they modify." and "Integrated controls" /
+       "A consistent interaction pattern across input types.") */
+    out: ["", "The unit is away from the number", "", false],
+    now: ["", "The unit lives with the number", "", true],
   },
 };
 // per slide: 2a (index 1) the compact test, 2b (index 3) the coherent one
@@ -1241,14 +1375,17 @@ function DeckStep({ step }: { step: Step }) {
            works the field's own (hidden) switch */
         const go = (ev: Event) => {
           ev.stopPropagation();
-          if (document.querySelector(".tv-unit-menu")) return closeUnitMenu();
+          if (document.querySelector(".tv-unit-menu:not(.is-closing)")) return closeUnitMenu();
           const now = /: (.+)\. Click to switch$/.exec(chip.getAttribute("aria-label") ?? "")?.[1] ?? "";
           const opts = (UNIT_SETS.find((u) => u.includes(now)) ?? [now]) as readonly string[];
+          // open first, so the label's active box is what the menu lines up with
+          label.setAttribute("data-menu", "");
           const r = label.getBoundingClientRect();
           const m = document.createElement("div");
           m.className = "ob-dd-menu tv-unit-menu";
           m.setAttribute("role", "listbox");
-          m.style.left = `${r.left - 10}px`;
+          // its left edge on the label's (2026-12-08, the user: "aligned with the label")
+          m.style.left = `${r.left}px`;
           m.style.top = `${r.bottom + 6}px`;
           for (const o of opts) {
             const b = document.createElement("button");
@@ -1256,7 +1393,7 @@ function DeckStep({ step }: { step: Step }) {
             b.className = "ob-dd-item";
             b.setAttribute("role", "option");
             b.setAttribute("aria-selected", String(o === now));
-            b.innerHTML = `<span>${o}</span>${o === now ? CHECK_SVG : ""}`;
+            b.innerHTML = `<span class="ob-dd-label">${o}</span>${o === now ? CHECK_SVG : ""}`;
             b.addEventListener("click", () => {
               closeUnitMenu();
               if (o !== now) chip.click();
@@ -1264,6 +1401,7 @@ function DeckStep({ step }: { step: Step }) {
             m.appendChild(b);
           }
           document.body.appendChild(m);
+          openUnitMenuMotion(m);
           label.setAttribute("data-menu", "");
           const away = (e: Event) => {
             if (!m.contains(e.target as Node) && e.target !== label) closeUnitMenu();
@@ -1292,6 +1430,32 @@ function DeckStep({ step }: { step: Step }) {
       mo.disconnect();
       offs.forEach((f) => f());
       closeUnitMenu();
+    };
+  }, [idx, rk]);
+  /* 26 (2026-12-08): the dashed link on the set-aside design, from its
+     label's chevron to the number — placed off the drawn ticket */
+  useEffect(() => {
+    if (idx !== 3) return;
+    const place = () => {
+      const sec = mainRef.current?.querySelector<HTMLElement>('.tv-one[data-id="out"]');
+      const box = sec?.querySelector<HTMLElement>(".tv-box");
+      const link = sec?.querySelector<HTMLElement>(".tv-q-link");
+      const line = sec?.querySelector<HTMLElement>(".ob-params .ob-line");
+      const label = line?.querySelector<HTMLElement>(".ob-line-label");
+      const field = line?.querySelector<HTMLElement>(".ob-field");
+      if (!box || !link || !label || !field) return;
+      const b = box.getBoundingClientRect(), l = label.getBoundingClientRect(), f = field.getBoundingClientRect();
+      const k = b.width / box.offsetWidth || 1;
+      const x1 = (l.right - b.left) / k + 6, x2 = (f.left - b.left) / k - 6;
+      link.style.left = `${x1}px`;
+      link.style.width = `${Math.max(0, x2 - x1)}px`;
+      link.style.top = `${(l.top + l.height / 2 - b.top) / k}px`;
+    };
+    const t = [300, 900, 2000].map((ms) => window.setTimeout(place, ms));
+    window.addEventListener("resize", place);
+    return () => {
+      t.forEach(clearTimeout);
+      window.removeEventListener("resize", place);
     };
   }, [idx, rk]);
   // slide 27: each click's order type on the design in front (all back to
@@ -1339,7 +1503,10 @@ function DeckStep({ step }: { step: Step }) {
                 </p>
                 {/* 31's verdict, bold, when it has one */}
                 {idx === 2 && FIELDS_HEAD[idx][x.id][0] && <h3 className="tv-head-t">{FIELDS_HEAD[idx][x.id][0]}</h3>}
-                <p className="tv-head-d">{FIELDS_HEAD[idx][x.id][2]}</p>
+                {/* (the line under each chip — "Defining trade intent before
+                    execution" and the like — off every slide, 2026-12-08: the
+                    user, "remove these from all slides"; the words stay in
+                    FIELDS_HEAD) */}
               </header>
             ) : (
             <h2 className={`tv-chip ${won ? "is-won" : "is-lost"}`}>
@@ -1357,6 +1524,13 @@ function DeckStep({ step }: { step: Step }) {
             <div className="tv-box">
               <Fragment key={rk}>{x.view()}</Fragment>
               {ws && <WsBoxes kind={x.id} on={i === pick} />}
+              {/* 26 (2026-12-08): the quantity's point, under the field —
+                  and on the set-aside design a dashed link from the unit
+                  (at the label) to the number it changes */}
+              {/* (the dashed link from the unit to the number removed 2026-12-08 —
+                  the user; was <i className="tv-q-link" /> here, placed by DeckStep) */}
+              {/* (its note under the field — "Is this 10 shares or $10?" /
+                  "Value and unit are read together" — removed 2026-12-08, the user) */}
               {/* (28's height measure removed — the user, 2026-12-02: "i dont
                   need this treatment"; its click now only gives the verdict) */}
               {/* (29's outlines and Stop limit click removed: static now) */}
@@ -1365,9 +1539,38 @@ function DeckStep({ step }: { step: Step }) {
         );
       })}
       </div>
+      {/* (the rules strip under both removed 2026-12-08 — the user; RULES kept) */}
+      {false && (
+        <section className="tv-rules">
+          <p className="tv-rules-k">The rule every input follows</p>
+          <ol>
+            {RULES.map(([icon, text]) => (
+              <li key={text}>
+                <span className="tv-rules-i">{icon}</span>
+                {text}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
     </main>
   );
 }
+
+const RULES: [ReactNode, string][] = [
+  [
+    <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="5.5" width="16" height="9" rx="2" /><rect x="12" y="7.8" width="4" height="4.4" rx="1" /></svg>,
+    "If a control changes a value, it lives inside that value",
+  ],
+  [
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M10 6.5v4M10 13.3v.2" /></svg>,
+    "No error appears until the field has been used",
+  ],
+  [
+    <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="5.5" width="16" height="9" rx="2" /><path d="M7.2 10.1 9.1 12l3.7-4" /></svg>,
+    "Submit is never disabled",
+  ],
+];
 
 /** What the frame holds: the ticket alone, at its own size. */
 function Framed({ view, id }: { view: ReactNode; id: string }) {

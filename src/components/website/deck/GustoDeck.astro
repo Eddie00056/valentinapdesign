@@ -163,7 +163,10 @@ const MAP = explorations ? [79] : [];
 /* (2026-12-04: 82, the return before the bracket slide, out — with 02
    and 03 one question it only repeated 81; kept in EXTRA, so restore
    with `76: 82`) */
-const MAP_AGAIN: Record<number, number> = explorations ? { 87: 81 } : {};
+// (2026-12-08: 81, the map's return before the inputs — 24 on the counter,
+// "Design challenges" — hidden, the user: "remove slide 24"; it stays in
+// EXTRA with its note. Restore: `{ 87: 81 }`)
+const MAP_AGAIN: Record<number, number> = explorations ? {} : {};
 /* explorations: the input fields in two — 75 stacked vs table rows (label
    on top vs on the left: compact), 85 table rows vs final (the fields:
    coherent) (the user, 2026-12-02). 85 is a free Veda number. */
@@ -194,6 +197,8 @@ const SIDES = explorations ? [78] : [];
 // (2026-12-07: the Buy and Sell slide moved to where "Every second counts"
 // (73) was, and 73 hidden — the user: "hide 33 for now and replace it with
 // slide 27". Restore: `e === 76 ? [...SIDES]` and `n === 73 ? [n]`)
+// (2026-12-08: moved again, right after 85 (input fields, 26) — the user,
+// "bring slide 32 after slide 26"; it was `n === 73 ? [...SIDES]`)
 /* explorations: after 72 (the design system's input field, 44 on the
    counter), "Post beta enhancements" — the live ticket, bracket open, with
    the Est. profit / Est. loss that every other slide now hides (the user,
@@ -220,7 +225,7 @@ const VEDA_ORDER = explorations
        slide 13"); 41, the strategy builder "Vision", hidden (2026-12-02:
        "lets hide slide 35"); 57, "Make order placement fast and seamless."
        (2026-12-03: "i want to hide slide 17") */
-    VEDA_BASE.flatMap((n) => (n === 73 ? (explorations ? [...SIDES] : [n]) : n === 38 ? [n, ...SPLIT] : n === 32 ? [...MAP, ...[...EXPLORE.flatMap((e) => (e === 75 ? [...INPUTS, ...FIELDS_B] : e === 76 ? [] : [e]))].flatMap((e) => [...(MAP_AGAIN[e] ? [MAP_AGAIN[e]] : []), e])] : n === 72 || n === 14 || n === 41 || n === 57 || n === 13 ? [] : n === 51 ? [n, 72, ...POST] : [n]))
+    VEDA_BASE.flatMap((n) => (n === 73 ? (explorations ? [] : [n]) : n === 52 && explorations ? [] /* the "Impact" section slide off (the user, 2026-12-08) */ : n === 38 ? [n, ...SPLIT] : n === 32 ? [...MAP, ...[...EXPLORE.flatMap((e) => (e === 75 ? [...INPUTS, ...FIELDS_B, ...SIDES] : e === 76 ? [] : [e]))].flatMap((e) => [...(MAP_AGAIN[e] ? [MAP_AGAIN[e]] : []), e])] : n === 72 || n === 14 || n === 41 || n === 57 || n === 13 ? [] : n === 51 ? [n, 72, ...POST] : [n]))
   : VEDA_BASE;
 /* veda: a slide shown twice — the number it shows again */
 /* (flow B, 2026-12-06: 32, the updated widget, hidden — the user, "hide
@@ -260,7 +265,8 @@ const PAIR_W = ((25.68 * 19.2 - 12) * (304 / 357) + 12) / 19.2;
    page under /work/stock-order-entry-cycle; the other decks keep theirs */
 const vedaPage = (page: string) => page.replace(/^stock-order-entry(?=\?|$)/, "stock-order-entry-cycle");
 // the user's Figma (2026-11-04): the Problem #1 run carries its solution
-const P1 = "Problem #1: Optimizing information hierarchy for faster scanning and quicker trade reactions.";
+// (2026-12-08: "How traders read the widget today" — the user; was "Problem #1: Optimizing information hierarchy for faster scanning and quicker trade reactions.")
+const P1 = "How traders read the widget today";
 // the two questions, also the titles of the slides that answer them (the user, 2026-12-06)
 const Q1 = "How do we create an experience that adapts to the trader\u2019s workspace?";
 const Q2 = "How do we create an order entry experience that is both cohesive and scalable?";
@@ -444,7 +450,9 @@ const exploration = (step: number, what: string): Slide => ({
          the chip, 828 on the slide: top (1080 − 828) / 2 = 126 */
       // (26 up a little more for its header line: 650 page px → 886 on the slide)
       // (31, step 3, has a three-part header: up a little, as 26)
-      y: (step === 1 ? 150 : 182.5) / 10.8,
+      // (+18 on 2026-12-08: the line under each chip gone, half its height
+      // back on top so the boxes stay centred on the slide)
+      y: ((step === 1 ? 150 : 182.5) + 18) / 10.8,
       w: 1808 / 19.2,
       h: step === 1 ? (1000 - 150) / 10.8 : (1000 - 280.4) / 10.8,
       vw: 1400,
@@ -495,13 +503,15 @@ const trim = (x1: number, y1: number, x2: number, y2: number, r: number) => {
   return { x1: x1 + ux, y1: y1 + uy, x2: x2 - ux, y2: y2 - uy };
 };
 const VEDA_PATCH: Record<number, Slide> = {
-  74: exploration(1, "vertical vs horizontal"),
+  // (2026-12-08: titled "Designing for the whole screen, not one window" — the user; was Q1)
+  74: { ...exploration(1, "vertical vs horizontal"), corner: "Designing for the whole screen, not one window" },
   75: exploration(2, "input field styling"),
   76: exploration(3, "bracket order and special instructions"),
   // a click per design, as 76 and 85 (the user, 2026-12-03: "again allow
   // me to also focus on one at a time")
   // (2026-12-06: no click focusing each side — the user; was steps: 2)
-  78: { ...exploration(5, "Buy and Sell buttons"), steps: 0 },
+  // (2026-12-08: "The most expensive click to get wrong" — the user; was "Buy and Sell buttons")
+  78: { ...exploration(5, "Buy and Sell buttons"), steps: 0, corner: "The most expensive click to get wrong" },
   /* 85: the inputs' second half as an inventory, not tickets (the user,
      2026-12-02: "lots of types of input fields with different logic …
      the table doesn't explain it"): the same four inputs drawn each in its
@@ -510,7 +520,9 @@ const VEDA_PATCH: Record<number, Slide> = {
   // static, the argument in their chips: the user, 2026-12-02)
   // …then a click per design, as 76 does (the user, 2026-12-03: "show both
   // but then allow me to focus on one at a time")
-  85: exploration(4, "input field styling"),
+  // (2026-12-08: titled by its point — the user's brief; was Q2)
+  // (then "Designing the system, not just the widget", as 87 — the user, 2026-12-08)
+  85: { ...exploration(4, "input field styling"), corner: "Designing the system, not just the widget" },
   // 26 draws its widget exactly as 30 does (the crop + an empty path), not
   // the full-slide 026a, so the step to 30 is pixel-identical
   26: {
@@ -548,7 +560,8 @@ const VEDA_PATCH: Record<number, Slide> = {
   },
   /* 31 (24): its boxes and leader lines in the eye paths' blue */
   31: {
-    corner: P1,
+    // (2026-12-08: "What traders see" — the user; was P1)
+    corner: "What traders see",
     /* …at the eye paths' 1.6 line and with 2px corners, in canvas px over
        the picture's 1.15715 (the user, 2026-12-01: "thicker than the other
        ones … make the corners 2px radius") */
@@ -642,7 +655,14 @@ const VEDA_PATCH: Record<number, Slide> = {
      and the three areas the explorations answer. Each click focuses one:
      its blue outline on the widget, its row lit, the others faded. Card
      at canvas 752.7 + MAP_DX; boxes in canvas px (MAP_BOX, measured). */
-  79: mapSlide(),
+  /* (2026-12-08: the two questions replaced by the user's quote — the
+     easy part on arrival, the hard part on the click; was mapSlide()
+     with the questions one a click, then 01 lit) */
+  79: (() => {
+    const m = mapSlide();
+    // (2026-12-08: titled "The redesign" — the user; was "Design challenges")
+    return { ...m, corner: "The redesign", steps: 1, map: { ...m.map, items: [], quote: ["Showing less was the easy part.", "Making it work inside a trader\u2019s workspace,", "with no design system, was the hard part."] } };
+  })(),
   /* 84: the micro-interactions' intro (see QUIET) — arrival: the title and
      the line; each click places one interaction, quietest first */
   84: {
@@ -667,7 +687,9 @@ const VEDA_PATCH: Record<number, Slide> = {
   /* 83: one widget into two (see SPLIT) — on arrival the legacy widget
      alone; the click draws the split and the two experiences arrive */
   83: {
-    corner: STYPE,
+    // (2026-12-08, the user's brief: titled by the problem it answers; was STYPE)
+    // (then "Trade from where you decide" — the user, 2026-12-08)
+    corner: "Trade from where you decide",
     /* before / after (the user, 2026-12-02, picked from three): on
        arrival every entry point funnels into the one widget; the click
        strikes it and draws the after — two lanes, one per trader */
@@ -677,11 +699,15 @@ const VEDA_PATCH: Record<number, Slide> = {
     live: [],
     /* the user's reference (2026-12-02, "here is an idea"): words, not
        drawings — the old struck through in red, green lines to the new */
-    split: {
-      // the user's words (2026-12-02: "keep it simple")
-      from: "Stocks + options widget",
-      to: ["Stocks only widget", "Options only widget"],
-      starts: [["Watchlist", "Chart", "Level 2"], ["Option chain"]],
+    /* (2026-12-08, the user's brief: a before / after of how traders
+       reach order entry — the before on arrival, the after drawn on the
+       click. Was `split`: the one widget's three chips struck and forked
+       into "Stocks" and "Options + Strategies" — from: "Stocks + options
+       widget", to: ["Stocks only widget", "Options only widget"].) */
+    flows: {
+      head: "Three flows became two, and each opens where you start",
+      before: "Before \u00b7 One widget for everything",
+      after: "After \u00b7 The right one opens from where you are",
     },
   },
   /* 81 / 82: the same slide again as a reminder between the explorations
@@ -708,7 +734,8 @@ const VEDA_PATCH: Record<number, Slide> = {
      out into the four kinds of field it holds */
   87: {
     // (2026-12-06: question 02 as its title — the user; was P1)
-    corner: Q2,
+    // (2026-12-08: "Designing the system, not just the widget" — the user; was Q2)
+    corner: "Designing the system, not just the widget",
     // one input per click (the first on arrival), then the merge, then the
     // (the question after it dropped — the user, 2026-12-03: "i dont need
     // this anymore")
@@ -756,7 +783,8 @@ const VEDA_PATCH: Record<number, Slide> = {
      height, centred, so the two legacy recordings sit alike */
   38: {
     // explorations: its own title (the user, 2026-12-02)
-    corner: explorations ? STYPE : P2,
+    // (2026-12-08: "15 steps to place an options trade" — the user; was STYPE)
+    corner: explorations ? "15 steps to place an options trade" : P2,
     videos: explorations
       ? /* explorations (the user, 2026-12-02: "remove the background and
            inset the mockup as well"): 16's treatment — the Edge window only
@@ -765,7 +793,7 @@ const VEDA_PATCH: Record<number, Slide> = {
         /* …then bigger, its foot run off the slide under a dark fade (the
            user, 2026-12-02: "slightly bigger, cut off the bottom and add a
            shadow gradient"): 1800 wide, the lid's top 150 down */
-        [{ src: "iq-edge-option-order.mp4", mac: { x: 60 / 19.2, y: 43 / 10.8, w: 1800 / 19.2 }, crop: [71, 72, 1696, 1005], fill: true, vw: 1768, vh: 1080, fade: true }]
+        [{ src: "iq-edge-option-order.mp4", mac: { x: 60 / 19.2, y: 43 / 10.8, w: 1800 / 19.2 }, crop: [71, 72, 1696, 1005], fill: true, vw: 1768, vh: 1080, fade: true, once: true }]
       : [
           {
             src: "iq-edge-option-order.mp4",
@@ -856,7 +884,8 @@ const VEDA_PATCH: Record<number, Slide> = {
      fractional chapter). The image: /website/case/gusto/v2/sectype-menu.webp */
   67: {
     bg: "black",
-    corner: STYPE,
+    // (2026-12-08: "Stocks, options, or strategies?" — the user; was STYPE)
+    corner: "Stocks, options, or strategies?",
     // 1148×932 drawn 400 wide (325 tall) — well under half its pixels, so it
     // stays sharp on a 2× screen (at 702 it was upscaled: "the quality is
     // low"; 520 was still too big) — centred both ways
@@ -935,7 +964,7 @@ const VEDA_PATCH: Record<number, Slide> = {
            fills the screen's height from the left (no empty band — the user,
            2026-12-02), its right edge running past the screen's */
         // …then as 38's: bigger, its foot under the fade (the user, 2026-12-02)
-        [{ src: "iq-edge-widget-system.mp4", mac: { x: 60 / 19.2, y: 43 / 10.8, w: 1800 / 19.2 }, crop: [139, 138, 3398, 2019], fill: true, vw: 3536, vh: 2160, fade: true }]
+        [{ src: "iq-edge-widget-system.mp4", mac: { x: 60 / 19.2, y: 43 / 10.8, w: 1800 / 19.2 }, crop: [139, 138, 3398, 2019], fill: true, vw: 3536, vh: 2160, fade: true, once: true }]
       : [
           {
             ...slides[15].videos[0],
@@ -1018,7 +1047,8 @@ const VEDA_PATCH: Record<number, Slide> = {
     // (the "Final design" caption came off again, the user, 2026-12-02)
     ...(explorations && { labels: [] }),
     // explorations: the title of 32 and 33 (the user, 2026-12-02)
-    ...(explorations && { corner: STYPE }),
+    // (2026-12-08: "Trade straight from the option chain" — the user; was STYPE)
+    ...(explorations && { corner: "Trade straight from the option chain" }),
   },
   /* 62: 41 split in two (the user, 2026-11-04) — the existing widget alone
      first, in its place, then 41 adds the final vision beside it */
@@ -1113,7 +1143,13 @@ const VEDA: Record<number, { kind: any; num?: string; text?: string; label?: str
   // the user's added section, before Final designs (66: a free number)
   66: { kind: "section", text: "Design system", label: "" },
   52: { kind: "section" },
-  53: { kind: "impact" },
+  /* (2026-12-08, the user's brief: "What changed" — the steps count down
+     15 → 7 on the click, then the beta score comes in; no corner label.
+     Was { kind: "impact" }: 60% faster to place trades / 85% satisfaction
+     score during the closed beta, static.) */
+  // (the "Impact" corner title kept — the user, 2026-12-08)
+  // (two clicks: the count, then the satisfaction score on its own — the user, 2026-12-08)
+  53: { kind: "impact", steps: 2 },
   // lit: the rows at full white (by problem); 55 all, 58 the first, 60 the second
   // built one click at a time (the user): the goal, then problem 1,
   // solution 1, problem 2… — 2 steps per row
@@ -1146,7 +1182,10 @@ const VEDA: Record<number, { kind: any; num?: string; text?: string; label?: str
     steps: 1,
   },
   // (2026-12-06: "User problems", the user)
-  58: { kind: "ps", label: "User problems", label2: "Problem + Solution", text: "", items: POINTS.slice(0, 2), solutions: SOLUTIONS.slice(0, 1), focus: 0, steps: 2 },
+  /* (2026-12-08, the user: "remove the solutions from title and from the
+     slide" — problem 1, problem 2 on a click, then problem 1 in focus.
+     Was: label2 "Problem + Solution", solutions SOLUTIONS.slice(0, 1).) */
+  58: { kind: "ps", label: "User problems", text: "", items: POINTS.slice(0, 2), solutions: [], hideSol: true, focus: 0, steps: 2 },
   /* 21's table again (the user, 2026-11-05; the Impact statement before
      it is cut): both solutions in, the second pair bright with its arrow,
      the first stepped back — shown so on arrival */
@@ -1154,7 +1193,13 @@ const VEDA: Record<number, { kind: any; num?: string; text?: string; label?: str
   /* its solution in the user's words (2026-11-05): the security-type
      split and the chain's direct execution as one answer, now that the
      third problem is cut */
-  60: { kind: "ps", label: "Problem + Solution", text: "", items: POINTS.slice(0, 2), solutions: [SOLUTIONS[0], "Simplify the experience by security type and enable direct execution from option chain."], focus: 1, revealSol: 1, steps: 1 },
+  /* (2026-12-08, the user: "slide 27 should be aligned with slide 18" —
+     58's table again, problems only, titled as it, the second problem in
+     focus on arrival; was "Problem + Solution" with both solutions, the
+     second fading in on its click: solutions [SOLUTIONS[0], "Simplify the
+     experience by security type and enable direct execution from option
+     chain."], revealSol: 1, steps: 1) */
+  60: { kind: "ps", label: "User problems", text: "", items: POINTS.slice(0, 2), solutions: [], hideSol: true, focus: 1 },
   // 60 again with problem 3 lit, before the chain-to-order slides (71: free)
   71: { kind: "points", label: "", text: "", items: POINTS, solutions: SOLUTIONS, lit: [2] },
 };
@@ -1756,7 +1801,8 @@ const nt = (
                               class:list={["gd-annot-note", `is-${nt.anchor}`]}
                               style={`left:${(nt.at[0] / sh.annot.w) * 100}%;top:${(nt.at[1] / sh.annot.h) * 100}%`}
                             >
-                              {nt.text}
+                              {/* (2026-12-08: the figures emphasized — the user, "emphasize the values") */}
+                              {String(nt.text).split(/(\d+k?\b)/).map((part: string, i: number) => i % 2 ? <span class="gd-annot-em">{part}</span> : part)}
                             </p>
                           ))}
                         </div>
@@ -1784,7 +1830,7 @@ const nt = (
                                 style={`left:${(-l / sw) * 100}%;top:${(top / sh) * 100}%;width:${(v.vw / sw) * 100}%;clip-path:inset(${(t / v.vh) * 100}% ${((v.vw - r) / v.vw) * 100}% ${((v.vh - b) / v.vh) * 100}% ${(l / v.vw) * 100}%)`}
                                 src={`/website/case/gusto/videos/${v.src}`}
                                 autoplay
-                                loop
+                                loop={!v.once}
                                 muted
                                 playsinline
                               />
@@ -1854,6 +1900,42 @@ const nt = (
                           <div class="gd-inv-row"><span>Limit price</span><div class="f-field">87.41<em class="f-chip">$</em></div></div>
                           <div class="gd-inv-row"><span>Duration</span><div class="f-field">Good for day<em class="f-chev"><svg viewBox="0 0 12 12"><path d="M3 4.5 6 7.5 9 4.5" /></svg></em></div></div>
                         </div>
+                      </div>
+                    )}
+                    {(s as any).flows && (
+                      /* 83 (2026-12-08): before | after, canvas px. Rows at
+                         y 540 (Stock page) and 720 (Option chain) on both
+                         halves; the before's one Order entry 520–880 across
+                         both rows, the after's two at 1460–1820 on them. */
+                      <div class="gd-flows">
+                        {/* (the white headline removed 2026-12-08 — the user; flows.head kept) */}
+                        <i class="gd-flows-rule" />
+                        <p class="gd-split-cap" style="left:96px;top:400px">{(s as any).flows.before}</p>
+                        <p class="gd-split-cap gd-fade" data-s="1" style="left:1040px;top:400px">{(s as any).flows.after}</p>
+                        {["Stock page", "Option chain"].map((t, k) => (
+                          <p class="gd-flows-box is-start" style={`left:96px;top:${540 + k * 180}px`}>{t}</p>
+                        ))}
+                        <svg class="gd-split-lines is-before" viewBox="0 0 1920 1080" aria-hidden="true">
+                          <path d="M286 540 C 410 540, 410 610, 510 610" />
+                          <path d="M286 720 C 410 720, 410 650, 510 650" />
+                        </svg>
+                        <div class="gd-flows-box is-heavy" style="left:520px;top:630px">
+                          <span>Order entry</span>
+                          <ul class="gd-flows-tabs">
+                            {["Stocks", "Options", "Strategy"].map((t, k) => <li class:list={[k === 0 && "is-on"]}>{t}</li>)}
+                          </ul>
+                          {[0.9, 0.7, 0.8, 0.55].map((w) => <b class="gd-flows-row" style={`width:${w * 100}%`} />)}
+                        </div>
+                        {["Stock page", "Option chain"].map((t, k) => (
+                          <p class="gd-flows-box is-start gd-fade" data-s="1" style={`left:1040px;top:${540 + k * 180}px`}>{t}</p>
+                        ))}
+                        <svg class="gd-split-lines gd-fade" data-s="1" viewBox="0 0 1920 1080" aria-hidden="true">
+                          <path pathLength="1" d="M1230 540 C 1340 540, 1340 540, 1450 540" />
+                          <path pathLength="1" d="M1230 720 C 1340 720, 1340 720, 1450 720" />
+                        </svg>
+                        <p class="gd-flows-box is-new gd-fade" data-s="1" style="left:1460px;top:540px;--d:450">Stock order entry</p>
+                        {/* (its "+ strategies" tag removed 2026-12-08 — the user) */}
+                        <p class="gd-flows-box is-new gd-fade" data-s="1" style="left:1460px;top:720px;--d:570">Options order entry</p>
                       </div>
                     )}
                     {(s as any).split && (
@@ -1931,6 +2013,13 @@ const nt = (
                               copy rule): each clause an inline block */}
                           {(s as any).map.title && <h2>{(s as any).map.title.split(/(?<=,) /).map((ph: string) => <span class="gd-map-phrase">{ph} </span>)}</h2>}
                           {(s as any).map.lede && <p class="gd-map-lede">{(s as any).map.lede}</p>}
+                          {(s as any).map.quote && (
+                            <div class="gd-map-quote">
+                              {/* one paragraph, the hard part running on from the easy
+                                  part (2026-12-08: two blocks read "unorganized" — the user) */}
+                              <p><span>{(s as any).map.quote[0]}</span>{(s as any).map.quote.slice(1).map((ph: string) => <span class="gd-fade" data-s="1">{ph}</span>)}</p>
+                            </div>
+                          )}
                           <ol>
                             {(s as any).map.items.map((t: string, k: number) => {
                               /* the lit area's question; the one before it
@@ -3612,8 +3701,16 @@ const nt = (
            inside a `hidden` article — kick it explicitly once the slide
            it belongs to is actually shown, and pause it off-slide. */
         el.querySelectorAll<HTMLVideoElement>("video").forEach((v) => {
-          if (n === i) requestAnimationFrame(() => v.play().catch(() => {}));
-          else v.pause();
+          /* a video that plays once (13 and 29: "once the video stops dont
+             replay it just fix it on the ending", the user, 2026-12-08) holds
+             its last frame; arriving on its slide again plays it from the
+             start once more */
+          // (an ended one-shot isn't played again — play() would restart it)
+          if (n === i) requestAnimationFrame(() => !(v.ended && !v.loop) && v.play().catch(() => {}));
+          else {
+            v.pause();
+            if (!v.loop) v.currentTime = 0;
+          }
         });
       });
       if (arrived) keep(from, i);
@@ -3661,7 +3758,7 @@ const nt = (
           );
           cur.querySelectorAll<HTMLElement>(".gd-map-text").forEach((t) => {
             t.getAnimations().forEach((a) => a.cancel());
-            [...t.querySelectorAll<HTMLElement>("h2, .gd-map-lede, .gd-map-group, .gd-map-item")].forEach((e, k) =>
+            [...t.querySelectorAll<HTMLElement>("h2, .gd-map-lede, .gd-map-quote > :not([data-s]), .gd-map-group, .gd-map-item")].forEach((e, k) =>
               e.animate([{ opacity: 0, translate: "0 8px" }, { opacity: 1, translate: "0 0" }], {
                 duration: 550,
                 delay: 220 + k * 70,
@@ -4726,6 +4823,11 @@ const nt = (
     text-transform: uppercase;
     color: rgba(255, 255, 255, 0.5);
   }
+  /* a figure in a note: full white over the caption's 50% (2026-12-08) */
+  .gd-slide.gd-v .gd-annot-note .gd-annot-em {
+    color: #fff;
+    font-weight: 500;
+  }
   .gd-annot-note.is-right {
     translate: -100% -50%;
     text-align: right;
@@ -5138,6 +5240,107 @@ const nt = (
     /* the group (512–1372 with the cards hugging) centred on the slide */
     translate: 18px 0;
   }
+  /* ---- 83 as before / after (2026-12-08, the user's brief): the split's
+     boxes and lines, a headline over them, a faint rule between halves ---- */
+  .gd-slide :global(.gd-flows) {
+    position: absolute;
+    inset: 0;
+    /* the headline gone: the diagram (captions 400 to the rule's foot 852)
+       centred on the slide's height */
+    translate: 0 -86px;
+    font-family: "Geist", system-ui, sans-serif;
+  }
+  .gd-slide :global(.gd-flows-head) {
+    position: absolute;
+    left: 56px;
+    top: 128px;
+    width: 1200px;
+    margin: 0;
+    font: 500 52px/1.15 "Geist", system-ui, sans-serif;
+    letter-spacing: -1.8px;
+    color: #fff;
+    text-wrap: balance;
+  }
+  .gd-slide :global(.gd-flows-rule) {
+    position: absolute;
+    left: 960px;
+    top: 392px;
+    width: 1px;
+    height: 460px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .gd-slide :global(.gd-flows-box) {
+    position: absolute;
+    box-sizing: border-box;
+    translate: 0 -50%;
+    margin: 0;
+    padding: 17px 26px;
+    border: 1px solid #262626;
+    border-radius: 16px;
+    background: #141414;
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
+    font-size: 24px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.9);
+  }
+  /* hugging their words, the same 26 each side (2026-12-08, the user: "too
+     much right side padding"): Option chain's 136 + 52, Options order
+     entry's 208 + 52 — each pair one width. Was 240 / 360. */
+  .gd-slide :global(.gd-flows-box.is-start) { width: 190px; }
+  .gd-slide :global(.gd-flows-box.is-new) {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 262px;
+  }
+  .gd-slide :global(.gd-flows-box.is-new em) {
+    font-style: normal;
+    padding: 3px 10px;
+    border-radius: 8px;
+    background: #1e1e1e;
+    box-shadow: inset 0 0 0 1px #2c2c2c;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.55);
+  }
+  /* the before's one widget: twice the others, its tabs and a body of
+     faint rows that make it read heavy */
+  .gd-slide :global(.gd-flows-box.is-heavy) {
+    width: 360px;
+    padding: 22px 26px 26px;
+  }
+  .gd-slide :global(.gd-flows-tabs) {
+    display: flex;
+    gap: 4px;
+    margin: 18px 0 22px;
+    padding: 4px;
+    border-radius: 10px;
+    background: #1b1b1b;
+    list-style: none;
+  }
+  .gd-slide :global(.gd-flows-tabs li) {
+    flex: 1;
+    padding: 7px 0;
+    border-radius: 7px;
+    text-align: center;
+    font-size: 17px;
+    color: rgba(255, 255, 255, 0.5);
+  }
+  .gd-slide :global(.gd-flows-tabs li.is-on) {
+    background: #262626;
+    color: rgba(255, 255, 255, 0.9);
+  }
+  .gd-slide :global(.gd-flows-row) {
+    display: block;
+    height: 10px;
+    margin-top: 16px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .gd-slide :global(.gd-flows .gd-fade.gd-flows-box.is-on) {
+    transition-delay: calc(var(--d, 0) * 1ms);
+  }
   .gd-slide :global(.gd-split-cap) {
     position: absolute;
     margin: 0;
@@ -5356,6 +5559,31 @@ const nt = (
     letter-spacing: -0.01em;
     color: rgba(255, 255, 255, 0.55);
     text-wrap: pretty;
+  }
+  /* the quote in place of the questions (2026-12-08): the map heading's
+     size and tracking, the easy part in the problems' 62% white, the hard
+     part full white on its click */
+  .gd-slide :global(.gd-map-quote p) {
+    margin: 0;
+    font: 500 44px/1.25 "Geist", system-ui, sans-serif;
+    letter-spacing: -1.4px;
+    text-wrap: pretty;
+    color: rgba(255, 255, 255, 0.5);
+  }
+  /* a line per phrase: the easy part, then the hard part across two */
+  .gd-slide :global(.gd-map-quote p > span) {
+    display: block;
+    width: max-content;
+  }
+  .gd-slide :global(.gd-map-quote p > span + span) {
+    color: #fff;
+  }
+  /* air between the easy part and the hard part (2026-12-08, the user) */
+  .gd-slide :global(.gd-map-quote p > span:nth-child(2)) {
+    margin-top: 24px;
+  }
+  .gd-slide :global(.gd-map-text ol:empty) {
+    display: none;
   }
   .gd-slide :global(.gd-map-text ol) {
     margin: 56px 0 0;

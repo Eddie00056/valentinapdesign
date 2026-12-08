@@ -1216,9 +1216,10 @@ html[data-tv-step] .wshell.wshell.wshell.wshell:not(.ob-modal) {
   /* a step lighter than the mock's #141414 / #262626, so they stand off
      the darker ground (the user: "a bit blended with the background") */
   /* a step above the box's #141414, so they read as cards on it */
-  border: 1px solid #333;
+  /* (2026-12-08: a step back, so the order entry leads — was #333 / #1d1d1d) */
+  border: 1px solid #292929;
   border-radius: 10px;
-  background: #1d1d1d;
+  background: #191919;
   opacity: 0;
   transition:
     left 0.6s cubic-bezier(0.2, 0.9, 0.3, 1),
@@ -1240,6 +1241,167 @@ html[data-tv-step] .wshell.wshell.wshell.wshell:not(.ob-modal) {
 .tv-deck[data-ws][data-swap] .tv-one[data-pick="on"] .tv-ws > i:not([style*="opacity: 0"]) {
   transition-delay: 0s;
   transition-duration: 0.6s, 0.6s, 0.6s, 0.6s, 0s;
+}
+/* the widgets' faded skeletons (WsSkel, 2026-12-08): a title row, then
+   the widget's shape in bars at 7% white — enough to read as a chart, a
+   chain, a table, a feed, quiet enough to stay behind the ticket */
+.tv-ws > i {
+  overflow: hidden;
+  font-style: normal;
+}
+.tv-skel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  gap: 10px;
+  /* (2026-12-08: about half as loud — the order entry is the focus, the
+     workspace only the setting; was 0.07 and the values noted below) */
+  --sk: rgba(255, 255, 255, 0.04);
+}
+.tv-skel b,
+.tv-skel i {
+  display: block;
+  font-style: normal;
+}
+.tv-skel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+}
+.tv-skel-head em {
+  font: 500 11px/1 "DM Sans", "Geist", system-ui, sans-serif;
+  font-style: normal;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.26);
+  white-space: nowrap;
+}
+.tv-skel-dots {
+  display: flex;
+  gap: 4px;
+}
+.tv-skel-dots b {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+}
+.tv-skel-plot {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+.tv-skel-plot line {
+  stroke: rgba(255, 255, 255, 0.025);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.tv-skel-plot polyline {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.1); /* was 0.2 */
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.tv-skel-area {
+  fill: rgba(255, 255, 255, 0.018);
+}
+.tv-skel-plot .is-up rect {
+  fill: rgba(73, 212, 149, 0.1); /* was 0.22 */
+}
+.tv-skel-plot .is-dn rect {
+  fill: rgba(255, 255, 255, 0.06);
+}
+.tv-skel-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.tv-skel-list b {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--sk);
+}
+.tv-skel-news {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.025);
+}
+.tv-skel-news:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.tv-skel-news > i {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  background: var(--sk);
+}
+.tv-skel-news > span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tv-skel-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  height: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.025);
+}
+.tv-skel-row.is-th {
+  border-top: 0;
+  height: 16px;
+}
+.tv-skel-row.is-th b {
+  height: 5px;
+  background: rgba(255, 255, 255, 0.03);
+}
+.tv-skel-row > span {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.tv-skel-row.is-table > span + span {
+  justify-content: flex-end;
+}
+.tv-skel-row:not(.is-table) > span:first-child,
+.tv-skel-row:not(.is-table) > span:last-child {
+  justify-content: space-between;
+}
+.tv-skel-row:not(.is-table) > span > b {
+  width: 24% !important;
+}
+.tv-skel-strike {
+  flex: 0 0 18% !important;
+  height: 100%;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.015);
+}
+.tv-skel-strike b {
+  width: 50%;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+/* the at-the-money line, a step brighter (the chain's price) */
+.tv-skel-row.is-atm {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+.tv-skel-logo {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--sk);
 }
 .tv-ws.is-still > i {
   transition: none !important;
@@ -1494,6 +1656,25 @@ html.tv-quiet .ob-stage [data-open]::after {
   transition: opacity 0.3s ease;
 }
 
+/* the Buy and Sell slide (27 on the counter) at slide 26's size (2026-12-08,
+   the user: "the widgets can take more visual space"): each ticket drawn
+   1.6× and centred in its box — the taller, the toggle's 276, comes to 442
+   of the box's 466 */
+/* (then "align them at the top", the user: both tops on one line, at the
+   box's padding — scaled from their top edge; was centred) */
+/* (then "align these widgets to the center of the containers", the user,
+   2026-12-08: the pair centred, their tops still level — the taller, the
+   toggle's 276 × 1.3 = 359, centred in the box's 466, so both start
+   (466 − 359) / 2 = 53 under the box's padding) */
+.tv-deck[data-focus="5"] .tv-box {
+  justify-content: flex-start;
+  padding-top: calc(22 / var(--k) * 1px + 53px);
+}
+.tv-deck[data-focus="5"] .tv-box > :first-child {
+  /* (1.6 was "too big" — the user, 2026-12-08) */
+  scale: 1.3;
+  transform-origin: top center;
+}
 /* the horizontal design's Buy / Sell toggle (?sides=toggle, 2026-12-03):
    small, on the fields' line before Quantity — as wide as its two words,
    the fields' height, no band of its own */
@@ -1522,19 +1703,175 @@ html.tv-quiet .ob-stage [data-open]::after {
 .ob-dd-menu.tv-unit-menu {
   min-width: 128px;
 }
+/* 26 draws its tickets 1.6× (data-focus 4): the menus they open, on the
+   page's body, drawn at the same size from their top-left corner, each as
+   wide as its field (2026-12-08, the user: "make the dropdown UI be
+   aligned with the rest of the UI") */
+html:has(.tv-deck[data-focus="5"]) .ob-dd-menu {
+  scale: 1.3;
+  transform-origin: left top;
+  min-width: 140px !important;
+}
+html:has(.tv-deck[data-focus="4"]) .ob-dd-menu {
+  scale: 1.6;
+  transform-origin: left top;
+  min-width: 140px !important;
+}
+html:has(.tv-deck[data-focus="4"]) .ob-dd-menu.tv-unit-menu {
+  min-width: 96px !important;
+}
 /* (data-menu, not data-open: the shared sheet greens any [data-open]) */
 .tv-one[data-id="out"] .ob-stage .ob-line-label:is(:hover, [data-menu]) {
   color: #fff;
+}
+/* its active state while the menu is open (2026-12-08, the user): the
+   fields' own open look — the selected fill and the mint 1px rim, 4
+   corners — round the label, drawn out into its margin so nothing moves */
+.tv-one[data-id="out"] .ob-stage .ob-line-label {
+  position: relative;
+  border-radius: 4px;
+  /* the active look comes and goes with the menu's own timing */
+  transition: background-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+}
+.tv-one[data-id="out"] .ob-stage .ob-line-k:has(> .ob-line-label[data-menu]),
+.tv-one[data-id="out"] .ob-stage .st-body div:has(.ob-line-label[data-menu]) {
+  /* over the height animation's own inline overflow: hidden */
+  overflow: visible !important;
+}
+.tv-one[data-id="out"] .ob-stage .ob-line-label[data-menu] {
+  margin: -5px -6px;
+  padding: 5px 6px;
+  background: var(--chip-sel);
+  box-shadow: inset 0 0 0 1px var(--up);
 }
 
 /* the distributed vs integrated controls slide (step 4): the fields are
    what is being compared, so the rest steps back — the search, the Buy /
    Sell toggle, the bracket and special instructions, Submit (the user,
    2026-12-06: "so that the viewer can focus on the input fields") */
-.tv-deck[data-focus="4"] .tv-box .ob-stage .st-body > :not(:has(.ob-params)),
+/* (2026-12-08, the user's brief: "make the conversation simple and focus
+   the eye on the quantity field" — rewritten: Buy / Sell, the extras and
+   Submit out altogether; the search, Order type and Duration at 25%; the
+   ticket drawn 1.6× and centred, so the Quantity row is the focal point.
+   Was: everything but the fields at 30%.) */
+.tv-deck[data-focus="4"] {
+  flex-direction: column;
+  align-items: center;
+  gap: calc(28 / var(--k) * 1px);
+}
+.tv-deck[data-focus="4"] .tv-box {
+  position: relative;
+  justify-content: center;
+  /* (372 while the rules strip sat under it; the strip gone, the usual 498) */
+}
+.tv-deck[data-focus="4"] .tv-box .ob-stage .st-body > :not(.st-quote, :has(.ob-params)),
 .tv-deck[data-focus="4"] .tv-box .ob-stage .ob-foot {
-  opacity: 0.3;
-  transition: opacity 0.3s ease;
+  display: none !important;
+}
+.tv-deck[data-focus="4"] .tv-box .ob-stage .st-quote,
+.tv-deck[data-focus="4"] .tv-box .ob-stage .ob-params .ob-line:not(:first-child) {
+  opacity: 0.25;
+}
+.tv-deck[data-focus="4"] .tv-box > :first-child {
+  scale: 1.6;
+}
+/* the set-aside design names its unit at the label: "Dollars", the
+   chevron after it (the label's own text is the ticket's "Amount") */
+.tv-deck[data-focus="4"] .tv-one[data-id="out"] .ob-params .ob-line:first-child .ob-line-label {
+  font-size: 0;
+  letter-spacing: 0;
+}
+.tv-deck[data-focus="4"] .tv-one[data-id="out"] .ob-params .ob-line:first-child .ob-line-label::before {
+  content: "Dollars";
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.tv-deck[data-focus="4"] .tv-one[data-id="out"] .ob-params .ob-line:first-child .ob-line-label::after {
+  width: 12px;
+  height: 12px;
+}
+/* (2026-12-08: the label kept as it was — the user meant the menu, not
+   the label: "dont change the label. only the popover") */
+/* …and its figure reads as money: a $ before it (the user, 2026-12-08) */
+.tv-deck[data-focus="4"] .tv-one[data-id="out"] .ob-params .ob-line:first-child .ob-stepper-num::before {
+  content: "$";
+}
+/* the dashed link from the unit to the number (placed by DeckStep) */
+.tv-q-link {
+  position: absolute;
+  height: 0;
+  border-top: 1px dashed rgba(229, 72, 77, 0.7);
+  pointer-events: none;
+}
+.tv-deck .tv-box > .tv-q-note {
+  width: auto;
+}
+.tv-q-note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(40 / var(--k) * 1px);
+  margin: 0;
+  text-align: center;
+  font: 400 calc(18 / var(--k) * 1px) / 1.3 "Geist", system-ui, sans-serif;
+  letter-spacing: -0.005em;
+  color: rgba(255, 255, 255, 0.6);
+}
+.tv-one[data-id="out"] .tv-q-note {
+  color: rgba(229, 72, 77, 0.85);
+}
+/* the rule under both: a strip the row's width, its three rules in a row */
+.tv-rules {
+  box-sizing: border-box;
+  width: 1318px;
+  padding: calc(22 / var(--k) * 1px) calc(28 / var(--k) * 1px);
+  border-radius: calc(24 / var(--k) * 1px);
+  background: #141414;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  font-family: "Geist", system-ui, sans-serif;
+}
+.tv-rules-k {
+  margin: 0 0 calc(16 / var(--k) * 1px);
+  font: 400 calc(14 / var(--k) * 1px) / 1.3 "Geist", system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+}
+.tv-rules ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(32 / var(--k) * 1px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tv-rules li {
+  display: flex;
+  align-items: center;
+  gap: calc(14 / var(--k) * 1px);
+  font: 400 calc(19 / var(--k) * 1px) / 1.3 "Geist", system-ui, sans-serif;
+  letter-spacing: -0.005em;
+  color: rgba(255, 255, 255, 0.88);
+  text-wrap: pretty;
+}
+.tv-rules-i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: calc(40 / var(--k) * 1px);
+  height: calc(40 / var(--k) * 1px);
+  border-radius: calc(10 / var(--k) * 1px);
+  background: rgba(126, 214, 140, 0.1);
+  color: #7ed68c;
+}
+.tv-rules-i svg {
+  width: calc(22 / var(--k) * 1px);
+  height: calc(22 / var(--k) * 1px);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* the bracket order and special instructions slide (step 3): only how each

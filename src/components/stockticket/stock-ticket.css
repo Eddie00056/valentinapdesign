@@ -505,26 +505,45 @@
    quote has. The picked half wears its CTA's own colours (ticketUi's
    --rim / --body / --ink for Buy and Sell), so the toggle is the pair of
    buttons moved to the top. */
+/* (2026-12-08, the user: "the UI of the toggle doesn't follow best
+   practices") — a segmented control's rules: the track the fields' 28
+   tall, so it sits in their rhythm (was 22 + 2 + 2 = 26); concentric
+   corners, 6 outside, 2 in, 4 on the thumb (was 4 / 3); the picked side
+   the clearest thing in it and the other quiet — 50% white, brighter on
+   hover (the unpicked half had been coming out at full white, over the
+   picked one); colour and fill ease between them. */
 .st-side {
   display: flex;
   gap: 2px;
   padding: 2px;
   margin: 0 0 12px;
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--chip);
 }
 .st-side-seg {
   appearance: none;
   flex: 1 1 0;
-  height: 22px;
+  height: 24px;
   border: 0;
-  border-radius: 3px;
+  border-radius: 4px;
   background: transparent;
   color: rgba(254, 255, 253, 0.6);
   font: inherit;
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.st-side .st-side-seg:not([aria-checked="true"]) {
+  color: rgba(254, 255, 253, 0.5);
+}
+.st-side .st-side-seg:not([aria-checked="true"]):hover {
+  color: rgba(254, 255, 253, 0.8);
+  background: rgba(254, 255, 253, 0.04);
+}
+.st-side-seg:focus-visible {
+  outline: 1px solid rgba(254, 255, 253, 0.5);
+  outline-offset: 1px;
 }
 .st-side-seg[data-side="buy"] {
   --rim: rgba(100, 180, 110, 0.6);

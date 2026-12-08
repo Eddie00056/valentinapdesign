@@ -300,7 +300,13 @@ export function StockTicket({
   onGrip,
   variant,
   sides = SIDES_URL,
+  startUnit,
+  startAmount,
 }: {
+  /** Where the order starts counted (the deck's input-field slide,
+      2026-12-08: both designs in Dollars at $10). Default Shares, $500. */
+  startUnit?: "Shares" | "Dollars";
+  startAmount?: number;
   /** "toggle": an exploration the user set aside (the deck's Buy and Sell
       slide, 2026-12-03) — the side chosen up front on a Buy / Sell toggle
       over the fields, and the order sent with one generic green Submit.
@@ -382,7 +388,7 @@ export function StockTicket({
   const change = S - PREV_CLOSE;
 
   const [type, setType] = useState<OrderType>("Market");
-  const [unit, setUnit] = useState<Unit>("Shares");
+  const [unit, setUnit] = useState<Unit>(startUnit ?? "Shares");
   useEffect(() => {
     unitCycled.current = false;
   }, [unit]);
@@ -390,7 +396,7 @@ export function StockTicket({
   /* How far off the followed quote the limit sits, as a percentage. */
   const [offset, setOffset] = useState(1);
   const [qty, setQty] = useState(10);
-  const [amount, setAmount] = useState(500);
+  const [amount, setAmount] = useState(startAmount ?? 500);
   const [limitPx, setLimitPx] = useState(+(PX_BASE + 0.01).toFixed(2));
   /* the switch variant's stop-limit unit and its % off the stop */
   const [slUnit, setSlUnit] = useState<LegUnit>("Dollar amount");
