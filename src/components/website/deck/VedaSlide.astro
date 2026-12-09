@@ -380,10 +380,13 @@ const quote = (text || "").replace(/^[“"]|[”"]$/g, "");
        score during the closed beta, in .vs-figs. */
     <div class="vs-what">
       {/* ("What changed" headline dropped: the title stays "Impact" — the user, 2026-12-08) */}
+      {/* thirds (2026-12-08, the options rate its own value): two rules */}
       <i class="vs-what-rule" />
+      <i class="vs-what-rule is-2" />
       <i class="vs-what-go" data-s="1" hidden />
       {/* the score waits for its own click (the user, 2026-12-08) */}
       <i class="vs-what-go2" data-s="2" hidden />
+      <i class="vs-what-go3" data-s="3" hidden />
       <div class="vs-what-l">
         {/* (2026-12-08, the user: "look the same … an arrow to show the
             change") the old count at full size, dimmed, an arrow, the new —
@@ -406,8 +409,20 @@ const quote = (text || "").replace(/^[“"]|[”"]$/g, "");
         {/* (its sub "From the worst in the industry to on par or better" removed, the user, 2026-12-08) */}
       </div>
       <div class="vs-what-r">
-        <div class="vs-what-num"><b class="vs-what-n">85%</b></div>
-        <p class="vs-what-c">satisfaction score in the closed beta</p>
+        {/* (2026-12-08, the user: 4.1 from active traders, the options
+            uptake under it; was "85%" / "satisfaction score in the closed
+            beta") */}
+        {/* (the options rate second, the rating last; "legacy platform",
+            its 0.5% vs 0.2% line removed — the user, 2026-12-08) */}
+        <div class="vs-what-num"><b class="vs-what-n">2.5×</b></div>
+        <p class="vs-what-c">options trading vs the legacy platform</p>
+      </div>
+      {/* (its own value, the user, 2026-12-08 — was the 4.1's sub line:
+          "Options traded at 2.5 times the rate of other platforms (0.5% vs
+          0.2%) within the first month of launch") */}
+      <div class="vs-what-r is-3">
+        <div class="vs-what-num"><b class="vs-what-n">4.1</b></div>
+        <p class="vs-what-c">rating from active traders</p>
       </div>
     </div>
   )}
@@ -449,22 +464,25 @@ const quote = (text || "").replace(/^[“"]|[”"]$/g, "");
     letter-spacing: -1.4px;
     color: #fff;
   }
+  /* thirds (2026-12-08): rules at 640 and 1280; was one at 960 */
   .vs-what-rule {
     position: absolute;
-    left: 960px;
-    top: 330px;
+    left: 640px;
+    top: 340px;
     width: 1px;
-    height: 420px;
+    height: 400px;
     background: rgba(255, 255, 255, 0.08);
   }
+  .vs-what-rule.is-2 { left: 1280px; }
   .vs-what-l,
   .vs-what-r {
     position: absolute;
     /* one top for both halves, so the two figures share a line (the
        block — 220 figure, 28 gap, 36 caption = 284 — centred on the slide;
        380 while the left had a sub) */
-    top: 398px;
-    width: 960px;
+    /* (thirds: figures 180, block 244 → top 418; was 398 at 220 in halves) */
+    top: 418px;
+    width: 640px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -485,10 +503,11 @@ const quote = (text || "").replace(/^[“"]|[”"]$/g, "");
              cubic-bezier(.2,.8,.2,1)
      A number's size never changes as it moves (only the pop scales). ---- */
   .vs-what-r {
-    left: 960px;
+    left: 640px;
     opacity: 0;
     translate: 0 12px;
   }
+  .vs-what-r.is-3 { left: 1280px; }
   .vs-what-num.is-row {
     display: flex;
     align-items: center;
@@ -519,7 +538,8 @@ const quote = (text || "").replace(/^[“"]|[”"]$/g, "");
     transition: opacity 0.12s linear 0.45s, scale 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) 0.45s;
   }
   /* the score, on the second click */
-  .vs-what:has(> .vs-what-go2.is-on) .vs-what-r {
+  .vs-what:has(> .vs-what-go2.is-on) .vs-what-r:not(.is-3),
+  .vs-what:has(> .vs-what-go3.is-on) .vs-what-r.is-3 {
     opacity: 1;
     translate: 0 0;
     transition: opacity 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), translate 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -532,8 +552,9 @@ const quote = (text || "").replace(/^[“"]|[”"]$/g, "");
   }
   .vs-what-n {
     display: block;
-    font: 400 220px/1 "Geist", system-ui, sans-serif;
-    letter-spacing: -8px;
+    /* 180 in thirds (220 in halves), its tracking with it */
+    font: 400 180px/1 "Geist", system-ui, sans-serif;
+    letter-spacing: -6.5px;
     font-variant-numeric: tabular-nums;
     background: linear-gradient(180deg, #fff 0%, #8c8c8c 100%);
     -webkit-background-clip: text;
@@ -563,6 +584,8 @@ const quote = (text || "").replace(/^[“"]|[”"]$/g, "");
     color: rgba(255, 255, 255, 0.7);
   }
   .vs-what-sub {
+    max-width: 520px;
+    text-wrap: balance;
     margin-top: 10px !important;
     font: 400 20px/1.35 "Geist", system-ui, sans-serif;
     color: rgba(255, 255, 255, 0.45);
