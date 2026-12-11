@@ -1,0 +1,8 @@
+# Taste system changelog
+
+## 2026-12-11 — v1
+
+- Created `docs/taste/` from a full audit (code, rendered pages at 1440 / 1024 / 390, and the owner's corrections from past sessions).
+- Recorded 27 inconsistencies / opportunities as open; none fixed (agreed: document first, then fix one at a time).
+- Marked superseded prototype pages in `components.md`; none removed.
+- Corrected stale rules carried in assistant memory (deck ground and shadow values, site body face, deck caption size).

@@ -20,3 +20,9 @@ Consult these guides before working on related tasks:
 - [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+
+## Design taste system
+
+Before building or changing anything visual, read `docs/taste/README.md` — the
+site's design rules, tokens, components, rejected approaches and the process for
+recording the owner's feedback. Values live in code; the docs say where.

@@ -1,0 +1,43 @@
+# Design decision log
+
+Newest first. Each entry: date · world · decision · the owner's words where we
+have them · what it superseded. Reconstructed from past sessions up to
+2026-12-11; new entries are added as decisions are confirmed.
+
+| Date | World | Decision | Owner's words / note |
+|---|---|---|---|
+| 2026-12-08 | Deck | Impact slide: 15 → 6 with an arrow, the 6 pops once; then 2.5× options trading vs the legacy platform; then 4.1 rating — one per click, all white, in thirds | "keep the version before this"; "i actually liked the white" |
+| 2026-12-08 | Deck | Big-number changes pop once; no tickers | "a weird shakiness … not smooth enough" (ticker) |
+| 2026-12-08 | Deck | Videos on slides 13 and 29 play once and hold the last frame | "dont replay it just fix it on the ending" |
+| 2026-12-03 | Trading UI | Est. profit/loss hidden everywhere (`?est` restores) | planned as a post-beta slide |
+| 2026-12-02 | Deck | `/` shows the explorations deck | "this should be the most up to date live version" |
+| 2026-12-02 | Deck | Transitions only for builds, text-only pages, hand-made carries | "hurts my eyes — we need rules" |
+| 2026-12-01 | Deck | Eye-path rules 1–8 (blue, 1.1 line, solid discs over pictures…) | "create rules you remember so I don't have to repeat myself" |
+| 2026-12-01 | Deck | Back lands on step 0 | "i should land on the design that shows all versions" |
+| 2026-12-01 | Trading UI | Horizontal ticket grows sideways; only bracket / special open below | "grow horizontally rather than vertically unless its a bracket or special instructions" |
+| 2026-11-30 | Deck | Geist for the presentation; embedded widgets keep their faces | "only the font in the presentation not the font in the prototype" — supersedes Elza / DM Mono |
+| 2026-11-30 | Trading UI | LIGHTER field edges everywhere (`EDGES`) | "keep these colors but just add light borders" |
+| 2026-11-30 | Trading UI | Confirmation Cancel / Send match the ticket's Sell / Buy | "same size as the ones in order entry" |
+| 2026-11-30 | Website | Header name stays in Elza; photo round 40px, gap 8 → 6 below desktop | "revert this to the old one"; "bring the text 2px closer" |
+| 2026-11-30 | Website | Questrade Pro case study on the new ticket images, header untouched | "dont change the header only change the images" |
+| 2026-11-30 | All | Tab icon: light grey "VP" on black, Geist Bold | chosen over the portrait |
+| 2026-11-23 | Website | Inter as the site body face | code comment: Elza "read too soft"; not a quoted owner decision |
+| 2026-11-19 | Deck | Card and ticket shadows lightened | |
+| 2026-11-12 | Trading UI | New ticket UI shipped (`ticketUi.ts`) | after rejecting mono palette, flat look, header, solid buttons |
+| 2026-11-05 | Website | level-2 gets larger reading type | page-specific |
+| 2026-11-04 | Deck | Ground lifted from pure black to the radial `--veda-ground` | widgets "blended into the black" — supersedes "every slide #000" |
+| 2026-11-04 | Deck | One .45s opacity fade on arrival; rise/stagger removed | "overkill" |
+| 2026-11-04 | Deck | Statements centred (Figma sync) | supersedes the left-56 / top-200 anchor |
+| 2026-10-16 | All | Title → image gap 6px, universal | "this should be a universal rule" (4px, revised to 6) |
+| 2026-10-16 | Deck | Headlines 72/500/−0.025em, max 1500, no balance; sections 112, chapter 160 | 88/400 "read wrong" |
+| 2026-10-16 | Deck | Real MacBook PNG only | hand-drawn monitor "doesn't look like a proper mac frame" |
+| 2026-10-07 | Website | Live project cards; 125% desktop zoom in cqw; `reveal.ts` | |
+| 2026-09-16 | Deck | Captions 6px above the mockup's ink | "everywhere we have a label on top of the image" |
+| 2026-09-13 | All | Reference priority: own files > sister prototype > third-party screenshot | nine rounds on the Notive header |
+| 2026-09-13 | All | "Update the font" = scale/weight/colour, not face | "don't change the font type" |
+| 2026-09-13 | Trading UI | Use the glasslab button set; never redraw | "you changed the icons to be completely different" |
+| 2026-09-13 | Gallery | Controls 18–30% of card width, widgets 60–75% | "these two are too large? Are you learning?" |
+| 2026-09-12 | Deck | Never restyle a slide title | "don't change the styling ever" |
+| 2026-09-08 | Trading UI | alert-creation is the reference palette | first pass rejected as "so ugly" |
+| 2026-09-08 | Trading UI | Pill chips with the glass rim/fill | |
+| 2026-09-07 | Website | Bento clips float at natural size | after ~10 tries; measured off the Framer site |
