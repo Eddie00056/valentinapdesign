@@ -949,7 +949,16 @@ const VEDA_PATCH: Record<number, Slide> = {
            the clipped 37 and 6) */
         x: (116.2 - 6 * 0.68) / 19.2,
         y: (272.7 - 37 * 0.68) / 10.8,
-        css: ".lw{clip-path:inset(37px 6px 67px 6px)}",
+        /* (then "hide these", the user: the two round icons by STK, the
+           menu and link buttons at the row's right end, and "Add
+           conditions" — painted out in their own grounds, #1a1a1a on the
+           symbol row and #373737 on the panel, measured off the picture) */
+        css:
+          ".lw{clip-path:inset(37px 6px 67px 6px)}" +
+          ".lw::before,.lw::after,.lw-hits::before{content:'';position:absolute;z-index:5;pointer-events:none}" +
+          ".lw::before{left:240px;top:50px;width:76px;height:36px;background:#1a1a1a}" +
+          ".lw::after{left:987px;top:47px;width:80px;height:38px;background:#1a1a1a}" +
+          ".lw-hits::before{left:880px;top:289px;width:170px;height:28px;background:#373737}",
         w: 736 / 19.2,
         h: (1000 - 272.7) / 10.8,
         vw: 1280,
