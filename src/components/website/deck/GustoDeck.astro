@@ -927,10 +927,8 @@ const VEDA_PATCH: Record<number, Slide> = {
     /* (then "center align both. also i want more focus on the new design":
        both centred on one line, y 550, each in its half; the Before steps
        back — 640 wide (272.2 tall) and dimmed (.gd-then) — the After
-       steps up 25%, 512 wide (579.3 tall)). Then "i want them to be the
-       same size": both 560 wide (Before 238.1 tall, After 633.6), the dim
-       kept for the focus */
-    shots: [{ src: "widget-tsla-bracket-cut", cls: "gd-media-shot gd-then", x: (960 - 560) / 2 / 19.2, y: (550 - 238.1 / 2) / 10.8, w: 560 / 19.2 }],
+       steps up 25%, 512 wide (579.3 tall)) */
+    shots: [{ src: "widget-tsla-bracket-cut", cls: "gd-media-shot gd-then", x: (960 - 640) / 2 / 19.2, y: (550 - 272.2 / 2) / 10.8, w: 640 / 19.2 }],
     boxes: [],
     /* the stocks ticket alone (the user, 2026-11-19: "remove the options
        only widget and keep stocks only. center it and remove the label"):
@@ -947,11 +945,8 @@ const VEDA_PATCH: Record<number, Slide> = {
        1235.2; captions on the halves' centres, 25% and 75%. Was the pair
        centred together, 64 apart, at 355.2 / 1155.2) */
     labels: [
-      /* After starts just above its frame so tighten finds it; Before
-         sits on an image (tighten only measures frames), placed directly:
-         its 10px box's foot 6 above the cut's top at 431 */
-      { text: "Before", x: 25, y: (431 - 6 - 10) / 10.8, size: "lg" },
-      { text: "After", x: 75, y: (233.2 - 30) / 10.8, size: "lg" },
+      { text: "Before", x: 25, y: 22, size: "lg" },
+      { text: "After", x: 75, y: 22, size: "lg" },
     ],
     live: [
       {
@@ -968,14 +963,14 @@ const VEDA_PATCH: Record<number, Slide> = {
            confirmation opening downward from the card's top, and the
            "order placed" banner under it */
         mode: "width",
-        w: 560 / 19.2,
-        x: (960 + (960 - 560) / 2) / 19.2,
+        w: 512 / 19.2,
+        x: (960 + (960 - 512) / 2) / 19.2,
         // its bracket order open on arrival, as 32's
         init: "openBracket",
-        y: (550 - 633.6 / 2) / 10.8,
-        h: (1000 - (550 - 633.6 / 2)) / 10.8,
-        /* the snackbar at the slide's foot: (935 − 233.2) / 1.8421 = 381 */
-        css: slides[49].live[0].css + ".ob-stage{align-items:flex-start!important}.st-stage .ob-toast-wrap{position:absolute!important;top:381px!important;bottom:auto!important}",
+        y: (550 - 579.3 / 2) / 10.8,
+        h: (1000 - (550 - 579.3 / 2)) / 10.8,
+        /* the snackbar at the slide's foot: (935 − 260.4) / 1.6843 = 400.5 */
+        css: slides[49].live[0].css + ".ob-stage{align-items:flex-start!important}.st-stage .ob-toast-wrap{position:absolute!important;top:400.5px!important;bottom:auto!important}",
       },
     ],
   },
