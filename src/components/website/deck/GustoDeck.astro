@@ -1120,7 +1120,7 @@ const SOLUTIONS: string[] = [
   "Simplified the experience by security type.",
   "Enabled trade execution directly from the option chain.",
 ];
-const VEDA: Record<number, { kind: any; num?: string; text?: string; label?: string; items?: string[]; solutions?: string[]; lit?: number[]; phases?: [string, "go" | "next"][]; src?: string; steps?: number; focus?: number; hideSol?: boolean; focusSol?: boolean; label2?: string; revealSol?: number; live?: any[]; labels?: any[] }> = {
+const VEDA: Record<number, { kind: any; num?: string; text?: string; label?: string; items?: string[]; solutions?: string[]; lit?: number[]; phases?: [string, "go" | "next"][]; src?: string; steps?: number; focus?: number; hideSol?: boolean; focusSol?: boolean; label2?: string; revealSol?: number }> = {
   /* the deck's cover (the user, 2026-11-05: "prettier and more aligned
      with the other slides") — order entry's opener type on its ground:
      the name at the chapter size, the line under it in the captions'
@@ -1186,27 +1186,7 @@ const VEDA: Record<number, { kind: any; num?: string; text?: string; label?: str
   /* (2026-12-08, the user: "remove the solutions from title and from the
      slide" — problem 1, problem 2 on a click, then problem 1 in focus.
      Was: label2 "Problem + Solution", solutions SOLUTIONS.slice(0, 1).) */
-  /* (2026-12-14, the user: "add the side by side before and after of the
-     widget") — in the room right of the table (its text x 56–656): the
-     legacy ticket (Before, 646 of its 1082) and the new one (After, at
-     the deck's 1.347 — 410), 48 apart, ending on the right margin (1864);
-     both tops on problem 01's first line (380), each grows downward.
-     Live, as on 67 and 50; captions 6px above (tighten) */
-  58: {
-    kind: "ps", label: "User problems", text: "", items: POINTS.slice(0, 2), solutions: [], hideSol: true, focus: 0, steps: 2,
-    live: [
-      { page: "legacy-order-entry", x: 760 / 19.2, y: 380 / 10.8, w: 646 / 19.2, h: 620 / 10.8, vw: 1280, vh: 1000, fit: ".lw", mode: "width" },
-      {
-        page: "stock-order-entry?bare", x: 1454 / 19.2, y: 380 / 10.8, w: 410 / 19.2, h: 620 / 10.8, vw: 1280, vh: 1000,
-        fit: ".wshell", mode: "width", clip: true, pad: 6,
-        css: ".ob-stage{background:none!important;align-items:flex-start!important}.wshell-actions{display:none!important}.ob-cost{display:none!important}.ob-foot{justify-content:flex-end!important}.ob-cta-label{font-weight:600!important}html.is-bare .wshell.wshell{background:#010101!important}",
-      },
-    ],
-    labels: [
-      { text: "Before", x: (760 + 646 / 2) / 19.2, y: 32, size: "lg" },
-      { text: "After", x: (1454 + 410 / 2) / 19.2, y: 32, size: "lg" },
-    ],
-  },
+  58: { kind: "ps", label: "User problems", text: "", items: POINTS.slice(0, 2), solutions: [], hideSol: true, focus: 0, steps: 2 },
   /* 21's table again (the user, 2026-11-05; the Impact statement before
      it is cut): both solutions in, the second pair bright with its arrow,
      the first stepped back — shown so on arrival */
@@ -1397,35 +1377,6 @@ const nt = (
                   swap={explorations && VEDA[key(s)].kind === "platforms"}
                   src={VEDA[key(s)].src}
                 />
-                {/* a Veda slide's own live widgets and their captions (58's
-                    before / after) — the media slides' markup, cut down */}
-                {(VEDA[key(s)].labels || []).map((l: any) => (
-                  <p class:list={["gd-media-l", l.size && `is-${l.size}`]} style={`left:${l.x}%;top:${l.y}%`}>{l.text}</p>
-                ))}
-                {(VEDA[key(s)].live || []).map((l: any) => {
-                  const bw = (l.w / 100) * W;
-                  const bh = (l.h / 100) * H;
-                  const k = bw / l.vw;
-                  return (
-                    <div class:list={["gd-live", { "is-clip": l.clip }]} data-page={l.page.split("?")[0]} style={`left:${l.x}%;top:${l.y}%;width:${l.w}%;height:${l.h}%`}>
-                      <iframe
-                        title={l.page}
-                        data-src={`/work/${vedaPage(l.page)}${l.page.includes("?") ? "&" : "?"}${VEDA_QUOTE}`}
-                        data-css={l.css || ""}
-                        data-css-last=""
-                        data-fit={l.fit || ""}
-                        data-pad={l.pad || 0}
-                        data-mode={l.mode || ""}
-                        data-init=""
-                        data-clip={l.clip ? "1" : ""}
-                        data-bw={bw}
-                        data-bh={bh}
-                        tabindex="-1"
-                        style={`width:${l.vw}px;height:${l.vh}px;zoom:${k.toFixed(5)}`}
-                      />
-                    </div>
-                  );
-                })}
               </article>
             ) : (
               <article
