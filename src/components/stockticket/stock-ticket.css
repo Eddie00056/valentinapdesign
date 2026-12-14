@@ -580,10 +580,12 @@
 
 /* ---- inline errors (StockTicket `check`) ----
    The deck's Buy and Sell slide (the user, 2026-12-14). One message under
-   the field it is about, in the ticket's caption register — right-aligned
-   under the field as .ob-line-ctl's captions are, running left under the
-   label where it is longer than the field — and the field itself in the
-   error ink: a rim, a plate, the figure. The variations' error tokens. */
+   the field it is about, in the ticket's caption register — and the field
+   itself in the error ink: a rim, a plate, the figure. The variations'
+   error tokens. The message starts on the field's left edge and wraps
+   inside the field's width: it never runs out under the label (the user,
+   2026-12-14: "the error should be left aligned with the input field and
+   should never leave the area"; it was right-aligned and ran left). */
 .st-stage {
   --err: #e5837a;
   --err-rim: rgba(240, 113, 97, 0.55);
@@ -594,8 +596,9 @@
   display: flex;
   flex: none;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: stretch;
   width: var(--line-w);
+  min-width: 0;
 }
 /* the label stays on the field's line as the message opens under it */
 .ob-stage .ob-line[data-checked] {
@@ -641,7 +644,7 @@
   padding-top: 4px;
   font-size: 11px;
   line-height: 14px;
-  white-space: nowrap;
+  text-align: left;
   color: var(--err);
   font-variant-numeric: tabular-nums;
 }
