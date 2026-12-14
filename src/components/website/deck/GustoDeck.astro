@@ -924,11 +924,7 @@ const VEDA_PATCH: Record<number, Slide> = {
        link buttons and "Add conditions" painted out, no title bar, frame
        or Snap quote: widget-tsla-bracket-cut.webp, 2300 × 978, drawn at
        the live cut's 727.6 wide, centred in the left half, top 272.7 */
-    /* (then "center align both. also i want more focus on the new design":
-       both centred on one line, y 550, each in its half; the Before steps
-       back — 640 wide (272.2 tall) and dimmed (.gd-then) — the After
-       steps up 25%, 512 wide (579.3 tall)) */
-    shots: [{ src: "widget-tsla-bracket-cut", cls: "gd-media-shot gd-then", x: (960 - 640) / 2 / 19.2, y: (550 - 272.2 / 2) / 10.8, w: 640 / 19.2 }],
+    shots: [{ src: "widget-tsla-bracket-cut", x: 116.2 / 19.2, y: 272.7 / 10.8, w: 727.6 / 19.2 }],
     boxes: [],
     /* the stocks ticket alone (the user, 2026-11-19: "remove the options
        only widget and keep stocks only. center it and remove the label"):
@@ -963,14 +959,14 @@ const VEDA_PATCH: Record<number, Slide> = {
            confirmation opening downward from the card's top, and the
            "order placed" banner under it */
         mode: "width",
-        w: 512 / 19.2,
-        x: (960 + (960 - 512) / 2) / 19.2,
+        w: 409.6 / 19.2,
+        x: 1235.2 / 19.2,
         // its bracket order open on arrival, as 32's
         init: "openBracket",
-        y: (550 - 579.3 / 2) / 10.8,
-        h: (1000 - (550 - 579.3 / 2)) / 10.8,
-        /* the snackbar at the slide's foot: (935 − 260.4) / 1.6843 = 400.5 */
-        css: slides[49].live[0].css + ".ob-stage{align-items:flex-start!important}.st-stage .ob-toast-wrap{position:absolute!important;top:400.5px!important;bottom:auto!important}",
+        y: 272.7 / 10.8,
+        h: (1000 - 272.7) / 10.8,
+        /* the snackbar at the slide's foot: (935 − 272.7) / 1.3474 = 491.5 */
+        css: slides[49].live[0].css + ".ob-stage{align-items:flex-start!important}.st-stage .ob-toast-wrap{position:absolute!important;top:491.5px!important;bottom:auto!important}",
       },
     ],
   },
@@ -5990,10 +5986,6 @@ const nt = (
   }
   .gd-annot.gd-annot--soft text {
     fill: var(--ac);
-  }
-  /* counter 34's Before steps back so the After has the focus */
-  .gd-slide :global(.gd-then) {
-    opacity: 0.45;
   }
   /* build parts that simply fade in on their click (slide 44) */
   .gd-slide :global(.gd-fade[data-s]:not(.is-on)) {
