@@ -927,14 +927,19 @@ const VEDA_PATCH: Record<number, Slide> = {
        the pair centred across: (1920 − 736 − 64 − 409.6) / 2 = 355.2. Tops
        level at 272.7, both growing downward; captions 6px above (tighten).
        Was the ticket alone, centred at x 755.2 */
+    /* (then "divide the slide into 2 and then center each in the middle of
+       each section", the user: each widget centred in its half — the
+       legacy (960 − 736) / 2 = 112, the ticket 960 + (960 − 409.6) / 2 =
+       1235.2; captions on the halves' centres, 25% and 75%. Was the pair
+       centred together, 64 apart, at 355.2 / 1155.2) */
     labels: [
-      { text: "Before", x: (355.2 + 736 / 2) / 19.2, y: 22, size: "lg" },
-      { text: "After", x: (1155.2 + 409.6 / 2) / 19.2, y: 22, size: "lg" },
+      { text: "Before", x: 25, y: 22, size: "lg" },
+      { text: "After", x: 75, y: 22, size: "lg" },
     ],
     live: [
       {
         page: "legacy-order-entry",
-        x: 355.2 / 19.2,
+        x: 112 / 19.2,
         y: 272.7 / 10.8,
         w: 736 / 19.2,
         h: (1000 - 272.7) / 10.8,
@@ -958,7 +963,7 @@ const VEDA_PATCH: Record<number, Slide> = {
            "order placed" banner under it */
         mode: "width",
         w: 409.6 / 19.2,
-        x: 1155.2 / 19.2,
+        x: 1235.2 / 19.2,
         y: 272.7 / 10.8,
         h: (1000 - 272.7) / 10.8,
         /* the snackbar at the slide's foot: (935 − 272.7) / 1.3474 = 491.5 */
