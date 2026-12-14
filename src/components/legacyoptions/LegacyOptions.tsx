@@ -324,9 +324,9 @@ export function LegacyOptions({ layout = "float" }: { layout?: "float" | "side" 
      on order entry in the top menu") — the page sends "lo-order-entry" */
   const [ticketOpen, setTicketOpen] = useState(layout !== "side");
   const [ticketPos, setTicketPos] = useState<[number, number]>(layout === "side" ? [874, 0] : [568, 58]);
-  const [qty, setQty] = useState("1");
+  const [qty, setQty] = useState("100");
   const [otype, setOtype] = useState("Limit");
-  const [limit, setLimit] = useState(first.call.ask.toFixed(2));
+  const [limit, setLimit] = useState(UNDERLYING.last.toFixed(2));
   const [dur, setDur] = useState("DAY");
   const [route, setRoute] = useState("AUTO");
   const [acct, setAcct] = useState(ACCOUNTS[0]);
@@ -334,7 +334,8 @@ export function LegacyOptions({ layout = "float" }: { layout?: "float" | "side" 
   const [bracket, setBracket] = useState(false);
   const [sent, setSent] = useState<string | null>(null);
   const [top, setTop] = useState<"chain" | "ticket">("ticket");
-  const [mode, setModeRaw] = useState<Mode>("opt");
+  // the ticket opens on Stock (the user: "make the default option stocks")
+  const [mode, setModeRaw] = useState<Mode>("stk");
   const [strat, setStrat] = useState("Vertical call");
   const [legs, setLegs] = useState<Leg[]>(() => buildStrat("Vertical call", expiries[0].id, first.strike));
   const exOf = (id: string) => expiries.find((e) => e.id === id) || expiries[0];
