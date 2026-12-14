@@ -220,12 +220,17 @@ const ROADMAP = explorations ? [92] : [];
    again, put `n === 20 ? [n, ...ROADMAP] :` back in VEDA_ORDER) */
 /* …and in that version the input field (72) comes after the MacBook (51):
    the user's 34 after 38, 2026-12-01 */
+/* explorations: after 50 (Final designs, 34 on the counter), the same
+   Before / After for options — the legacy single-option ticket against
+   the strategy builder (the user, 2026-12-14: "show a side by side
+   comparison of the options trading workflow"). 93 is a free Veda number. */
+const OPTCMP = explorations ? [93] : [];
 const VEDA_ORDER = explorations
   ? /* …and 14, the Solution laptop, hidden (the user, 2026-12-01: "hide
        slide 13"); 41, the strategy builder "Vision", hidden (2026-12-02:
        "lets hide slide 35"); 57, "Make order placement fast and seamless."
        (2026-12-03: "i want to hide slide 17") */
-    VEDA_BASE.flatMap((n) => (n === 73 ? (explorations ? [] : [n]) : n === 52 && explorations ? [] /* the "Impact" section slide off (the user, 2026-12-08) */ : n === 38 ? [n, ...SPLIT] : n === 32 ? [...MAP, ...[...EXPLORE.flatMap((e) => (e === 75 ? [...INPUTS, ...FIELDS_B, ...SIDES] : e === 76 ? [] : [e]))].flatMap((e) => [...(MAP_AGAIN[e] ? [MAP_AGAIN[e]] : []), e])] : n === 72 || n === 14 || n === 41 || n === 57 || n === 13 ? [] : n === 51 ? [n, 72, ...POST] : [n]))
+    VEDA_BASE.flatMap((n) => (n === 50 ? [n, ...OPTCMP] : n === 73 ? (explorations ? [] : [n]) : n === 52 && explorations ? [] /* the "Impact" section slide off (the user, 2026-12-08) */ : n === 38 ? [n, ...SPLIT] : n === 32 ? [...MAP, ...[...EXPLORE.flatMap((e) => (e === 75 ? [...INPUTS, ...FIELDS_B, ...SIDES] : e === 76 ? [] : [e]))].flatMap((e) => [...(MAP_AGAIN[e] ? [MAP_AGAIN[e]] : []), e])] : n === 72 || n === 14 || n === 41 || n === 57 || n === 13 ? [] : n === 51 ? [n, 72, ...POST] : [n]))
   : VEDA_BASE;
 /* veda: a slide shown twice — the number it shows again */
 /* (flow B, 2026-12-06: 32, the updated widget, hidden — the user, "hide
@@ -243,7 +248,7 @@ const VEDA_ORDER = explorations
    "remove slide 12"; drop `|| n === 13` to bring it back) */
 /* (flow B, 2026-12-04: 32, the updated widget, moved from before 77 to
    after the explorations, before the Problem + Solution — the user) */
-const VEDA_CLONE: Record<number, number> = { 77: 18, 59: 32, 61: 51, 62: 41, 79: 32, 80: 32, 86: 32, 87: 32, 92: 32, 81: 32, 82: 32, 83: 32, 84: 32 };
+const VEDA_CLONE: Record<number, number> = { 93: 50, 77: 18, 59: 32, 61: 51, 62: 41, 79: 32, 80: 32, 86: 32, 87: 32, 92: 32, 81: 32, 82: 32, 83: 32, 84: 32 };
 /* veda: a slide that continues the one before it (same widget, same
    place) — arriving from that slide it doesn't fade its contents in, so
    only what's new (30's and 59's eye-path dots) animates (the user: it
@@ -933,7 +938,7 @@ const VEDA_PATCH: Record<number, Slide> = {
     shots: [{ src: "widget-tsla-bracket-cut", x: (960 - 640) / 2 / 19.2, y: 272.7 / 10.8, w: 640 / 19.2, dimAt: 1 }],
     /* ("add a page divider"): a 1px hairline down the slide's middle,
        then "make it full lenght": the slide's whole height, 0–1080 */
-    boxes: [{ x: 959.5 / 19.2, y: 0, w: 1 / 19.2, h: 100, c: "rgba(255,255,255,0.12)" }],
+    boxes: [{ x: 959.5 / 19.2, y: 0, w: 1 / 19.2, h: 100, c: "rgba(255,255,255,0.12)", r: 0 }],
     /* the stocks ticket alone (the user, 2026-11-19: "remove the options
        only widget and keep stocks only. center it and remove the label"):
        its own height, at the pair's scale, centred on the slide */
@@ -975,6 +980,34 @@ const VEDA_PATCH: Record<number, Slide> = {
         h: (1000 - 272.7) / 10.8,
         /* the snackbar at the slide's foot: (935 − 272.7) / 1.3474 = 491.5 */
         css: slides[49].live[0].css + ".ob-stage{align-items:flex-start!important}.st-stage .ob-toast-wrap{position:absolute!important;top:491.5px!important;bottom:auto!important}",
+      },
+    ],
+  },
+  /* 93: counter 34's Before / After for options (OPTCMP) — laid out as
+     34 is: each centred in its half, tops level at 272.7, captions 6px
+     above, the hairline down the middle, and one click steps the Before
+     back. The Before: the legacy widget's single-option state
+     (legacy/option.webp) cut as 34's — the title bar, the clock, the
+     menu and link buttons, "Add conditions" and Snap quote off:
+     legacy-option-cut.webp, 2140 × 584, at 640 wide (174.7 tall). The
+     After: the strategy builder (50's own second frame), at 34's 409.6 */
+  93: {
+    steps: 1,
+    shots: [{ src: "legacy-option-cut", x: (960 - 640) / 2 / 19.2, y: 272.7 / 10.8, w: 640 / 19.2, dimAt: 1 }],
+    boxes: [{ x: 959.5 / 19.2, y: 0, w: 1 / 19.2, h: 100, c: "rgba(255,255,255,0.12)", r: 0 }],
+    labels: [
+      { text: "Before", x: 25, y: 22, size: "lg", dimAt: 1 },
+      { text: "After", x: 75, y: 22, size: "lg" },
+    ],
+    live: [
+      {
+        ...slides[49].live[1],
+        mode: "width",
+        w: 409.6 / 19.2,
+        x: (960 + (960 - 409.6) / 2) / 19.2,
+        y: 272.7 / 10.8,
+        h: (1000 - 272.7) / 10.8,
+        css: slides[49].live[1].css + ".ob-stage{align-items:flex-start!important}",
       },
     ],
   },
@@ -1251,7 +1284,7 @@ const vslide = (s: Slide): Slide => {
 /* mixed: the Veda show's numbers past 53, appended after the deck's own */
 /* (the explorations last, wherever they show, so no other slide's number
    moves) */
-const EXTRA = mixed ? [...VEDA_BASE.filter((n) => n > 53), ...EXPLORE, ...MAP, ...(explorations ? [81, 82] : []), ...SPLIT, ...QUIET, ...FIELDS_B, ...SHAPE, ...SIDES, ...(explorations ? [80] : []), ...POST, ...INPUTS, ...ROADMAP] : [];
+const EXTRA = mixed ? [...VEDA_BASE.filter((n) => n > 53), ...EXPLORE, ...MAP, ...(explorations ? [81, 82] : []), ...SPLIT, ...QUIET, ...FIELDS_B, ...SHAPE, ...SIDES, ...(explorations ? [80] : []), ...POST, ...INPUTS, ...ROADMAP, ...OPTCMP] : [];
 /* (80 last: every slide added later goes at the end, so the slide numbers
    in links and notes already made never shift) */
 const mapN = (n: number) => (mixed && n > 53 ? slides.length + EXTRA.indexOf(n) + 1 : n);
@@ -1720,7 +1753,7 @@ const nt = (
                     {(s.boxes || []).map((b: any) => (
                       <div
                         class="gd-box"
-                        style={`left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%;background:${b.c}`}
+                        style={`left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%;background:${b.c}${b.r != null ? `;border-radius:${b.r}px;box-shadow:none` : ""}`}
                       />
                     ))}
                     {/* `op`: a label's or live frame's opacity — a slide that
@@ -5994,11 +6027,6 @@ const nt = (
   }
   .gd-annot.gd-annot--soft text {
     fill: var(--ac);
-  }
-  /* counter 34's divider: a hairline, not a card */
-  .gd-slide[data-n="50"] :global(.gd-box) {
-    border-radius: 0;
-    box-shadow: none;
   }
   /* build parts that simply fade in on their click (slide 44) */
   .gd-slide :global(.gd-fade[data-s]:not(.is-on)) {
