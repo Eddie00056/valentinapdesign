@@ -659,7 +659,10 @@
 .ob-stage .st-check[data-typing] > .ob-field.ob-field {
   background: var(--chip-sel);
 }
-.st-check[data-typing]:not([data-err]) > .ob-field::after {
+/* the field being typed in keeps its stroke: the rim above stands in for
+   the field's own focus rim, so it draws that one too (the user,
+   2026-12-14: "the selected field should have a stroke") */
+.st-check:is([data-typing], :focus-within):not([data-err]) > .ob-field::after {
   border-color: var(--up) !important;
 }
 .ob-stage .st-check[data-err][data-typing] > .ob-field.ob-field {
