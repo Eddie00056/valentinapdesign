@@ -225,12 +225,6 @@ const ROADMAP = explorations ? [92] : [];
    the strategy builder (the user, 2026-12-14: "show a side by side
    comparison of the options trading workflow"). 93 is a free Veda number. */
 const OPTCMP = explorations ? [93] : [];
-/* explorations: before 85 ("Designing the system, not just the widget",
-   26 on the counter), a prototype to drive by hand (the user, 2026-12-14:
-   "allow me to manually change everything") — first the chain-to-order
-   workspace, then "the old design prototype actually": the legacy
-   widget's click-through. 94 is a free Veda number. */
-const CHAINPLAY = explorations ? [94] : [];
 /* 93's After frame, in canvas px (measured to centre the chain + ticket) */
 const OPT_W = 700, OPT_H = 369.6, OPT_X = 1090, OPT_Y = 307.5;
 const VEDA_ORDER = explorations
@@ -238,7 +232,7 @@ const VEDA_ORDER = explorations
        slide 13"); 41, the strategy builder "Vision", hidden (2026-12-02:
        "lets hide slide 35"); 57, "Make order placement fast and seamless."
        (2026-12-03: "i want to hide slide 17") */
-    VEDA_BASE.flatMap((n) => (n === 50 ? [n, ...OPTCMP] : n === 73 ? (explorations ? [] : [n]) : n === 52 && explorations ? [] /* the "Impact" section slide off (the user, 2026-12-08) */ : n === 38 ? [n, ...SPLIT] : n === 32 ? [...MAP, ...[...EXPLORE.flatMap((e) => (e === 75 ? [...INPUTS, ...CHAINPLAY, ...FIELDS_B, ...SIDES] : e === 76 ? [] : [e]))].flatMap((e) => [...(MAP_AGAIN[e] ? [MAP_AGAIN[e]] : []), e])] : n === 72 || n === 14 || n === 41 || n === 57 || n === 13 ? [] : n === 51 ? [n, 72, ...POST] : [n]))
+    VEDA_BASE.flatMap((n) => (n === 50 ? [n, ...OPTCMP] : n === 73 ? (explorations ? [] : [n]) : n === 52 && explorations ? [] /* the "Impact" section slide off (the user, 2026-12-08) */ : n === 38 ? [n, ...SPLIT] : n === 32 ? [...MAP, ...[...EXPLORE.flatMap((e) => (e === 75 ? [...INPUTS, ...FIELDS_B, ...SIDES] : e === 76 ? [] : [e]))].flatMap((e) => [...(MAP_AGAIN[e] ? [MAP_AGAIN[e]] : []), e])] : n === 72 || n === 14 || n === 41 || n === 57 || n === 13 ? [] : n === 51 ? [n, 72, ...POST] : [n]))
   : VEDA_BASE;
 /* veda: a slide shown twice — the number it shows again */
 /* (flow B, 2026-12-06: 32, the updated widget, hidden — the user, "hide
@@ -256,7 +250,7 @@ const VEDA_ORDER = explorations
    "remove slide 12"; drop `|| n === 13` to bring it back) */
 /* (flow B, 2026-12-04: 32, the updated widget, moved from before 77 to
    after the explorations, before the Problem + Solution — the user) */
-const VEDA_CLONE: Record<number, number> = { 94: 50, 93: 50, 77: 18, 59: 32, 61: 51, 62: 41, 79: 32, 80: 32, 86: 32, 87: 32, 92: 32, 81: 32, 82: 32, 83: 32, 84: 32 };
+const VEDA_CLONE: Record<number, number> = { 93: 50, 77: 18, 59: 32, 61: 51, 62: 41, 79: 32, 80: 32, 86: 32, 87: 32, 92: 32, 81: 32, 82: 32, 83: 32, 84: 32 };
 /* veda: a slide that continues the one before it (same widget, same
    place) — arriving from that slide it doesn't fade its contents in, so
    only what's new (30's and 59's eye-path dots) animates (the user: it
@@ -1001,7 +995,15 @@ const VEDA_PATCH: Record<number, Slide> = {
      After: the strategy builder (50's own second frame), at 34's 409.6 */
   93: {
     steps: 1,
-    shots: [{ src: "legacy-option-cut", x: (960 - 640) / 2 / 19.2, y: 272.7 / 10.8, w: 640 / 19.2, dimAt: 1 }],
+    /* (then "i want the old design prototype … added to slide 36", with
+       "the option chain within the animation" and "the dropdowns within
+       order entry to change strike, date and so on"): the Before is the
+       old flow rebuilt to drive by hand — legacy-options, the Options
+       chain with the Order entry window over it (LegacyOptions.tsx). Its
+       1112 × 452 at 880 wide (0.791, 357.7 tall), centred in the left
+       half, top level with the After's; the click still steps it back.
+       Was the still cut legacy-option-cut.webp at 640 */
+    shots: [],
     boxes: [{ x: 959.5 / 19.2, y: 0, w: 1 / 19.2, h: 100, c: "rgba(255,255,255,0.12)", r: 0 }],
     labels: [
       /* placed directly (the After's frame top is above what it shows):
@@ -1011,6 +1013,18 @@ const VEDA_PATCH: Record<number, Slide> = {
       { text: "After", x: 75, y: (272.7 - 6 - 10) / 10.8, size: "lg", gap: 4 },
     ],
     live: [
+      {
+        page: "legacy-options",
+        x: (960 - 880) / 2 / 19.2,
+        y: 272.7 / 10.8,
+        w: 880 / 19.2,
+        h: (1000 - 272.7) / 10.8,
+        vw: 1280,
+        vh: 1000,
+        fit: ".lo",
+        mode: "width",
+        dimAt: 1,
+      },
       /* ("i want the version that has the option chain side by side"):
          the chain-to-order workspace, chain and ticket together — 36's own
          frame (slides[50]), fitted into the right half */
@@ -1020,31 +1034,6 @@ const VEDA_PATCH: Record<number, Slide> = {
         y: OPT_Y / 10.8,
         w: OPT_W / 19.2,
         h: OPT_H / 10.8,
-      },
-    ],
-  },
-  /* 94: the old design's prototype, by hand (CHAINPLAY; the user, after
-     the chain-to-order version: "i want the old design prototype
-     actually" — the legacy widget click-through): legacy-order-entry
-     whole, uncut, every state clickable (the STK badge → its menu →
-     Option / Vertical / Custom). At 0.9 (973.8 wide), centred across,
-     top 180: the tallest state (vertical, 808 × 0.9 = 727) ends at 907 */
-  94: {
-    corner: "Existing order entry",
-    shots: [],
-    boxes: [],
-    labels: [],
-    live: [
-      {
-        page: "legacy-order-entry",
-        x: (1920 - 973.8) / 2 / 19.2,
-        y: 180 / 10.8,
-        w: 973.8 / 19.2,
-        h: (1000 - 180) / 10.8,
-        vw: 1280,
-        vh: 1000,
-        fit: ".lw",
-        mode: "width",
       },
     ],
   },
@@ -1321,7 +1310,7 @@ const vslide = (s: Slide): Slide => {
 /* mixed: the Veda show's numbers past 53, appended after the deck's own */
 /* (the explorations last, wherever they show, so no other slide's number
    moves) */
-const EXTRA = mixed ? [...VEDA_BASE.filter((n) => n > 53), ...EXPLORE, ...MAP, ...(explorations ? [81, 82] : []), ...SPLIT, ...QUIET, ...FIELDS_B, ...SHAPE, ...SIDES, ...(explorations ? [80] : []), ...POST, ...INPUTS, ...ROADMAP, ...OPTCMP, ...CHAINPLAY] : [];
+const EXTRA = mixed ? [...VEDA_BASE.filter((n) => n > 53), ...EXPLORE, ...MAP, ...(explorations ? [81, 82] : []), ...SPLIT, ...QUIET, ...FIELDS_B, ...SHAPE, ...SIDES, ...(explorations ? [80] : []), ...POST, ...INPUTS, ...ROADMAP, ...OPTCMP] : [];
 /* (80 last: every slide added later goes at the end, so the slide numbers
    in links and notes already made never shift) */
 const mapN = (n: number) => (mixed && n > 53 ? slides.length + EXTRA.indexOf(n) + 1 : n);

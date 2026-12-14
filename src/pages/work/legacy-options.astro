@@ -1,0 +1,24 @@
+---
+/* The legacy (Questrade Edge) options flow, rebuilt to drive by hand —
+   the Options chain with the Order entry window over it (see
+   LegacyOptions.tsx). The deck's options Before / After embeds it. */
+import Bare from "../../layouts/Bare.astro";
+import { LegacyOptions } from "../../components/legacyoptions/LegacyOptions";
+---
+
+<Bare title="Legacy options order entry" bg="transparent">
+  <LegacyOptions client:load />
+</Bare>
+
+<style is:global>
+  html,
+  body {
+    margin: 0;
+    background: transparent;
+  }
+  body {
+    display: grid;
+    place-items: start center;
+    padding: 24px;
+  }
+</style>

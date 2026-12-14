@@ -1,0 +1,531 @@
+/* The legacy (Questrade Edge) look, sampled from the old app's
+   screenshots (legacy/option.webp) and its options video: window ground
+   #1a1a1a, the panel #373737, black fields with a grey rim, the grey
+   title bar, ITM cells #01364a, the strike column #727272. */
+.lo {
+  --lo-ground: #1a1a1a;
+  --lo-panel: #373737;
+  --lo-rim: #4a4a4a;
+  --lo-ink: #e6e6e6;
+  --lo-dim: #9a9a9a;
+  --lo-up: #64d64b;
+  --lo-dn: #f0453a;
+  --lo-itm: #01364a;
+  --lo-strike: #727272;
+  position: relative;
+  width: 1112px;
+  height: 452px;
+  font-family: "Lucida Grande", "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--lo-ink);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+.lo button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.lo input {
+  font: inherit;
+  color: inherit;
+}
+
+/* ---- window chrome ---- */
+.lo-win {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  background: var(--lo-ground);
+  border: 1px solid #5a5a5a;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+}
+.lo-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 18px;
+  padding: 0 4px 0 6px;
+  flex: none;
+  background: linear-gradient(#6a6a6a, #575757 55%, #525252);
+  border-bottom: 1px solid #2a2a2a;
+  color: #f2f2f2;
+  font-size: 11px;
+  cursor: default;
+  touch-action: none;
+}
+.lo-ico {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  color: #e8e8e8;
+}
+.lo-title-t {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lo-title-btns {
+  display: flex;
+  gap: 4px;
+}
+.lo-title-btns button {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+}
+.lo-title-btns svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* ---- the top bar: symbol, the contract's dropdowns, the right buttons ---- */
+.lo-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 6px;
+  flex: none;
+}
+.lo-field {
+  box-sizing: border-box;
+  height: 21px;
+  background: #000;
+  border: 1px solid var(--lo-rim);
+  border-radius: 3px;
+  color: var(--lo-ink);
+}
+.lo-sym {
+  width: 82px;
+  padding: 0 5px;
+  font-weight: 700;
+  outline: none;
+}
+.lo-symgrp {
+  display: flex;
+}
+.lo-symgrp .lo-sym {
+  border-radius: 3px 0 0 3px;
+}
+.lo-badge {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 21px;
+  box-sizing: border-box;
+  background: #5a5a5a;
+  border-radius: 0 3px 3px 0;
+  font-size: 9px;
+  font-weight: 700;
+  color: #dcdcdc;
+}
+.lo-clock {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.lo-rbtns {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+.lo-sq {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 16px;
+  background: #5a5a5a !important;
+  border-radius: 3px;
+  color: #ddd;
+}
+.lo-sq svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* ---- dropdowns ---- */
+.lo-drop {
+  position: relative;
+  flex: none;
+}
+.lo-drop-btn {
+  display: flex !important;
+  align-items: center;
+  width: 100%;
+  padding: 0 6px 0 6px !important;
+  background: #000 !important;
+  text-align: left;
+  white-space: nowrap;
+}
+.lo-drop-btn span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lo-caret {
+  display: block;
+  width: 0;
+  height: 0;
+  margin-left: 4px;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid #e6e6e6;
+  flex: none;
+}
+.lo-drop[data-disabled] .lo-drop-btn {
+  cursor: default;
+  background: #2a2a2a !important;
+}
+.lo-drop[data-disabled] .lo-caret {
+  border-top-color: #5a5a5a;
+}
+.lo-list {
+  position: absolute;
+  z-index: 20;
+  top: 100%;
+  left: 0;
+  min-width: 100%;
+  max-height: 172px;
+  margin: 1px 0 0;
+  padding: 1px 0;
+  list-style: none;
+  overflow-y: auto;
+  background: #000;
+  border: 1px solid #8a8a8a;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+  scrollbar-width: thin;
+  scrollbar-color: #8a8a8a #1a1a1a;
+}
+.lo-list li {
+  padding: 2px 6px;
+  height: 13px;
+  line-height: 13px;
+  white-space: nowrap;
+  cursor: default;
+}
+.lo-list li:hover {
+  background: #3c6fb8;
+  color: #fff;
+}
+.lo-list li.is-sel {
+  background: #4a4a4a;
+}
+.lo-list li.is-sel:hover {
+  background: #3c6fb8;
+}
+
+/* ---- number fields ---- */
+.lo-spin-wrap {
+  display: flex;
+  flex: none;
+}
+.lo-spin {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+.lo-pre + .lo-spin {
+  border-radius: 0 3px 3px 0;
+}
+.lo-spin input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 4px;
+  background: none;
+  border: 0;
+  outline: none;
+  text-align: right;
+}
+.lo-spin-wrap[data-disabled] .lo-spin {
+  background: #2a2a2a;
+}
+.lo-steps {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  width: 11px;
+  height: 100%;
+  margin-right: 2px;
+}
+.lo-steps button {
+  width: 0;
+  height: 0;
+  margin: 0 auto;
+  border-left: 3px solid transparent !important;
+  border-right: 3px solid transparent !important;
+}
+.lo-steps button:first-child {
+  border-bottom: 4px solid #9a9a9a !important;
+}
+.lo-steps button:last-child {
+  border-top: 4px solid #9a9a9a !important;
+}
+.lo-spin-wrap[data-disabled] .lo-steps button:first-child {
+  border-bottom-color: #555 !important;
+}
+.lo-spin-wrap[data-disabled] .lo-steps button:last-child {
+  border-top-color: #555 !important;
+}
+.lo-pre {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 21px;
+  flex: none;
+  box-sizing: border-box;
+  background: #5a5a5a;
+  border-radius: 3px 0 0 3px;
+  font-size: 10px;
+  color: #b8b8b8;
+}
+.lo-pre-ico svg {
+  width: 13px;
+  height: 13px;
+  color: #cfcfcf;
+}
+.lo-spin-wrap[data-disabled] .lo-pre {
+  background: #4a4a4a;
+  color: #777;
+}
+
+/* ---- the Order entry window ---- */
+.lo-ticket {
+  width: 541px;
+}
+.lo-panel {
+  margin: 0 6px;
+  padding: 7px 6px 6px;
+  background: var(--lo-panel);
+  border-radius: 5px;
+}
+.lo-row2 {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+.lo-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.lo-lab {
+  font-size: 12px;
+  color: #dcdcdc;
+}
+.lo-btn {
+  height: 23px;
+  border-radius: 3px;
+  font-size: 13px !important;
+  color: #fff !important;
+}
+.lo-buy {
+  width: 54px;
+  background: linear-gradient(#73ba39, #4ca400 40%, #3c9c00) !important;
+  box-shadow: inset 0 0 0 1px #57b31a;
+}
+.lo-sell {
+  width: 52px;
+  background: #d20000 !important;
+  box-shadow: inset 0 0 0 1px #e02020;
+}
+.lo-buy:active,
+.lo-sell:active {
+  filter: brightness(0.85);
+}
+.lo-row3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 14px;
+}
+.lo-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.lo-check input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.lo-check i {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  background: #000;
+  border: 1px solid #5a5a5a;
+  border-radius: 2px;
+}
+.lo-check input:checked + i::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 0;
+  width: 3px;
+  height: 7px;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.lo-link {
+  margin-left: auto !important;
+  color: #8bd84a !important;
+}
+.lo-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 30px;
+  padding: 0 6px;
+}
+.lo-snap {
+  height: 21px;
+  padding: 0 7px !important;
+  background: #505050 !important;
+  border-radius: 3px;
+}
+.lo-sent {
+  color: #8bd84a;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- the Options window ---- */
+.lo-chain {
+  width: 862px;
+  height: 450px;
+}
+.lo-quote,
+.lo-grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.lo-quote th,
+.lo-quote td,
+.lo-grid th,
+.lo-grid td {
+  height: 18px;
+  padding: 0 5px;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  font-weight: 400;
+}
+.lo-quote th {
+  background: #505050;
+  color: #e0e0e0;
+}
+.lo-quote td {
+  background: #000;
+}
+.lo-quote .is-l {
+  text-align: left;
+}
+.lo-quote .is-q {
+  color: #e0302a;
+}
+.lo-quote th:nth-child(2),
+.lo-quote td:nth-child(2) {
+  width: 16px;
+  padding: 0;
+}
+.lo-info svg {
+  width: 11px;
+  height: 11px;
+  display: block;
+}
+.is-up {
+  color: var(--lo-up);
+}
+.is-dn {
+  color: var(--lo-dn);
+}
+.lo-grid-wrap {
+  flex: 1;
+  min-height: 0;
+  margin-top: 6px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #6a6a6a #1a1a1a;
+}
+.lo-band th {
+  height: 17px;
+  background: #727272;
+  color: #fff;
+  text-align: center;
+}
+.lo-cols th {
+  background: #505050;
+  color: #e6e6e6;
+}
+.lo-plus {
+  float: left;
+}
+.lo-grid .lo-strike-h {
+  background: #727272;
+  text-align: center;
+}
+.lo-cols .lo-strike-h {
+  box-shadow: inset 0 -3px 0 #fefefe;
+}
+.lo-band .lo-strike-h {
+  background: #1a1a1a;
+}
+.lo-exp td {
+  height: 22px;
+  background: #282828;
+  border-top: 1px solid #1a1a1a;
+  cursor: pointer;
+}
+.lo-exp-l {
+  float: left;
+  color: #e6e6e6;
+}
+.lo-exp-l b {
+  display: inline-block;
+  width: 10px;
+  font-weight: 400;
+}
+.lo-exp-r {
+  float: right;
+  color: #cfcfcf;
+}
+.lo-row td {
+  height: 20px;
+  background: #000;
+  border-bottom: 1px solid #141414;
+}
+.lo-row td.is-itm {
+  background: var(--lo-itm);
+}
+.lo-row .lo-strike {
+  background: var(--lo-strike);
+  text-align: center;
+  color: #fff;
+}
+.lo-px {
+  cursor: pointer;
+}
+.lo-px:hover {
+  box-shadow: inset 0 0 0 1px #9ad0ff;
+}
+.lo-px.is-pick {
+  box-shadow: inset 0 0 0 1px #fff;
+}
