@@ -1004,17 +1004,23 @@ const VEDA_PATCH: Record<number, Slide> = {
     shots: [],
     boxes: [],
     labels: [],
+    /* (then "the two widgets need to sit side by side … add the computer
+       mockup the way we do in the other prototype"): on the MacBook, as
+       51 (the Questrade Pro hero) — legacy-options-mac, the app's toolbar
+       over the chain and ticket side by side; 51's size and place (the
+       lid 120 down, the foot cut at the slide's) and its fade */
     live: [
       {
-        page: "legacy-options",
-        x: (1920 - 1600) / 2 / 19.2,
-        y: (1080 - 650.4) / 2 / 10.8,
-        w: 1600 / 19.2,
-        h: (1080 - (1080 - 650.4) / 2) / 10.8,
-        vw: 1280,
-        vh: 1000,
-        fit: ".lo",
+        page: "legacy-options-mac",
+        x: (1920 - 2170 * (960 / 1161)) / 2 / 19.2,
+        y: (120 - 129 * (960 / 1161)) / 10.8,
+        w: (2170 * (960 / 1161)) / 19.2,
+        h: 100 - (120 - 129 * (960 / 1161)) / 10.8,
+        vw: 2170,
+        vh: 1430,
+        fit: ".lo-laptop",
         mode: "width",
+        fade: "toast",
       },
     ],
   },

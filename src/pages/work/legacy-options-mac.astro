@@ -1,0 +1,81 @@
+---
+/* The legacy options flow on a MacBook's screen, as the deck shows its
+   other prototype (/website/questrade-pro's .cs-laptop): macbook.png
+   (2170 × 1430, screen x 221–1949, y 157–1273), and in the screen the
+   Questrade Edge window — its title, menu and toolbar (edge-toolbar.webp,
+   cut from the options video, 1622 × 102) over the black workspace, the
+   Options chain and the Order entry side by side in it at 1.2. */
+import Bare from "../../layouts/Bare.astro";
+import { LegacyOptions } from "../../components/legacyoptions/LegacyOptions";
+---
+
+<Bare title="Legacy options order entry" bg="transparent">
+  <div class="lo-laptop">
+    <div class="lo-laptop-screen">
+      <img class="lo-app-bar" src="/website/case/gusto/v2/legacy/edge-toolbar.webp" alt="" draggable="false" />
+      <div class="lo-app-ws">
+        <div class="lo-app-fit">
+          <LegacyOptions client:load layout="side" />
+        </div>
+      </div>
+    </div>
+    <img class="lo-laptop-frame" src="/website/case/questrade/macbook.png" alt="" draggable="false" />
+  </div>
+</Bare>
+
+<style is:global>
+  html,
+  body {
+    margin: 0;
+    background: transparent;
+  }
+  body {
+    display: grid;
+    place-items: start center;
+    padding: 0;
+  }
+  .lo-laptop {
+    position: relative;
+    width: 2170px;
+    height: 1430px;
+  }
+  .lo-laptop-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .lo-laptop-screen {
+    position: absolute;
+    left: 221px;
+    top: 157px;
+    width: 1728px;
+    height: 1116px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: #000;
+  }
+  /* the toolbar strip at the screen's width: 1728 / 1622 = 1.0653 */
+  .lo-app-bar {
+    display: block;
+    width: 100%;
+    height: auto;
+    flex: none;
+  }
+  .lo-app-ws {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    background: #000;
+  }
+  /* the two windows (1415 wide) at 1.2, 9px in from the screen's edges */
+  .lo-app-fit {
+    position: absolute;
+    left: 9px;
+    top: 9px;
+    transform: scale(1.2);
+    transform-origin: 0 0;
+  }
+</style>

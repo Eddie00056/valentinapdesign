@@ -24,7 +24,7 @@ const cnt = (v: number) => v.toLocaleString("en-US");
 const tone = (v: number) => (v > 0 ? "is-up" : v < 0 ? "is-dn" : "");
 
 const COLW = [44, 46, 44, 44, 48, 58, 64];
-const STRIKES_OPTS = ["4 Strikes", "8 Strikes", "12 Strikes", "16 Strikes", "All strikes"];
+const STRIKES_OPTS = ["4 Strikes", "6 Strikes", "8 Strikes", "12 Strikes", "16 Strikes", "All strikes"];
 const ORDER_TYPES = ["Market", "Limit", "Stop", "Stop limit", "Trailing stop", "Trailing stop limit"];
 const DURATIONS = ["DAY", "GTC", "GTD", "IOC", "FOK", "Extended day"];
 const ROUTES = ["AUTO", "ARCA", "BATS", "CBOE", "ISE", "PHLX"];
@@ -299,7 +299,9 @@ function buildStrat(name: string, ex: string, k: number): Leg[] {
 
 type Pick = { expiryId: string; strike: number; side: OptionSide; price: number; action: "Buy" | "Sell" };
 
-export function LegacyOptions() {
+/* `side`: the two windows next to each other, not overlapping (the deck's
+   MacBook, legacy-options-mac) — the chain at 0, the ticket 12 past it */
+export function LegacyOptions({ layout = "float" }: { layout?: "float" | "side" }) {
   const sym = UNDERLYING.symbol;
   const name = (UNDERLYING.name || "").toUpperCase();
   const expiries = EXPIRIES.slice(0, 9);
@@ -308,15 +310,17 @@ export function LegacyOptions() {
   const [chainPos, setChainPos] = useState<[number, number]>([0, 0]);
   const [view, setView] = useState("Calls/Puts");
   const [near, setNear] = useState("Near");
-  const [strikesN, setStrikesN] = useState("8 Strikes");
-  const [openEx, setOpenEx] = useState<Set<string>>(() => new Set([expiries[0].id, expiries[1].id]));
+  /* (the user: "make the numbers less overwhelming"): one expiry open,
+     six strikes, and the columns that aren't a price stepped back */
+  const [strikesN, setStrikesN] = useState("6 Strikes");
+  const [openEx, setOpenEx] = useState<Set<string>>(() => new Set([expiries[0].id]));
   const [chainSym, setChainSym] = useState(sym);
 
   /* ---- the Order entry window ---- */
   const first = chainFor(expiries[0]).find((r) => r.strike === ANCHOR_SPOT + 2.5) || chainFor(expiries[0])[20];
   const [pick, setPick] = useState<Pick>({ expiryId: expiries[0].id, strike: first.strike, side: "call", price: first.call.ask, action: "Buy" });
   const [ticketOpen, setTicketOpen] = useState(true);
-  const [ticketPos, setTicketPos] = useState<[number, number]>([568, 58]);
+  const [ticketPos, setTicketPos] = useState<[number, number]>(layout === "side" ? [874, 0] : [568, 58]);
   const [qty, setQty] = useState("1");
   const [otype, setOtype] = useState("Limit");
   const [limit, setLimit] = useState(first.call.ask.toFixed(2));
@@ -449,7 +453,7 @@ export function LegacyOptions() {
   const chg = UNDERLYING.change;
 
   return (
-    <div className="lo">
+    <div className={`lo is-${layout}`}>
       {/* ------------------------- Options ------------------------- */}
       <Win
         title={`Options: ${chainSym} - ${name} (NASDAQ)`}

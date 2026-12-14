@@ -670,3 +670,27 @@ button.lo-badge:hover {
 .lo-ticket.is-stg .lo-row3 {
   justify-content: flex-end;
 }
+
+/* the numbers stepped back (the user: "make the numbers less
+   overwhelming"): in the chain only the bid and ask read at full
+   strength; Last, Chg, Vol, Open int and IV go grey, the change keeps
+   its colour faintly */
+.lo-row td:not(.lo-px):not(.lo-strike) {
+  color: #8c8c8c;
+}
+.lo-row td.is-up,
+.lo-row td.is-dn {
+  opacity: 0.7;
+}
+.lo-cols th {
+  color: #c8c8c8;
+}
+
+/* side by side: the chain, then the ticket */
+.lo.is-side {
+  width: 1415px;
+  height: 460px;
+}
+.lo.is-side .lo-win {
+  box-shadow: none;
+}
