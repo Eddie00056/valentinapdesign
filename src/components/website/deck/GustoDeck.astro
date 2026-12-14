@@ -225,6 +225,8 @@ const ROADMAP = explorations ? [92] : [];
    the strategy builder (the user, 2026-12-14: "show a side by side
    comparison of the options trading workflow"). 93 is a free Veda number. */
 const OPTCMP = explorations ? [93] : [];
+/* 93's After frame, in canvas px (measured to centre the chain + ticket) */
+const OPT_W = 700, OPT_H = 369.6, OPT_X = 1090, OPT_Y = 307.5;
 const VEDA_ORDER = explorations
   ? /* …and 14, the Solution laptop, hidden (the user, 2026-12-01: "hide
        slide 13"); 41, the strategy builder "Vision", hidden (2026-12-02:
@@ -996,18 +998,22 @@ const VEDA_PATCH: Record<number, Slide> = {
     shots: [{ src: "legacy-option-cut", x: (960 - 640) / 2 / 19.2, y: 272.7 / 10.8, w: 640 / 19.2, dimAt: 1 }],
     boxes: [{ x: 959.5 / 19.2, y: 0, w: 1 / 19.2, h: 100, c: "rgba(255,255,255,0.12)", r: 0 }],
     labels: [
-      { text: "Before", x: 25, y: 22, size: "lg", dimAt: 1 },
-      { text: "After", x: 75, y: 22, size: "lg" },
+      /* placed directly (the After's frame top is above what it shows):
+         each 10px box's foot 6 above the tops at 272.7 */
+      { text: "Before", x: 25, y: (272.7 - 6 - 10) / 10.8, size: "lg", dimAt: 1 },
+      // (tighten still snaps this one, to 2px over the card: gap 4 lands it at 6)
+      { text: "After", x: 75, y: (272.7 - 6 - 10) / 10.8, size: "lg", gap: 4 },
     ],
     live: [
+      /* ("i want the version that has the option chain side by side"):
+         the chain-to-order workspace, chain and ticket together — 36's own
+         frame (slides[50]), fitted into the right half */
       {
-        ...slides[49].live[1],
-        mode: "width",
-        w: 409.6 / 19.2,
-        x: (960 + (960 - 409.6) / 2) / 19.2,
-        y: 272.7 / 10.8,
-        h: (1000 - 272.7) / 10.8,
-        css: slides[49].live[1].css + ".ob-stage{align-items:flex-start!important}",
+        ...slides[50].live[0],
+        x: OPT_X / 19.2,
+        y: OPT_Y / 10.8,
+        w: OPT_W / 19.2,
+        h: OPT_H / 10.8,
       },
     ],
   },
