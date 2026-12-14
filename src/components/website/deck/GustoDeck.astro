@@ -917,10 +917,14 @@ const VEDA_PATCH: Record<number, Slide> = {
      48px gutter apart, centred on the slide both ways (tops level) */
   50: {
     /* (then "add the version that has the bracket order open as well" —
-       with slide 19's wireframe for the Before): one click, both open
-       their bracket order */
-    steps: 1,
-    shots: [],
+       with slide 19's wireframe for the Before — and "this version doesn't
+       have bracket order": both arrive with it open, no click). The Before
+       is slide 19's legacy widget (widget-tsla) cut and cleaned as the live
+       one was — symbol row to the bracket's foot, the icons, the menu and
+       link buttons and "Add conditions" painted out, no title bar, frame
+       or Snap quote: widget-tsla-bracket-cut.webp, 2300 × 978, drawn at
+       the live cut's 727.6 wide, centred in the left half, top 272.7 */
+    shots: [{ src: "widget-tsla-bracket-cut", x: 116.2 / 19.2, y: 272.7 / 10.8, w: 727.6 / 19.2 }],
     boxes: [],
     /* the stocks ticket alone (the user, 2026-11-19: "remove the options
        only widget and keep stocks only. center it and remove the label"):
@@ -937,50 +941,10 @@ const VEDA_PATCH: Record<number, Slide> = {
        1235.2; captions on the halves' centres, 25% and 75%. Was the pair
        centred together, 64 apart, at 355.2 / 1155.2) */
     labels: [
-      /* the caption 6px above the cut's top, which is 37 × 0.68 under the
-         frame's (tighten measures from the frame) */
-      { text: "Before", x: 25, y: 22, size: "lg", gap: 6 - 37 * 0.68 },
+      { text: "Before", x: 25, y: 22, size: "lg" },
       { text: "After", x: 75, y: 22, size: "lg" },
     ],
     live: [
-      {
-        page: "legacy-order-entry",
-        /* (then "lets cut around the widget", the user: the order panel
-           alone — the window's title bar (37 of its 394), its 6px frame
-           and the Snap quote foot (from 327) clipped off. The cut is
-           1070 × 290 at the same 0.68, its left at (960 − 727.6) / 2 =
-           116.2 and its top at 272.7, so the frame moves up and left by
-           the clipped 37 and 6) */
-        x: (116.2 - 6 * 0.68) / 19.2,
-        y: (272.7 - 37 * 0.68) / 10.8,
-        /* (then "hide these", the user: the two round icons by STK, the
-           menu and link buttons at the row's right end, and "Add
-           conditions" — painted out in their own grounds, #1a1a1a on the
-           symbol row and #373737 on the panel, measured off the picture) */
-        css:
-          /* 98px of room under the widget (the frame is sized to it), hidden
-             by the clip until the bracket opens into it: 67 + 98 = 165 */
-          ".lw{padding-bottom:98px;clip-path:inset(37px 6px 165px 6px)}" +
-          ".lw::before,.lw::after,.lw-hits::before{content:'';position:absolute;z-index:5;pointer-events:none}" +
-          ".lw::before{left:240px;top:50px;width:76px;height:36px;background:#1a1a1a}" +
-          ".lw::after{left:987px;top:47px;width:80px;height:38px;background:#1a1a1a}" +
-          ".lw-hits::before{left:880px;top:289px;width:170px;height:28px;background:#373737}" +
-          /* the click (see legacyBracket): slide 19's wireframe at the
-             cut's width, 1070 × 455, over the cut; the clip opens to its
-             foot (37 + 455 = 492 of the 492 the padding makes) */
-          ".lw{transition:clip-path .45s cubic-bezier(.2,.8,.2,1)}" +
-          ".lw-hits::after{content:'';position:absolute;z-index:6;pointer-events:none;left:6px;top:37px;width:1070px;height:455px;background:url(/website/case/gusto/v2/widget-tsla-bracket-cut.webp) 0 0/100% 100%;opacity:0;transition:opacity .45s ease}" +
-          "html.lw-bracket .lw-hits::after{opacity:1}" +
-          "html.lw-bracket .lw{clip-path:inset(37px 6px 0px 6px)}",
-        step: "legacyBracket",
-        unstep: "legacyPlain",
-        w: 736 / 19.2,
-        h: (1000 - 272.7) / 10.8,
-        vw: 1280,
-        vh: 1000,
-        fit: ".lw",
-        mode: "width",
-      },
       {
         ...slides[49].live[0],
         /* 10% of the slide higher (the user, 2026-11-19), and its top held
@@ -997,9 +961,8 @@ const VEDA_PATCH: Record<number, Slide> = {
         mode: "width",
         w: 409.6 / 19.2,
         x: 1235.2 / 19.2,
-        // (the same click opens its bracket order, live)
-        step: "openBracket",
-        unstep: "closeBracket",
+        // its bracket order open on arrival, as 32's
+        init: "openBracket",
         y: 272.7 / 10.8,
         h: (1000 - 272.7) / 10.8,
         /* the snackbar at the slide's foot: (935 − 272.7) / 1.3474 = 491.5 */
@@ -2910,12 +2873,6 @@ const nt = (
           if (held >= 2 || ++n >= 20) w.clearInterval(t);
         }, 250);
       },
-      /* counter 34's Before (n 50): the legacy widget with its bracket
-         order open — slide 19's wireframe, cut and cleaned as the live one
-         is (widget-tsla-bracket-cut.webp) — laid over it; the cut opens
-         down to the bracket's foot as it fades in. And back. */
-      legacyBracket: (_w, d) => d.documentElement.classList.add("lw-bracket"),
-      legacyPlain: (_w, d) => d.documentElement.classList.remove("lw-bracket"),
       // ...and taken off again (the build step going back)
       closeBracket: (_w, d) => {
         d.getElementById("gd-cursor")?.remove();
