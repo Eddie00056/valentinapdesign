@@ -303,6 +303,7 @@
 /* ---- the Order entry window ---- */
 .lo-ticket {
   width: 541px;
+  overflow: visible;
 }
 .lo-panel {
   margin: 0 6px;
@@ -528,4 +529,144 @@
 }
 .lo-px.is-pick {
   box-shadow: inset 0 0 0 1px #fff;
+}
+
+/* ---- the STK / OPT / STG badge and its menu (legacy/stock-menu.webp) ---- */
+.lo-badge-wrap {
+  position: relative;
+  display: flex;
+}
+button.lo-badge {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 21px;
+  background: #5a5a5a !important;
+  border-radius: 0 3px 3px 0;
+  font-size: 9px;
+  font-weight: 700;
+  color: #dcdcdc;
+}
+button.lo-badge[data-open],
+button.lo-badge:hover {
+  background: #6e6e6e !important;
+}
+.lo-menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 2px);
+  left: 0;
+  width: 130px;
+  margin: 0;
+  padding: 3px 0;
+  list-style: none;
+  background: #1f1f1f;
+  border: 1px solid #4a4a4a;
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+.lo-menu li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 22px;
+  padding: 0 7px;
+  cursor: default;
+}
+.lo-menu li:hover {
+  background: #3c6fb8;
+}
+.lo-mini {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 15px;
+  background: #3a3a3a;
+  border: 1px solid #5a5a5a;
+  border-radius: 3px;
+  font-size: 8px;
+  font-weight: 700;
+  color: #dcdcdc;
+}
+.lo-menu li.is-sel .lo-mini {
+  background: #6a6a6a;
+}
+
+/* ---- the strategy legs (legacy/vertical.webp, custom.webp) ---- */
+.lo-ticket.is-stg .lo-panel {
+  padding-top: 6px;
+}
+.lo-legs {
+  margin-bottom: 7px;
+  padding: 5px 6px 6px;
+  background: #222;
+  border-radius: 4px;
+}
+.lo-legs table {
+  border-collapse: separate;
+  border-spacing: 0 4px;
+  margin-top: -4px;
+}
+.lo-legs th {
+  padding: 0 6px 0 0;
+  font-weight: 400;
+  text-align: left;
+  color: #dcdcdc;
+  height: 14px;
+}
+.lo-legs td {
+  padding: 0 6px 0 0;
+  white-space: nowrap;
+}
+.lo-legs .is-r {
+  width: 30px;
+  text-align: right;
+}
+.lo-net td {
+  height: 18px;
+}
+.lo-net .is-r {
+  border-top: 1px solid #6a6a6a;
+}
+.lo-na {
+  display: block;
+  height: 21px;
+}
+.lo-x {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  color: #e6e6e6 !important;
+}
+.lo-x svg {
+  width: 11px;
+  height: 11px;
+}
+.lo-legs-foot {
+  display: flex;
+  gap: 24px;
+  margin-top: 6px;
+}
+.lo-legs-foot .lo-link {
+  margin-left: 0 !important;
+}
+.lo-ev {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 14px;
+  margin-bottom: 4px;
+  background: #d0d0d0;
+  border-radius: 7px;
+  font-size: 8px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+.lo-send {
+  width: auto;
+  padding: 0 8px !important;
+}
+.lo-ticket.is-stg .lo-row3 {
+  justify-content: flex-end;
 }

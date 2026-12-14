@@ -994,46 +994,27 @@ const VEDA_PATCH: Record<number, Slide> = {
      legacy-option-cut.webp, 2140 × 584, at 640 wide (174.7 tall). The
      After: the strategy builder (50's own second frame), at 34's 409.6 */
   93: {
-    steps: 1,
-    /* (then "i want the old design prototype … added to slide 36", with
-       "the option chain within the animation" and "the dropdowns within
-       order entry to change strike, date and so on"): the Before is the
-       old flow rebuilt to drive by hand — legacy-options, the Options
-       chain with the Order entry window over it (LegacyOptions.tsx). Its
-       1112 × 452 at 880 wide (0.791, 357.7 tall), centred in the left
-       half, top level with the After's; the click still steps it back.
-       Was the still cut legacy-option-cut.webp at 640 */
+    /* (then "lets make the full focus just the old experience here", with
+       the STK / OPT / STG badge switching stock, option and strategy):
+       the legacy flow alone — legacy-options, its 1112 × 452 at 1600
+       wide (1.439, 650.4 tall), centred both ways. The After (the
+       chain-to-order pair), the divider, the Before / After captions and
+       the click that stepped the Before back came off */
+    corner: "Existing options experience",
     shots: [],
-    boxes: [{ x: 959.5 / 19.2, y: 0, w: 1 / 19.2, h: 100, c: "rgba(255,255,255,0.12)", r: 0 }],
-    labels: [
-      /* placed directly (the After's frame top is above what it shows):
-         each 10px box's foot 6 above the tops at 272.7 */
-      { text: "Before", x: 25, y: (272.7 - 6 - 10) / 10.8, size: "lg", dimAt: 1 },
-      // (tighten still snaps this one, to 2px over the card: gap 4 lands it at 6)
-      { text: "After", x: 75, y: (272.7 - 6 - 10) / 10.8, size: "lg", gap: 4 },
-    ],
+    boxes: [],
+    labels: [],
     live: [
       {
         page: "legacy-options",
-        x: (960 - 880) / 2 / 19.2,
-        y: 272.7 / 10.8,
-        w: 880 / 19.2,
-        h: (1000 - 272.7) / 10.8,
+        x: (1920 - 1600) / 2 / 19.2,
+        y: (1080 - 650.4) / 2 / 10.8,
+        w: 1600 / 19.2,
+        h: (1080 - (1080 - 650.4) / 2) / 10.8,
         vw: 1280,
         vh: 1000,
         fit: ".lo",
         mode: "width",
-        dimAt: 1,
-      },
-      /* ("i want the version that has the option chain side by side"):
-         the chain-to-order workspace, chain and ticket together — 36's own
-         frame (slides[50]), fitted into the right half */
-      {
-        ...slides[50].live[0],
-        x: OPT_X / 19.2,
-        y: OPT_Y / 10.8,
-        w: OPT_W / 19.2,
-        h: OPT_H / 10.8,
       },
     ],
   },

@@ -228,6 +228,75 @@ const RightBtns = () => (
   </span>
 );
 
+/* the badge that switches the ticket: STK / OPT / STG, a menu of three
+   (legacy/stock-menu.webp) */
+type Mode = "stk" | "opt" | "stg";
+const MODES: [Mode, string, string][] = [
+  ["stk", "STK", "Stock"],
+  ["opt", "OPT", "Option"],
+  ["stg", "STG", "Strategy"],
+];
+function BadgeMenu({ mode, onChange }: { mode: Mode; onChange: (m: Mode) => void }) {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const off = (e: PointerEvent) => !root.current?.contains(e.target as Node) && setOpen(false);
+    document.addEventListener("pointerdown", off, true);
+    return () => document.removeEventListener("pointerdown", off, true);
+  }, [open]);
+  return (
+    <span ref={root} className="lo-badge-wrap">
+      <button type="button" className="lo-badge" data-open={open || undefined} onClick={() => setOpen((o) => !o)}>
+        {MODES.find((m) => m[0] === mode)![1]}
+      </button>
+      {open && (
+        <ul className="lo-menu" role="menu">
+          {MODES.map(([m, b, l]) => (
+            <li
+              key={m}
+              role="menuitem"
+              className={m === mode ? "is-sel" : undefined}
+              onClick={() => {
+                onChange(m);
+                setOpen(false);
+              }}
+            >
+              <span className="lo-mini">{b}</span>
+              {l}
+            </li>
+          ))}
+        </ul>
+      )}
+    </span>
+  );
+}
+
+type Leg = { id: number; action: "Buy" | "Sell"; qty: string; expiryId: string; strike: number; type: "Call" | "Put" | "Stock" };
+const STRATS = ["Vertical call", "Vertical put", "Straddle", "Strangle", "Butterfly", "Iron condor", "Custom"];
+const STEP = 2.5;
+let legId = 1;
+const leg = (action: Leg["action"], type: Leg["type"], expiryId: string, strike: number, qty = "1"): Leg => ({ id: legId++, action, qty, expiryId, strike, type });
+/* a preset's legs, around the contract the ticket was on */
+function buildStrat(name: string, ex: string, k: number): Leg[] {
+  switch (name) {
+    case "Vertical call":
+      return [leg("Buy", "Call", ex, k), leg("Sell", "Call", ex, k + STEP)];
+    case "Vertical put":
+      return [leg("Buy", "Put", ex, k), leg("Sell", "Put", ex, k - STEP)];
+    case "Straddle":
+      return [leg("Buy", "Call", ex, k), leg("Buy", "Put", ex, k)];
+    case "Strangle":
+      return [leg("Buy", "Call", ex, k + STEP), leg("Buy", "Put", ex, k - STEP)];
+    case "Butterfly":
+      return [leg("Buy", "Call", ex, k - STEP), leg("Sell", "Call", ex, k, "2"), leg("Buy", "Call", ex, k + STEP)];
+    case "Iron condor":
+      return [leg("Buy", "Put", ex, k - 2 * STEP), leg("Sell", "Put", ex, k - STEP), leg("Sell", "Call", ex, k + STEP), leg("Buy", "Call", ex, k + 2 * STEP)];
+    default:
+      return [leg("Buy", "Call", ex, k), leg("Sell", "Call", ex, k + STEP)];
+  }
+}
+
 type Pick = { expiryId: string; strike: number; side: OptionSide; price: number; action: "Buy" | "Sell" };
 
 export function LegacyOptions() {
@@ -258,6 +327,47 @@ export function LegacyOptions() {
   const [bracket, setBracket] = useState(false);
   const [sent, setSent] = useState<string | null>(null);
   const [top, setTop] = useState<"chain" | "ticket">("ticket");
+  const [mode, setModeRaw] = useState<Mode>("opt");
+  const [strat, setStrat] = useState("Vertical call");
+  const [legs, setLegs] = useState<Leg[]>(() => buildStrat("Vertical call", expiries[0].id, first.strike));
+  const exOf = (id: string) => expiries.find((e) => e.id === id) || expiries[0];
+  const legQuote = (l: Leg) => {
+    if (l.type === "Stock") return { bid: UNDERLYING.last - 0.01, ask: UNDERLYING.last + 0.01 };
+    const r = chainFor(exOf(l.expiryId)).find((x) => x.strike === l.strike);
+    return r ? r[l.type === "Call" ? "call" : "put"] : undefined;
+  };
+  /* the net: a debit to buy the package at the asks, the credit at the bids */
+  const net = (ls: Leg[]) => {
+    let b = 0, a = 0;
+    for (const l of ls) {
+      const q = legQuote(l);
+      const n = parseFloat(l.qty) || 0;
+      if (!q) continue;
+      const m = l.type === "Stock" ? n / 100 : n;
+      if (l.action === "Buy") { a += q.ask * m; b += q.bid * m; }
+      else { a -= q.bid * m; b -= q.ask * m; }
+    }
+    return { bid: b, ask: a };
+  };
+  const putLegs = (ls: Leg[], name = strat) => {
+    setLegs(ls);
+    setStrat(name);
+    setLimit(Math.abs(net(ls).ask).toFixed(2));
+  };
+  const editLeg = (id: number, p: Partial<Leg>) => putLegs(legs.map((l) => (l.id === id ? { ...l, ...p } : l)), "Custom");
+  const setMode = (m: Mode) => {
+    setModeRaw(m);
+    setSent(null);
+    if (m === "stk") {
+      setQty("100");
+      setLimit(UNDERLYING.last.toFixed(2));
+    } else if (m === "opt") {
+      setQty("1");
+      setLimit((quoteOf(pick)?.ask ?? pick.price).toFixed(2));
+    } else {
+      putLegs(buildStrat(strat === "Custom" ? "Vertical call" : strat, pick.expiryId, pick.strike), strat === "Custom" ? "Vertical call" : strat);
+    }
+  };
 
   const pickEx = expiries.find((e) => e.id === pick.expiryId) || expiries[0];
   const pickRows = chainFor(pickEx);
@@ -287,6 +397,15 @@ export function LegacyOptions() {
 
   const fromChain = (e: Expiry, r: ChainRow, side: OptionSide, which: "bid" | "ask") => {
     const q = r[side];
+    setTicketOpen(true);
+    setTop("ticket");
+    setSent(null);
+    // a strategy takes the contract as one more leg; a stock ticket turns to the option
+    if (mode === "stg") {
+      putLegs([...legs, leg(which === "ask" ? "Buy" : "Sell", side === "call" ? "Call" : "Put", e.id, r.strike)], "Custom");
+      return;
+    }
+    if (mode === "stk") { setModeRaw("opt"); setQty("1"); }
     setPick({ expiryId: e.id, strike: r.strike, side, price: q[which], action: which === "ask" ? "Buy" : "Sell" });
     setLimit(q[which].toFixed(2));
     if (otype === "Market") setOtype("Limit");
@@ -300,7 +419,7 @@ export function LegacyOptions() {
   const callCols = ["Last", "Chg", "Bid", "Ask", "Vol", "Open int", "Implied vol"];
   const putCols = ["Last", "Chg", "Bid", "Ask", "Vol", "Open int", "Implied vol"];
   const isSel = (e: Expiry, r: ChainRow, side: OptionSide, which: "bid" | "ask") =>
-    ticketOpen && pick.expiryId === e.id && pick.strike === r.strike && pick.side === side && (which === "ask") === (pick.action === "Buy");
+    ticketOpen && mode === "opt" && pick.expiryId === e.id && pick.strike === r.strike && pick.side === side && (which === "ask") === (pick.action === "Buy");
 
   const cells = (e: Expiry, r: ChainRow, side: OptionSide) => {
     const q = r[side];
@@ -443,8 +562,12 @@ export function LegacyOptions() {
       {/* ----------------------- Order entry ----------------------- */}
       {ticketOpen && (
         <Win
-          title={`Order entry: ${chainSym} ${dLabel(pickEx)} ${pick.strike.toFixed(2)} ${pick.side === "call" ? "Call" : "Put"} (OPRA)`}
-          cls="lo-ticket"
+          title={
+            mode === "opt"
+              ? `Order entry: ${chainSym} ${dLabel(pickEx)} ${pick.strike.toFixed(2)} ${pick.side === "call" ? "Call" : "Put"} (OPRA)`
+              : `Order entry: ${chainSym} - ${name}${mode === "stk" ? " (NASDAQ)" : ""}`
+          }
+          cls={`lo-ticket is-${mode}`}
           pos={ticketPos}
           setPos={setTicketPos}
           onClose={() => setTicketOpen(false)}
@@ -454,64 +577,192 @@ export function LegacyOptions() {
           <div className="lo-bar">
             <span className="lo-symgrp">
               <input className="lo-field lo-sym" value={chainSym} onChange={(e) => setChainSym(e.target.value.toUpperCase())} />
-              <span className="lo-badge">OPT</span>
+              <BadgeMenu mode={mode} onChange={setMode} />
             </span>
-            <Drop value={dLabel(pickEx)} options={expiries.map(dLabel)} onChange={(v) => setContract({ expiryId: expiries.find((e) => dLabel(e) === v)!.id })} w={120} />
-            <Drop
-              value={pick.strike.toFixed(2)}
-              options={pickRows.map((r) => r.strike.toFixed(2))}
-              onChange={(v) => setContract({ strike: parseFloat(v) })}
-              w={82}
-            />
-            <Drop value={pick.side === "call" ? "Call" : "Put"} options={["Call", "Put"]} onChange={(v) => setContract({ side: v === "Call" ? "call" : "put" })} w={50} />
+            {mode === "opt" && (
+              <>
+                <Drop value={dLabel(pickEx)} options={expiries.map(dLabel)} onChange={(v) => setContract({ expiryId: expiries.find((e) => dLabel(e) === v)!.id })} w={120} />
+                <Drop value={pick.strike.toFixed(2)} options={pickRows.map((r) => r.strike.toFixed(2))} onChange={(v) => setContract({ strike: parseFloat(v) })} w={82} />
+                <Drop value={pick.side === "call" ? "Call" : "Put"} options={["Call", "Put"]} onChange={(v) => setContract({ side: v === "Call" ? "call" : "put" })} w={50} />
+              </>
+            )}
+            {mode === "stg" && (
+              <Drop value={strat} options={STRATS} onChange={(v) => putLegs(v === "Custom" ? legs : buildStrat(v, pick.expiryId, pick.strike), v)} w={104} />
+            )}
+            {mode === "stk" && (
+              <svg className="lo-clock" viewBox="0 0 14 14" aria-hidden="true">
+                <circle cx="7" cy="7" r="6" fill="#fff" />
+                <path d="M2.5 7h9M7 1.5c-2 2-2 9 0 11M7 1.5c2 2 2 9 0 11" stroke="#1a1a1a" strokeWidth="1.1" fill="none" />
+              </svg>
+            )}
             <ClockIco />
             <RightBtns />
           </div>
-          <div className="lo-panel">
-            <div className="lo-row2">
-              <div className="lo-cell">
-                <span className="lo-lab">Qty</span>
-                <Spin value={qty} onChange={setQty} step={1} dp={0} w={112} prefix={<span className="lo-pre lo-pre-ico"><svg viewBox="0 0 14 14"><path d="M3 2.5h6l2 2V12H3z M5 6h4M5 8h4M5 10h3" fill="none" stroke="currentColor" /></svg></span>} />
+
+          {mode === "stg" ? (
+            <div className="lo-panel">
+              <div className="lo-legs">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Action</th>
+                      <th>Qty</th>
+                      <th>Expiration</th>
+                      <th>Strike</th>
+                      <th>Type</th>
+                      <th className="is-r">Bid</th>
+                      <th className="is-r">Ask</th>
+                      {strat === "Custom" && <th />}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {legs.map((l) => {
+                      const q = legQuote(l);
+                      const stock = l.type === "Stock";
+                      return (
+                        <tr key={l.id}>
+                          <td><Drop value={l.action} options={["Buy", "Sell"]} onChange={(v) => editLeg(l.id, { action: v as Leg["action"] })} w={52} /></td>
+                          <td><Spin value={l.qty} onChange={(v) => editLeg(l.id, { qty: v })} step={1} dp={0} w={50} /></td>
+                          <td>
+                            {stock ? <span className="lo-na" style={{ width: 106 }} /> : (
+                              <Drop value={dLabel(exOf(l.expiryId))} options={expiries.map(dLabel)} onChange={(v) => editLeg(l.id, { expiryId: expiries.find((e) => dLabel(e) === v)!.id })} w={106} />
+                            )}
+                          </td>
+                          <td>
+                            {stock ? <span className="lo-na" style={{ width: 72 }} /> : (
+                              <Drop value={l.strike.toFixed(2)} options={chainFor(exOf(l.expiryId)).map((r) => r.strike.toFixed(2))} onChange={(v) => editLeg(l.id, { strike: parseFloat(v) })} w={72} />
+                            )}
+                          </td>
+                          <td><Drop value={l.type} options={["Call", "Put", "Stock"]} onChange={(v) => editLeg(l.id, { type: v as Leg["type"] })} w={58} /></td>
+                          <td className="is-r">{q ? f2(q.bid) : "--"}</td>
+                          <td className="is-r">{q ? f2(q.ask) : "--"}</td>
+                          {strat === "Custom" && (
+                            <td>
+                              <button type="button" className="lo-x" aria-label="Remove leg" onClick={() => legs.length > 1 && putLegs(legs.filter((x) => x.id !== l.id), "Custom")}>
+                                <svg viewBox="0 0 12 12"><path d="m3 3 6 6M9 3l-6 6" stroke="currentColor" strokeWidth="1.6" /></svg>
+                              </button>
+                            </td>
+                          )}
+                        </tr>
+                      );
+                    })}
+                    <tr className="lo-net">
+                      <td colSpan={5} />
+                      <td className="is-r">{f2(net(legs).bid)}</td>
+                      <td className="is-r">{f2(net(legs).ask)}</td>
+                      {strat === "Custom" && <td />}
+                    </tr>
+                  </tbody>
+                </table>
+                <div className="lo-legs-foot">
+                  {strat === "Custom" ? (
+                    <>
+                      <button type="button" className="lo-link" onClick={() => putLegs([...legs, leg("Buy", "Stock", pick.expiryId, pick.strike, "100")], "Custom")}>Add stock</button>
+                      <button type="button" className="lo-link" onClick={() => putLegs([...legs, leg("Buy", "Call", pick.expiryId, pick.strike)], "Custom")}>Add call</button>
+                      <button type="button" className="lo-link" onClick={() => putLegs([...legs, leg("Buy", "Put", pick.expiryId, pick.strike)], "Custom")}>Add put</button>
+                    </>
+                  ) : (
+                    <button type="button" className="lo-link" onClick={() => setStrat("Custom")}>Customize</button>
+                  )}
+                </div>
               </div>
-              <div className="lo-cell">
-                <span className="lo-lab">Order type</span>
-                <Drop value={otype} options={ORDER_TYPES} onChange={setOtype} w={99} />
+              <div className="lo-row2">
+                <div className="lo-cell">
+                  <span className="lo-lab">Order type</span>
+                  <Drop value={otype} options={["Market", "Limit"]} onChange={setOtype} w={120} />
+                </div>
+                <div className="lo-cell">
+                  <span className="lo-lab">Limit</span>
+                  <Spin value={limit} onChange={setLimit} step={0.01} dp={2} w={180} disabled={otype === "Market"} prefix={<span className="lo-pre">|$|</span>} />
+                </div>
+                <span className="lo-ev">EV</span>
+                <div className="lo-cell">
+                  <span className="lo-lab">Duration</span>
+                  <Drop value={dur} options={DURATIONS} onChange={setDur} w={100} />
+                </div>
               </div>
-              <div className="lo-cell">
-                <span className="lo-lab">Limit</span>
-                <Spin value={limit} onChange={setLimit} step={0.01} dp={2} w={147} disabled={otype === "Market" || otype === "Stop" || otype === "Trailing stop"} prefix={<span className="lo-pre">|$|</span>} />
+              <div className="lo-row2">
+                <div className="lo-cell">
+                  <span className="lo-lab">Route</span>
+                  <Drop value={route} options={ROUTES} onChange={setRoute} w={88} />
+                </div>
+                <div className="lo-cell">
+                  <span className="lo-lab">Sub-route</span>
+                  <Drop value="" options={[]} w={88} disabled />
+                </div>
+                <div className="lo-cell">
+                  <span className="lo-lab">Account</span>
+                  <Drop value={acct} options={ACCOUNTS} onChange={setAcct} w={180} />
+                </div>
+                <button
+                  type="button"
+                  className="lo-btn lo-buy lo-send"
+                  onClick={() => setSent(`${strat}, ${legs.length} legs @ ${otype === "Market" ? "MKT" : limit} ${dur}`)}
+                >
+                  Send order
+                </button>
               </div>
-              <div className="lo-cell">
-                <span className="lo-lab">Duration</span>
-                <Drop value={dur} options={DURATIONS} onChange={setDur} w={82} />
+              <div className="lo-row3">
+                <button type="button" className="lo-link">Add conditions</button>
               </div>
             </div>
-            <div className="lo-row2">
-              <div className="lo-cell">
-                <span className="lo-lab">Route</span>
-                <Drop value={route} options={ROUTES} onChange={setRoute} w={85} />
+          ) : (
+            <div className="lo-panel">
+              <div className="lo-row2">
+                <div className="lo-cell">
+                  <span className="lo-lab">Qty</span>
+                  <Spin value={qty} onChange={setQty} step={1} dp={0} w={112} prefix={<span className="lo-pre lo-pre-ico"><svg viewBox="0 0 14 14"><path d="M3 2.5h6l2 2V12H3z M5 6h4M5 8h4M5 10h3" fill="none" stroke="currentColor" /></svg></span>} />
+                </div>
+                <div className="lo-cell">
+                  <span className="lo-lab">Order type</span>
+                  <Drop value={otype} options={ORDER_TYPES} onChange={setOtype} w={99} />
+                </div>
+                <div className="lo-cell">
+                  <span className="lo-lab">Limit</span>
+                  <Spin value={limit} onChange={setLimit} step={0.01} dp={2} w={147} disabled={otype === "Market" || otype === "Stop" || otype === "Trailing stop"} prefix={<span className="lo-pre">|$|</span>} />
+                </div>
+                <div className="lo-cell">
+                  <span className="lo-lab">Duration</span>
+                  <Drop value={dur} options={DURATIONS} onChange={setDur} w={82} />
+                </div>
               </div>
-              <div className="lo-cell">
-                <span className="lo-lab">Sub-route</span>
-                <Drop value="" options={[]} w={80} disabled />
+              <div className="lo-row2">
+                <div className="lo-cell">
+                  <span className="lo-lab">Route</span>
+                  <Drop value={route} options={ROUTES} onChange={setRoute} w={85} />
+                </div>
+                <div className="lo-cell">
+                  <span className="lo-lab">Sub-route</span>
+                  <Drop value="" options={[]} w={80} disabled />
+                </div>
+                <div className="lo-cell">
+                  <span className="lo-lab">Account</span>
+                  <Drop value={acct} options={ACCOUNTS} onChange={setAcct} w={221} />
+                </div>
+                {(["Buy", "Sell"] as const).map((a) => (
+                  <button
+                    key={a}
+                    type="button"
+                    className={`lo-btn ${a === "Buy" ? "lo-buy" : "lo-sell"}`}
+                    onClick={() =>
+                      setSent(
+                        mode === "stk"
+                          ? `${a} ${qty || 0} ${chainSym} @ ${otype === "Market" ? "MKT" : limit} ${dur}`
+                          : `${a} ${qty || 0} ${chainSym} ${dLabel(pickEx)} ${pick.strike.toFixed(2)} ${pick.side === "call" ? "Call" : "Put"} @ ${otype === "Market" ? "MKT" : limit} ${dur}`,
+                      )
+                    }
+                  >
+                    {a}
+                  </button>
+                ))}
               </div>
-              <div className="lo-cell">
-                <span className="lo-lab">Account</span>
-                <Drop value={acct} options={ACCOUNTS} onChange={setAcct} w={221} />
+              <div className="lo-row3">
+                <Check label="Special instructions" on={special} set={setSpecial} />
+                <Check label="Bracket order" on={bracket} set={setBracket} />
+                <button type="button" className="lo-link">Add conditions</button>
               </div>
-              <button type="button" className="lo-btn lo-buy" onClick={() => setSent(`Buy ${qty || 0} ${chainSym} ${dLabel(pickEx)} ${pick.strike.toFixed(2)} ${pick.side === "call" ? "Call" : "Put"} @ ${otype === "Market" ? "MKT" : limit} ${dur}`)}>
-                Buy
-              </button>
-              <button type="button" className="lo-btn lo-sell" onClick={() => setSent(`Sell ${qty || 0} ${chainSym} ${dLabel(pickEx)} ${pick.strike.toFixed(2)} ${pick.side === "call" ? "Call" : "Put"} @ ${otype === "Market" ? "MKT" : limit} ${dur}`)}>
-                Sell
-              </button>
             </div>
-            <div className="lo-row3">
-              <Check label="Special instructions" on={special} set={setSpecial} />
-              <Check label="Bracket order" on={bracket} set={setBracket} />
-              <button type="button" className="lo-link">Add conditions</button>
-            </div>
-          </div>
+          )}
           <div className="lo-foot">
             <button type="button" className="lo-snap">Snap quote</button>
             {sent && <span className="lo-sent">Order sent: {sent}</span>}
