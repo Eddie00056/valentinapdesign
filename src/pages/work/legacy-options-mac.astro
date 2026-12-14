@@ -12,7 +12,17 @@ import { LegacyOptions } from "../../components/legacyoptions/LegacyOptions";
 <Bare title="Legacy options order entry" bg="transparent">
   <div class="lo-laptop">
     <div class="lo-laptop-screen">
-      <img class="lo-app-bar" src="/website/case/gusto/v2/legacy/edge-toolbar.webp" alt="" draggable="false" />
+      <div class="lo-app-top">
+        <img class="lo-app-bar" src="/website/case/gusto/v2/legacy/edge-toolbar.webp" alt="" draggable="false" />
+        <!-- the toolbar's Order entry (x 290–351, y 54–94 of the strip, ×1.0653)
+             opens the ticket -->
+        <button
+          type="button"
+          class="lo-app-hit"
+          style="left:300px;top:53px;width:82px;height:52px"
+          aria-label="Order entry"
+          onclick="window.dispatchEvent(new Event('lo-order-entry'))"></button>
+      </div>
       <div class="lo-app-ws">
         <div class="lo-app-fit">
           <LegacyOptions client:load layout="side" />

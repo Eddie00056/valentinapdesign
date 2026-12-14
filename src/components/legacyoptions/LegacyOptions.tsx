@@ -319,7 +319,10 @@ export function LegacyOptions({ layout = "float" }: { layout?: "float" | "side" 
   /* ---- the Order entry window ---- */
   const first = chainFor(expiries[0]).find((r) => r.strike === ANCHOR_SPOT + 2.5) || chainFor(expiries[0])[20];
   const [pick, setPick] = useState<Pick>({ expiryId: expiries[0].id, strike: first.strike, side: "call", price: first.call.ask, action: "Buy" });
-  const [ticketOpen, setTicketOpen] = useState(true);
+  /* on the MacBook the ticket waits for the toolbar's Order entry (the
+     user: "hide the order entry by default and let me add it by clicking
+     on order entry in the top menu") — the page sends "lo-order-entry" */
+  const [ticketOpen, setTicketOpen] = useState(layout !== "side");
   const [ticketPos, setTicketPos] = useState<[number, number]>(layout === "side" ? [874, 0] : [568, 58]);
   const [qty, setQty] = useState("1");
   const [otype, setOtype] = useState("Limit");
@@ -372,6 +375,15 @@ export function LegacyOptions({ layout = "float" }: { layout?: "float" | "side" 
       putLegs(buildStrat(strat === "Custom" ? "Vertical call" : strat, pick.expiryId, pick.strike), strat === "Custom" ? "Vertical call" : strat);
     }
   };
+
+  useEffect(() => {
+    const open = () => {
+      setTicketOpen(true);
+      setTop("ticket");
+    };
+    window.addEventListener("lo-order-entry", open);
+    return () => window.removeEventListener("lo-order-entry", open);
+  }, []);
 
   const pickEx = expiries.find((e) => e.id === pick.expiryId) || expiries[0];
   const pickRows = chainFor(pickEx);
