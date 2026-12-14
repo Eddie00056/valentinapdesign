@@ -933,14 +933,23 @@ const VEDA_PATCH: Record<number, Slide> = {
        1235.2; captions on the halves' centres, 25% and 75%. Was the pair
        centred together, 64 apart, at 355.2 / 1155.2) */
     labels: [
-      { text: "Before", x: 25, y: 22, size: "lg" },
+      /* the caption 6px above the cut's top, which is 37 × 0.68 under the
+         frame's (tighten measures from the frame) */
+      { text: "Before", x: 25, y: 22, size: "lg", gap: 6 - 37 * 0.68 },
       { text: "After", x: 75, y: 22, size: "lg" },
     ],
     live: [
       {
         page: "legacy-order-entry",
-        x: 112 / 19.2,
-        y: 272.7 / 10.8,
+        /* (then "lets cut around the widget", the user: the order panel
+           alone — the window's title bar (37 of its 394), its 6px frame
+           and the Snap quote foot (from 327) clipped off. The cut is
+           1070 × 290 at the same 0.68, its left at (960 − 727.6) / 2 =
+           116.2 and its top at 272.7, so the frame moves up and left by
+           the clipped 37 and 6) */
+        x: (116.2 - 6 * 0.68) / 19.2,
+        y: (272.7 - 37 * 0.68) / 10.8,
+        css: ".lw{clip-path:inset(37px 6px 67px 6px)}",
         w: 736 / 19.2,
         h: (1000 - 272.7) / 10.8,
         vw: 1280,
