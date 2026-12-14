@@ -921,8 +921,28 @@ const VEDA_PATCH: Record<number, Slide> = {
     /* the stocks ticket alone (the user, 2026-11-19: "remove the options
        only widget and keep stocks only. center it and remove the label"):
        its own height, at the pair's scale, centred on the slide */
-    labels: [],
+    /* (2026-12-14, the user: "add the side by side before and after of the
+       widget" — on this slide only): the legacy ticket (Before) at 67's
+       0.68, 736 of its 1082, then 64, then the ticket as it was (After),
+       the pair centred across: (1920 − 736 − 64 − 409.6) / 2 = 355.2. Tops
+       level at 272.7, both growing downward; captions 6px above (tighten).
+       Was the ticket alone, centred at x 755.2 */
+    labels: [
+      { text: "Before", x: (355.2 + 736 / 2) / 19.2, y: 22, size: "lg" },
+      { text: "After", x: (1155.2 + 409.6 / 2) / 19.2, y: 22, size: "lg" },
+    ],
     live: [
+      {
+        page: "legacy-order-entry",
+        x: 355.2 / 19.2,
+        y: 272.7 / 10.8,
+        w: 736 / 19.2,
+        h: (1000 - 272.7) / 10.8,
+        vw: 1280,
+        vh: 1000,
+        fit: ".lw",
+        mode: "width",
+      },
       {
         ...slides[49].live[0],
         /* 10% of the slide higher (the user, 2026-11-19), and its top held
@@ -938,7 +958,7 @@ const VEDA_PATCH: Record<number, Slide> = {
            "order placed" banner under it */
         mode: "width",
         w: 409.6 / 19.2,
-        x: (100 - 409.6 / 19.2) / 2,
+        x: 1155.2 / 19.2,
         y: 272.7 / 10.8,
         h: (1000 - 272.7) / 10.8,
         /* the snackbar at the slide's foot: (935 − 272.7) / 1.3474 = 491.5 */
