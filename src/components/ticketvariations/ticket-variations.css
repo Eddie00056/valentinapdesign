@@ -1650,7 +1650,12 @@ html.tv-quiet .ob-stage [data-open]::after {
    lower the opacity on the other components within the widget"): the
    body's parts but the toggle, the foot's but the CTAs */
 /* (2026-12-07: back — the user meant the side-by-side focus, not this) */
-.tv-deck[data-focus="5"] .tv-box .ob-stage .st-body > :not(.st-side),
+/* (2026-12-14, the user: the slide's story is the error now — "highlight
+   the field that the story is talking about": Quantity, its label and its
+   message, stays lit with the side controls; the fields block itself is
+   no longer faded whole, its other lines are) */
+.tv-deck[data-focus="5"] .tv-box .ob-stage .st-body > :not(.st-side, :has(.ob-params)),
+.tv-deck[data-focus="5"] .tv-box .ob-stage .ob-params > :not(.ob-line[data-checked]),
 .tv-deck[data-focus="5"] .tv-box .ob-stage .ob-foot > :not(.ob-ctas) {
   opacity: 0.3;
   transition: opacity 0.3s ease;
