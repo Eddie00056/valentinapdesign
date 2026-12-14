@@ -322,7 +322,8 @@ export function StockTicket({
   check,
   demo = false,
 }: {
-  /** Where the share count starts (default 10). */
+  /** Where the share count starts (default 10). 0 with `check`: the
+      field starts empty, no default. */
   startQty?: number;
   /** Inline errors on Quantity (the deck's Buy and Sell slide, the user,
       2026-12-14: "different error treatments … inline error messages").
@@ -427,6 +428,9 @@ export function StockTicket({
   /* How far off the followed quote the limit sits, as a percentage. */
   const [offset, setOffset] = useState(1);
   const [qty, setQty] = useState(startQty ?? 10);
+  /* the count as typed, while the ticket checks it: empty and 0 are
+     answers it can hold (and be told off for), not ones it clamps to 1 */
+  const [qtyRaw, setQtyRaw] = useState(startQty === 0 ? "" : String(startQty ?? 10));
   const [amount, setAmount] = useState(startAmount ?? 500);
   const [limitPx, setLimitPx] = useState(+(PX_BASE + 0.01).toFixed(2));
   /* the switch variant's stop-limit unit and its % off the stop */
@@ -665,8 +669,12 @@ export function StockTicket({
      on a buy, the position on a sale. Read at the market, a cent either
      side, as the order would be written. */
   const checkAs: Side | null = check === "live" ? side : check === "submit" ? pressed : null;
-  const qtyError = (s: Side | null): string | null => {
+  const qtyError = (s: Side | null, asked = !!pressed): string | null => {
     if (!s) return null;
+    /* no count: a 0 typed is wrong at once; a field left empty only once
+       an order is asked for */
+    if (!dollars && qty < 1)
+      return qtyRaw !== "" || asked ? "Enter a quantity of at least 1 share." : null;
     const at = s === "buy" ? ask : bid;
     const most = Math.floor(BUYING_POWER / at);
     if (s === "buy") {
@@ -681,14 +689,14 @@ export function StockTicket({
   /** Sell, Buy or Submit: on to the confirmation, unless Quantity is wrong
       for that side — then the error, and no confirmation. */
   function ask_(s: Side) {
-    if (check === "submit") setPressed(s);
-    if (check && qtyError(s)) return;
+    if (check) setPressed(s);
+    if (check && qtyError(s, true)) return;
     setConfirming(s);
   }
 
-  /* The demo: 10, a 0 typed after it — 100, over the limit, and the error
-     unrolls on that keystroke — held, then the 0 taken back and the error
-     folds. Plays until the ticket is touched. */
+  /* The demo: the empty field taken, a 0 typed — the error unrolls on
+     that keystroke — held, then the 0 taken back and the error folds.
+     Plays until the ticket is touched. */
   useEffect(() => {
     if (!demoOn) return;
     const ts: number[] = [];
@@ -697,14 +705,19 @@ export function StockTicket({
     const loop = () => {
       t = 0;
       at(1400, () => setTyping(true));
-      at(650, () => setQty(100));
-      at(2800, () => setQty(10));
+      at(650, () => typeQty("0"));
+      at(2800, () => typeQty(""));
       at(600, () => setTyping(false));
       at(900, loop);
     };
     loop();
     return () => ts.forEach(clearTimeout);
   }, [demoOn]);
+  function typeQty(raw: string) {
+    const d = raw.replace(/\D/g, "").slice(0, 4);
+    setQtyRaw(d);
+    setQty(d === "" ? 0 : parseInt(d, 10));
+  }
   const takeOver = demoOn
     ? () => {
         setDemoOn(false);
@@ -713,6 +726,7 @@ export function StockTicket({
     : undefined;
 
   function bumpQty(delta: number) {
+    if (check) return typeQty(String(Math.min(9999, Math.max(1, qty + delta))));
     setQty((q) => Math.min(9999, Math.max(1, q + delta)));
   }
 
@@ -966,10 +980,11 @@ export function StockTicket({
                       prefixAria="What the order is counted in"
                       unitMorph={UNIT_CYCLE ? { key: "Shares", side: "suffix" } : undefined}
                       morphFrom={UNIT_CYCLE && unitCycled.current ? qtyFrom.current : undefined}
-                      value={String(qty)}
+                      value={check ? qtyRaw : String(qty)}
                       reduce={reduce}
                       spring={spring}
                       onChange={(raw) => {
+                        if (check) return typeQty(raw);
                         const v = parseInt(raw.replace(/\D/g, ""), 10);
                         setQty(
                           Number.isFinite(v) ? Math.min(9999, Math.max(1, v)) : 1,

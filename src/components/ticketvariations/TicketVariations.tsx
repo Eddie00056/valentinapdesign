@@ -666,12 +666,13 @@ const STEPS: Step[] = [
     tickets: [
       /* (2026-12-14, the user: the slide shows the two error treatments —
          inline messages on both. The toggle knows the side up front, so
-         its count is checked as it changes: a demo types it over the
-         limit and back. The buttons learn the side only when pressed, so
-         the press checks it: the count starts at 100, over the limit on
-         either side, for the user to click Sell or Buy live) */
-      { id: "side-toggle", name: "Side toggle", view: () => <StockTicket variant="cycle" sides="toggle" check="live" demo /> },
-      { id: "now-sides", name: "Now", view: () => <StockTicket variant="cycle" sides="buttons" check="submit" startQty={100} /> },
+         its count is checked as it changes. The buttons learn the side
+         only when pressed, so the press checks it. Then: "remove the 10
+         default" — both start empty; the toggle's demo types a 0 and the
+         error shows at once; on the buttons the user clicks Sell or Buy
+         live into the empty field) */
+      { id: "side-toggle", name: "Side toggle", view: () => <StockTicket variant="cycle" sides="toggle" check="live" demo startQty={0} /> },
+      { id: "now-sides", name: "Now", view: () => <StockTicket variant="cycle" sides="buttons" check="submit" startQty={0} /> },
     ],
   },
 ];
