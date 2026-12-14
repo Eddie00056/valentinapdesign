@@ -11,13 +11,16 @@ interface Props {
   /* new on a slide that continues the last (veda's VEDA_SAME): it still
      fades in while what carried over stays put */
   fresh?: boolean;
+  /** the click it steps back on (dims), as a label's `dimAt` */
+  dimAt?: number;
 }
-const { src, x, y, w, cls = "gd-media-shot", s, fresh } = Astro.props;
+const { src, x, y, w, cls = "gd-media-shot", s, fresh, dimAt } = Astro.props;
 ---
 
 <img
   class:list={[cls, s != null && "gd-fade", fresh && "gd-fresh"]}
   data-s={s ?? undefined}
+  data-dim-at={dimAt ?? undefined}
   src={`/website/case/gusto/v2/${src}.webp`}
   alt=""
   loading="lazy"

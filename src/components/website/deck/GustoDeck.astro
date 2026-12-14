@@ -926,7 +926,11 @@ const VEDA_PATCH: Record<number, Slide> = {
        the live cut's 727.6 wide, centred in the left half, top 272.7 */
     /* ("make the before widget slightly smaller. it looks too wide"):
        640 wide, still centred in its half, top level with the After's */
-    shots: [{ src: "widget-tsla-bracket-cut", x: (960 - 640) / 2 / 19.2, y: 272.7 / 10.8, w: 640 / 19.2 }],
+    /* ("on click lower opacity on the before so I can allow viewer to
+       focus on the after"): one click, the Before and its caption step
+       back (dimAt → 0.24) */
+    steps: 1,
+    shots: [{ src: "widget-tsla-bracket-cut", x: (960 - 640) / 2 / 19.2, y: 272.7 / 10.8, w: 640 / 19.2, dimAt: 1 }],
     /* ("add a page divider"): a 1px hairline down the slide's middle,
        then "make it full lenght": the slide's whole height, 0–1080 */
     boxes: [{ x: 959.5 / 19.2, y: 0, w: 1 / 19.2, h: 100, c: "rgba(255,255,255,0.12)" }],
@@ -945,7 +949,7 @@ const VEDA_PATCH: Record<number, Slide> = {
        1235.2; captions on the halves' centres, 25% and 75%. Was the pair
        centred together, 64 apart, at 355.2 / 1155.2) */
     labels: [
-      { text: "Before", x: 25, y: 22, size: "lg" },
+      { text: "Before", x: 25, y: 22, size: "lg", dimAt: 1 },
       { text: "After", x: 75, y: 22, size: "lg" },
     ],
     live: [
