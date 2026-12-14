@@ -226,13 +226,11 @@ const ROADMAP = explorations ? [92] : [];
    comparison of the options trading workflow"). 93 is a free Veda number. */
 const OPTCMP = explorations ? [93] : [];
 /* explorations: before 85 ("Designing the system, not just the widget",
-   26 on the counter), the option chain prototype to drive by hand (the
-   user, 2026-12-14: "allow me to manually change everything") — live
-   prices, no scripted overlays. 94 is a free
-   Veda number. */
+   26 on the counter), a prototype to drive by hand (the user, 2026-12-14:
+   "allow me to manually change everything") — first the chain-to-order
+   workspace, then "the old design prototype actually": the legacy
+   widget's click-through. 94 is a free Veda number. */
 const CHAINPLAY = explorations ? [94] : [];
-/* 94's frame, in canvas px (measured to centre the chain + ticket) */
-const PLAY_W = 1075.2, PLAY_H = 568.1, PLAY_X = 422.4, PLAY_Y = 256.3;
 /* 93's After frame, in canvas px (measured to centre the chain + ticket) */
 const OPT_W = 700, OPT_H = 369.6, OPT_X = 1090, OPT_Y = 307.5;
 const VEDA_ORDER = explorations
@@ -1025,25 +1023,28 @@ const VEDA_PATCH: Record<number, Slide> = {
       },
     ],
   },
-  /* 94: the option chain prototype, by hand (CHAINPLAY): 36's
-     chain-to-order frame without `static` (prices tick) and without 36's
-     pairOverlays: chain and ticket both on arrival, centred, every field
-     editable; a bid or ask re-writes the ticket, × closes it (`closed`,
-     the chain alone, left the chain off-centre: its column stays held) */
+  /* 94: the old design's prototype, by hand (CHAINPLAY; the user, after
+     the chain-to-order version: "i want the old design prototype
+     actually" — the legacy widget click-through): legacy-order-entry
+     whole, uncut, every state clickable (the STK badge → its menu →
+     Option / Vertical / Custom). At 0.9 (973.8 wide), centred across,
+     top 180: the tallest state (vertical, 808 × 0.9 = 727) ends at 907 */
   94: {
-    corner: "Option chain",
+    corner: "Existing order entry",
     shots: [],
     boxes: [],
     labels: [],
     live: [
       {
-        ...slides[50].live[0],
-        page: "chain-to-order?bare",
-        init: undefined,
-        x: PLAY_X / 19.2,
-        y: PLAY_Y / 10.8,
-        w: PLAY_W / 19.2,
-        h: PLAY_H / 10.8,
+        page: "legacy-order-entry",
+        x: (1920 - 973.8) / 2 / 19.2,
+        y: 180 / 10.8,
+        w: 973.8 / 19.2,
+        h: (1000 - 180) / 10.8,
+        vw: 1280,
+        vh: 1000,
+        fit: ".lw",
+        mode: "width",
       },
     ],
   },
