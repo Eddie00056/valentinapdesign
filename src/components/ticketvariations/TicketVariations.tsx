@@ -664,8 +664,14 @@ const STEPS: Step[] = [
   {
     name: "5. Buy and sell buttons",
     tickets: [
-      { id: "side-toggle", name: "Side toggle", view: () => <StockTicket variant="cycle" sides="toggle" /> },
-      { id: "now-sides", name: "Now", view: () => <StockTicket variant="cycle" sides="buttons" /> },
+      /* (2026-12-14, the user: the slide shows the two error treatments —
+         inline messages on both. The toggle knows the side up front, so
+         its count is checked as it changes: a demo types it over the
+         limit and back. The buttons learn the side only when pressed, so
+         the press checks it: the count starts at 100, over the limit on
+         either side, for the user to click Sell or Buy live) */
+      { id: "side-toggle", name: "Side toggle", view: () => <StockTicket variant="cycle" sides="toggle" check="live" demo /> },
+      { id: "now-sides", name: "Now", view: () => <StockTicket variant="cycle" sides="buttons" check="submit" startQty={100} /> },
     ],
   },
 ];

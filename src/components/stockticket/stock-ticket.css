@@ -577,3 +577,101 @@
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
+
+/* ---- inline errors (StockTicket `check`) ----
+   The deck's Buy and Sell slide (the user, 2026-12-14). One message under
+   the field it is about, in the ticket's caption register — right-aligned
+   under the field as .ob-line-ctl's captions are, running left under the
+   label where it is longer than the field — and the field itself in the
+   error ink: a rim, a plate, the figure. The variations' error tokens. */
+.st-stage {
+  --err: #e5837a;
+  --err-rim: rgba(240, 113, 97, 0.55);
+  --err-rim-on: #f07161;
+  --err-plate: #2a1b19;
+}
+.st-check {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  width: var(--line-w);
+}
+/* the label stays on the field's line as the message opens under it */
+.ob-stage .ob-line[data-checked] {
+  align-items: flex-start;
+}
+.ob-stage .ob-line[data-checked] > .ob-line-k {
+  justify-content: center;
+  min-height: var(--field-h);
+}
+.st-check > .ob-field {
+  position: relative;
+}
+.st-check > .ob-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 1px solid transparent;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 1 !important;
+  transition: border-color 0.15s ease;
+}
+.ob-stage .st-check[data-err] > .ob-field.ob-field {
+  background: var(--err-plate);
+}
+.st-check[data-err] > .ob-field::after {
+  border-color: var(--err-rim) !important;
+}
+.st-check[data-err]:focus-within > .ob-field::after,
+.st-check[data-err][data-typing] > .ob-field::after {
+  border-color: var(--err-rim-on) !important;
+}
+.ob-stage .st-check[data-err] :is(input, .ob-roll-over, .ob-unit) {
+  color: var(--err);
+  transition: color 0.15s ease;
+}
+.st-err {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 0;
+  padding-top: 4px;
+  font-size: 11px;
+  line-height: 14px;
+  white-space: nowrap;
+  color: var(--err);
+  font-variant-numeric: tabular-nums;
+}
+.st-err-icon {
+  flex: none;
+  margin-top: 1px;
+}
+
+/* the demo's typing: the field as it is with the caret in it, and a caret
+   after the figure (the input itself never takes focus, so the deck keeps
+   the keyboard) */
+.ob-stage .st-check[data-typing] > .ob-field.ob-field {
+  background: var(--chip-sel);
+}
+.st-check[data-typing]:not([data-err]) > .ob-field::after {
+  border-color: var(--up) !important;
+}
+.ob-stage .st-check[data-err][data-typing] > .ob-field.ob-field {
+  background: var(--err-plate);
+}
+.st-check[data-typing] .ob-roll-over::after {
+  content: "";
+  width: 1px;
+  height: 14px;
+  margin-left: 1px;
+  background: currentColor;
+  animation: st-caret 1s steps(1) infinite;
+}
+@keyframes st-caret {
+  50% {
+    opacity: 0;
+  }
+}

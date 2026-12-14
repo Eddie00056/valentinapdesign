@@ -262,6 +262,22 @@ const SYMBOL = symbolOr("DASH");
     the change this pill reports matches the one they do. */
 const PREV_CLOSE = rebase(192.91, 194.29);
 
+/* What this account can do, for the inline checks (`check`): the same
+   figures as the variations' error pages (useTicket). */
+const BUYING_POWER = 5200;
+const POSITION = 40;
+
+/** The error mark: the fractional flow's, as the variations wear it. */
+function ErrIcon() {
+  return (
+    <svg className="st-err-icon" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <circle cx="8" cy="8" r="6.9" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M8 4.6v4.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="8" cy="11.2" r="0.9" fill="currentColor" />
+    </svg>
+  );
+}
+
 /** A price, as prices are written on this ticket. */
 const money = (x: number) => `$${Math.abs(x).toFixed(2)}`;
 
@@ -302,7 +318,22 @@ export function StockTicket({
   sides = SIDES_URL,
   startUnit,
   startAmount,
+  startQty,
+  check,
+  demo = false,
 }: {
+  /** Where the share count starts (default 10). */
+  startQty?: number;
+  /** Inline errors on Quantity (the deck's Buy and Sell slide, the user,
+      2026-12-14: "different error treatments … inline error messages").
+      "live": the side is already known (the toggle), so the count is
+      checked as it changes; "submit": the side exists only once Sell or
+      Buy is pressed, so that press checks it — then it stays live until
+      the count is put right. Off by default: no other ticket checks. */
+  check?: "live" | "submit";
+  /** With `check: "live"`: the count types itself over the limit and back,
+      on a loop, until someone takes the ticket. */
+  demo?: boolean;
   /** Where the order starts counted (the deck's input-field slide,
       2026-12-08: both designs in Dollars at $10). Default Shares, $500. */
   startUnit?: "Shares" | "Dollars";
@@ -395,7 +426,7 @@ export function StockTicket({
   const [limitMode, setLimitMode] = useState<LimitMode>("Limit price");
   /* How far off the followed quote the limit sits, as a percentage. */
   const [offset, setOffset] = useState(1);
-  const [qty, setQty] = useState(10);
+  const [qty, setQty] = useState(startQty ?? 10);
   const [amount, setAmount] = useState(startAmount ?? 500);
   const [limitPx, setLimitPx] = useState(+(PX_BASE + 0.01).toFixed(2));
   /* the switch variant's stop-limit unit and its % off the stop */
@@ -439,6 +470,12 @@ export function StockTicket({
   const [confirming, setConfirming] = useState<Side | null>(null);
   // the toggle exploration's side, picked before the order is written
   const [side, setSide] = useState<Side>("buy");
+  /* the side Quantity is checked as: the toggle's, all along, when the
+     ticket checks live; the last button pressed when it checks on submit */
+  const [pressed, setPressed] = useState<Side | null>(null);
+  /* the demo's typing: the field drawn focused, a caret after the figure */
+  const [typing, setTyping] = useState(false);
+  const [demoOn, setDemoOn] = useState(demo);
   const subT = useRef<number | undefined>(undefined);
 
   const wantsLimit = type === "Limit" || type === "Stop limit";
@@ -624,6 +661,57 @@ export function StockTicket({
     subT.current = window.setTimeout(() => setToast(null), 2600);
   }
 
+  /* Quantity's one check, on the side the order would be: buying power
+     on a buy, the position on a sale. Read at the market, a cent either
+     side, as the order would be written. */
+  const checkAs: Side | null = check === "live" ? side : check === "submit" ? pressed : null;
+  const qtyError = (s: Side | null): string | null => {
+    if (!s) return null;
+    const at = s === "buy" ? ask : bid;
+    const most = Math.floor(BUYING_POWER / at);
+    if (s === "buy") {
+      if (dollars ? amount > BUYING_POWER : qty > most)
+        return dollars ? `Your buying power is ${total(BUYING_POWER)}.` : `Your buying power covers ${most} shares.`;
+      return null;
+    }
+    return (dollars ? amount / at : qty) > POSITION ? `You have ${POSITION} shares to sell.` : null;
+  };
+  const qtyErr = qtyError(checkAs);
+
+  /** Sell, Buy or Submit: on to the confirmation, unless Quantity is wrong
+      for that side — then the error, and no confirmation. */
+  function ask_(s: Side) {
+    if (check === "submit") setPressed(s);
+    if (check && qtyError(s)) return;
+    setConfirming(s);
+  }
+
+  /* The demo: 10, a 0 typed after it — 100, over the limit, and the error
+     unrolls on that keystroke — held, then the 0 taken back and the error
+     folds. Plays until the ticket is touched. */
+  useEffect(() => {
+    if (!demoOn) return;
+    const ts: number[] = [];
+    let t = 0;
+    const at = (ms: number, f: () => void) => ts.push(window.setTimeout(f, (t += ms)));
+    const loop = () => {
+      t = 0;
+      at(1400, () => setTyping(true));
+      at(650, () => setQty(100));
+      at(2800, () => setQty(10));
+      at(600, () => setTyping(false));
+      at(900, loop);
+    };
+    loop();
+    return () => ts.forEach(clearTimeout);
+  }, [demoOn]);
+  const takeOver = demoOn
+    ? () => {
+        setDemoOn(false);
+        setTyping(false);
+      }
+    : undefined;
+
   function bumpQty(delta: number) {
     setQty((q) => Math.min(9999, Math.max(1, q + delta)));
   }
@@ -714,7 +802,7 @@ export function StockTicket({
   const title = `${SYMBOL} Common Stock`;
 
   return (
-    <div className="ob-stage st-stage" data-variant={variant}>
+    <div className="ob-stage st-stage" data-variant={variant} onPointerDownCapture={takeOver}>
       {/* The ticket and its confirmation share one box, so the panel can
           be placed on the WIDGET rather than on the window — see
           .ob-deck. The scrim stays outside it: that one belongs to the
@@ -792,12 +880,17 @@ export function StockTicket({
                     place what this field then had to print in another —
                     and with the size at the top, the row that governed it
                     would have sat underneath it. */}
-                <div className="ob-line">
+                <div className="ob-line" data-checked={check ? "" : undefined}>
                   <span className="ob-line-k">
                     <span className="ob-line-label">
                       {dollars ? "Amount" : "Quantity"}
                     </span>
                   </span>
+                  <div
+                    className="st-check"
+                    data-err={qtyErr ? "" : undefined}
+                    data-typing={typing ? "" : undefined}
+                  >
                   {dollars ? (
                     <PriceField
                       ariaLabel="Amount"
@@ -885,6 +978,19 @@ export function StockTicket({
                       onStep={bumpQty}
                     />
                   )}
+                  {/* the error, unrolled under its field — the ticket's
+                      caption register (.ob-line-ctl), in the error ink */}
+                  <AnimatePresence initial={false}>
+                    {qtyErr && (
+                      <Unroll key="err">
+                        <p className="st-err" role="alert">
+                          <ErrIcon />
+                          <span>{qtyErr}</span>
+                        </p>
+                      </Unroll>
+                    )}
+                  </AnimatePresence>
+                  </div>
                 </div>
 
                 <div className="ob-line">
@@ -1430,7 +1536,7 @@ export function StockTicket({
                   type="button"
                   className="ob-cta st-cta"
                   data-side="submit"
-                  onClick={() => setConfirming(side)}
+                  onClick={() => ask_(side)}
                   whileTap={reduce ? undefined : { scale: 0.97 }}
                   transition={spring}
                 >
@@ -1444,7 +1550,7 @@ export function StockTicket({
                   type="button"
                   className="ob-cta st-cta"
                   data-side={s}
-                  onClick={() => setConfirming(s)}
+                  onClick={() => ask_(s)}
                   /* The same 0.97 the title-bar icons and the glass button
                      set all take on press. */
                   whileTap={reduce ? undefined : { scale: 0.97 }}
