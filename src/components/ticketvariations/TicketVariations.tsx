@@ -668,10 +668,11 @@ const STEPS: Step[] = [
          inline messages on both. The toggle knows the side up front, so
          its count is checked as it changes. The buttons learn the side
          only when pressed, so the press checks it. Then: "remove the 10
-         default" — both start empty; the toggle's demo types a 0 and the
-         error shows at once; on the buttons the user clicks Sell or Buy
-         live into the empty field) */
-      { id: "side-toggle", name: "Side toggle", view: () => <StockTicket variant="cycle" sides="toggle" check="live" demo startQty={0} /> },
+         default" — both start empty; on the toggle a 0 typed shows the
+         error at once, on the buttons a click on Sell or Buy does. No
+         demo: "do not show the error automatically. let me interact with
+         it" — the user drives both, live) */
+      { id: "side-toggle", name: "Side toggle", view: () => <StockTicket variant="cycle" sides="toggle" check="live" startQty={0} /> },
       { id: "now-sides", name: "Now", view: () => <StockTicket variant="cycle" sides="buttons" check="submit" startQty={0} /> },
     ],
   },
