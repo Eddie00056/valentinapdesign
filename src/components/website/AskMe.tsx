@@ -26,6 +26,7 @@ type Msg = { role: "user" | "assistant"; content: string; note?: boolean };
 
 const MAX = 500;
 const ERR_MARK = "\u0001ERR";
+const RESET_MARK = "\u0001RESET"; // the server restarted the reply
 const STORE = "ask-me:v1";
 
 const pathOf = () => (typeof location === "undefined" ? "" : location.pathname.replace(/\/+$/, "") || "/");
@@ -119,8 +120,9 @@ export default function AskMe({ copy, projects }: { copy: Copy; projects: readon
       setMsgs((m) => {
         const out = m.slice();
         const last = out[out.length - 1];
-        // keep what had already arrived; the note goes after it
-        if (last?.role === "assistant" && !last.content) out.pop();
+        // a reply that broke off is dropped: half a sentence (and a link
+        // pulled from it) would read as an answer
+        if (last?.role === "assistant") out.pop();
         return [...out, { role: "assistant", content: copy.messages[key], note: true }];
       });
     try {
@@ -142,7 +144,8 @@ export default function AskMe({ copy, projects }: { copy: Copy; projects: readon
         if (done) break;
         text += value;
         const broken = text.includes(ERR_MARK);
-        const shown = text.split(ERR_MARK)[0];
+        // after a restart, only the newest attempt counts
+        const shown = text.split(ERR_MARK)[0].split(RESET_MARK).pop() ?? "";
         setMsgs((m) => {
           const out = m.slice();
           out[out.length - 1] = { role: "assistant", content: shown };

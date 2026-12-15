@@ -20,6 +20,9 @@
 import { streamReply } from "./ai-provider.js";
 
 export const ERR_MARK = "\u0001ERR";
+export const RESET_MARK = "\u0001RESET"; // the reply restarts: clear what arrived so far
+const ATTEMPTS = 3;
+const RETRY_MS = [600, 1500];
 const MAX_QUESTION = 500;
 const MAX_TURNS = 12;
 const MAX_ANSWER_CHARS = 4000;
@@ -107,12 +110,16 @@ function systemPrompt(ctx, page) {
 
 /* local testing without a key: `wrangler dev --var CHAT_STUB:1` streams a
    canned reply. Never set on Cloudflare. */
-async function* stub() {
+// CHAT_STUB=flaky breaks every other reply part-way, to check the restart
+let stubCalls = 0;
+async function* stub(flaky) {
+  const breaks = flaky && stubCalls++ % 2 === 0;
   const text =
     "This is a test reply, streamed word by word so the panel can be checked without an API key. " +
     "It mentions Order entry so the case-study link appears under it.";
-  for (const w of text.split(/(?<= )/)) {
+  for (const [i, w] of text.split(/(?<= )/).entries()) {
     await new Promise((r) => setTimeout(r, 40));
+    if (breaks && i === 6) throw new Error("stub: high demand");
     yield w;
   }
 }
@@ -144,17 +151,35 @@ export async function chat(req, env, ctx, url) {
 
   if ((await countVisit(req, env, ctx)) > PER_HOUR) return json({ error: "limit" }, 429);
 
-  let pieces, first;
-  try {
-    if (env.CHAT_STUB === "1") pieces = stub();
-    else {
-      const knowledge = await loadContext(env, url.origin);
-      pieces = streamReply({ system: systemPrompt(knowledge, page), messages, maxTokens: MAX_TOKENS, env, signal: req.signal });
+  // Gemini's free tier sometimes turns a call away mid-reply ("high
+  // demand"). So a reply gets up to ATTEMPTS tries: a failure before the
+  // first words is retried unseen; one part-way sends RESET_MARK, the panel
+  // clears what it had, and the reply starts over. Only when every try fails
+  // does the visitor see the error copy.
+  const begin = async () => {
+    if (env.CHAT_STUB === "1" || env.CHAT_STUB === "flaky") return stub(env.CHAT_STUB === "flaky");
+    const knowledge = await loadContext(env, url.origin);
+    return streamReply({ system: systemPrompt(knowledge, page), messages, maxTokens: MAX_TOKENS, env, signal: req.signal });
+  };
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  // start a reply and wait for its first words, retrying unseen
+  const opening = async (tries) => {
+    for (let i = 0; ; i++) {
+      try {
+        const pieces = await begin();
+        return { pieces, first: await pieces.next(), used: i + 1 };
+      } catch (err) {
+        console.error("chat:", err);
+        if (i + 1 >= tries || req.signal?.aborted) throw err;
+        await wait(RETRY_MS[i] ?? 1500);
+      }
     }
-    // wait for the first words, so a failed call is a clean error, not an empty reply
-    first = await pieces.next();
-  } catch (err) {
-    console.error("chat:", err);
+  };
+
+  let open;
+  try {
+    open = await opening(ATTEMPTS);
+  } catch {
     return json({ error: "error" }, 502);
   }
 
@@ -162,15 +187,28 @@ export async function chat(req, env, ctx, url) {
   const w = writable.getWriter();
   ctx?.waitUntil(
     (async () => {
+      let { pieces, first, used } = open;
       try {
-        if (!first.done) await w.write(enc.encode(first.value));
         for (;;) {
-          const next = await pieces.next();
-          if (next.done) break;
-          await w.write(enc.encode(next.value));
+          try {
+            if (!first.done) await w.write(enc.encode(first.value));
+            for (;;) {
+              const next = await pieces.next();
+              if (next.done) break;
+              await w.write(enc.encode(next.value));
+            }
+            break;
+          } catch (err) {
+            console.error("chat stream:", err);
+            if (used >= ATTEMPTS || req.signal?.aborted) throw err;
+            await wait(RETRY_MS[used - 1] ?? 1500);
+            const again = await opening(ATTEMPTS - used);
+            await w.write(enc.encode(RESET_MARK));
+            ({ pieces, first } = again);
+            used += again.used;
+          }
         }
-      } catch (err) {
-        console.error("chat stream:", err);
+      } catch {
         await w.write(enc.encode(ERR_MARK)).catch(() => {});
       } finally {
         await w.close().catch(() => {});
