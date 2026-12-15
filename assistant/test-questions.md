@@ -29,6 +29,8 @@ This file is for testing only: the chat never reads it.
 - How do you decide what goes into an MVP?
 - What's a project you're proud of that isn't about design?
 - How did you keep your design files organized?
+- What's your biggest strength?
+- Why should we hire you?
 
 ## /website/questrade-pro
 - How did you redesign order entry?

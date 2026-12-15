@@ -147,3 +147,12 @@ A: The hardest thing about designing in fintech is designing for errors. People 
 Buying and selling are a good example. They're opposite actions, and mixing them up is one of the most expensive mistakes a trader can make. On order entry, I first proposed a buy/sell switch at the top of the form so we could flag problems early. The team was split, so we tested it against separate Buy and Sell buttons at the end.
 
 The buttons won. They made traders choose deliberately at the moment they placed the order, which prevented wrong-side trades. That's what I love about this work: the fastest design isn't always the safest one, and testing showed us which one to pick.
+
+Q: What's your biggest strength?
+Use for: strengths, what makes you a good designer, why someone should hire you, what you bring to a team.
+A: My biggest strength is that I really care about the work, the team and the clients we're designing for. I want to make things I'm proud of, so I push the bar where I can, bring in the right people and see it through to launch.
+
+Before we launched Edge Mobile, I interviewed some of our most valuable clients and learned that finding features was slowing them down. Onboarding wasn't in the plan and we were two weeks from code freeze, but I brought it to the product manager and engineering anyway. We shipped a short carousel, and support requests about finding features dropped 40% from beta to launch.
+
+That same care shows up beyond my own features. When our design files got hard to navigate, I built a shared system for organizing them, and four product teams adopted it.
+
