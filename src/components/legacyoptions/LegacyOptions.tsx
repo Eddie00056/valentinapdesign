@@ -299,6 +299,82 @@ function buildStrat(name: string, ex: string, k: number): Leg[] {
 
 type Pick = { expiryId: string; strike: number; side: OptionSide; price: number; action: "Buy" | "Sell" };
 
+/* ---- the MacBook's other windows, as faded skeletons (the user,
+   2026-12-15: "lets add the same concept to slide 35" — the deck's other
+   MacBook, ChainLoop's ?fakes): the screen around the chain filled, a
+   watchlist in the ticket's slot until Order entry opens and pushes it
+   down under the ticket, a table and a chart on the row below. In the
+   chain's own units (the page draws it at 1.2): the workspace runs to
+   1425 × 824, windows 10 apart. Legacy in shape (square, a title band),
+   muted far under the real windows. */
+const SK_R = 1425;
+const SK_B = 824;
+const SK_GAP = 10;
+const skRand = (n: number) => {
+  const x = Math.sin(n * 12.9898) * 43758.5453;
+  return x - Math.floor(x);
+};
+const SK_LINE = (() => {
+  let y = 26;
+  const pts: string[] = [];
+  for (let k = 0; k <= 40; k++) {
+    y = Math.max(6, Math.min(36, y + (skRand(k + 3) - 0.56) * 6));
+    pts.push(`${(k * 2.5).toFixed(1)},${y.toFixed(1)}`);
+  }
+  return pts.join(" ");
+})();
+function SkTable({ cols, rows, seed }: { cols: number[]; rows: number; seed: number }) {
+  const bar = (w: number, n: number) => <b style={{ width: `${Math.round(w * (0.55 + skRand(n) * 0.4) * 100)}%` }} />;
+  return (
+    <span className="lo-sk-list">
+      <span className="lo-sk-row is-th">{cols.map((f, c) => <span key={c} style={{ flex: f }}><b style={{ width: "50%" }} /></span>)}</span>
+      {Array.from({ length: rows }, (_, r) => (
+        <span key={r} className="lo-sk-row">
+          {cols.map((f, c) => <span key={c} style={{ flex: f }}>{bar(c ? 0.8 : 0.75, seed + r * 7 + c)}</span>)}
+        </span>
+      ))}
+    </span>
+  );
+}
+function LegacySkels({ open, pos, chainW, chainH }: { open: boolean; pos: [number, number]; chainW: number; chainH: number }) {
+  const [th, setTh] = useState(0);
+  useEffect(() => {
+    if (!open) return setTh(0);
+    const el = document.querySelector<HTMLElement>(".lo.is-side .lo-ticket");
+    if (!el) return;
+    const ro = new ResizeObserver(() => setTh(el.offsetHeight));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [open]);
+  const sx = chainW + SK_GAP;
+  const y2 = chainH + SK_GAP;
+  // pushed only while the ticket sits in its slot (it can be dragged away)
+  const inSlot = open && th > 0 && Math.abs(pos[0] - sx) < 4 && pos[1] === 0;
+  const ay = inSlot ? th + SK_GAP : 0;
+  const ah = chainH - ay;
+  const box = (x: number, y: number, w: number, h: number, o = 1) => ({ left: x, top: y, width: w, height: Math.max(0, h), opacity: o });
+  return (
+    <div className="lo-sks" aria-hidden="true">
+      <i className="lo-sk" style={box(sx, ay, SK_R - sx, ah, ah < 60 ? 0 : 1)}>
+        <span className="lo-sk-bar" />
+        <SkTable cols={[0.3, 0.2, 0.2, 0.2]} rows={18} seed={101} />
+      </i>
+      <i className="lo-sk" style={box(0, y2, chainW, SK_B - y2)}>
+        <span className="lo-sk-bar" />
+        <SkTable cols={[0.26, 0.14, 0.2, 0.2, 0.2]} rows={12} seed={11} />
+      </i>
+      <i className="lo-sk" style={box(sx, y2, SK_R - sx, SK_B - y2)}>
+        <span className="lo-sk-bar" />
+        <svg className="lo-sk-plot" viewBox="0 0 100 40" preserveAspectRatio="none">
+          {[10, 20, 30].map((y) => <line key={y} x1="0" x2="100" y1={y} y2={y} />)}
+          <polygon className="lo-sk-area" points={`0,40 ${SK_LINE} 100,40`} />
+          <polyline points={SK_LINE} />
+        </svg>
+      </i>
+    </div>
+  );
+}
+
 /* `side`: the two windows next to each other, not overlapping (the deck's
    MacBook, legacy-options-mac) — the chain at 0, the ticket 12 past it */
 export function LegacyOptions({ layout = "float" }: { layout?: "float" | "side" }) {
@@ -467,6 +543,7 @@ export function LegacyOptions({ layout = "float" }: { layout?: "float" | "side" 
 
   return (
     <div className={`lo is-${layout}`}>
+      {layout === "side" && <LegacySkels open={ticketOpen} pos={ticketPos} chainW={864} chainH={452} />}
       {/* ------------------------- Options ------------------------- */}
       <Win
         title={`Options: ${chainSym} - ${name} (NASDAQ)`}

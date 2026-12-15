@@ -717,3 +717,98 @@ button.lo-badge:hover {
 .lo-app-hit:active {
   background: rgba(255, 255, 255, 0.14);
 }
+
+/* the MacBook's other windows as faded skeletons (LegacySkels) — square
+   and title-banded as the legacy windows, far quieter than them: a near-
+   black body, a dim rim and bars at ~1.5% white. Under the real windows. */
+.lo-sks {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.lo-sk {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+  padding: 0 12px 10px;
+  border: 1px solid #191919;
+  background: #0c0c0c;
+  font-style: normal;
+  --sk: rgba(255, 255, 255, 0.016);
+  transition: top 0.5s var(--lo-land), height 0.5s var(--lo-land), opacity 0.35s ease;
+  --lo-land: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lo-sk b {
+  display: block;
+}
+.lo-sk-bar {
+  flex: none;
+  height: 20px;
+  margin: 0 -12px;
+  background: #121212;
+}
+.lo-sk-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.lo-sk-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  height: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.012);
+}
+.lo-sk-row.is-th {
+  border-top: 0;
+  height: 16px;
+}
+.lo-sk-row > span {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.lo-sk-row > span + span {
+  justify-content: flex-end;
+}
+.lo-sk-row b {
+  height: 6px;
+  border-radius: 1px;
+  background: var(--sk);
+}
+.lo-sk-row.is-th b {
+  height: 5px;
+  background: rgba(255, 255, 255, 0.012);
+}
+.lo-sk-plot {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+.lo-sk-plot line {
+  stroke: rgba(255, 255, 255, 0.012);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.lo-sk-plot polyline {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.035);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.lo-sk-area {
+  fill: rgba(255, 255, 255, 0.007);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lo-sk {
+    transition: none;
+  }
+}

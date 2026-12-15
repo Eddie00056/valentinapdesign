@@ -341,34 +341,36 @@ const FAKE_GAP = 4;
    colour a bit more aligned with the colours of option chain and order
    entry") on the chain's own palette, a step quieter: its #101010 body,
    a rim a step under its #282828, its 6px corner, a header band where its
-   #202020 bar is, and the bars and line about half slide 25's */
+   #202020 bar is, and the bars and line about half slide 25's; then
+   ("mute the skeletons even more on both mockups") about a third
+   quieter again */
 const SKEL_CSS = `
 .cl-sk { position: absolute; box-sizing: border-box; overflow: hidden;
-  border: 1px solid #1e1e1e; border-radius: 6px; background: #101010;
+  border: 1px solid #191919; border-radius: 6px; background: #0f0f0f;
   display: flex; flex-direction: column; padding: 0 12px 10px; gap: 10px;
-  --sk: rgba(255, 255, 255, 0.022);
+  --sk: rgba(255, 255, 255, 0.014);
   transition: left 0.5s var(--cl-land), top 0.5s var(--cl-land),
     width 0.5s var(--cl-land), height 0.5s var(--cl-land);
   --cl-land: cubic-bezier(0.22, 1, 0.36, 1); }
 .cl-sk b, .cl-sk i { display: block; font-style: normal; }
 .cl-sk-head { display: flex; justify-content: flex-end; align-items: center; flex: none;
-  height: 28px; margin: 0 -12px; padding: 0 12px; background: #151515; }
+  height: 28px; margin: 0 -12px; padding: 0 12px; background: #121212; }
 .cl-sk-dots { display: flex; gap: 4px; }
-.cl-sk-dots b { width: 4px; height: 4px; border-radius: 50%; background: rgba(255, 255, 255, 0.025); }
+.cl-sk-dots b { width: 4px; height: 4px; border-radius: 50%; background: rgba(255, 255, 255, 0.018); }
 .cl-sk-list { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
 .cl-sk-row { display: flex; align-items: center; gap: 8px; flex: none; height: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.018); }
+  border-top: 1px solid rgba(255, 255, 255, 0.012); }
 .cl-sk-row.is-th { border-top: 0; height: 16px; }
 .cl-sk-row b { height: 6px; border-radius: 3px; background: var(--sk); }
-.cl-sk-row.is-th b { height: 5px; background: rgba(255, 255, 255, 0.018); }
+.cl-sk-row.is-th b { height: 5px; background: rgba(255, 255, 255, 0.012); }
 .cl-sk-row > span { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .cl-sk-row > span + span { justify-content: flex-end; }
 .cl-sk-logo { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--sk); }
 .cl-sk-plot { flex: 1; width: 100%; min-height: 0; }
-.cl-sk-plot line { stroke: rgba(255, 255, 255, 0.018); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.cl-sk-plot polyline { fill: none; stroke: rgba(255, 255, 255, 0.05); stroke-width: 1.4;
+.cl-sk-plot line { stroke: rgba(255, 255, 255, 0.012); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.cl-sk-plot polyline { fill: none; stroke: rgba(255, 255, 255, 0.035); stroke-width: 1.4;
   stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.cl-sk-area { fill: rgba(255, 255, 255, 0.01); }
+.cl-sk-area { fill: rgba(255, 255, 255, 0.007); }
 @media (prefers-reduced-motion: reduce) { .cl-sk { transition: none; } }
 /* the title bars without their link-out and drag grip (the user,
    2026-12-15: "hide") — the chain's and the ticket's */
