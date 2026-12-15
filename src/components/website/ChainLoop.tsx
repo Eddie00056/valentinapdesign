@@ -168,6 +168,11 @@ const SCREEN_GEO: Geo = {
   background: none !important; box-shadow: none !important; border: none !important;
 }
 html.is-bare .wshell.wshell { background: #010101 !important; }
+/* the chain + ticket pair 19px left: the chain then sits as far off the
+   shell's rail as off its top bar, ~3.5px (the user, 2026-12-15: "align
+   the option chain to the left and top bars"; it was ~21px off the rail).
+   A translate, so the crop, the rail and the pinned dialogs stay put */
+.ctt { translate: -19px 0 !important; }
 /* the window shows only the crop (x 73–1093, y 80–713 of 1440 × 900):
    the confirmation centres on it, the toast sits at its foot, centred.
    (Both are fixed against a container offset 12px right and 6px down of
