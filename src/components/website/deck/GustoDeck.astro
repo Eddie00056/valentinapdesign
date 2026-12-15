@@ -985,8 +985,10 @@ const VEDA_PATCH: Record<number, Slide> = {
         mode: "width",
         w: 409.6 / 19.2,
         x: 1235.2 / 19.2,
-        // its bracket order open on arrival, as 32's
-        init: "openBracket",
+        /* its bracket order closed on arrival — "+ Bracket order" is the
+           presenter's to click (the user, 2026-12-15: "the default should
+           have bracket order hidden and I will trigger it on click").
+           Was init: "openBracket", as 32's */
         y: 272.7 / 10.8,
         h: (1000 - 272.7) / 10.8,
         /* the snackbar at the slide's foot: (935 − 272.7) / 1.3474 = 491.5 */
