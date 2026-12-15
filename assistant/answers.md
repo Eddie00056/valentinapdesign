@@ -132,3 +132,11 @@ Our bigger vision was a strategy builder, a tool for combining several options i
 
 So we agreed to start with what mattered most to traders, which was placing trades faster, and to add the strategy builder after the first release. To make trading faster, we let traders trade straight from the option chain, the table of prices they were already using to pick their trade. That cut placing an options trade from 15 steps to 7.
 
+Q: What's a project you're proud of that isn't about design?
+Use for: projects beyond design, team process, how the team organized its work, documentation, setting standards across teams.
+A: A project I'm proud of that isn't really about design is raising the bar for how our team organized its work. I was the only designer on Edge Mobile, Questrade's app for active traders, and as the app grew, one feature could live across four or five design files.
+
+I wanted anyone on the team, designer or engineer, to find what they needed without asking me. So I brought each feature into one place, set simple naming rules, and added a change log that showed what changed and why. Engineers had fewer questions, and new designers got up to speed faster.
+
+The setup spread on its own. Four product teams adopted it, and their designers started building libraries for their own products. It began as a way to organize my work and became a shared standard across teams.
+
