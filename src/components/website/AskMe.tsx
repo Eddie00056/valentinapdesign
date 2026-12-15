@@ -104,7 +104,12 @@ export default function AskMe({ copy, projects }: { copy: Copy; projects: readon
       setMsgs((m) => [...m, { role: "assistant", content: copy.messages.tooLong, note: true }]);
       return;
     }
-    const history: Msg[] = [...msgs.filter((m) => !m.note), { role: "user", content: q }];
+    // only answered questions go back as context: one that failed (its
+    // answer is a note, or nothing) is left out, so it isn't asked twice
+    const answered = msgs.filter(
+      (m, i) => !m.note && (m.role === "assistant" || (msgs[i + 1]?.role === "assistant" && !msgs[i + 1].note)),
+    );
+    const history: Msg[] = [...answered, { role: "user", content: q }];
     setMsgs([...msgs, { role: "user", content: q }, { role: "assistant", content: "" }]);
     setDraft("");
     setBusy(true);

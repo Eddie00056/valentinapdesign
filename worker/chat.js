@@ -60,6 +60,17 @@ async function countVisit(req, env, ctx) {
 }
 
 let context = null;
+/* local dev: astro dev (:4321) proxies /api to wrangler dev (:8787), so
+   the page's origin and the Worker's differ by port only */
+const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/;
+function bothLocal(origin, url) {
+  try {
+    return LOCAL.test(new URL(origin).hostname) && LOCAL.test(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
 async function loadContext(env, origin) {
   if (context) return context;
   const res = await env.ASSETS.fetch(new Request(`${origin}/api/assistant-context.json`));
@@ -110,7 +121,7 @@ export async function chat(req, env, ctx, url) {
   if (req.method !== "POST") return json({ error: "bad" }, 405);
   // only this site's own pages may call it
   const origin = req.headers.get("origin");
-  if (origin && origin !== url.origin) return json({ error: "bad" }, 403);
+  if (origin && origin !== url.origin && !bothLocal(origin, url)) return json({ error: "bad" }, 403);
 
   const raw = await req.text();
   if (raw.length > 32768) return json({ error: "bad" }, 413);
