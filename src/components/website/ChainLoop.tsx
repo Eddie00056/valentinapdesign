@@ -337,29 +337,39 @@ type Copy = { key: number; shown: boolean };
    by the chain's own ~4px, and painted under the chain and the ticket, so
    the real ticket opens over them. */
 const FAKE_GAP = 4;
+/* slide 25's skeleton, then (the user, 2026-12-15: "more muted … their
+   colour a bit more aligned with the colours of option chain and order
+   entry") on the chain's own palette, a step quieter: its #101010 body,
+   a rim a step under its #282828, its 6px corner, a header band where its
+   #202020 bar is, and the bars and line about half slide 25's */
 const SKEL_CSS = `
 .cl-sk { position: absolute; box-sizing: border-box; overflow: hidden;
-  border: 1px solid #292929; border-radius: 10px; background: #191919;
-  display: flex; flex-direction: column; padding: 10px 12px; gap: 10px;
-  --sk: rgba(255, 255, 255, 0.04); }
+  border: 1px solid #1e1e1e; border-radius: 6px; background: #101010;
+  display: flex; flex-direction: column; padding: 0 12px 10px; gap: 10px;
+  --sk: rgba(255, 255, 255, 0.022);
+  transition: left 0.5s var(--cl-land), top 0.5s var(--cl-land),
+    width 0.5s var(--cl-land), height 0.5s var(--cl-land);
+  --cl-land: cubic-bezier(0.22, 1, 0.36, 1); }
 .cl-sk b, .cl-sk i { display: block; font-style: normal; }
-.cl-sk-head { display: flex; justify-content: flex-end; flex: none; }
+.cl-sk-head { display: flex; justify-content: flex-end; align-items: center; flex: none;
+  height: 28px; margin: 0 -12px; padding: 0 12px; background: #151515; }
 .cl-sk-dots { display: flex; gap: 4px; }
-.cl-sk-dots b { width: 4px; height: 4px; border-radius: 50%; background: rgba(255, 255, 255, 0.03); }
+.cl-sk-dots b { width: 4px; height: 4px; border-radius: 50%; background: rgba(255, 255, 255, 0.025); }
 .cl-sk-list { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
 .cl-sk-row { display: flex; align-items: center; gap: 8px; flex: none; height: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.025); }
+  border-top: 1px solid rgba(255, 255, 255, 0.018); }
 .cl-sk-row.is-th { border-top: 0; height: 16px; }
 .cl-sk-row b { height: 6px; border-radius: 3px; background: var(--sk); }
-.cl-sk-row.is-th b { height: 5px; background: rgba(255, 255, 255, 0.03); }
+.cl-sk-row.is-th b { height: 5px; background: rgba(255, 255, 255, 0.018); }
 .cl-sk-row > span { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .cl-sk-row > span + span { justify-content: flex-end; }
 .cl-sk-logo { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--sk); }
 .cl-sk-plot { flex: 1; width: 100%; min-height: 0; }
-.cl-sk-plot line { stroke: rgba(255, 255, 255, 0.025); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.cl-sk-plot polyline { fill: none; stroke: rgba(255, 255, 255, 0.1); stroke-width: 1.4;
+.cl-sk-plot line { stroke: rgba(255, 255, 255, 0.018); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.cl-sk-plot polyline { fill: none; stroke: rgba(255, 255, 255, 0.05); stroke-width: 1.4;
   stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.cl-sk-area { fill: rgba(255, 255, 255, 0.018); }`;
+.cl-sk-area { fill: rgba(255, 255, 255, 0.01); }
+@media (prefers-reduced-motion: reduce) { .cl-sk { transition: none; } }`;
 const skRand = (n: number) => {
   const x = Math.sin(n * 12.9898) * 43758.5453;
   return x - Math.floor(x);
@@ -374,7 +384,7 @@ const SK_LINE = (() => {
   return pts;
 })();
 
-function addFakes(d: Document, geo: Geo) {
+function addFakes(d: Document, geo: Geo, timers: number[]) {
   const chain = d.querySelector<HTMLElement>(".ctt-chain .wshell");
   const ctt = chain?.closest(".ctt");
   if (!chain || !ctt || d.querySelector(".cl-fakes")) return;
@@ -386,7 +396,6 @@ function addFakes(d: Document, geo: Geo) {
   const bottom = (geo.y + geo.h - FAKE_GAP - r.top) / k;
   const H = r.height / k;
   const W = chain.offsetWidth;
-  const TICKET_W = 312;
 
   const style = d.createElement("style");
   style.textContent = SKEL_CSS;
@@ -396,10 +405,12 @@ function addFakes(d: Document, geo: Geo) {
   layer.setAttribute("aria-hidden", "true");
   layer.style.cssText = "position:absolute;left:0;top:0;width:0;height:0;pointer-events:none";
 
+  const place = (el: HTMLElement, x: number, y: number, w: number, h: number) =>
+    Object.assign(el.style, { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px` });
   const card = (x: number, y: number, w: number, h: number) => {
     const el = d.createElement("div");
     el.className = "cl-sk";
-    el.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+    place(el, x, y, w, h);
     el.innerHTML = `<span class="cl-sk-head"><span class="cl-sk-dots"><b></b><b></b><b></b></span></span>`;
     layer.append(el);
     return el;
@@ -418,21 +429,50 @@ function addFakes(d: Document, geo: Geo) {
     el.append(list);
   };
 
-  /* a table under the chain */
+  /* a table under the chain — it stays put */
   const y2 = H + FAKE_GAP;
   table(card(0, y2, W, bottom - y2), [0.26, 0.14, 0.2, 0.2, 0.2], true, 8, 11);
-  /* a chart under the ticket's column */
+  /* No empty slot (the user, 2026-12-15: "lets not have empty space. once
+     the new widget appears it can push the other ones"): with the ticket
+     closed, the watchlist fills the chain's row beside it and the chart
+     the row under it; the ticket opening pushes the watchlist right (to
+     full height) and the chart up or down to sit right under the ticket,
+     and closing gives the space back */
   const qx = W + FAKE_GAP;
-  const chart = card(qx, y2, TICKET_W, bottom - y2);
+  const watch = card(qx, 0, right - qx, H);
+  table(watch, [0.5, 0.5], true, 28, 101);
+  const chart = card(qx, y2, right - qx, bottom - y2);
   chart.insertAdjacentHTML(
     "beforeend",
     `<svg class="cl-sk-plot" viewBox="0 0 100 40" preserveAspectRatio="none">${[10, 20, 30]
       .map((y) => `<line x1="0" x2="100" y1="${y}" y2="${y}"/>`)
       .join("")}<polygon class="cl-sk-area" points="0,40 ${SK_LINE.join(" ")} 100,40"/><polyline points="${SK_LINE.join(" ")}"/></svg>`,
   );
-  /* a watchlist down the right */
-  const wx = qx + TICKET_W + FAKE_GAP;
-  table(card(wx, 0, right - wx, bottom), [0.5, 0.5], true, 28, 101);
+  const slot = d.querySelector<HTMLElement>(".ctt-ticket");
+  let was = "";
+  const follow = () => {
+    const tk = slot?.firstElementChild as HTMLElement | null;
+    const b = tk?.getBoundingClientRect();
+    const open = !!b && b.height > 24;
+    const tw = open ? b.width / k : 0;
+    const th = open ? (b.bottom - r.top) / k : 0;
+    const key = open ? `${Math.round(tw)}:${Math.round(th)}` : "shut";
+    if (key !== was) {
+      was = key;
+      if (open) {
+        const wx = qx + tw + FAKE_GAP;
+        // right under the ticket, whatever its height — no gap left
+        const cy = Math.min(th + FAKE_GAP, bottom - 60);
+        place(watch, wx, 0, right - wx, bottom);
+        place(chart, qx, cy, tw, bottom - cy);
+      } else {
+        place(watch, qx, 0, right - qx, H);
+        place(chart, qx, y2, right - qx, bottom - y2);
+      }
+    }
+    timers.push(window.setTimeout(follow, 60));
+  };
+  follow();
 
   /* first in the pair's own box (the workspace's grounds are opaque, so
      not under them): the chain and the ticket come after and paint over,
@@ -533,7 +573,7 @@ export function ChainLoop({
     const timers: number[] = [];
     timersOf.current.set(key, timers);
     const start = () => {
-      if (mode === "screen" && asked("fakes")) addFakes(d, geo);
+      if (mode === "screen" && asked("fakes")) addFakes(d, geo, timers);
       setCopies((cs) => cs.map((c) => (c.key === key ? { ...c, shown: true } : c)));
       /* the copy before this one goes once the fade has finished */
       timers.push(
