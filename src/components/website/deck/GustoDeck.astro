@@ -225,6 +225,10 @@ const ROADMAP = explorations ? [92] : [];
    the strategy builder (the user, 2026-12-14: "show a side by side
    comparison of the options trading workflow"). 93 is a free Veda number. */
 const OPTCMP = explorations ? [93] : [];
+/* explorations: after 20 ("Pivoting the research", 17 on the counter), one
+   word on its own — "Speed" (the user, 2026-12-15), set as the other
+   one-message slides (VEDA_TEXT). 94 is a free Veda number. */
+const SPEED = explorations ? [94] : [];
 /* 93's After frame, in canvas px (measured to centre the chain + ticket) */
 const OPT_W = 700, OPT_H = 369.6, OPT_X = 1090, OPT_Y = 307.5;
 /* (hidden, the user, 2026-12-15: "hide slide 36" — 51, "Reducing time
@@ -235,7 +239,7 @@ const VEDA_ORDER = explorations
        slide 13"); 41, the strategy builder "Vision", hidden (2026-12-02:
        "lets hide slide 35"); 57, "Make order placement fast and seamless."
        (2026-12-03: "i want to hide slide 17") */
-    VEDA_BASE.flatMap((n) => (n === 50 ? [n, ...OPTCMP] : n === 73 ? (explorations ? [] : [n]) : n === 52 && explorations ? [] /* the "Impact" section slide off (the user, 2026-12-08) */ : n === 38 ? [n, ...SPLIT] : n === 32 ? [...MAP, ...[...EXPLORE.flatMap((e) => (e === 75 ? [...INPUTS, ...FIELDS_B, ...SIDES] : e === 76 ? [] : [e]))].flatMap((e) => [...(MAP_AGAIN[e] ? [MAP_AGAIN[e]] : []), e])] : n === 72 || n === 14 || n === 41 || n === 57 || n === 13 ? [] : n === 51 ? [72, ...POST] : [n]))
+    VEDA_BASE.flatMap((n) => (n === 20 ? [n, ...SPEED] : n === 50 ? [n, ...OPTCMP] : n === 73 ? (explorations ? [] : [n]) : n === 52 && explorations ? [] /* the "Impact" section slide off (the user, 2026-12-08) */ : n === 38 ? [n, ...SPLIT] : n === 32 ? [...MAP, ...[...EXPLORE.flatMap((e) => (e === 75 ? [...INPUTS, ...FIELDS_B, ...SIDES] : e === 76 ? [] : [e]))].flatMap((e) => [...(MAP_AGAIN[e] ? [MAP_AGAIN[e]] : []), e])] : n === 72 || n === 14 || n === 41 || n === 57 || n === 13 ? [] : n === 51 ? [72, ...POST] : [n]))
   : VEDA_BASE;
 /* veda: a slide shown twice — the number it shows again */
 /* (flow B, 2026-12-06: 32, the updated widget, hidden — the user, "hide
@@ -253,7 +257,7 @@ const VEDA_ORDER = explorations
    "remove slide 12"; drop `|| n === 13` to bring it back) */
 /* (flow B, 2026-12-04: 32, the updated widget, moved from before 77 to
    after the explorations, before the Problem + Solution — the user) */
-const VEDA_CLONE: Record<number, number> = { 93: 50, 77: 18, 59: 32, 61: 51, 62: 41, 79: 32, 80: 32, 86: 32, 87: 32, 92: 32, 81: 32, 82: 32, 83: 32, 84: 32 };
+const VEDA_CLONE: Record<number, number> = { 94: 18, 93: 50, 77: 18, 59: 32, 61: 51, 62: 41, 79: 32, 80: 32, 86: 32, 87: 32, 92: 32, 81: 32, 82: 32, 83: 32, 84: 32 };
 /* veda: a slide that continues the one before it (same widget, same
    place) — arriving from that slide it doesn't fade its contents in, so
    only what's new (30's and 59's eye-path dots) animates (the user: it
@@ -1189,6 +1193,8 @@ const VEDA_TEXT: Record<number, { label?: string; text?: string; fs?: number; no
      one-message slides ("Make order placement fast and seamless.", 72 / 500),
      not as a section title (the user, 2026-12-03) */
   77: { text: "Shaping simplicity within complexity", bg: "black" },
+  // after "Pivoting the research" (SPEED; the user, 2026-12-15)
+  94: { text: "Speed", bg: "black" },
 };
 /* the problem slides' four points (55, then 58 / 60 lighting one row each);
    the copy is the Figma's placeholder until the real points arrive */
@@ -1302,7 +1308,7 @@ const vslide = (s: Slide): Slide => {
 /* mixed: the Veda show's numbers past 53, appended after the deck's own */
 /* (the explorations last, wherever they show, so no other slide's number
    moves) */
-const EXTRA = mixed ? [...VEDA_BASE.filter((n) => n > 53), ...EXPLORE, ...MAP, ...(explorations ? [81, 82] : []), ...SPLIT, ...QUIET, ...FIELDS_B, ...SHAPE, ...SIDES, ...(explorations ? [80] : []), ...POST, ...INPUTS, ...ROADMAP, ...OPTCMP] : [];
+const EXTRA = mixed ? [...VEDA_BASE.filter((n) => n > 53), ...EXPLORE, ...MAP, ...(explorations ? [81, 82] : []), ...SPLIT, ...QUIET, ...FIELDS_B, ...SHAPE, ...SIDES, ...(explorations ? [80] : []), ...POST, ...INPUTS, ...ROADMAP, ...OPTCMP, ...SPEED] : [];
 /* (80 last: every slide added later goes at the end, so the slide numbers
    in links and notes already made never shift) */
 const mapN = (n: number) => (mixed && n > 53 ? slides.length + EXTRA.indexOf(n) + 1 : n);
