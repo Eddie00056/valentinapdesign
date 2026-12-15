@@ -28,3 +28,6 @@ pnpm-debug.log*
 .dev.vars
 .dev.vars.*
 .wrangler/
+
+# npm run chat:test output
+chat-test-results.md

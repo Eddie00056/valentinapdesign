@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "ship": "sh scripts/ship-deck.sh"
+    "ship": "sh scripts/ship-deck.sh",
+    "chat:test": "astro build && node scripts/chat-test.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^6.0.5",
