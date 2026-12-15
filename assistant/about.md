@@ -6,7 +6,7 @@ I started at Questrade as a junior designer and grew into a design lead, working
 - I led a team of 6 designers, in an org of about 20 designers and 60 engineers. I set up shared planning, weekly engineering reviews and design critiques.
 - Work includes order entry on the advanced trading platform, fractional shares, and Edge Mobile, Questrade's app for active traders, a product with $90M in annual revenue [confirm my role on Edge Mobile].
 - I build my own website, presentations and prototypes in code with AI tools.
-- I recently moved to New York and I'm looking for a senior product design role on tools where speed and getting it right both matter [adjust to my real target].
+- I recently moved to New York and I'm looking for a senior product design role on a team building complex products that people rely on, where getting the details right really matters.
 
 Edge Mobile
 - Before Edge Mobile launched, I interviewed our most valuable clients (VIP clients). They didn't want to spend time learning a new app, and finding features was slowing them down.

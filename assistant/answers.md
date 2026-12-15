@@ -19,9 +19,11 @@ I led a team of six designers. To keep everyone moving in one direction, I set u
 Along the way, I led design for order entry, fractional shares and the launch of Edge Mobile, our app for active traders.
 
 Q: What are you looking for next?
-A: What I'm looking for next is a senior product design role.
+A: What I'm looking for next is a senior product design role on a team building complex products that people rely on, where getting the details right really matters.
 
-I recently moved to New York, and if you have a role in mind, I'd love to hear about it.
+The work I enjoy most is taking something complicated and making it feel simple, without taking control away from the people who use it. I like working closely with engineering and product from the start, and building prototypes in code with AI so we can test ideas early.
+
+I recently moved to New York. If your team is building something like that, I'd love to hear about it.
 
 ## My work
 
