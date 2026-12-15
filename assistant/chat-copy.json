@@ -1,39 +1,30 @@
 {
   "button": "Ask me anything",
   "title": "Ask me anything",
-  "greeting": "Hi, I'm Valentina. Ask me anything about my work.",
+  "greeting": "Hi, I'm Eddie. Ask me about my work, how I design, or what I'm looking for next.",
   "placeholder": "Ask a question…",
   "starters": {
     "home": [
-      "What kind of design work do you do?",
-      "Which project are you most proud of?",
+      "What makes your design approach unique?",
+      "How did you cut options orders from 15 steps to 7?",
+      "Tell me about a time you were wrong",
       "What are you looking for next?"
     ],
-    "questrade-pro": [
-      "What problem were you solving here?",
-      "How did you measure the impact?",
+    "order-entry": [
+      "Why did testing beat your buy/sell idea?",
+      "How did you make options faster?",
       "What would you do differently?"
     ],
     "fractional-shares": [
-      "What problem were you solving here?",
-      "How did you measure the impact?",
-      "What would you do differently?"
-    ],
-    "edgemobile": [
-      "What problem were you solving here?",
-      "How did you measure the impact?",
-      "What would you do differently?"
-    ],
-    "level-2": [
-      "What problem were you solving here?",
-      "How did you measure the impact?",
-      "What would you do differently?"
+      "How did you design for two different audiences?",
+      "What shipped first, and why?",
+      "What were the results?"
     ]
   },
   "messages": {
-    "fallback": "I don't have an answer to that one here, but I'd be happy to talk about it. You can reach me through the contact link.",
-    "limit": "That's all the questions I can take for now. Please try again in an hour, or get in touch through the contact link.",
-    "error": "Something went wrong on my side. Please try again in a moment.",
+    "fallback": "That's a great one to ask me directly. Want to leave me a message?",
+    "limit": "That's the limit for now. You can reach me at [email].",
+    "error": "Something went wrong on my end. Try again in a moment.",
     "tooLong": "Please keep questions under 500 characters."
   }
 }

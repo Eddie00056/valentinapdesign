@@ -64,7 +64,8 @@ export default function AskMe({ copy, projects }: { copy: Copy; projects: readon
   }, [msgs, busy]);
 
   const project = projects.find((p) => p.url === here);
-  const starters = (project ? copy.starters[project.slug] : copy.starters.home) ?? [];
+  // a case study without its own starters shows the homepage ones
+  const starters = (project && copy.starters[project.slug]) || copy.starters.home || [];
 
   // focus the field on open; Escape closes and hands focus back to the pill
   useEffect(() => {

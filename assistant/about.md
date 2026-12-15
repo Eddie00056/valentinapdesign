@@ -1,4 +1,7 @@
-<!--
-Your background: who you are, roles, years, teams, what you're known for,
-what you're looking for next. Write it in first person.
--->
+I'm a product designer with 6 years in fintech at Questrade, where I led design for active trader platforms on web and mobile. Active traders are people who trade all day, where a few seconds can mean real money.
+
+- The platforms I worked on served 1.2M+ users and $400M+ in annual revenue.
+- I led a team of 6 designers, in an org of about 20 designers and 60 engineers. I set up shared planning, weekly engineering reviews and design critiques.
+- Work includes order entry on the advanced trading platform, fractional shares, and Edge Mobile, Questrade's app for active traders, a product with $90M in annual revenue [confirm my role on Edge Mobile].
+- I build my own website, presentations and prototypes in code with AI tools.
+- I recently moved to New York and I'm looking for a senior product design role on tools where speed and getting it right both matter [adjust to my real target].
