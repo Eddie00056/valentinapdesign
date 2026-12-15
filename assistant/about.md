@@ -1,4 +1,6 @@
-I'm a product designer with 6 years in fintech at Questrade, where I led design for active trader platforms on web and mobile. Active traders are people who trade all day, where a few seconds can mean real money.
+I'm a product designer with 6 years in fintech at Questrade, where I led design for active trader platforms on web and mobile. Active traders are people who trade all day, where a few seconds can mean real money. They place at least 150 trades a quarter and are Questrade's most valuable clients.
+
+I started at Questrade as a junior designer and grew into a design lead, working on everything from onboarding to placing an order.
 
 - The platforms I worked on served 1.2M+ users and $400M+ in annual revenue.
 - I led a team of 6 designers, in an org of about 20 designers and 60 engineers. I set up shared planning, weekly engineering reviews and design critiques.

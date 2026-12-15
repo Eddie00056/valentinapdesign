@@ -12,11 +12,11 @@ My proudest projects include redesigning how traders place trades and launching 
 Outside of work, you'll find me on long walks with my dogs or trying something new, from jiu-jitsu to bouquet making.
 
 Q: What was your role at Questrade?
-A: I was a design lead for Questrade's active trader platforms, built for the customers who trade most often. Over 1.2 million people used these platforms, so small design choices had a big effect.
+A: I designed for Questrade's active traders, people who place at least 150 trades a quarter and are the company's most valuable clients. The platforms I worked on served over 1.2 million people and brought in over $400 million a year, so small design choices had a big effect.
 
-To keep a big group moving in one direction, I led a team of six designers and set up design critiques and weekly reviews with engineering.
+I worked on everything from onboarding to placing an order. Options trades went from 15 steps to 7, fractional shares saw $33 million traded in its first month, and I led design for the launch of Edge Mobile, our app for active traders.
 
-Along the way, I led design for order entry, fractional shares and the launch of Edge Mobile, our app for active traders.
+I started at Questrade as a junior designer and grew into a design lead, leading a team of six designers and setting up design critiques and weekly reviews with engineering.
 
 Q: What are you looking for next?
 A: I recently moved to New York, and I'm looking for a senior product design role.
