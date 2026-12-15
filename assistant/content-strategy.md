@@ -77,7 +77,7 @@ Each sentence leads into the next. A reader who doesn't know every term should s
 Hi, I'm Valentina. Ask me about my work, how I design, or what I'm looking for next.
 
 ## Chips and answers
-The chips and their exact answers live in chat-copy.json (what the panel shows). answers.md holds the same chip answers plus the example answers for typed questions, which the AI reads. Keep chat-copy.json and answers.md the same.
+The chip questions and their exact answers live in one place: chat-copy.json. The panel shows them from there, and the chat reads them from there for typed questions. answers.md holds only the example answers for typed questions.
 
 ## Adding a new answer (checklist)
 - Does it open by restating the question in plain words?

@@ -20,6 +20,15 @@ export const GET: APIRoute = () =>
       strategy: read("content-strategy.md"),
       about: read("about.md"),
       answers: read("answers.md"),
+      // chip answers come from chat-copy.json only: the one place they live
+      chips: [
+        ...copy.tabs.map((t) => ({ tab: t.name, chips: t.chips })),
+        ...Object.entries(copy.projectTabs ?? {}).map(([slug, t]) => ({
+          tab: `${t.name} (case study page)`,
+          slug,
+          chips: t.chips,
+        })),
+      ],
       fallback: copy.messages?.fallback ?? "",
       projects: ASSISTANT_PROJECTS.map((p) => ({ ...p, body: read(`projects/${p.slug}.md`) })),
     }),

@@ -40,7 +40,7 @@ const REVEAL_MS = 22; // per word, when a written answer types itself in
 const MAX = 500;
 const ERR_MARK = "\u0001ERR";
 const RESET_MARK = "\u0001RESET"; // the server restarted the reply
-const STORE = "ask-me:v2";
+const STORE = "ask-me:v3";
 
 const pathOf = () =>
   typeof location === "undefined"
@@ -88,7 +88,19 @@ export default function AskMe({
     setHere(pathOf());
     try {
       const saved = JSON.parse(sessionStorage.getItem(STORE) || "null");
-      if (Array.isArray(saved)) setMsgs(saved.filter((m: Msg) => !m.note));
+      if (Array.isArray(saved)) {
+        // a chip's answer is shown as it reads today, not as it read when it
+        // was asked: edits to chat-copy.json show up in saved conversations
+        const all = [...copy.tabs, ...Object.values(copy.projectTabs ?? {})].flatMap((t) => t.chips);
+        const kept: Msg[] = saved.filter((m: Msg) => !m.note);
+        setMsgs(
+          kept.map((m, i) => {
+            const q = kept[i - 1];
+            const chip = m.role === "assistant" && q?.role === "user" ? all.find((c) => norm(c.q) === norm(q.content)) : null;
+            return chip ? { ...m, content: chip.a } : m;
+          }),
+        );
+      }
     } catch {}
   }, []);
   useEffect(() => {

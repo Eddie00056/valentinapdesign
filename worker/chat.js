@@ -103,7 +103,10 @@ function systemPrompt(ctx, page) {
       .join("\n"),
     ctx.strategy && `## Content strategy — follow it for every answer\n${ctx.strategy}`,
     ctx.about && `## About me\n${ctx.about}`,
-    ctx.answers && `## Answers to common questions\n${ctx.answers}`,
+    ctx.chips?.length &&
+      `## Chip answers (shown exactly when a visitor clicks the chip)\n` +
+        ctx.chips.map((t) => `### ${t.tab}\n` + t.chips.map((c) => `Q: ${c.q}\nA: ${c.a}`).join("\n\n")).join("\n\n"),
+    ctx.answers && `## Example answers for typed questions\n${ctx.answers}`,
     "## Case studies",
     ...ctx.projects.map((p) => `### ${p.title} (${p.url})\n${p.body || "(no notes yet)"}`),
     `## Where the visitor is\nThey are reading ${here ? `the ${here.title} case study (${here.url})` : "my portfolio homepage"}. If they say "this project", they mean ${here ? here.title : "nothing in particular"}.`,
