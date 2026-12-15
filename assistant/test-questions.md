@@ -21,6 +21,8 @@ This file is for testing only: the chat never reads it.
 - How did you work with product managers?
 - Tell me about a time you changed the roadmap
 - How do you prioritize?
+- How do you work with engineers to define scope?
+- How do you decide what goes into an MVP?
 
 ## /website/questrade-pro
 - How did you redesign order entry?

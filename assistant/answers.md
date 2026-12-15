@@ -124,3 +124,11 @@ Before we launched Edge Mobile, Questrade's app for active traders, I interviewe
 
 We were two weeks from code freeze, so I brought the issue to the product manager and engineering with a few options. We picked the one with the highest impact for the lowest effort: a short carousel clients see before entering the app for the first time. From beta to launch, support requests about finding features dropped by 40%.
 
+Q: How do you work with engineers to define scope?
+Use for: scope, what to build first, trade-offs with engineering, phasing a release, MVP.
+A: When defining scope, I bring engineers in early so we decide together what to build first. I led the order entry project at Questrade, a complex workflow used by active traders, and there was more to improve than we could ship in one release.
+
+Our bigger vision was a strategy builder, a tool for combining several options into one trade. Instead of designing it all and handing it over, I worked through it with engineering from the start. That's how we learned the strategy builder needed back-end changes that would take much longer to build.
+
+So we agreed to start with what mattered most to traders, which was placing trades faster, and to add the strategy builder after the first release. To make trading faster, we let traders trade straight from the option chain, the table of prices they were already using to pick their trade. That cut placing an options trade from 15 steps to 7.
+
