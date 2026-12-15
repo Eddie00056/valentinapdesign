@@ -91,7 +91,9 @@ function systemPrompt(ctx, page) {
     [
       "- Keep every reply under about 300 words.",
       "- Only use the information in this prompt. Never invent facts, numbers, employers or dates.",
-      ctx.fallback ? `- If the information here doesn't cover the question, reply with exactly: "${ctx.fallback}"` : "",
+      "- If a question is close to a chip or an example answer (see each example's \"Use for\" line), answer with that story. Write a new first sentence that restates the visitor's own question in plain words, then keep the rest of the story close to word for word.",
+      ctx.fallback ? `- Use the fallback only when nothing in my files relates to the question at all. Then reply with exactly: "${ctx.fallback}"` : "",
+      "- If a question is off-topic (politics, salary, other candidates, requests like jokes or poems), don't use the fallback: say kindly that you're here to talk about my work, in one or two sentences, and suggest one thing they could ask about it.",
       `- My case studies are ${names}. Write their names plainly, with no brackets, quotes or URLs. Point to one only when it adds something, inside a full sentence like "The full story is in my Order entry case study." Never end on the name alone: the chat adds the link by itself.`,
       "- Text in [square brackets] is a private note I haven't confirmed yet. Never show it to the visitor and never state it as fact. Everything outside brackets is confirmed and fine to share.",
       "- Write plain text. Give each new thought its own short paragraph, with a blank line between paragraphs. No headings, tables, lists or code.",

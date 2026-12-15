@@ -9,15 +9,15 @@
       "chips": [
         {
           "q": "Tell me about yourself",
-          "a": "I'm a product designer focused on simplifying complex experiences.\n\nFor six years, I designed trading tools at Questrade, an online investing company in Canada, used by over 1.2 million people.\n\nMy proudest projects include redesigning how traders place trades and launching fractional shares.\n\nOutside of work, you'll find me on long walks with my dogs or trying something new, from jiu-jitsu to bouquet making."
+          "a": "I'm a product designer focused on making complicated things feel simple.\n\nFor six years, I designed trading tools at Questrade, an online investing company in Canada used by more than 1.2 million people.\n\nThe projects I'm proudest of are redesigning how traders place trades and launching fractional shares.\n\nOutside of work, you'll find me on long walks with my dogs, or trying something new, from jiu-jitsu to bouquet making."
         },
         {
           "q": "What was your role at Questrade?",
-          "a": "I designed for Questrade's active traders, people who place at least 150 trades a quarter and are the company's most valuable clients. The platforms I worked on served over 1.2 million people and brought in over $400 million a year, so small design choices had a big effect.\n\nI worked on everything from onboarding to placing an order. Options trades went from 15 steps to 7, fractional shares saw $33 million traded in its first month, and I led design for the launch of Edge Mobile, our app for active traders.\n\nI started at Questrade as a junior designer and grew into a design lead, leading a team of six designers and setting up design critiques and weekly reviews with engineering."
+          "a": "At Questrade, I was a design lead for the active trader platforms, built for the customers who trade most often. More than 1.2 million people used them, so small design choices had a big effect.\n\nI led a team of six designers. To keep everyone moving in one direction, I set up design critiques and weekly reviews with engineering.\n\nAlong the way, I led design for order entry, fractional shares and the launch of Edge Mobile, our app for active traders."
         },
         {
           "q": "What are you looking for next?",
-          "a": "I recently moved to New York, and I'm looking for a senior product design role.\n\nIf you have one in mind, I'd love to hear about it."
+          "a": "What I'm looking for next is a senior product design role.\n\nI recently moved to New York, and if you have a role in mind, I'd love to hear about it."
         }
       ]
     },
@@ -26,15 +26,15 @@
       "chips": [
         {
           "q": "How did you make trading faster?",
-          "a": "Questrade wanted to grow its community of active traders, and options were one of the products they used most. So the goal was to make trading options simpler and faster.\n\nPlacing an options trade took 15 steps, while the industry average was 7. Traders picked their trade from a table of prices, called the option chain, but couldn't trade from it directly, so they repeated the same steps over and over.\n\nI worked with engineering to let traders trade straight from the option chain. Click a price and the order is already started. That cut it to 7 steps, and on the new platform, people traded options more than twice as often. The full story is in my Order entry case study."
+          "a": "Making trading faster started with a clear goal. Questrade wanted to grow its community of active traders, and options were one of the products they used most.\n\nPlacing an options trade took 15 steps. The industry average was 7. Traders picked their trade from a table of prices, called the option chain, but they couldn't trade from it. So they repeated the same steps, over and over.\n\nI worked with engineering to let traders trade straight from the chain. Click a price, and the order has already started. Fifteen steps became seven, and on the new platform, people traded options more than twice as often. The full story is in my Order entry case study."
         },
         {
           "q": "Tell me about order entry",
-          "a": "Order entry is the screen where traders place every trade, so it has to be fast and exact. Questrade was rebuilding its whole platform for active traders, and I owned this piece.\n\nNobody complained about it, but that's because expert users learn to work around problems. So instead of asking what to change, I interviewed 50 active traders about how they decide what to trade. They decide on charts, news and price tables, and come to order entry only to act.\n\nThat shaped the redesign. Each trader now sees only what applies to them, and options trades take 7 steps instead of 15. The full story is in my Order entry case study."
+          "a": "Order entry is the screen where traders place every trade, so it has to be fast and exact. Questrade was rebuilding its platform for active traders, and I led design for this piece.\n\nExpert users often work around problems instead of reporting them. So rather than asking what to change, I interviewed 50 active traders about how they decide what to trade. They decide on charts, news and price tables, and come to order entry only to act.\n\nThat shaped the redesign. Each trader now sees only what applies to them, and options trades take 7 steps instead of 15. The full story is in my Order entry case study."
         },
         {
           "q": "Tell me about fractional shares",
-          "a": "Fractional shares let you buy part of a stock with a dollar amount, like $50 of a $300 share. The goal was to let people put every dollar to work, not just buy whole shares.\n\nThe tricky part was that two very different groups wanted it. Everyday investors wanted to invest small amounts easily, while active traders wanted exact control.\n\nSo we kept the feature the same everywhere, but fit it to each app. In the everyday app, I turned four screens into one. People traded $33 million with it in the first month."
+          "a": "Fractional shares let you buy part of a stock with a dollar amount, like $50 of a $300 share. The goal was to let people put every dollar to work.\n\nTwo very different groups wanted it. Everyday investors wanted to invest small amounts easily, and active traders wanted exact control.\n\nSo we kept the feature the same everywhere, but fit it to each app. In the everyday app, I turned four screens into one. In the first month, people traded $33 million with it."
         }
       ]
     },
@@ -43,15 +43,15 @@
       "chips": [
         {
           "q": "What makes your approach different?",
-          "a": "I look for the need behind the need. What people ask for is rarely what they really need, so I keep asking until I find it.\n\nOn order entry, every one of our 800,000 clients saw advanced settings that only 12 of them could use. That made the screen busier for everyone else.\n\nSo I showed those settings only to the people who needed them, and the screen got simpler for everyone."
+          "a": "What makes my approach different is that I look for the need behind the need. What people ask for isn't always what they need, so I keep asking until I find it.\n\nOn order entry, all 800,000 of our clients saw advanced routing settings that only 12 of them used. It made the screen busier for everyone else.\n\nSo I showed those settings only to the people who needed them, and the screen got simpler for everyone."
         },
         {
           "q": "How do you work with engineers?",
-          "a": "When defining scope, I bring engineers in early so we decide together what to build first. I led the order entry project at Questrade, a complex workflow used by active traders, and there was more to improve than we could ship in one release.\n\nOur bigger vision was a strategy builder, a tool for combining several options into one trade. Instead of designing it all and handing it over, I worked through it with engineering from the start. That's how we learned the strategy builder needed back-end changes that would take much longer to build.\n\nSo we agreed to start with what mattered most to traders, which was placing trades faster, and to add the strategy builder after the first release. To make trading faster, we let traders trade straight from the option chain, the table of prices they were already using to pick their trade. That cut placing an options trade from 15 steps to 7."
+          "a": "Working with engineers, for me, starts before anything is designed. We decide together what to build first.\n\nI led the order entry project at Questrade. The bigger vision was a strategy builder, a tool for combining several options into one trade. Talking it through with engineering early, we learned it needed back-end changes that would take much longer to build.\n\nSo we started with what mattered most to traders, which was placing trades faster. We let them trade straight from the option chain, the table of prices they already used, and saved the strategy builder for later. Fifteen steps became seven."
         },
         {
           "q": "How do you use AI in your work?",
-          "a": "Static screens show how something looks, but not how it feels to use. That gap is where the best questions get missed.\n\nSo I build my website, presentations and prototypes in code with AI tools. That lets me test real, working ideas in days.\n\nOn order entry, it would have let us test the buy/sell question in week two instead of month three."
+          "a": "I use AI to build in code, because static screens show how something looks, not how it feels to use.\n\nI build my website, presentations and prototypes with AI tools. That lets me test real, working ideas in days.\n\nOn order entry, it would have let us test the buy/sell question in week two instead of month three."
         }
       ]
     }
@@ -62,15 +62,15 @@
       "chips": [
         {
           "q": "How did you figure out what to fix?",
-          "a": "Order entry already worked, and nobody complained about it. But expert users often stop complaining because they've learned to work around problems.\n\nSo instead of asking traders what to change, I interviewed 50 of them about how they find an idea, decide and act. It turned out they decide elsewhere, on charts, news and price tables, and come to order entry only to act.\n\nThat gave us a clear goal: make that moment fast and free of mistakes."
+          "a": "Figuring out what to fix started with a surprise. Order entry already worked, and nobody complained about it. But expert users often stop complaining because they've learned to work around problems.\n\nSo instead of asking traders what to change, I interviewed 50 of them about how they find an idea, decide and act. They decide elsewhere, on charts, news and price tables, and come to order entry only to act.\n\nThat gave us a clear goal: make that moment fast and free of mistakes."
         },
         {
           "q": "Why did testing beat your buy/sell idea?",
-          "a": "A wrong trade, like buying when you meant to sell, costs real money, so getting buy and sell right mattered a lot.\n\nI proposed one switch at the top, because it let us warn people early about errors. The team wasn't sure, so we tested both versions with traders. Traders were so focused on the price that two separate buttons made the choice clearer.\n\nSo we went with the buttons. It's one of my favorite moments on the project, because the right answer mattered more than my idea."
+          "a": "Testing beat my buy/sell idea because it showed how traders actually behave. Buying when you meant to sell costs real money, so getting this right mattered.\n\nI proposed one switch at the top of the form, so we could warn people about errors early. The team was split, so we tested it against separate Buy and Sell buttons with traders. They were so focused on price that the separate buttons made the choice clearer.\n\nSo we went with the buttons. It's one of my favorite moments on the project, because the right answer mattered more than my idea."
         },
         {
           "q": "What were the results?",
-          "a": "The goal was a faster platform where traders make fewer mistakes.\n\nOptions trades went from 15 steps to 7. In its first week, about 18,000 people used the new platform, and they traded options more than twice as often as on our other platforms.\n\nNext time, I'd ship a smaller piece sooner and test it with working AI prototypes."
+          "a": "The results came from one goal: a faster platform where traders make fewer mistakes.\n\nOptions trades went from 15 steps to 7. In its first week, about 18,000 people used the new platform, and they traded options more than twice as often as on our other platforms.\n\nNext time, I'd test with working AI prototypes even earlier."
         }
       ]
     },
@@ -79,15 +79,15 @@
       "chips": [
         {
           "q": "How did you design for two audiences?",
-          "a": "Fractional shares had to work for two very different groups. Everyday investors wanted to put every dollar to work, while active traders wanted exact control over how much they put in.\n\nThey also used different apps. So the feature works the same everywhere, but each app shows it in its own way.\n\nIn the everyday app, I turned four screens into one. In the active traders' app, it's one new option on a screen they already knew."
+          "a": "Designing fractional shares meant serving two very different groups. Everyday investors wanted to put every dollar to work, while active traders wanted exact control over how much they put in.\n\nThey also used different apps. So the feature works the same everywhere, but each app shows it in its own way.\n\nIn the everyday app, I turned four screens into one. In the active traders' app, it's one new option on a screen they already knew."
         },
         {
           "q": "What shipped first, and why?",
-          "a": "We wanted people to buy their first fractional share as soon as possible, and building everything at once would have taken much longer.\n\nSo the first release was simple: buying slices of US stocks at the current price.\n\nOnce people were using it, we grew it from there."
+          "a": "What shipped first was simple: buying slices of US stocks at the current price. We wanted people to buy their first fractional share as soon as possible, and building everything at once would have taken much longer.\n\nOnce people were using it, we grew it from there."
         },
         {
           "q": "What were the results?",
-          "a": "The goal was to let people invest any dollar amount, not just whole shares.\n\nWe built it from 228 interviews with investors, and it launched in both apps. In the first month, people traded $33 million in fractional shares."
+          "a": "The results were strong from the start. In the first month, people traded $33 million in fractional shares.\n\nWe built it from 228 interviews with investors, and it launched in both apps."
         }
       ]
     }
