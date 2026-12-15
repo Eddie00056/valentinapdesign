@@ -329,43 +329,58 @@ type Copy = { key: number; shown: boolean };
 
 /* ?fakes on the host page (the deck's MacBook slide, the user 2026-12-15:
    "remind everyone about the idea of the workspace … add the fake widgets
-   here"): Positions under the chain, a Quote under the ticket's column and
-   a Watchlist down the right — still pictures in the chain's own window
-   chrome (its title bar cloned, its table and stats classes reused), set
-   off the crop's edges by the same ~4px the chain keeps. Painted under
-   the chain and the ticket, so the real ticket opens over them. The
-   HOOD figures follow the chain's live pill; the rest is made up. */
+   here"; then "use the same UI we did on slide 25 … the other widgets
+   shouldn't be distracting"): the rest of the workspace as slide 25's
+   faded skeletons (TicketVariations' WsSkel — its card and bar values
+   copied here, not imported) — a table under the chain, a chart under the
+   ticket's column, a watchlist down the right. Set off the crop's edges
+   by the chain's own ~4px, and painted under the chain and the ticket, so
+   the real ticket opens over them. */
 const FAKE_GAP = 4;
-const POSITIONS: [string, string, string, string, string, string][] = [
-  ["AAPL", "40", "$212.40", "$228.71", "+$46.80", "+$652.40"],
-  ["NVDA", "25", "$118.20", "$131.05", "−$18.25", "+$321.25"],
-  ["TSLA", "12", "$244.10", "$239.62", "+$22.68", "−$53.76"],
-];
-const QUOTE_STATS: [string, string][] = [
-  ["Open", "$85.95"], ["High", "$88.65"], ["Low", "$84.80"],
-  ["Prev close", "$85.82"], ["Volume", "21.4M"], ["Mkt cap", "77.2B"],
-];
-const WATCH: [string, string, string][] = [
-  ["HOOD", "", ""], ["AAPL", "228.71", "+0.84%"], ["NVDA", "131.05", "−1.12%"],
-  ["TSLA", "239.62", "+0.47%"], ["MSFT", "418.30", "+0.32%"], ["META", "584.10", "−0.65%"],
-  ["AMZN", "186.44", "+1.06%"], ["GOOGL", "165.20", "+0.21%"], ["SPY", "562.80", "+0.38%"],
-  ["QQQ", "480.12", "+0.52%"], ["AMD", "152.30", "−0.88%"], ["PLTR", "41.62", "+2.14%"],
-  ["COIN", "214.80", "+3.02%"], ["SHOP", "78.45", "−0.41%"], ["UBER", "71.90", "+0.66%"],
-  ["NFLX", "702.15", "+0.18%"], ["DIS", "97.30", "−0.27%"],
-];
+const SKEL_CSS = `
+.cl-sk { position: absolute; box-sizing: border-box; overflow: hidden;
+  border: 1px solid #292929; border-radius: 10px; background: #191919;
+  display: flex; flex-direction: column; padding: 10px 12px; gap: 10px;
+  --sk: rgba(255, 255, 255, 0.04); }
+.cl-sk b, .cl-sk i { display: block; font-style: normal; }
+.cl-sk-head { display: flex; justify-content: flex-end; flex: none; }
+.cl-sk-dots { display: flex; gap: 4px; }
+.cl-sk-dots b { width: 4px; height: 4px; border-radius: 50%; background: rgba(255, 255, 255, 0.03); }
+.cl-sk-list { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.cl-sk-row { display: flex; align-items: center; gap: 8px; flex: none; height: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.025); }
+.cl-sk-row.is-th { border-top: 0; height: 16px; }
+.cl-sk-row b { height: 6px; border-radius: 3px; background: var(--sk); }
+.cl-sk-row.is-th b { height: 5px; background: rgba(255, 255, 255, 0.03); }
+.cl-sk-row > span { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.cl-sk-row > span + span { justify-content: flex-end; }
+.cl-sk-logo { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--sk); }
+.cl-sk-plot { flex: 1; width: 100%; min-height: 0; }
+.cl-sk-plot line { stroke: rgba(255, 255, 255, 0.025); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.cl-sk-plot polyline { fill: none; stroke: rgba(255, 255, 255, 0.1); stroke-width: 1.4;
+  stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.cl-sk-area { fill: rgba(255, 255, 255, 0.018); }`;
+const skRand = (n: number) => {
+  const x = Math.sin(n * 12.9898) * 43758.5453;
+  return x - Math.floor(x);
+};
+const SK_LINE = (() => {
+  let y = 26;
+  const pts: string[] = [];
+  for (let k = 0; k <= 40; k++) {
+    y = Math.max(6, Math.min(36, y + (skRand(k + 3) - 0.56) * 6));
+    pts.push(`${(k * 2.5).toFixed(1)},${y.toFixed(1)}`);
+  }
+  return pts;
+})();
 
-function addFakes(d: Document, geo: Geo, timers: number[]) {
+function addFakes(d: Document, geo: Geo) {
   const chain = d.querySelector<HTMLElement>(".ctt-chain .wshell");
-  const bar = chain?.querySelector(".wshell-bar");
-  const pill = chain?.querySelector<HTMLElement>(".oc-quote-id");
-  if (!chain || !bar || !pill || d.querySelector(".cl-fakes")) return;
+  const ctt = chain?.closest(".ctt");
+  if (!chain || !ctt || d.querySelector(".cl-fakes")) return;
   const r = chain.getBoundingClientRect();
   /* the workspace's own scale: the chain is 600 of its px wide */
   const k = r.width / chain.offsetWidth;
-  const up = getComputedStyle(pill.querySelector(".tpill-chg") ?? pill).color;
-  const bidPill = chain.querySelector(".oc-pill--bid");
-  const dn = bidPill ? getComputedStyle(bidPill).color : "#e5484d";
-  const tone = (v: string) => (v.startsWith("−") || v.startsWith("-") ? dn : up);
   /* everything in the workspace's px, from the chain's top-left */
   const right = (geo.x + geo.w - FAKE_GAP - r.left) / k;
   const bottom = (geo.y + geo.h - FAKE_GAP - r.top) / k;
@@ -373,119 +388,55 @@ function addFakes(d: Document, geo: Geo, timers: number[]) {
   const W = chain.offsetWidth;
   const TICKET_W = 312;
 
+  const style = d.createElement("style");
+  style.textContent = SKEL_CSS;
+  d.head.append(style);
   const layer = d.createElement("div");
   layer.className = "cl-fakes";
   layer.setAttribute("aria-hidden", "true");
   layer.style.cssText = "position:absolute;left:0;top:0;width:0;height:0;pointer-events:none";
 
-  const win = (title: string, x: number, y: number, w: number, h: number) => {
-    const el = d.createElement("section");
-    // oc-root: the chain's type and colours are scoped to it
-    el.className = "wshell oc-root";
-    el.style.cssText = `position:absolute;left:${x}px;top:${y}px;width:${w}px;max-width:none;min-width:0;height:${h}px;overflow:hidden`;
-    const b = bar.cloneNode(true) as HTMLElement;
-    const t = b.querySelector(".wshell-title");
-    if (t) t.textContent = title;
-    el.append(b);
-    const body = d.createElement("div");
-    body.className = "oc-body";
-    el.append(body);
+  const card = (x: number, y: number, w: number, h: number) => {
+    const el = d.createElement("div");
+    el.className = "cl-sk";
+    el.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+    el.innerHTML = `<span class="cl-sk-head"><span class="cl-sk-dots"><b></b><b></b><b></b></span></span>`;
     layer.append(el);
-    return body;
+    return el;
   };
-  const row = (cls: string, cols: string, cells: string[], colour?: (i: number, v: string) => string | undefined) => {
-    const g = d.createElement("div");
-    g.className = `oc-grid ${cls}`;
-    g.style.cssText = `grid-template-columns:${cols};padding:0 12px`;
-    cells.forEach((v, i) => {
-      const c = d.createElement("span");
-      c.className = i ? "oc-cell oc-num" : "oc-cell oc-num oc-bold";
-      c.textContent = v;
-      const col = colour?.(i, v);
-      if (col) c.style.color = col;
-      g.append(c);
-    });
-    return g;
+  const bar = (w: number, n: number) => `<b style="width:${Math.round(w * (0.55 + skRand(n) * 0.4) * 100)}%"></b>`;
+  const table = (el: HTMLElement, cols: number[], logo: boolean, rows: number, seed: number) => {
+    const cell = (c: number, inner: string) => `<span style="flex:${cols[c]}">${inner}</span>`;
+    let h = `<span class="cl-sk-row is-th">${cols.map((_, c) => cell(c, `<b style="width:50%"></b>`)).join("")}</span>`;
+    for (let rr = 0; rr < rows; rr++)
+      h += `<span class="cl-sk-row">${cols
+        .map((_, c) => cell(c, c === 0 && logo ? `<i class="cl-sk-logo"></i>${bar(0.75, seed + rr * 7 + c)}` : bar(0.8, seed + rr * 7 + c)))
+        .join("")}</span>`;
+    const list = d.createElement("span");
+    list.className = "cl-sk-list";
+    list.innerHTML = h;
+    el.append(list);
   };
 
-  /* Positions, under the chain */
+  /* a table under the chain */
   const y2 = H + FAKE_GAP;
-  const pos = win("Positions", 0, y2, W, bottom - y2);
-  const cols = "1.1fr 0.7fr 1fr 1fr 1fr 1fr";
-  pos.append(row("oc-head", cols, ["Symbol", "Qty", "Avg cost", "Last", "Day P&L", "Open P&L"]));
-  for (const p of POSITIONS) pos.append(row("oc-row", cols, p, (i, v) => (i >= 4 ? tone(v) : undefined)));
-
-  /* Quote, under the ticket's column */
+  table(card(0, y2, W, bottom - y2), [0.26, 0.14, 0.2, 0.2, 0.2], true, 8, 11);
+  /* a chart under the ticket's column */
   const qx = W + FAKE_GAP;
-  const quote = win("Quote", qx, y2, TICKET_W, bottom - y2);
-  const qp = pill.cloneNode(true) as HTMLElement;
-  qp.style.margin = "8px 12px 4px";
-  quote.append(qp);
-  const grid = d.createElement("div");
-  grid.className = "oc-detail-grid";
-  grid.style.cssText = "grid-template-columns:repeat(3,1fr);padding:6px 12px 0";
-  for (const [key, v] of QUOTE_STATS) {
-    const c = d.createElement("div");
-    c.className = "oc-detail-cell";
-    c.innerHTML = `<span class="oc-detail-k"></span><span class="oc-detail-v oc-num"></span>`;
-    c.children[0].textContent = key;
-    c.children[1].textContent = v;
-    grid.append(c);
-  }
-  quote.append(grid);
-
-  /* Watchlist, down the right */
+  const chart = card(qx, y2, TICKET_W, bottom - y2);
+  chart.insertAdjacentHTML(
+    "beforeend",
+    `<svg class="cl-sk-plot" viewBox="0 0 100 40" preserveAspectRatio="none">${[10, 20, 30]
+      .map((y) => `<line x1="0" x2="100" y1="${y}" y2="${y}"/>`)
+      .join("")}<polygon class="cl-sk-area" points="0,40 ${SK_LINE.join(" ")} 100,40"/><polyline points="${SK_LINE.join(" ")}"/></svg>`,
+  );
+  /* a watchlist down the right */
   const wx = qx + TICKET_W + FAKE_GAP;
-  const watch = win("Watchlist", wx, 0, right - wx, bottom);
-  const wcols = "1fr auto";
-  const hoodRow = { px: null as HTMLElement | null, chg: null as HTMLElement | null };
-  for (const [sym, last, chg] of WATCH) {
-    const g = d.createElement("div");
-    g.className = "oc-grid oc-row";
-    g.style.cssText = `grid-template-columns:${wcols};padding:0 12px;height:auto;min-height:0;padding-top:5px;padding-bottom:5px;row-gap:1px`;
-    const a = d.createElement("span");
-    a.className = "oc-cell oc-num oc-bold";
-    a.textContent = sym;
-    const b = d.createElement("span");
-    b.className = "oc-cell oc-num";
-    b.style.justifyContent = "flex-end";
-    b.textContent = last;
-    const c = d.createElement("span");
-    c.className = "oc-cell oc-num";
-    c.style.cssText = `grid-column:1 / -1;justify-content:flex-end;color:${tone(chg)}`;
-    c.textContent = chg;
-    g.append(a, b, c);
-    watch.append(g);
-    if (sym === "HOOD") Object.assign(hoodRow, { px: b, chg: c });
-  }
-
-  /* the HOOD figures follow the chain's live pill */
-  const follow = () => {
-    const px = pill.querySelector(".tpill-px")?.textContent ?? "";
-    const chg = pill.querySelector(".tpill-chg")?.textContent ?? "";
-    const qpx = qp.querySelector(".tpill-px");
-    const qchg = qp.querySelector(".tpill-chg");
-    if (qpx) qpx.textContent = px;
-    if (qchg) qchg.textContent = chg;
-    if (hoodRow.px) hoodRow.px.textContent = px.replace("$", "");
-    if (hoodRow.chg) {
-      const pct = chg.split(" ").pop() ?? "";
-      hoodRow.chg.textContent = pct;
-      hoodRow.chg.style.color = tone(pct);
-    }
-  };
-  follow();
-  const tick = () => {
-    follow();
-    timers.push(window.setTimeout(tick, 250));
-  };
-  tick();
+  table(card(wx, 0, right - wx, bottom), [0.5, 0.5], true, 28, 101);
 
   /* first in the pair's own box (the workspace's grounds are opaque, so
      not under them): the chain and the ticket come after and paint over,
      and the ticket opens on top. Then set on the chain's corner. */
-  const ctt = chain.closest(".ctt");
-  if (!ctt) return;
   ctt.prepend(layer);
   const at = layer.getBoundingClientRect();
   layer.style.left = `${(r.left - at.left) / k}px`;
@@ -582,7 +533,7 @@ export function ChainLoop({
     const timers: number[] = [];
     timersOf.current.set(key, timers);
     const start = () => {
-      if (mode === "screen" && asked("fakes")) addFakes(d, geo, timers);
+      if (mode === "screen" && asked("fakes")) addFakes(d, geo);
       setCopies((cs) => cs.map((c) => (c.key === key ? { ...c, shown: true } : c)));
       /* the copy before this one goes once the fade has finished */
       timers.push(
