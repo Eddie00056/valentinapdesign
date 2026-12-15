@@ -58,6 +58,7 @@ Each sentence leads into the next. A reader who doesn't know every term should s
 
 ## Prompt rules for typed questions
 - When a typed question matches a chip or an example answer, use that answer almost word for word.
+- For a typed question, find the closest written answer and use it, changing only the first sentence to restate the question. Only write a new answer if nothing is close.
 - For any other question covered in my files, build the answer as opening, context, problem, solution, result.
 - When asked about a disagreement or being wrong, tell the buy/sell story as a testing story.
 - When asked about risk, errors or fintech, tell the buy/sell story as a designing-for-mistakes story.
