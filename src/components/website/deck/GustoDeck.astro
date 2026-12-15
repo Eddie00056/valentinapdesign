@@ -231,15 +231,16 @@ const OPTCMP = explorations ? [93] : [];
 const SPEED = explorations ? [94] : [];
 /* 93's After frame, in canvas px (measured to centre the chain + ticket) */
 const OPT_W = 700, OPT_H = 369.6, OPT_X = 1090, OPT_Y = 307.5;
-/* (hidden, the user, 2026-12-15: "hide slide 36" — 51, "Reducing time
-   to trade", the Questrade Pro MacBook; its number and #slide link stay.
-   To show it again, put `n === 51 ? [n, 72, ...POST]` back) */
+/* (hidden, the user, 2026-12-15: "i meant to hide slide [Design system:
+   input field]" — 72, after 51; its number and #slide link stay. 51 was
+   hidden by mistake first and is back. To show 72 again, put
+   `n === 51 ? [n, 72, ...POST]` back) */
 const VEDA_ORDER = explorations
   ? /* …and 14, the Solution laptop, hidden (the user, 2026-12-01: "hide
        slide 13"); 41, the strategy builder "Vision", hidden (2026-12-02:
        "lets hide slide 35"); 57, "Make order placement fast and seamless."
        (2026-12-03: "i want to hide slide 17") */
-    VEDA_BASE.flatMap((n) => (n === 20 ? [n, ...SPEED] : n === 50 ? [n, ...OPTCMP] : n === 73 ? (explorations ? [] : [n]) : n === 52 && explorations ? [] /* the "Impact" section slide off (the user, 2026-12-08) */ : n === 38 ? [n, ...SPLIT] : n === 32 ? [...MAP, ...[...EXPLORE.flatMap((e) => (e === 75 ? [...INPUTS, ...FIELDS_B, ...SIDES] : e === 76 ? [] : [e]))].flatMap((e) => [...(MAP_AGAIN[e] ? [MAP_AGAIN[e]] : []), e])] : n === 72 || n === 14 || n === 41 || n === 57 || n === 13 ? [] : n === 51 ? [72, ...POST] : [n]))
+    VEDA_BASE.flatMap((n) => (n === 20 ? [n, ...SPEED] : n === 50 ? [n, ...OPTCMP] : n === 73 ? (explorations ? [] : [n]) : n === 52 && explorations ? [] /* the "Impact" section slide off (the user, 2026-12-08) */ : n === 38 ? [n, ...SPLIT] : n === 32 ? [...MAP, ...[...EXPLORE.flatMap((e) => (e === 75 ? [...INPUTS, ...FIELDS_B, ...SIDES] : e === 76 ? [] : [e]))].flatMap((e) => [...(MAP_AGAIN[e] ? [MAP_AGAIN[e]] : []), e])] : n === 72 || n === 14 || n === 41 || n === 57 || n === 13 ? [] : n === 51 ? [n, ...POST] : [n]))
   : VEDA_BASE;
 /* veda: a slide shown twice — the number it shows again */
 /* (flow B, 2026-12-06: 32, the updated widget, hidden — the user, "hide
