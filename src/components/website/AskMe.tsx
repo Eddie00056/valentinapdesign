@@ -391,15 +391,21 @@ export default function AskMe({
                     : [];
                 return (
                   <div key={i} className={`am-turn is-${m.role}`}>
-                    <p
-                      className={`am-msg is-${m.role}${m.note ? " is-note" : ""}`}
-                    >
-                      {m.role === "assistant" && !(busy && last) ? trimTrailingName(m.content, projects) : m.content}
-                      {busy && last && m.role === "assistant" && (
-                        // the typing caret — on its own while the first words are on their way
-                        <span className="am-caret" aria-hidden="true" />
-                      )}
-                    </p>
+                    <div className={`am-msg is-${m.role}${m.note ? " is-note" : ""}`}>
+                      {/* one thought per paragraph: blank lines (or line breaks) split them */}
+                      {(m.role === "assistant" && !(busy && last) ? trimTrailingName(m.content, projects) : m.content)
+                        .split(/\n\s*\n|\n/)
+                        .filter((t, k, all) => t.trim() || k === all.length - 1)
+                        .map((t, k, all) => (
+                          <p key={k}>
+                            {t.trim()}
+                            {k === all.length - 1 && busy && last && m.role === "assistant" && (
+                              // the typing caret, on its own while the first words are on their way
+                              <span className="am-caret" aria-hidden="true" />
+                            )}
+                          </p>
+                        ))}
+                    </div>
                     {links.length > 0 && (
                       <ul className="am-links">
                         {links.map((p) => (

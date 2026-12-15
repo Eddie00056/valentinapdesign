@@ -9,15 +9,15 @@
       "chips": [
         {
           "q": "Tell me about yourself",
-          "a": "I'm a product designer focused on simplifying complex experiences. For six years, I designed trading tools at Questrade, an online investing company in Canada, used by over 1.2 million people. My proudest projects include redesigning how traders place trades and launching fractional shares. Outside of work, you'll find me on long walks with my dogs or trying something new, from jiu-jitsu to bouquet making."
+          "a": "I'm a product designer focused on simplifying complex experiences.\n\nFor six years, I designed trading tools at Questrade, an online investing company in Canada, used by over 1.2 million people.\n\nMy proudest projects include redesigning how traders place trades and launching fractional shares.\n\nOutside of work, you'll find me on long walks with my dogs or trying something new, from jiu-jitsu to bouquet making."
         },
         {
           "q": "What was your role at Questrade?",
-          "a": "I led design for Questrade's platforms for active traders, people who buy and sell all day, where a few seconds can mean real money. I led a team of six designers. I also set up regular reviews with engineers and design critiques, so we all moved in the same direction."
+          "a": "I led design for Questrade's platforms for active traders, people who buy and sell all day, where a few seconds can mean real money.\n\nI led a team of six designers. I also set up regular reviews with engineers and design critiques, so we all moved in the same direction."
         },
         {
           "q": "What are you looking for next?",
-          "a": "I recently moved to New York, and I'm looking for a senior product design role. If you have one in mind, I'd love to hear about it."
+          "a": "I recently moved to New York, and I'm looking for a senior product design role.\n\nIf you have one in mind, I'd love to hear about it."
         }
       ]
     },
@@ -26,15 +26,15 @@
       "chips": [
         {
           "q": "What project are you proudest of?",
-          "a": "Order entry. It's the screen where traders place every trade, so it has to be fast and exact. I started by interviewing 50 active traders, then led the redesign. Placing an options trade went from 15 steps to 7."
+          "a": "Order entry. It's the screen where traders place every trade, so it has to be fast and exact.\n\nI started by interviewing 50 active traders, then led the redesign.\n\nPlacing an options trade went from 15 steps to 7."
         },
         {
           "q": "How did you make options trades faster?",
-          "a": "Options are contracts to buy or sell a stock at a set price later. Traders picked one on one screen, then had to retype it all on another. I let them start the order right where they picked it. That took it from 15 steps to 7."
+          "a": "Options are contracts to buy or sell a stock at a set price later.\n\nTraders picked one on one screen, then had to retype it all on another. I let them start the order right where they picked it.\n\nThat took it from 15 steps to 7."
         },
         {
           "q": "What else did you work on?",
-          "a": "I launched fractional shares from scratch, which lets people buy a slice of a stock with a dollar amount. I also led design for the launch of Edge Mobile, Questrade's app for active traders. There, I shipped features like price alerts and live market data."
+          "a": "I launched fractional shares from scratch, which lets people buy a slice of a stock with a dollar amount.\n\nI also led design for the launch of Edge Mobile, Questrade's app for active traders. There, I shipped features like price alerts and live market data."
         }
       ]
     },
@@ -43,11 +43,11 @@
       "chips": [
         {
           "q": "What makes your approach different?",
-          "a": "I look for the need behind the need. What people ask for is rarely what they really need, so I keep asking until I find it. Then I work with engineers and product managers to make complicated things feel simple. On order entry, that meant showing each trader only what applies to them."
+          "a": "I look for the need behind the need. What people ask for is rarely what they really need, so I keep asking until I find it.\n\nThen I work with engineers and product managers to make complicated things feel simple. On order entry, that meant showing each trader only what applies to them."
         },
         {
           "q": "How do you work with engineers?",
-          "a": "Closely, from day one, as one team. Whether we're agreeing on scope or sharing design direction, everyone should know what we're building and where we're headed. I also set up weekly engineering reviews, and I build my own prototypes in code, so I know what I'm asking for."
+          "a": "Closely, from day one, as one team. Whether we're agreeing on scope or sharing design direction, everyone should know what we're building and where we're headed.\n\nI also set up weekly engineering reviews, and I build my own prototypes in code, so I know what I'm asking for."
         },
         {
           "q": "How do you use AI in your work?",
@@ -62,15 +62,15 @@
       "chips": [
         {
           "q": "How did you figure out what to fix?",
-          "a": "No one was complaining, so I didn't ask traders what they'd change. I interviewed 50 active traders about how they find an idea, decide and act. It turned out they decide on charts and news, and come to order entry only to act. So my goal was making that moment fast and exact."
+          "a": "No one was complaining, so I didn't ask traders what they'd change. I interviewed 50 active traders about how they find an idea, decide and act.\n\nIt turned out they decide on charts and news, and come to order entry only to act. So my goal was making that moment fast and exact."
         },
         {
           "q": "Why did testing beat your buy/sell idea?",
-          "a": "I wanted one switch for buy and sell. The team wasn't sure, so we tested both with traders. Two separate buttons made the choice clearer, so we went with them. It's one of my favorite moments on the project, because the right answer mattered more than my idea."
+          "a": "I wanted one switch for buy and sell. The team wasn't sure, so we tested both with traders. Two separate buttons made the choice clearer, so we went with them.\n\nIt's one of my favorite moments on the project, because the right answer mattered more than my idea."
         },
         {
           "q": "What were the results?",
-          "a": "Placing an options trade went from 15 steps to 7. On the new platform, people traded options more than twice as often as on our other platforms. Next time, I'd ship a smaller piece sooner and test with working AI prototypes."
+          "a": "Placing an options trade went from 15 steps to 7. On the new platform, people traded options more than twice as often as on our other platforms.\n\nNext time, I'd ship a smaller piece sooner and test with working AI prototypes."
         }
       ]
     },
@@ -79,7 +79,7 @@
       "chips": [
         {
           "q": "How did you design for two audiences?",
-          "a": "Everyday investors want every dollar working, while active traders want control over how much they put in. In the everyday app, I turned four screens into one. In Edge, the app for active traders, it's one simple option on a screen they already knew."
+          "a": "Everyday investors want every dollar working, while active traders want control over how much they put in.\n\nIn the everyday app, I turned four screens into one. In Edge, the app for active traders, it's one simple option on a screen they already knew."
         },
         {
           "q": "What shipped first, and why?",

@@ -121,6 +121,12 @@
 .am-turn.is-user {
   align-items: flex-end;
 }
+.am-msg p {
+  margin: 0;
+}
+.am-msg p + p {
+  margin-top: 10px;
+}
 .am-msg {
   margin: 0;
   white-space: pre-wrap;
