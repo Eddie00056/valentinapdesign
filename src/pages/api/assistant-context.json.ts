@@ -17,6 +17,7 @@ export const GET: APIRoute = () =>
   new Response(
     JSON.stringify({
       prompt: read("assistant-prompt.md"),
+      strategy: read("content-strategy.md"),
       about: read("about.md"),
       answers: read("answers.md"),
       fallback: copy.messages?.fallback ?? "",

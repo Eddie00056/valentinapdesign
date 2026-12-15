@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as KeyEvt } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import "./ask-me.css";
 
@@ -13,21 +13,34 @@ import "./ask-me.css";
    the #0c0c0c surface with the 8% white rim the cards use, #969696 body
    copy, 12px card radius, 999px pills. */
 
+type Chip = { q: string; a: string };
+type Tab = { name: string; chips: Chip[] };
 type Copy = {
   button: string;
   title: string;
   greeting: string;
   placeholder: string;
-  starters: Record<string, string[]>;
+  /* the suggested questions: tabs in order, each with its chips and the
+     exact answer a chip shows (no AI involved). A case study's own tab, if
+     it has one, comes first on that page. */
+  tabs: Tab[];
+  projectTabs?: Record<string, Tab>;
+  getInTouch: { label: string; href: string };
   messages: { fallback: string; limit: string; error: string; tooLong: string };
 };
 type Project = { slug: string; title: string; url: string };
-type Msg = { role: "user" | "assistant"; content: string; note?: boolean };
+type Kind = keyof Copy["messages"];
+type Msg = { role: "user" | "assistant"; content: string; note?: Kind | true };
+
+// questions match whatever the case and punctuation
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const FOLLOW_UPS = 3;
+const REVEAL_MS = 22; // per word, when a written answer types itself in
 
 const MAX = 500;
 const ERR_MARK = "\u0001ERR";
 const RESET_MARK = "\u0001RESET"; // the server restarted the reply
-const STORE = "ask-me:v1";
+const STORE = "ask-me:v2";
 
 const pathOf = () =>
   typeof location === "undefined"
@@ -39,6 +52,13 @@ function linksIn(text: string, projects: readonly Project[], here: string) {
   return projects.filter(
     (p) => p.url !== here && low.includes(p.title.toLowerCase()),
   );
+}
+
+// the model sometimes ends a reply on a case study's bare name, as if
+// that were the link; the link chip under the reply does that job
+function trimTrailingName(text: string, projects: readonly Project[]) {
+  const names = projects.map((p) => p.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+  return text.replace(new RegExp(`(?<=[.?!])\\s*\\[?(?:the\\s+)?(?:${names})\\]?\\.?\\s*$`, "i"), "");
 }
 
 export default function AskMe({
@@ -58,6 +78,9 @@ export default function AskMe({
   const input = useRef<HTMLTextAreaElement>(null);
   const log = useRef<HTMLDivElement>(null);
   const abort = useRef<AbortController | null>(null);
+  const reveal = useRef<number | null>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [tab, setTab] = useState(0);
 
   // the page, and the conversation so far (kept while the visitor moves
   // between case studies, gone with the tab)
@@ -79,9 +102,27 @@ export default function AskMe({
   }, [msgs, busy]);
 
   const project = projects.find((p) => p.url === here);
-  // a case study without its own starters shows the homepage ones
-  const starters =
-    (project && copy.starters[project.slug]) || copy.starters.home || [];
+  const own = project && copy.projectTabs?.[project.slug];
+  const tabs: Tab[] = own ? [own, ...copy.tabs] : copy.tabs;
+  const asked = new Set(msgs.filter((m) => m.role === "user").map((m) => norm(m.content)));
+  const chipFor = (text: string) => {
+    const n = norm(text);
+    for (const [t, tb] of tabs.entries()) {
+      const chip = tb.chips.find((c) => norm(c.q) === n);
+      if (chip) return { t, chip };
+    }
+    return null;
+  };
+  // after an answer: unasked chips from the same tab, then the tabs after it
+  function nextChips(fromTab: number) {
+    const out: Chip[] = [];
+    for (let k = 0; k < tabs.length && out.length < FOLLOW_UPS; k++) {
+      for (const c of tabs[(fromTab + k) % tabs.length].chips) {
+        if (out.length < FOLLOW_UPS && !asked.has(norm(c.q))) out.push(c);
+      }
+    }
+    return out;
+  }
 
   // focus the field on open; Escape closes and hands focus back to the pill
   useEffect(() => {
@@ -111,11 +152,21 @@ export default function AskMe({
     el.style.height = `${Math.min(el.scrollHeight, 104)}px`;
   }, [draft, open]);
 
-  useEffect(() => () => abort.current?.abort(), []);
+  useEffect(
+    () => () => {
+      abort.current?.abort();
+      if (reveal.current) clearInterval(reveal.current);
+    },
+    [],
+  );
 
   // start over: stop a reply in flight, clear the log and the saved copy
   function restart() {
     abort.current?.abort();
+    if (reveal.current) clearInterval(reveal.current);
+    reveal.current = null;
+    setBusy(false);
+    setTab(0);
     setMsgs([]);
     setDraft("");
     try {
@@ -124,13 +175,40 @@ export default function AskMe({
     input.current?.focus();
   }
 
+  // a chip (or a typed question that is one) shows the written answer,
+  // typed in word by word; no call to the AI
+  function answerWith(q: string, a: string) {
+    setMsgs((m) => [...m, { role: "user", content: q }, { role: "assistant", content: reduce ? a : "" }]);
+    setDraft("");
+    if (reduce) return;
+    const words = a.split(/(?<= )/);
+    let n = 0;
+    setBusy(true);
+    reveal.current = window.setInterval(() => {
+      n++;
+      const done = n >= words.length;
+      setMsgs((m) => {
+        const out = m.slice();
+        out[out.length - 1] = { role: "assistant", content: words.slice(0, n).join("") };
+        return out;
+      });
+      if (done) {
+        if (reveal.current) clearInterval(reveal.current);
+        reveal.current = null;
+        setBusy(false);
+      }
+    }, REVEAL_MS);
+  }
+
   async function ask(text: string) {
     const q = text.trim();
     if (!q || busy) return;
+    const hit = chipFor(q);
+    if (hit) return answerWith(hit.chip.q, hit.chip.a);
     if (q.length > MAX) {
       setMsgs((m) => [
         ...m,
-        { role: "assistant", content: copy.messages.tooLong, note: true },
+        { role: "assistant", content: copy.messages.tooLong, note: "tooLong" },
       ]);
       return;
     }
@@ -152,7 +230,7 @@ export default function AskMe({
     setBusy(true);
     const ctrl = new AbortController();
     abort.current = ctrl;
-    const fail = (key: keyof Copy["messages"]) =>
+    const fail = (key: Kind) =>
       setMsgs((m) => {
         const out = m.slice();
         const last = out[out.length - 1];
@@ -161,7 +239,7 @@ export default function AskMe({
         if (last?.role === "assistant") out.pop();
         return [
           ...out,
-          { role: "assistant", content: copy.messages[key], note: true },
+          { role: "assistant", content: copy.messages[key], note: key },
         ];
       });
     try {
@@ -218,6 +296,27 @@ export default function AskMe({
 
   const over = draft.length > MAX;
   const empty = msgs.length === 0;
+  const lastMsg = msgs[msgs.length - 1];
+  // follow-ups under the newest answer, once it has finished arriving; none
+  // after an error, only Get in touch after the hourly limit
+  let follow: Chip[] | "contact" | null = null;
+  if (!busy && lastMsg?.role === "assistant") {
+    if (!lastMsg.note) {
+      const lastQ = [...msgs].reverse().find((m) => m.role === "user");
+      const from = lastQ ? (chipFor(lastQ.content)?.t ?? 0) : 0;
+      const next = nextChips(from);
+      follow = next.length ? next : "contact";
+    } else if (lastMsg.note === "limit") follow = "contact";
+  }
+  const sel = Math.min(tab, tabs.length - 1);
+  const onTabKey = (e: KeyEvt) => {
+    const k = { ArrowRight: 1, ArrowLeft: -1, Home: -sel, End: tabs.length - 1 - sel }[e.key];
+    if (k === undefined) return;
+    e.preventDefault();
+    const t = (sel + k + tabs.length) % tabs.length;
+    setTab(t);
+    tabRefs.current[t]?.focus();
+  };
 
   return (
     <div className="am">
@@ -295,7 +394,7 @@ export default function AskMe({
                     <p
                       className={`am-msg is-${m.role}${m.note ? " is-note" : ""}`}
                     >
-                      {m.content}
+                      {m.role === "assistant" && !(busy && last) ? trimTrailingName(m.content, projects) : m.content}
                       {busy && last && m.role === "assistant" && (
                         // the typing caret — on its own while the first words are on their way
                         <span className="am-caret" aria-hidden="true" />
@@ -316,19 +415,56 @@ export default function AskMe({
                   </div>
                 );
               })}
-              {empty && starters.length > 0 && (
-                <ul className="am-starters" aria-label="Suggested questions">
-                  {starters.map((s) => (
-                    <li key={s}>
+              {empty && tabs.length > 0 && (
+                <div className="am-suggest">
+                  <div className="am-tabs" role="tablist" aria-label="Suggested questions" onKeyDown={onTabKey}>
+                    {tabs.map((tb, t) => (
                       <button
+                        key={tb.name}
+                        ref={(el) => {
+                          tabRefs.current[t] = el;
+                        }}
                         type="button"
-                        className="am-starter"
-                        onClick={() => ask(s)}
+                        role="tab"
+                        id={`am-tab-${t}`}
+                        className="am-tab"
+                        aria-selected={t === sel}
+                        aria-controls="am-tabpanel"
+                        tabIndex={t === sel ? 0 : -1}
+                        onClick={() => setTab(t)}
                       >
-                        {s}
+                        {tb.name}
                       </button>
+                    ))}
+                  </div>
+                  <ul className="am-chips" role="tabpanel" id="am-tabpanel" aria-labelledby={`am-tab-${sel}`}>
+                    {tabs[sel].chips.map((c) => (
+                      <li key={c.q}>
+                        <button type="button" className="am-chip" onClick={() => ask(c.q)}>
+                          {c.q}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {follow && (
+                <ul className="am-chips is-next" aria-label="Suggested next questions">
+                  {follow === "contact" ? (
+                    <li>
+                      <a className="am-chip is-contact" href={copy.getInTouch.href} onClick={() => setOpen(false)}>
+                        {copy.getInTouch.label}
+                      </a>
                     </li>
-                  ))}
+                  ) : (
+                    follow.map((c) => (
+                      <li key={c.q}>
+                        <button type="button" className="am-chip" onClick={() => ask(c.q)}>
+                          {c.q}
+                        </button>
+                      </li>
+                    ))
+                  )}
                 </ul>
               )}
             </div>
