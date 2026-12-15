@@ -148,8 +148,8 @@ The buttons won. They made traders choose deliberately, at the moment they place
 
 Q: What's your biggest strength?
 Use for: strengths, what makes you a good designer, why someone should hire you, what you bring to a team.
-A: My biggest strength is that I care about the work, the team and the people we design for. I want to make things I'm proud of, so I push where I can, bring in the right people and see it through.
+A: My biggest strength is that I care about the work beyond my own screens. When I see a gap, I start something small to close it, and I make it useful enough that other teams want it too.
 
-Before Edge Mobile launched, I learned that finding features was slowing down our most valuable clients. Onboarding wasn't in the plan, and we were two weeks from code freeze. I brought it to product and engineering anyway. We shipped a short carousel, and support requests about finding features dropped 40% from beta to launch.
+At Questrade, I started a design newsletter so product managers and engineers could see what design was working on. Six more teams asked to join, including compliance, legal, the trade desk, sales and customer service. Sales and customer service found it especially useful, because they could see what was changing and what was coming, and share it with clients.
 
-That care shows up beyond my own features too. When our design files got hard to navigate, I built a shared way of organizing them, and four product teams adopted it.
+I did the same with our design files on Edge Mobile. I built one shared way of organizing them, and four product teams adopted it.

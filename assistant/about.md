@@ -23,3 +23,8 @@ Order entry: scope
 - So we agreed to start with what mattered most to traders, placing trades faster, and to add the strategy builder after the first release. Trading straight from the option chain cut placing an options trade from 15 steps to 7.
 - The traders I interviewed had already decided what to trade before opening the order form, so they just needed to act fast.
 - In buy/sell testing, the switch at the top was tested against separate Buy and Sell buttons at the end of the form. The buttons made traders choose deliberately at the moment they placed the order, which prevented wrong-side trades (buying when they meant to sell, or the reverse).
+
+Design newsletter
+- I started a company-wide design newsletter at Questrade. It began as a way to share design work with product managers and engineers.
+- Six more teams asked to join: compliance, legal, trade desk, sales, customer service and CX.
+- Sales and customer service used it to see what was changing and coming, and shared that with clients.

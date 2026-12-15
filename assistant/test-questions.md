@@ -31,6 +31,8 @@ This file is for testing only: the chat never reads it.
 - How did you keep your design files organized?
 - What's your biggest strength?
 - Why should we hire you?
+- How do you work with stakeholders outside design?
+- How do you keep other teams informed?
 
 ## /website/questrade-pro
 - How did you redesign order entry?
