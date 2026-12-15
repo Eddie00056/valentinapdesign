@@ -1,7 +1,7 @@
 /* valentinapdesign.com Worker.
 
-   Serves the static site exactly as before (env.ASSETS) and adds three
-   things: /api/comments, the pinned review comments on the /work
+   Serves the static site exactly as before (env.ASSETS) and adds four
+   things: /api/chat, the portfolio's "Ask me anything" assistant (chat.js); /api/comments, the pinned review comments on the /work
    prototypes; /api/deck-notes, private per-slide notes on the presentation
    deck; both stored in D1. And /thumbs/*.mp4 with byte-range support (see
    serveClip). wrangler.jsonc routes only those here first, so every other
@@ -16,6 +16,8 @@
    - deck notes: anyone may read them (since 2026-12-07); only the owner writes — nothing there is
      written by a request without the passcode.
 */
+
+import { chat } from "./chat.js";
 
 const PAGE = /^\/work\/[a-z0-9-]+$/;
 const TOKEN = /^[A-Za-z0-9_-]{16,128}$/;
@@ -75,7 +77,12 @@ async function readJson(req) {
   }
 }
 
-async function api(req, env, url) {
+async function api(req, env, url, ctx) {
+  /* the portfolio's chat assistant (see chat.js). Its knowledge file,
+     /api/assistant-context.json, is in the assets but falls through to the
+     404 at the end of this function: visitors never get it. */
+  if (url.pathname === "/api/chat") return chat(req, env, ctx, url);
+
   const db = env.DB;
   const owner = isOwner(req, env);
 
@@ -250,14 +257,14 @@ async function serveClip(req, env, url) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (url.pathname.startsWith("/thumbs/") && url.pathname.endsWith(".mp4")) {
       return serveClip(req, env, url);
     }
     if (url.pathname.startsWith("/api/")) {
       try {
-        return await api(req, env, url);
+        return await api(req, env, url, ctx);
       } catch (err) {
         console.error(err);
         return json({ error: "server error" }, 500);

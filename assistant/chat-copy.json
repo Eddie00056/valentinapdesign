@@ -1,0 +1,39 @@
+{
+  "button": "Ask me anything",
+  "title": "Ask me anything",
+  "greeting": "Hi, I'm Valentina. Ask me anything about my work.",
+  "placeholder": "Ask a question…",
+  "starters": {
+    "home": [
+      "What kind of design work do you do?",
+      "Which project are you most proud of?",
+      "What are you looking for next?"
+    ],
+    "questrade-pro": [
+      "What problem were you solving here?",
+      "How did you measure the impact?",
+      "What would you do differently?"
+    ],
+    "fractional-shares": [
+      "What problem were you solving here?",
+      "How did you measure the impact?",
+      "What would you do differently?"
+    ],
+    "edgemobile": [
+      "What problem were you solving here?",
+      "How did you measure the impact?",
+      "What would you do differently?"
+    ],
+    "level-2": [
+      "What problem were you solving here?",
+      "How did you measure the impact?",
+      "What would you do differently?"
+    ]
+  },
+  "messages": {
+    "fallback": "I don't have an answer to that one here, but I'd be happy to talk about it. You can reach me through the contact link.",
+    "limit": "That's all the questions I can take for now. Please try again in an hour, or get in touch through the contact link.",
+    "error": "Something went wrong on my side. Please try again in a moment.",
+    "tooLong": "Please keep questions under 500 characters."
+  }
+}

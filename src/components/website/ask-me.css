@@ -1,0 +1,299 @@
+/* "Ask me anything" (AskMe.tsx). Website world only: every value is a
+   --w-* token from Website.astro or one already in use on these pages —
+   the #0c0c0c surface, the 8% white rim the cards draw, #969696 body copy,
+   12px card radius, 999px pills, Inter. */
+
+.am {
+  position: fixed;
+  right: var(--w-gutter, 1.5rem);
+  bottom: var(--w-gutter, 1.5rem);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  font-family: var(--w-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* the pill */
+.am-pill {
+  height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--w-surface);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  color: var(--w-ink);
+  font: 500 14px/1 var(--w-font);
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.am-pill:hover {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+.am-pill[aria-expanded="true"] {
+  background: #141414;
+}
+
+/* focus is always visible, and only for the keyboard */
+.am :focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 2px;
+}
+
+/* the panel */
+.am-panel {
+  display: flex;
+  flex-direction: column;
+  width: 380px;
+  /* the portfolio is drawn at 125% on desktop (Website.astro --zoom) and
+     the panel with it, so the window's height is divided back out — the
+     panel stops below the site header */
+  height: min(600px, calc(100dvh / var(--zoom, 1) - 180px));
+  border-radius: 12px;
+  background: var(--w-surface);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  transform-origin: bottom right;
+}
+.am-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  padding: 14px 12px 14px 20px;
+  border-bottom: 1px solid var(--w-line);
+}
+.am-title {
+  margin: 0;
+  color: var(--w-ink);
+  font: 500 15px/1.2 var(--w-font);
+}
+.am-x {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--w-ink-soft);
+  cursor: pointer;
+}
+.am-x:hover {
+  color: var(--w-ink);
+  background: rgba(255, 255, 255, 0.06);
+}
+.am-x svg,
+.am-send svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* the conversation */
+.am-log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+}
+.am-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.am-turn.is-user {
+  align-items: flex-end;
+}
+.am-msg {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 400 14.5px/1.55 var(--w-font);
+}
+.am-msg.is-assistant {
+  color: var(--w-ink-soft);
+}
+.am-msg.is-user {
+  max-width: 85%;
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--w-ink);
+}
+.am-msg.is-note {
+  color: var(--w-ink-mute);
+}
+.am-caret {
+  display: inline-block;
+  flex: none;
+  width: 7px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  border-radius: 1px;
+  background: var(--w-ink-soft);
+  animation: am-blink 1s steps(1) infinite;
+}
+@keyframes am-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* starters and case-study links: pills on the card rim */
+.am-starters,
+.am-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.am-starters {
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 4px;
+}
+.am-starter,
+.am-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 7px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  color: var(--w-ink-soft);
+  font: 400 13.5px/1.35 var(--w-font);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease, box-shadow 0.2s ease;
+}
+.am-starter:hover,
+.am-link:hover {
+  color: var(--w-ink);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+.am-link {
+  gap: 6px;
+  font-family: var(--w-font-alt);
+  color: var(--w-ink);
+}
+
+/* the question */
+.am-form {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  flex: none;
+  padding: 12px;
+  border-top: 1px solid var(--w-line);
+}
+.am-input {
+  flex: 1;
+  min-height: 40px;
+  max-height: 104px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  color: var(--w-ink);
+  font: 400 14.5px/1.4 var(--w-font);
+  resize: none;
+  box-sizing: border-box;
+}
+.am-input::placeholder {
+  color: var(--w-ink-faint);
+}
+.am-input:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+.am-input[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 1px rgba(255, 110, 110, 0.6);
+}
+.am-count {
+  position: absolute;
+  right: 64px;
+  top: -20px;
+  color: var(--w-ink-faint);
+  font: 400 11.5px/1 var(--w-font);
+}
+.am-count.is-over {
+  color: #ff8a8a;
+}
+.am-send {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--w-ink);
+  color: var(--w-bg);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.am-send:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.am-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* phones: the panel is the screen, the pill stays out of its way */
+@media (max-width: 640px) {
+  .am-panel {
+    position: fixed;
+    inset: 0;
+    width: auto;
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .am-head {
+    padding-top: max(14px, env(safe-area-inset-top));
+  }
+  .am-form {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .am-input {
+    font-size: 16px; /* no zoom-on-focus in iOS Safari */
+  }
+  .am-pill[aria-expanded="true"] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .am-caret {
+    animation: none;
+  }
+}

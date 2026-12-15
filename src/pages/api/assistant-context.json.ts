@@ -1,0 +1,26 @@
+import type { APIRoute } from "astro";
+import { ASSISTANT_PROJECTS } from "../../data/assistant";
+import copy from "../../../assistant/chat-copy.json";
+
+/* The chat assistant's knowledge, gathered from /assistant at build time
+   into dist/api/assistant-context.json. It is NOT public: wrangler.jsonc
+   sends every /api/* request to the Worker first, and the Worker refuses
+   this path to visitors and reads it only internally (env.ASSETS). So
+   editing a file in /assistant needs a rebuild (npm run build) to take
+   effect — a deploy does that. HTML comments (the placeholders' hints) are
+   stripped, so an unfilled file is empty. */
+const files = import.meta.glob("/assistant/**/*.md", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+const clean = (s = "") => s.replace(/<!--[\s\S]*?-->/g, "").trim();
+const read = (name: string) => clean(files[`/assistant/${name}`]);
+
+export const GET: APIRoute = () =>
+  new Response(
+    JSON.stringify({
+      prompt: read("assistant-prompt.md"),
+      about: read("about.md"),
+      answers: read("answers.md"),
+      fallback: copy.messages?.fallback ?? "",
+      projects: ASSISTANT_PROJECTS.map((p) => ({ ...p, body: read(`projects/${p.slug}.md`) })),
+    }),
+    { headers: { "content-type": "application/json" } },
+  );
