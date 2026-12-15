@@ -369,14 +369,6 @@ const SKEL_CSS = `
 .cl-sk-plot polyline { fill: none; stroke: rgba(255, 255, 255, 0.05); stroke-width: 1.4;
   stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .cl-sk-area { fill: rgba(255, 255, 255, 0.01); }
-.cl-sk { transition-property: left, top, width, height, opacity; transition-duration: 0.5s;
-  transition-timing-function: var(--cl-land); }
-.cl-sk-news { display: flex; gap: 10px; align-items: center; padding: 7px 0; flex: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.018); }
-.cl-sk-news:first-child { border-top: 0; padding-top: 0; }
-.cl-sk-news > i { flex: none; width: 26px; height: 26px; border-radius: 5px; background: var(--sk); }
-.cl-sk-news > span { flex: 1; display: flex; flex-direction: column; gap: 6px; }
-.cl-sk-news b { height: 6px; border-radius: 3px; background: var(--sk); }
 @media (prefers-reduced-motion: reduce) { .cl-sk { transition: none; } }
 /* the title bars without their link-out and drag grip (the user,
    2026-12-15: "hide") — the chain's and the ticket's */
@@ -447,7 +439,7 @@ function addFakes(d: Document, geo: Geo, timers: number[]) {
      the new widget appears it can push the other ones"): with the ticket
      closed, the watchlist fills the chain's row beside it and the chart
      the row under it; the ticket opening pushes the watchlist right (to
-     full height) and the chart to the ticket's width on its own row,
+     full height) and the chart up or down to sit right under the ticket,
      and closing gives the space back */
   const qx = W + FAKE_GAP;
   const watch = card(qx, 0, right - qx, H);
@@ -459,16 +451,6 @@ function addFakes(d: Document, geo: Geo, timers: number[]) {
       .map((y) => `<line x1="0" x2="100" y1="${y}" y2="${y}"/>`)
       .join("")}<polygon class="cl-sk-area" points="0,40 ${SK_LINE.join(" ")} 100,40"/><polyline points="${SK_LINE.join(" ")}"/></svg>`,
   );
-  /* (the user, 2026-12-15: "i dont want the chart growing. maybe make two
-     widgets there") — under the ticket the chart keeps its row, level
-     with the table, and a news list takes whatever the ticket leaves
-     above it (gone when there's no room) */
-  const news = card(qx, H, 0, 0);
-  news.style.opacity = "0";
-  const feed = d.createElement("span");
-  feed.className = "cl-sk-list";
-  feed.innerHTML = Array.from({ length: 10 }, (_, n) => `<span class="cl-sk-news"><i></i><span>${bar(1, 300 + n * 3)}${bar(0.7, 301 + n * 3)}</span></span>`).join("");
-  news.append(feed);
   const slot = d.querySelector<HTMLElement>(".ctt-ticket");
   let was = "";
   const follow = () => {
@@ -482,24 +464,13 @@ function addFakes(d: Document, geo: Geo, timers: number[]) {
       was = key;
       if (open) {
         const wx = qx + tw + FAKE_GAP;
-        // the chart's row, unless a long ticket reaches into it
-        const cy = Math.min(Math.max(y2, th + FAKE_GAP), bottom - 60);
-        const ny = th + FAKE_GAP;
-        const nh = cy - FAKE_GAP - ny;
+        // right under the ticket, whatever its height — no gap left
+        const cy = Math.min(th + FAKE_GAP, bottom - 60);
         place(watch, wx, 0, right - wx, bottom);
         place(chart, qx, cy, tw, bottom - cy);
-        if (nh >= 48) {
-          place(news, qx, ny, tw, nh);
-          news.style.opacity = "1";
-        } else {
-          place(news, qx, Math.max(ny, cy - FAKE_GAP), tw, 0);
-          news.style.opacity = "0";
-        }
       } else {
         place(watch, qx, 0, right - qx, H);
         place(chart, qx, y2, right - qx, bottom - y2);
-        place(news, qx, H, right - qx, 0);
-        news.style.opacity = "0";
       }
     }
     timers.push(window.setTimeout(follow, 60));
