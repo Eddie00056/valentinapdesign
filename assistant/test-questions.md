@@ -22,6 +22,10 @@ This file is for testing only: the chat never reads it.
 - Tell me about a time you changed the roadmap
 - How do you prioritize?
 - How do you work with engineers to define scope?
+- What's your design process?
+- How do you approach a new problem?
+- What's the hardest thing about designing in fintech?
+- How do you design for mistakes?
 - How do you decide what goes into an MVP?
 - What's a project you're proud of that isn't about design?
 - How did you keep your design files organized?

@@ -56,11 +56,11 @@ On order entry, every one of our 800,000 clients saw advanced settings that only
 So I showed those settings only to the people who needed them, and the screen got simpler for everyone.
 
 Q: How do you work with engineers?
-A: Closely, from day one, as one team. I want everyone to know what we're building and why from the start.
+A: When defining scope, I bring engineers in early so we decide together what to build first. I led the order entry project at Questrade, a complex workflow used by active traders, and there was more to improve than we could ship in one release.
 
-On order entry, we had no shared library of design parts, so every field could behave a little differently. I defined how every field should work and partnered with two engineering teams to build them.
+Our bigger vision was a strategy builder, a tool for combining several options into one trade. Instead of designing it all and handing it over, I worked through it with engineering from the start. That's how we learned the strategy builder needed back-end changes that would take much longer to build.
 
-I also set up weekly engineering reviews, and I build my own prototypes in code, so I know what I'm asking for.
+So we agreed to start with what mattered most to traders, which was placing trades faster, and to add the strategy builder after the first release. To make trading faster, we let traders trade straight from the option chain, the table of prices they were already using to pick their trade. That cut placing an options trade from 15 steps to 7.
 
 Q: How do you use AI in your work?
 A: Static screens show how something looks, but not how it feels to use. That gap is where the best questions get missed.
@@ -113,8 +113,8 @@ A: The goal was to let people invest any dollar amount, not just whole shares.
 
 We built it from 228 interviews with investors, and it launched in both apps. In the first month, people traded $33 million in fractional shares.
 
-## Typed questions only (no chip)
-These answers aren't chips. Use them for typed questions on the same topic.
+## Approved examples for typed questions (no chip)
+These answers aren't chips. They're approved examples: use them for typed questions on the same topic, and follow their style for similar questions. "How do you work with engineers?" above is an approved example too.
 
 Q: How do you work with product managers?
 Use for: product managers, roadmaps, prioritization, pushing back.
@@ -124,14 +124,6 @@ Before we launched Edge Mobile, Questrade's app for active traders, I interviewe
 
 We were two weeks from code freeze, so I brought the issue to the product manager and engineering with a few options. We picked the one with the highest impact for the lowest effort: a short carousel clients see before entering the app for the first time. From beta to launch, support requests about finding features dropped by 40%.
 
-Q: How do you work with engineers to define scope?
-Use for: scope, what to build first, trade-offs with engineering, phasing a release, MVP.
-A: When defining scope, I bring engineers in early so we decide together what to build first. I led the order entry project at Questrade, a complex workflow used by active traders, and there was more to improve than we could ship in one release.
-
-Our bigger vision was a strategy builder, a tool for combining several options into one trade. Instead of designing it all and handing it over, I worked through it with engineering from the start. That's how we learned the strategy builder needed back-end changes that would take much longer to build.
-
-So we agreed to start with what mattered most to traders, which was placing trades faster, and to add the strategy builder after the first release. To make trading faster, we let traders trade straight from the option chain, the table of prices they were already using to pick their trade. That cut placing an options trade from 15 steps to 7.
-
 Q: What's a project you're proud of that isn't about design?
 Use for: projects beyond design, team process, how the team organized its work, documentation, setting standards across teams.
 A: A project I'm proud of that isn't really about design is raising the bar for how our team organized its work. I was the only designer on Edge Mobile, Questrade's app for active traders, and as the app grew, one feature could live across four or five design files.
@@ -140,3 +132,18 @@ I wanted anyone on the team, designer or engineer, to find what they needed with
 
 The setup spread on its own. Four product teams adopted it, and their designers started building libraries for their own products. It began as a way to organize my work and became a shared standard across teams.
 
+Q: What's your design process?
+Use for: design process, how you approach a problem, how you start a project, research methods.
+A: My design process starts with narrowing down the real problem using whatever information we have. Sometimes that means talking to users. On order entry, I interviewed 50 active traders and learned they'd already decided what to trade before opening the form, so they just needed to act fast. Other times it's the data. We found routing settings that only 12 of our 800,000 clients ever used, so simpler often meant showing less.
+
+Once the problem is clear enough, I bring in engineers and product managers early so we agree on it and decide together what to build first. That's how we chose to make trading faster before building a bigger strategy builder.
+
+From there, I keep moving and adapt as we learn. I prototype in code with AI so people can feel how something works instead of looking at static screens, and we adjust as new information comes in.
+
+Q: What's the hardest thing about designing in fintech?
+Use for: fintech challenges, designing for errors or mistakes, safety vs speed, designing for money.
+A: The hardest thing about designing in fintech is designing for errors. People are trading real money, and every second counts, so a single mistake can cost them. My goal is to catch errors before they happen, not after.
+
+Buying and selling are a good example. They're opposite actions, and mixing them up is one of the most expensive mistakes a trader can make. On order entry, I first proposed a buy/sell switch at the top of the form so we could flag problems early. The team was split, so we tested it against separate Buy and Sell buttons at the end.
+
+The buttons won. They made traders choose deliberately at the moment they placed the order, which prevented wrong-side trades. That's what I love about this work: the fastest design isn't always the safest one, and testing showed us which one to pick.

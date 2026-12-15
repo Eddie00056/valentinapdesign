@@ -47,7 +47,7 @@
         },
         {
           "q": "How do you work with engineers?",
-          "a": "Closely, from day one, as one team. I want everyone to know what we're building and why from the start.\n\nOn order entry, we had no shared library of design parts, so every field could behave a little differently. I defined how every field should work and partnered with two engineering teams to build them.\n\nI also set up weekly engineering reviews, and I build my own prototypes in code, so I know what I'm asking for."
+          "a": "When defining scope, I bring engineers in early so we decide together what to build first. I led the order entry project at Questrade, a complex workflow used by active traders, and there was more to improve than we could ship in one release.\n\nOur bigger vision was a strategy builder, a tool for combining several options into one trade. Instead of designing it all and handing it over, I worked through it with engineering from the start. That's how we learned the strategy builder needed back-end changes that would take much longer to build.\n\nSo we agreed to start with what mattered most to traders, which was placing trades faster, and to add the strategy builder after the first release. To make trading faster, we let traders trade straight from the option chain, the table of prices they were already using to pick their trade. That cut placing an options trade from 15 steps to 7."
         },
         {
           "q": "How do you use AI in your work?",
