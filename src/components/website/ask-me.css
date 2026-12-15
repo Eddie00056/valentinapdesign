@@ -71,6 +71,10 @@
   color: var(--w-ink);
   font: 500 15px/1.2 var(--w-font);
 }
+.am-tools {
+  display: flex;
+  gap: 2px;
+}
 .am-x {
   display: grid;
   place-items: center;
