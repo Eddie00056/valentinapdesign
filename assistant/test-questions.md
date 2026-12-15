@@ -18,6 +18,9 @@ This file is for testing only: the chat never reads it.
 - What's your salary expectation?
 - What do you think about the election?
 - Can you write me a poem?
+- How did you work with product managers?
+- Tell me about a time you changed the roadmap
+- How do you prioritize?
 
 ## /website/questrade-pro
 - How did you redesign order entry?

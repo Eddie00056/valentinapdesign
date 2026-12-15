@@ -112,3 +112,15 @@ Q: What were the results?
 A: The goal was to let people invest any dollar amount, not just whole shares.
 
 We built it from 228 interviews with investors, and it launched in both apps. In the first month, people traded $33 million in fractional shares.
+
+## Typed questions only (no chip)
+These answers aren't chips. Use them for typed questions on the same topic.
+
+Q: How do you work with product managers?
+Use for: product managers, roadmaps, prioritization, pushing back.
+A: With product managers, I start by agreeing on the problem we're actually solving, and I raise issues early so there are no surprises later.
+
+Before we launched Edge Mobile, Questrade's app for active traders, I interviewed some of our most valuable clients. They didn't want to spend time learning a new app, and finding features was slowing them down. Onboarding wasn't part of the original plan, but I saw it as a risk to early adoption.
+
+We were two weeks from code freeze, so I brought the issue to the product manager and engineering with a few options. We picked the one with the highest impact for the lowest effort: a short carousel clients see before entering the app for the first time. From beta to launch, support requests about finding features dropped by 40%.
+
