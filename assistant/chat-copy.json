@@ -26,15 +26,15 @@
       "chips": [
         {
           "q": "What project are you proudest of?",
-          "a": "Order entry. It's the screen where traders place every trade, so it has to be fast and exact.\n\nI started by interviewing 50 active traders, then led the redesign.\n\nPlacing an options trade went from 15 steps to 7."
+          "a": "Order entry, the screen where traders place every trade. Questrade was rebuilding its whole platform to grow its active trader community, and order entry is the moment a decision turns into money moving, so it had to be fast and exact.\n\nNo one was complaining, so instead of asking what to change, I interviewed 50 active traders about how they find an idea, decide and act. They decide on charts and news, and come to order entry only to act.\n\nSo I led a redesign built around that moment: each trader sees only what applies to them, in a single column that fits next to their chart. Placing an options trade went from 15 steps to 7."
         },
         {
           "q": "How did you make options trades faster?",
-          "a": "Options are contracts to buy or sell a stock at a set price later.\n\nTraders picked one on one screen, then had to retype it all on another. I let them start the order right where they picked it.\n\nThat took it from 15 steps to 7."
+          "a": "Options are contracts to buy or sell a stock at a set price later. Placing an options trade took 15 steps, against an industry average of about 7. Traders picked an option on one screen, then had to retype it all on another.\n\nIn my interviews with active traders, I learned they decide on the option chain, the table that lists every option, and come to order entry only to act. They also saw a strategy, a set of options traded together, as just another way of trading options.\n\nSo I folded strategies into options and let traders start the order right where they picked it: click a price on the option chain, and the order is already started. That took it from 15 steps to 7."
         },
         {
           "q": "What else did you work on?",
-          "a": "I launched fractional shares from scratch, which lets people buy a slice of a stock with a dollar amount.\n\nI also led design for the launch of Edge Mobile, Questrade's app for active traders. There, I shipped features like price alerts and live market data."
+          "a": "Fractional shares, which lets people buy a slice of a stock with a dollar amount. If a stock costs $300, you can put in $50 and own a slice. The challenge was one feature for two very different groups, who also use different apps.\n\nWe ran 228 interviews. Everyday investors want every dollar working, while active traders see it as a way to manage risk.\n\nSo the feature works the same everywhere, but each app shows it in its own way. In the everyday app, I turned four screens into one, with a one-tap switch between dollars and shares. In Edge, the app for active traders, it's one new option on a screen they already knew. People traded $33 million in the first month.\n\nI also led design for the launch of Edge Mobile, Questrade's app for active traders, where I shipped features like price alerts and live market data."
         }
       ]
     },
@@ -43,7 +43,7 @@
       "chips": [
         {
           "q": "What makes your approach different?",
-          "a": "I look for the need behind the need. What people ask for is rarely what they really need, so I keep asking until I find it.\n\nThen I work with engineers and product managers to make complicated things feel simple. On order entry, that meant showing each trader only what applies to them."
+          "a": "On order entry, no one was complaining, and traders knew the tool inside out. It would have been easy to just polish the form.\n\nInstead of asking what they'd change, I looked at how they find an idea, decide and act. I also found that every client saw routing fields, advanced settings that only 12 out of 800K clients could use.\n\nSo I moved them out of the way and showed each trader only what applies to them. That's my approach: look for the need behind the need, then make complicated things feel simple."
         },
         {
           "q": "How do you work with engineers?",
@@ -62,11 +62,11 @@
       "chips": [
         {
           "q": "How did you figure out what to fix?",
-          "a": "No one was complaining, so I didn't ask traders what they'd change. I interviewed 50 active traders about how they find an idea, decide and act.\n\nIt turned out they decide on charts and news, and come to order entry only to act. So my goal was making that moment fast and exact."
+          "a": "The goal was to grow our active trader community, but no one was complaining about order entry. Traders knew it inside out and had built habits around it.\n\nSo I didn't ask what they'd change. I interviewed 50 active traders about how they find an idea, decide and act. It turned out they decide on charts and news, and come to order entry only to act.\n\nThat set the goal for the redesign: make that one moment fast and exact."
         },
         {
           "q": "Why did testing beat your buy/sell idea?",
-          "a": "I wanted one switch for buy and sell. The team wasn't sure, so we tested both with traders. Two separate buttons made the choice clearer, so we went with them.\n\nIt's one of my favorite moments on the project, because the right answer mattered more than my idea."
+          "a": "I wanted one switch for buy and sell at the top of the form. It would let us catch mistakes early, like trying to sell more shares than you own.\n\nThe team wasn't sure, so we tested both versions with active traders doing real tasks. They were focused on price and quantity across several windows, and two separate buttons made the choice clearer.\n\nSo we went with separate buttons, because preventing someone from buying when they meant to sell mattered more than my idea. It's one of my favorite moments on the project."
         },
         {
           "q": "What were the results?",
@@ -79,7 +79,7 @@
       "chips": [
         {
           "q": "How did you design for two audiences?",
-          "a": "Everyday investors want every dollar working, while active traders want control over how much they put in.\n\nIn the everyday app, I turned four screens into one. In Edge, the app for active traders, it's one simple option on a screen they already knew."
+          "a": "Fractional shares had to work for two very different groups, who also use different apps.\n\nWe ran 228 interviews. Everyday investors want every dollar working, while active traders see it as a way to manage risk.\n\nSo the feature works the same everywhere, but each app shows it in its own way. In the everyday app, I turned four screens into one, with a one-tap switch between dollars and shares. In Edge, the app for active traders, it's one new option on a screen they already knew."
         },
         {
           "q": "What shipped first, and why?",
