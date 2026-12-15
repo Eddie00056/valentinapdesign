@@ -369,7 +369,10 @@ const SKEL_CSS = `
 .cl-sk-plot polyline { fill: none; stroke: rgba(255, 255, 255, 0.05); stroke-width: 1.4;
   stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .cl-sk-area { fill: rgba(255, 255, 255, 0.01); }
-@media (prefers-reduced-motion: reduce) { .cl-sk { transition: none; } }`;
+@media (prefers-reduced-motion: reduce) { .cl-sk { transition: none; } }
+/* the title bars without their link-out and drag grip (the user,
+   2026-12-15: "hide") — the chain's and the ticket's */
+.wshell-linkout, .wshell-grip { display: none !important; }`;
 const skRand = (n: number) => {
   const x = Math.sin(n * 12.9898) * 43758.5453;
   return x - Math.floor(x);
