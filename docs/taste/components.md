@@ -10,6 +10,7 @@ drawing any button, chip or icon. [Confirmed]
 |---|---|---|
 | Layout | `layouts/Website.astro` | tokens, fonts, 125% zoom, reveal pre-hide |
 | Header | `website/SiteHeader.astro` | sticky; Contact copies the email + toast; `?me` owner links |
+| ValentinaLLM button | `website/ValentinaLLM.tsx` + `valentina-llm.css` | header, before Projects: dark glass pill with a WebGL liquid-metal rim (the owner's MetalButton, dark set, no neighbour reflection; measured in page px with `--zoom` folded into the pixel ratio). Opens the chat via `ask-me:toggle`; shown only with `html.has-ask-me`, hidden ≤640px |
 | Contact footer | `website/ContactFooter.astro` | `/website` only |
 | Section reveal | `website/reveal.ts` | `[data-reveal]` groups, `[data-r]` parts — use for any new section |
 | Live project cards | `website/ChainLoop.tsx` (Questrade), `FracFlowPhone`, `FracBanner` / `FracPill` (Fractional), `HoldingsLoop` (EdgeMobile) | look-only live components [Confirmed] |

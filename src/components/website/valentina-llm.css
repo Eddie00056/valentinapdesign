@@ -1,0 +1,80 @@
+/* "ValentinaLLM" (ValentinaLLM.tsx): the user's dark glass pill with a
+   liquid-metal rim. The element paints the rim, ::before a hairline where the
+   metal meets the glass, ::after the shaded body. Values are the reference's
+   dark set; the label is the site's Inter at the header links' size. */
+
+.vllm-wrap {
+  display: inline-flex;
+}
+
+/* never a dead button: only once the chat is on the page, and not on phones,
+   where the chat keeps its own pill in the corner */
+html:not(.has-ask-me) .vllm-wrap {
+  display: none;
+}
+@media (max-width: 640px) {
+  .vllm-wrap {
+    display: none;
+  }
+}
+
+.vllm {
+  --glass-rim: #5c5c5c;
+  --glass-body: linear-gradient(180deg, #2d2d2d, #282828 3%, #232323 10%, #212121 20%, #212121 35%, #202020 60%, #202020 85%, #232323 93%, #272727 98%, #2b2b2b);
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 1000px;
+  background-color: var(--glass-rim);
+  color: #ffffff;
+  font: 500 0.9375rem/1 var(--w-font);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vllm::before,
+.vllm::after {
+  content: "";
+  position: absolute;
+  inset: 1.25px; /* RING_WIDTH */
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* a hairline of shade where the metal meets the glass */
+.vllm::before {
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.5);
+}
+
+.vllm::after {
+  background: var(--glass-body);
+}
+
+.vllm[data-metal="live"] {
+  background-color: transparent;
+}
+
+/* no WebGL2: a still metal rim */
+.vllm[data-metal="static"] {
+  background: conic-gradient(from 200deg, #f4f5f7, #8e939b 12%, #ffffff 22%, #6f747c 35%, #e9ebee 48%, #9da2aa 62%, #ffffff 74%, #7d828a 86%, #f4f5f7);
+}
+
+.vllm-metal {
+  position: absolute;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.vllm:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}

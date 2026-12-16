@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-16 | Website | Chat opener moves into the header: "ValentinaLLM" liquid-metal pill before Projects; the corner pill only on phones | "i want the LLM button to be added before project and contant i want it glowing … caled ValentinaLLM" (with the owner's MetalButton code) |
 | 2026-12-16 | Website | Hero statement emphasized: two tones (opening clause grey `--w-ink-mute`, payoff white), 32 → 40px, weight 500 | "i want the text to be more emphasized" with a third-party two-tone hero as the reference (pattern only; face stays Inter) |
 | 2026-12-16 | Website | Header name 14 → 15px, the links' size, at every width (the 13px tablet/phone step removed) | "are these the same size?" → "match to 15" |
 | 2026-12-16 | Website | All site text in Inter: header links (was Elza), "See project →" and case-study labels (were Instrument Sans), chat case-study link; mockups and the EdgeMobile chart keep their faces | "the site now has too many fonts. i do like the new name. align the rest of the website with the new logo". Supersedes 2026-11-30 Elza header |

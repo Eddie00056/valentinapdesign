@@ -1,5 +1,6 @@
 ---
 // Sticky identity + nav, shared by the /website homepage and every case study.
+import ValentinaLLM from "./ValentinaLLM.tsx";
 ---
 
 <header class="nav">
@@ -8,6 +9,8 @@
       <span class="id-name">Valentina Padure</span>
     </a>
     <nav class="links">
+      <!-- opens the chat; shows only where the chat is mounted -->
+      <ValentinaLLM client:idle />
       <a href="/website#projects">Projects</a>
       <button type="button" class="contact-copy" data-email="valeapad@gmail.com">Contact</button>
       <!-- the owner's own links, only with ?me (see Website.astro) -->
@@ -174,6 +177,7 @@
   /* Framer's 24px between the links, on screen (÷ the desktop zoom) */
   .links {
     display: flex;
+    align-items: center;
     gap: calc(24px / var(--zoom));
   }
 
