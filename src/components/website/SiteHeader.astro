@@ -117,13 +117,14 @@
   }
 
   /* set like the project kickers ("FRACTIONAL SHARES", .kicker in
-     website.astro): Inter, regular, 0.875rem (the user,
+     website.astro): Inter, regular (the user,
      2026-12-16: "more aligned with this"), but not in caps ("lets remove the
      all caps"). It was Elza 700. */
   .id-name {
     line-height: 1.1;
     font-weight: 400;
-    font-size: 0.875rem;
+    /* the links' size, at every width ("match to 15", 2026-12-16) */
+    font-size: 0.9375rem;
     /* a touch looser than the kicker's -0.03em ("slightly increase the
        spacing between the letters", 2026-12-16) */
     letter-spacing: -0.01em;
@@ -189,15 +190,7 @@
     color: var(--w-ink);
   }
 
-  @media (max-width: 820px) {
-    .id-name {
-      font-size: 0.8125rem;
-    }
-  }
-
-  /* phones: the name, email and both links don't fit on one row at 390px
-     (the links ran 17px off screen). The email gives way — it's in the
-     contact section too. */
+  /* phones: a little less room between the links */
   @media (max-width: 480px) {
     .links {
       gap: 1.1rem;
