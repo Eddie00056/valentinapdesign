@@ -175,7 +175,7 @@ import ValentinaLLM from "./ValentinaLLM.tsx";
   }
 
   /* Projects and Contact: the reference's dark glass pill (its "Move money"),
-     beside ValentinaLLM at its size — 40px, 20px padding, 14px/500, all on
+     beside ValentinaLLM at its size — 32px, 20px padding, 14px/500, all on
      screen (the user, 2026-12-16: "we should make them in pills"). The
      element paints the rim, ::before the inner rim, ::after the shaded body. */
   .pill {
@@ -184,7 +184,9 @@ import ValentinaLLM from "./ValentinaLLM.tsx";
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: calc(40px / var(--zoom));
+    /* 32, not the reference's 40: less air above and below the label (the
+       user, 2026-12-16: "the top and bottom padding … looks too large") */
+    height: calc(32px / var(--zoom));
     padding: 0 calc(20px / var(--zoom));
     border: none;
     border-radius: 1000px;

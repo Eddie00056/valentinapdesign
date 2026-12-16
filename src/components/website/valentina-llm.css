@@ -30,7 +30,8 @@ html:not(.has-ask-me) .vllm-wrap {
   /* the reference's pill in on-screen px: the page is drawn at 125% on
      desktop, so each size is divided back out (the user, 2026-12-16: "this
      looks different" — it had come out 45px tall, 17.5px text) */
-  height: calc(40px / var(--zoom, 1));
+  /* 32, not 40: less air above and below the label (2026-12-16) */
+  height: calc(32px / var(--zoom, 1));
   padding: 0 calc(20px / var(--zoom, 1));
   border: none;
   border-radius: 1000px;
