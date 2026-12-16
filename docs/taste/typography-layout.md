@@ -36,7 +36,7 @@
 | Case-study body | `.cs-body` | `clamp(1rem, .95rem + .3cqw, 1.125rem)`, `--w-ink-soft` | 1.7 |
 | Impact heading | `.cs-impact h2` | `clamp(2rem, 1.4rem + 3cqw, 3.5rem)` | 1.1 |
 | Stat number | `.n` | `clamp(2.25rem, 1.4rem + 3.2cqw, 3.25rem)` / 600 | |
-| Header name | `SiteHeader` | 14px on screen (= the pills), Inter 400, −0.01em, sentence case | no email since 2026-12-16; was Elza 700 |
+| Header name | `SiteHeader` | 16px on screen, Inter 500 (a step over the pills' 14/500), −0.01em, sentence case | no email since 2026-12-16; was Elza 700 |
 | Header pills (Projects, Contact) | `SiteHeader` `.pill` | dark glass pills, 32px tall (ValentinaLLM too), 20px padding, 14px/500, 10px apart — all on screen (÷ `--zoom`) | the owner's reference glass |
 
 - level-2 uses a larger reading size (body `clamp(1.1875rem, …, 1.375rem)`). [Confirmed, page-specific, 2026-11-05]

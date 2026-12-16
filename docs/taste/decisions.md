@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-16 | Website | Header name 14px/400 → 16px/500 on screen | "the Valentina Padure feels too small compared to the chips" |
 | 2026-12-16 | Website | Header pills 40 → 32px tall on screen (side padding kept 20) | "the top and bottom padding of the chips looks too large" |
 | 2026-12-16 | Website | Header: Projects / Contact become the reference's dark glass pills (40px, 14px/500, 10px gap); ValentinaLLM's metal reflects onto Projects; name at 14px on screen | "or we should make them in pills. i do like this size and we should match valentina padure to this size" |
 | 2026-12-16 | Website | Projects / Contact at ValentinaLLM's 14px on screen (were 15px page = 18.75 on screen) | "the size of the other buttons need to match this one" |

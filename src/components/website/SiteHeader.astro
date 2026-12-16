@@ -125,10 +125,11 @@ import ValentinaLLM from "./ValentinaLLM.tsx";
      all caps"). It was Elza 700. */
   .id-name {
     line-height: 1.1;
-    font-weight: 400;
-    /* the header's 14px on screen, like the pills ("match valentina padure
-       to this size", 2026-12-16) */
-    font-size: calc(14px / var(--zoom));
+    /* a step over the pills' 14px/500, so the name holds its own beside
+       them (2026-12-16: it "feels too small compared to the chips"; it was
+       14px regular) */
+    font-weight: 500;
+    font-size: calc(16px / var(--zoom));
     /* a touch looser than the kicker's -0.03em ("slightly increase the
        spacing between the letters", 2026-12-16) */
     letter-spacing: -0.01em;
