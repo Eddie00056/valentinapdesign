@@ -27,7 +27,7 @@
 | Role | Selector | Size | lh / tracking |
 |---|---|---|---|
 | Statement / contact title | `.statement`, `ContactFooter` | `clamp(1.75rem, 1.1rem + 2.6cqw, 2.5rem)` | 1.16 / −0.018em |
-| Hero statement | `.hero .statement` | `clamp(1.5rem, 1rem + 2cqw, 2rem)`, max 25ch | |
+| Hero statement | `.hero .statement` | `clamp(1.75rem, 1.1rem + 2.6cqw, 2.5rem)` (the shared statement size), 500, −0.025em, max 25ch; opening clause in `--w-ink-mute` (`.hw-lead`), payoff white | since 2026-12-16; was 32px regular, one colour |
 | Kicker | `.kicker` | 0.875rem caps | 1.1 / −0.03em |
 | Project title | `.project-title` | `clamp(1.125rem, 1rem + .9cqw, 1.5rem)` / 500 | 1.3 / −0.01em |
 | "See project →" | `.see` | 1.25rem, Inter | 1.2 |

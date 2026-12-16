@@ -2,6 +2,7 @@
 
 ## 2026-12-16
 
+- Hero statement: two tones, 40px, 500.
 - Website header name set at the links' 15px.
 - Website down to one face (Inter) for all site text; tokens.md, README world table, typography table updated.
 - Website header name letter-spacing loosened to −0.01em.

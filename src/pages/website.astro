@@ -18,6 +18,9 @@ const em = bySlug["edgemobile"];
 const heroLine =
   "Product Designer with 6 years of experience shaping fintech products while focusing on fostering collaboration, pushing limits, and delivering high-impact work.";
 const heroWords = heroLine.split(" ");
+/* two tones, like the reference the user shared on 2026-12-16 ("more
+   emphasized"): the opening clause recedes in grey, the payoff is white */
+const heroLead = "Product Designer with 6 years of experience shaping fintech products".split(" ").length;
 
 /* the references (#team) are hidden for now; flip to bring them back */
 const showReferences = false;
@@ -94,7 +97,7 @@ const quotes = [
       <section class="w-wrap bay hero">
         <p class="statement hero-statement">
           {heroWords.map((w, i) => (
-            <><span class="hw" style="opacity:0">{w}</span>{i < heroWords.length - 1 && " "}</>
+            <><span class={i < heroLead ? "hw hw-lead" : "hw"} style="opacity:0">{w}</span>{i < heroWords.length - 1 && " "}</>
           ))}
         </p>
       </section>
@@ -307,9 +310,15 @@ const quotes = [
   .hero .statement {
     max-width: 25ch;
     text-wrap: pretty;
-    /* a step under the section headings: 32px (40px on screen at the
-       desktop zoom), down from the shared 40px */
-    font-size: clamp(1.5rem, 1rem + 2cqw, 2rem);
+    /* the shared statement size (40px, 50 on screen at the desktop zoom)
+       and a step heavier, for emphasis (2026-12-16); it was 32px regular */
+    font-size: clamp(1.75rem, 1.1rem + 2.6cqw, 2.5rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+
+  .hw-lead {
+    color: var(--w-ink-mute);
   }
 
   /* inline-block so each word can rise on its own; the spaces between the
