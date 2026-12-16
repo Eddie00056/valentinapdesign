@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-16 | Website | Header: email removed; the bar sits in the page column (`.w-wrap`: `--w-maxw`, `--w-gutter`), so the photo starts and the links end on the project tiles' edges; photo kept at 40px, centred on the name | "remove the email from the top bar"; the name "more aligned with the other tiles" — chose "line up the edges", "keep the photo". Supersedes the full-bleed 32px Framer inset |
 | 2026-12-08 | Deck | Impact slide: 15 → 6 with an arrow, the 6 pops once; then 2.5× options trading vs the legacy platform; then 4.1 rating — one per click, all white, in thirds | "keep the version before this"; "i actually liked the white" |
 | 2026-12-08 | Deck | Big-number changes pop once; no tickers | "a weird shakiness … not smooth enough" (ticker) |
 | 2026-12-08 | Deck | Videos on slides 13 and 29 play once and hold the last frame | "dont replay it just fix it on the ending" |

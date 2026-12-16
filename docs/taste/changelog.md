@@ -1,5 +1,9 @@
 # Taste system changelog
 
+## 2026-12-16
+
+- Website header: email removed, bar aligned to the page column (decisions.md; typography-layout.md header row).
+
 ## 2026-12-11 — v1
 
 - Created `docs/taste/` from a full audit (code, rendered pages at 1440 / 1024 / 390, and the owner's corrections from past sessions).

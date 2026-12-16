@@ -6,10 +6,7 @@
   <div class="nav-inner">
     <a class="id" href="/website">
       <img src="/website/portrait.png" alt="Valentina Padure" width="40" height="40" />
-      <span class="id-text">
-        <span class="id-name">VALENTINA PADURE</span>
-        <span class="id-mail">valeapad@gmail.com</span>
-      </span>
+      <span class="id-name">VALENTINA PADURE</span>
     </a>
     <nav class="links">
       <a href="/website#projects">Projects</a>
@@ -102,9 +99,13 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    /* Full-bleed like the Framer header: 32px from the window edge, not the
-       content column. Measured off valentinapadure.framer.website. */
-    padding: 0.875rem clamp(1.25rem, 4.5cqw, 2rem);
+    /* The page's own column (.w-wrap in Website.astro): the photo starts and
+       the links end on the project tiles' edges, at every width (the user,
+       2026-12-16: the name "more aligned with the other tiles"). It used to
+       be full-bleed, 32px from the window edge, off the Framer header. */
+    max-width: var(--w-maxw);
+    margin-inline: auto;
+    padding: 0.875rem var(--w-gutter);
   }
 
   .id {
@@ -115,15 +116,11 @@
     min-height: 48px;
   }
 
-  /* 40, so 50 on screen at the desktop zoom: centred on the two lines'
-     letters (name's cap height to email's baseline) and a little past them
-     each way. Exactly their height (35.5 on screen) was tried: a circle is
-     only that tall at its middle, and read "too small" (the user,
-     2026-11-30); it was 60. The letters sit 1px above their boxes' centre
-     at 1×, hence the nudge. Whole pixels, or a phone draws an oval. */
+  /* 40, so 50 on screen at the desktop zoom, centred on the name since the
+     email came out (2026-12-16). Smaller was tried when it sat beside two
+     lines: 35.5 on screen read "too small" (the user, 2026-11-30); it was
+     60. Whole pixels, or a phone draws an oval. */
   .id img {
-    position: relative;
-    top: -1px;
     width: 40px;
     height: 40px;
     border-radius: 50%;
@@ -136,28 +133,13 @@
     .id {
       gap: calc(8px / var(--zoom));
     }
-
-    .id img {
-      top: 0;
-    }
-  }
-
-  .id-text {
-    display: flex;
-    flex-direction: column;
-    gap: 0.28rem;
-    line-height: 1;
   }
 
   .id-name {
+    line-height: 1;
     font-weight: 700;
     font-size: 0.875rem;
     letter-spacing: 0.005em;
-  }
-
-  .id-mail {
-    font-size: 0.875rem;
-    color: var(--w-ink-soft);
   }
 
   /* the owner's links (Presentation, Prototypes): only with ?me — see the
