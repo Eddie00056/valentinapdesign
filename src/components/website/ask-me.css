@@ -258,7 +258,6 @@
 }
 .am-link {
   gap: 6px;
-  font-family: var(--w-font-alt);
   color: var(--w-ink);
 }
 
