@@ -136,7 +136,36 @@ export default function AskMe({
     return out;
   }
 
-  // focus the field on open; Escape closes and hands focus back to the pill
+  /* the header's ValentinaLLM button (SiteHeader, homepage-topbar branch)
+     opens the chat too: it sends ask-me:toggle and hears ask-me:state back.
+     html.has-ask-me tells it the chat is here, so it only shows then. Where
+     it's on screen, the corner pill steps aside (ask-me.css). */
+  useEffect(() => {
+    const html = document.documentElement;
+    html.classList.add("has-ask-me");
+    const onToggle = () => setOpen((o) => !o);
+    window.addEventListener("ask-me:toggle", onToggle);
+    return () => {
+      html.classList.remove("has-ask-me");
+      window.removeEventListener("ask-me:toggle", onToggle);
+    };
+  }, []);
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("ask-me:state", { detail: { open } }));
+  }, [open]);
+
+  // whichever opener is on screen: the header button, else the corner pill
+  const opener = () => {
+    const head = document.querySelector<HTMLElement>(".vllm");
+    return head && head.offsetParent ? head : pill.current;
+  };
+  // the panel drops from the header when the header button opened it
+  const fromTop =
+    typeof window !== "undefined" &&
+    document.documentElement.classList.contains("has-llm-button") &&
+    window.matchMedia("(min-width: 641px)").matches;
+
+  // focus the field on open; Escape closes and hands focus back to the opener
   useEffect(() => {
     if (!open) return;
     input.current?.focus();
@@ -144,7 +173,7 @@ export default function AskMe({
       if (e.key !== "Escape") return;
       e.preventDefault();
       setOpen(false);
-      pill.current?.focus();
+      opener()?.focus();
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -342,10 +371,10 @@ export default function AskMe({
             aria-modal="false"
             aria-labelledby="am-title"
             initial={
-              reduce ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.98 }
+              reduce ? { opacity: 0 } : { opacity: 0, y: fromTop ? -10 : 10, scale: 0.98 }
             }
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.98 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: fromTop ? -8 : 8, scale: 0.98 }}
             transition={{
               duration: reduce ? 0 : 0.22,
               ease: [0.22, 1, 0.36, 1],
@@ -376,7 +405,7 @@ export default function AskMe({
                   aria-label="Close"
                   onClick={() => {
                     setOpen(false);
-                    pill.current?.focus();
+                    opener()?.focus();
                   }}
                 >
                   <svg viewBox="0 0 16 16" aria-hidden="true">
