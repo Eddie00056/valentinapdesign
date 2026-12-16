@@ -223,9 +223,8 @@
 
 .cs-label {
   margin: 0 0 calc(6px * var(--type));
-  font-family: var(--w-font-alt);
-  /* Framer: 15/21, -0.02em, regular, uppercase (its face is Switzer; the
-     house alt face stands in) */
+  /* Framer: 15/21, -0.02em, regular, uppercase (its face is Switzer); set in
+     the site's Inter since 2026-12-16 ("too many fonts") */
   font-size: calc(0.9375rem * var(--type));
   font-weight: 400;
   line-height: 1.4;

@@ -28,7 +28,7 @@ The site is four design worlds. Rules are scoped to one unless marked *all*.
 
 | World | Where | Face | Entry point for values |
 |---|---|---|---|
-| **Website** | `/website`, `/website/*` case studies | Inter (+ Instrument Sans labels, Elza header name) | `src/layouts/Website.astro` `--w-*`, `src/components/website/case-study.css` |
+| **Website** | `/website`, `/website/*` case studies | Inter only, for all site text (since 2026-12-16) | `src/layouts/Website.astro` `--w-*`, `src/components/website/case-study.css` |
 | **Gallery** | `/prototypes`, `/404` | Fraunces + mono | `src/layouts/Base.astro`, `src/styles/global.css` |
 | **Trading UI** | `/work/*` prototypes, and every widget embedded elsewhere | Open Sans (mobile), DM Sans (desktop widgets) | `alertscreen/`, `shared/ticketUi.ts`, `optionsbuilder/options-builder.css` |
 | **Deck** | `/` (homepage), `/presentation-explorations`, `/presentation-notes` | Geist | `src/components/website/deck/GustoDeck.astro`, `VedaSlide.astro` |

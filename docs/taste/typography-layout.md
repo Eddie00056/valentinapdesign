@@ -30,7 +30,7 @@
 | Hero statement | `.hero .statement` | `clamp(1.5rem, 1rem + 2cqw, 2rem)`, max 25ch | |
 | Kicker | `.kicker` | 0.875rem caps | 1.1 / −0.03em |
 | Project title | `.project-title` | `clamp(1.125rem, 1rem + .9cqw, 1.5rem)` / 500 | 1.3 / −0.01em |
-| "See project →" | `.see` | 1.25rem, Instrument Sans | 1.2 |
+| "See project →" | `.see` | 1.25rem, Inter | 1.2 |
 | Case-study title | `.cs-title` | `clamp(2.25rem, 1.3rem + 4.4cqw, 4.375rem)` / 400, centred | 1.1 / −0.04em |
 | Case-study label | `.cs-label` | 0.9375rem caps | 1.4 / −0.02em |
 | Case-study body | `.cs-body` | `clamp(1rem, .95rem + .3cqw, 1.125rem)`, `--w-ink-soft` | 1.7 |

@@ -32,8 +32,8 @@ Owner: `src/layouts/Website.astro` (`:root` `--w-*`, `<style is:global>`).
 ### Type [Observed unless marked]
 
 - Body face `--w-font` Inter — chosen 2026-11-23 over Elza (code comment).
-- Alt `--w-font-alt` Instrument Sans — `.see`, `.cs-label`.
-- Header name: Elza Text, pinned in `SiteHeader.astro`. [Confirmed — "revert this to the old one", 2026-11-30]
+- **One face for all site text: Inter**, header included. [Confirmed — "the site now has too many fonts … align the rest of the website with the new logo", 2026-12-16] Elza (header) and Instrument Sans (`.see`, `.cs-label`) were retired then.
+- `--w-font-alt` (Instrument Sans) is still defined, used only inside illustrations (the EdgeMobile chart's range labels) and the owner-only lab page. Product mockups keep their own faces (Open Sans, DM Sans, Roboto Slab digits).
 - Weights: 400 headlines, 500 project titles, 600 stat numbers. No bold headlines.
 
 ### Radius ⚠

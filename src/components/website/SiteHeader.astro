@@ -89,9 +89,10 @@
     top: 0;
     z-index: 20;
     background: var(--w-bg);
-    /* the header keeps Elza whatever the page is set in (the user,
-       2026-11-30: "revert this to the old one") */
-    font-family: "Elza Text", "Fraunces", Georgia, serif;
+    /* Inter, like the name and the rest of the site (the user, 2026-12-16:
+       "too many fonts … align the rest of the website with the new logo").
+       It was Elza since 2026-11-30. */
+    font-family: var(--w-font);
   }
 
   .nav-inner {
@@ -118,9 +119,8 @@
   /* set like the project kickers ("FRACTIONAL SHARES", .kicker in
      website.astro): Inter, regular, 0.875rem (the user,
      2026-12-16: "more aligned with this"), but not in caps ("lets remove the
-     all caps"). It was Elza 700 — the links keep Elza. */
+     all caps"). It was Elza 700. */
   .id-name {
-    font-family: var(--w-font);
     line-height: 1.1;
     font-weight: 400;
     font-size: 0.875rem;

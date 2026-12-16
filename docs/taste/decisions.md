@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-16 | Website | All site text in Inter: header links (was Elza), "See project →" and case-study labels (were Instrument Sans), chat case-study link; mockups and the EdgeMobile chart keep their faces | "the site now has too many fonts. i do like the new name. align the rest of the website with the new logo". Supersedes 2026-11-30 Elza header |
 | 2026-12-16 | Website | Header name letter-spacing −0.03em → −0.01em | "slightly increase the spacing between the letters" |
 | 2026-12-16 | Website | Header name in normal case ("Valentina Padure"), no caps | "lets remove the all caps" |
 | 2026-12-16 | Website | Header photo removed; the name alone starts on the tiles' left edge, bar height kept | "lets remove the photo" |

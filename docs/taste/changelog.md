@@ -2,6 +2,7 @@
 
 ## 2026-12-16
 
+- Website down to one face (Inter) for all site text; tokens.md, README world table, typography table updated.
 - Website header name letter-spacing loosened to −0.01em.
 - Website header name no longer in caps (decisions.md).
 - Website header photo removed (decisions.md).
