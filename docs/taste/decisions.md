@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-16 | Website | Projects / Contact at ValentinaLLM's 14px on screen (were 15px page = 18.75 on screen) | "the size of the other buttons need to match this one" |
 | 2026-12-16 | Website | Chat opener moves into the header: "ValentinaLLM" liquid-metal pill before Projects; the corner pill only on phones | "i want the LLM button to be added before project and contant i want it glowing … caled ValentinaLLM" (with the owner's MetalButton code) |
 | 2026-12-16 | Website | Hero statement emphasized: two tones (opening clause grey `--w-ink-mute`, payoff white), 32 → 40px, weight 500 | "i want the text to be more emphasized" with a third-party two-tone hero as the reference (pattern only; face stays Inter) |
 | 2026-12-16 | Website | Header name 14 → 15px, the links' size, at every width (the 13px tablet/phone step removed) | "are these the same size?" → "match to 15" |

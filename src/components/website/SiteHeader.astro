@@ -183,7 +183,9 @@ import ValentinaLLM from "./ValentinaLLM.tsx";
 
   .links a,
   .links .contact-copy {
-    font-size: 0.9375rem;
+    /* ValentinaLLM's 14px on screen, so the three read as one row (the user,
+       2026-12-16: "the size of the other buttons need to match this one") */
+    font-size: calc(14px / var(--zoom));
     letter-spacing: -0.02em;
     color: var(--w-ink-mute);
     transition: color 0.18s ease;
