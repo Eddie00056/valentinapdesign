@@ -57,8 +57,9 @@ function useLiquidMetal(
     // device px per page px = the screen's ratio × the desktop zoom.
     let metalBox = [0, 0, 0, 0];
     let dpr = 1;
+    let zoom = 1;
     const layout = () => {
-      const zoom = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--zoom")) || 1;
+      zoom = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--zoom")) || 1;
       dpr = Math.min(window.devicePixelRatio || 1, 3) * zoom;
       const w = button.offsetWidth;
       const h = button.offsetHeight;
@@ -88,7 +89,8 @@ function useLiquidMetal(
       gl.uniform4f(uMetal, metalBox[0], metalBox[1], metalBox[2], metalBox[3]);
       // No neighbour: a box off the canvas, so nothing is reflected.
       gl.uniform4f(uNear, -1e4, -1e4, 0, 0);
-      gl.uniform1f(uRing, RING_WIDTH);
+      // the ring is the reference's 1.25px on screen, whatever the zoom
+      gl.uniform1f(uRing, RING_WIDTH / zoom);
       gl.uniform1f(uDark, 1);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };

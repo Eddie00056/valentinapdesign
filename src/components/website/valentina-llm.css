@@ -1,7 +1,7 @@
 /* "ValentinaLLM" (ValentinaLLM.tsx): the user's dark glass pill with a
    liquid-metal rim. The element paints the rim, ::before a hairline where the
    metal meets the glass, ::after the shaded body. Values are the reference's
-   dark set; the label is the site's Inter at the reference's 14px. */
+   dark set, at the reference's on-screen size; the label is the site's Inter. */
 
 .vllm-wrap {
   display: inline-flex;
@@ -27,15 +27,16 @@ html:not(.has-ask-me) .vllm-wrap {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 36px;
-  padding: 0 18px;
+  /* the reference's pill in on-screen px: the page is drawn at 125% on
+     desktop, so each size is divided back out (the user, 2026-12-16: "this
+     looks different" — it had come out 45px tall, 17.5px text) */
+  height: calc(40px / var(--zoom, 1));
+  padding: 0 calc(20px / var(--zoom, 1));
   border: none;
   border-radius: 1000px;
   background-color: var(--glass-rim);
   color: #ffffff;
-  /* the reference's 14px (the user, 2026-12-16: "match the font size to
-     the one i gave you") */
-  font: 500 14px/1 var(--w-font);
+  font: 500 calc(14px / var(--zoom, 1)) / 1 var(--w-font);
   letter-spacing: -0.01em;
   white-space: nowrap;
   cursor: pointer;
@@ -46,7 +47,7 @@ html:not(.has-ask-me) .vllm-wrap {
 .vllm::after {
   content: "";
   position: absolute;
-  inset: 1.25px; /* RING_WIDTH */
+  inset: calc(1.25px / var(--zoom, 1)); /* RING_WIDTH, on screen */
   border-radius: inherit;
   z-index: -1;
   pointer-events: none;
