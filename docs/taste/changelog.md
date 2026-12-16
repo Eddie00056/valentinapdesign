@@ -2,6 +2,7 @@
 
 ## 2026-12-16
 
+- Website header name now matches `.kicker` (Inter regular caps); logged as superseding the Elza decision for the name.
 - Website header: email removed, bar aligned to the page column (decisions.md; typography-layout.md header row).
 
 ## 2026-12-11 — v1
