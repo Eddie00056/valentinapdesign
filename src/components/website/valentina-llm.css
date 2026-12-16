@@ -1,7 +1,7 @@
 /* "ValentinaLLM" (ValentinaLLM.tsx): the user's dark glass pill with a
    liquid-metal rim. The element paints the rim, ::before a hairline where the
    metal meets the glass, ::after the shaded body. Values are the reference's
-   dark set; the label is the site's Inter at the header links' size. */
+   dark set; the label is the site's Inter at the reference's 14px. */
 
 .vllm-wrap {
   display: inline-flex;
@@ -33,7 +33,9 @@ html:not(.has-ask-me) .vllm-wrap {
   border-radius: 1000px;
   background-color: var(--glass-rim);
   color: #ffffff;
-  font: 500 0.9375rem/1 var(--w-font);
+  /* the reference's 14px (the user, 2026-12-16: "match the font size to
+     the one i gave you") */
+  font: 500 14px/1 var(--w-font);
   letter-spacing: -0.01em;
   white-space: nowrap;
   cursor: pointer;
