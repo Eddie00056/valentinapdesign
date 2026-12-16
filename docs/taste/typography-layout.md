@@ -36,7 +36,7 @@
 | Case-study body | `.cs-body` | `clamp(1rem, .95rem + .3cqw, 1.125rem)`, `--w-ink-soft` | 1.7 |
 | Impact heading | `.cs-impact h2` | `clamp(2rem, 1.4rem + 3cqw, 3.5rem)` | 1.1 |
 | Stat number | `.n` | `clamp(2.25rem, 1.4rem + 3.2cqw, 3.25rem)` / 600 | |
-| Header name | `SiteHeader` | 0.875rem Inter 400, −0.03em, sentence case (`.kicker` without the caps) | no email since 2026-12-16; was Elza 700 |
+| Header name | `SiteHeader` | 0.875rem Inter 400, −0.01em, sentence case (`.kicker` without the caps, a touch looser) | no email since 2026-12-16; was Elza 700 |
 | Header links | `SiteHeader` | 0.9375rem | −0.02em |
 
 - level-2 uses a larger reading size (body `clamp(1.1875rem, …, 1.375rem)`). [Confirmed, page-specific, 2026-11-05]

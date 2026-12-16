@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-16 | Website | Header name letter-spacing −0.03em → −0.01em | "slightly increase the spacing between the letters" |
 | 2026-12-16 | Website | Header name in normal case ("Valentina Padure"), no caps | "lets remove the all caps" |
 | 2026-12-16 | Website | Header photo removed; the name alone starts on the tiles' left edge, bar height kept | "lets remove the photo" |
 | 2026-12-16 | Website | Header name set like the project kickers: Inter 400, 0.875rem, −0.03em, caps; the links keep Elza | "i want it more aligned with this" (pointing at "FRACTIONAL SHARES"). Supersedes 2026-11-30 "Header name stays in Elza" for the name |

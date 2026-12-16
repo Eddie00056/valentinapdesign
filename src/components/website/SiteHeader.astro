@@ -116,7 +116,7 @@
   }
 
   /* set like the project kickers ("FRACTIONAL SHARES", .kicker in
-     website.astro): Inter, regular, 0.875rem, -0.03em (the user,
+     website.astro): Inter, regular, 0.875rem (the user,
      2026-12-16: "more aligned with this"), but not in caps ("lets remove the
      all caps"). It was Elza 700 — the links keep Elza. */
   .id-name {
@@ -124,7 +124,9 @@
     line-height: 1.1;
     font-weight: 400;
     font-size: 0.875rem;
-    letter-spacing: -0.03em;
+    /* a touch looser than the kicker's -0.03em ("slightly increase the
+       spacing between the letters", 2026-12-16) */
+    letter-spacing: -0.01em;
   }
 
   /* the owner's links (Presentation, Prototypes): only with ?me — see the

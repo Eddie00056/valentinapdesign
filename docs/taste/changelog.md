@@ -2,6 +2,7 @@
 
 ## 2026-12-16
 
+- Website header name letter-spacing loosened to −0.01em.
 - Website header name no longer in caps (decisions.md).
 - Website header photo removed (decisions.md).
 - Website header name now matches `.kicker` (Inter regular caps); logged as superseding the Elza decision for the name.
