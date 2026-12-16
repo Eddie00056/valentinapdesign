@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-16 | Website | Header photo removed; the name alone starts on the tiles' left edge, bar height kept | "lets remove the photo" |
 | 2026-12-16 | Website | Header name set like the project kickers: Inter 400, 0.875rem, −0.03em, caps; the links keep Elza | "i want it more aligned with this" (pointing at "FRACTIONAL SHARES"). Supersedes 2026-11-30 "Header name stays in Elza" for the name |
 | 2026-12-16 | Website | Header: email removed; the bar sits in the page column (`.w-wrap`: `--w-maxw`, `--w-gutter`), so the photo starts and the links end on the project tiles' edges; photo kept at 40px, centred on the name | "remove the email from the top bar"; the name "more aligned with the other tiles" — chose "line up the edges", "keep the photo". Supersedes the full-bleed 32px Framer inset |
 | 2026-12-08 | Deck | Impact slide: 15 → 6 with an arrow, the 6 pops once; then 2.5× options trading vs the legacy platform; then 4.1 rating — one per click, all white, in thirds | "keep the version before this"; "i actually liked the white" |
