@@ -5,8 +5,7 @@
 // is never a dead button. Needs WebGL2; without it the rim is a still CSS
 // gradient.
 //
-// Changed from the reference: no neighbour reflection (Projects is text, not a
-// pill), and the canvas is measured in the page's own pixels (offsetWidth)
+// Changed from the reference: the canvas is measured in the page's own pixels (offsetWidth)
 // with the desktop zoom folded into the pixel ratio — the site is drawn at CSS
 // zoom 1.25, which screen-pixel rects (getBoundingClientRect) would throw off.
 
@@ -53,28 +52,50 @@ function useLiquidMetal(
     const uRing = u("u_ring");
     const uDark = u("u_dark");
 
-    // The canvas is the button plus room for the bloom, in the page's own px;
-    // device px per page px = the screen's ratio × the desktop zoom.
+    // The neighbour that catches the shine: the next pill in the header
+    // (Projects), as Move money does in the reference.
+    const neighbour = (button.parentElement?.nextElementSibling as HTMLElement | null) ?? null;
+
+    // The canvas spans the button (plus room for the bloom) and its
+    // neighbour, in the page's own px. Screen rects are zoomed, so they're
+    // divided by the button's own screen/page ratio; device px per page px =
+    // the screen's ratio × that zoom.
     let metalBox = [0, 0, 0, 0];
+    let nearBox = [-1e4, -1e4, 0, 0];
     let dpr = 1;
     let zoom = 1;
     const layout = () => {
-      zoom = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--zoom")) || 1;
-      dpr = Math.min(window.devicePixelRatio || 1, 3) * zoom;
       const w = button.offsetWidth;
       const h = button.offsetHeight;
-      const width = Math.ceil((w + 2 * BLOOM_ROOM) * dpr);
-      const height = Math.ceil((h + 2 * BLOOM_ROOM) * dpr);
+      const m = button.getBoundingClientRect();
+      zoom = h > 0 ? m.height / h : 1;
+      dpr = Math.min(window.devicePixelRatio || 1, 3) * zoom;
+      let left = -BLOOM_ROOM;
+      let top = -BLOOM_ROOM;
+      let right = w + BLOOM_ROOM;
+      let bottom = h + BLOOM_ROOM;
+      let near: number[] | null = null;
+      if (neighbour && neighbour.offsetParent) {
+        const n = neighbour.getBoundingClientRect();
+        near = [(n.left - m.left) / zoom, (n.top - m.top) / zoom, n.width / zoom, n.height / zoom];
+        left = Math.min(left, near[0] - 1);
+        top = Math.min(top, near[1] - 1);
+        right = Math.max(right, near[0] + near[2] + 1);
+        bottom = Math.max(bottom, near[1] + near[3] + 1);
+      }
+      const width = Math.ceil((right - left) * dpr);
+      const height = Math.ceil((bottom - top) * dpr);
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width;
         canvas.height = height;
         gl.viewport(0, 0, width, height);
       }
-      canvas.style.left = `${-BLOOM_ROOM}px`;
-      canvas.style.top = `${-BLOOM_ROOM}px`;
+      canvas.style.left = `${left}px`;
+      canvas.style.top = `${top}px`;
       canvas.style.width = `${width / dpr}px`;
       canvas.style.height = `${height / dpr}px`;
-      metalBox = [BLOOM_ROOM, BLOOM_ROOM, w, h];
+      metalBox = [-left, -top, w, h];
+      nearBox = near ? [near[0] - left, near[1] - top, near[2], near[3]] : [-1e4, -1e4, 0, 0];
     };
 
     // The flow has its own clock, so hovering can speed it up smoothly.
@@ -87,8 +108,7 @@ function useLiquidMetal(
       gl.uniform1f(uDpr, dpr);
       gl.uniform1f(uTime, phase);
       gl.uniform4f(uMetal, metalBox[0], metalBox[1], metalBox[2], metalBox[3]);
-      // No neighbour: a box off the canvas, so nothing is reflected.
-      gl.uniform4f(uNear, -1e4, -1e4, 0, 0);
+      gl.uniform4f(uNear, nearBox[0], nearBox[1], nearBox[2], nearBox[3]);
       // the ring is the reference's 1.25px on screen, whatever the zoom
       gl.uniform1f(uRing, RING_WIDTH / zoom);
       gl.uniform1f(uDark, 1);
@@ -134,6 +154,7 @@ function useLiquidMetal(
     };
     const ro = new ResizeObserver(relayout);
     ro.observe(button);
+    if (neighbour) ro.observe(neighbour);
     window.addEventListener("resize", relayout);
 
     // Run only while the button is on screen (it isn't while hidden on phones).

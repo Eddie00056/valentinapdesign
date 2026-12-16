@@ -2,6 +2,7 @@
 
 ## 2026-12-16
 
+- Header links → glass pills; name 14px on screen.
 - ValentinaLLM header button added (components.md, decisions.md).
 - Hero statement: two tones, 40px, 500.
 - Website header name set at the links' 15px.

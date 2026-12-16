@@ -11,8 +11,8 @@ import ValentinaLLM from "./ValentinaLLM.tsx";
     <nav class="links">
       <!-- opens the chat; shows only where the chat is mounted -->
       <ValentinaLLM client:idle />
-      <a href="/website#projects">Projects</a>
-      <button type="button" class="contact-copy" data-email="valeapad@gmail.com">Contact</button>
+      <a class="pill" href="/website#projects">Projects</a>
+      <button type="button" class="pill contact-copy" data-email="valeapad@gmail.com">Contact</button>
       <!-- the owner's own links, only with ?me (see Website.astro) -->
       <a class="owner-only" href="/">Presentation</a>
       <a class="owner-only" href="/prototypes">Prototypes</a>
@@ -126,8 +126,9 @@ import ValentinaLLM from "./ValentinaLLM.tsx";
   .id-name {
     line-height: 1.1;
     font-weight: 400;
-    /* the links' size, at every width ("match to 15", 2026-12-16) */
-    font-size: 0.9375rem;
+    /* the header's 14px on screen, like the pills ("match valentina padure
+       to this size", 2026-12-16) */
+    font-size: calc(14px / var(--zoom));
     /* a touch looser than the kicker's -0.03em ("slightly increase the
        spacing between the letters", 2026-12-16) */
     letter-spacing: -0.01em;
@@ -137,15 +138,6 @@ import ValentinaLLM from "./ValentinaLLM.tsx";
      inline script in Website.astro */
   :global(html:not(.is-owner)) .owner-only {
     display: none;
-  }
-
-  /* Contact is a button that reads as the links do */
-  .contact-copy {
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    cursor: pointer;
   }
 
   /* the copied toast: a dark pill at the foot of the window */
@@ -175,31 +167,70 @@ import ValentinaLLM from "./ValentinaLLM.tsx";
   }
 
   /* Framer's 24px between the links, on screen (÷ the desktop zoom) */
+  /* the reference's 10px between pills, on screen */
   .links {
     display: flex;
     align-items: center;
-    gap: calc(24px / var(--zoom));
+    gap: calc(10px / var(--zoom));
   }
 
-  .links a,
-  .links .contact-copy {
-    /* ValentinaLLM's 14px on screen, so the three read as one row (the user,
-       2026-12-16: "the size of the other buttons need to match this one") */
-    font-size: calc(14px / var(--zoom));
-    letter-spacing: -0.02em;
-    color: var(--w-ink-mute);
-    transition: color 0.18s ease;
+  /* Projects and Contact: the reference's dark glass pill (its "Move money"),
+     beside ValentinaLLM at its size — 40px, 20px padding, 14px/500, all on
+     screen (the user, 2026-12-16: "we should make them in pills"). The
+     element paints the rim, ::before the inner rim, ::after the shaded body. */
+  .pill {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: calc(40px / var(--zoom));
+    padding: 0 calc(20px / var(--zoom));
+    border: none;
+    border-radius: 1000px;
+    background-color: #5c5c5c;
+    color: #ffffff;
+    font: 500 calc(14px / var(--zoom)) / 1 var(--w-font);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  .links a:hover,
-  .links .contact-copy:hover {
-    color: var(--w-ink);
+  .pill::before,
+  .pill::after {
+    content: "";
+    position: absolute;
+    border-radius: inherit;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .pill::before {
+    inset: calc(0.34px / var(--zoom)) 0;
+    background-color: #464646;
+  }
+
+  .pill::after {
+    inset: calc(1.01px / var(--zoom)) 0;
+    background: linear-gradient(180deg, #2d2d2d, #282828 3%, #232323 10%, #212121 20%, #212121 35%, #202020 60%, #202020 85%, #232323 93%, #272727 98%, #2b2b2b);
+    transition: filter 0.18s ease;
+  }
+
+  /* a touch lighter under the pointer */
+  .pill:hover::after {
+    filter: brightness(1.18);
+  }
+
+  .pill:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
   }
 
   /* phones: a little less room between the links */
   @media (max-width: 480px) {
-    .links {
-      gap: 1.1rem;
+    .pill {
+      padding: 0 16px;
     }
   }
 </style>
