@@ -110,7 +110,21 @@ export function OrderEntryBeam() {
             >
               <StockTicket sides="toggle" />
             </BeamRing>
-            {beam && <BeamOnce target=".beam" delay={0} run={BEAM_RUN_S} />}
+            {/* a cool, darker light with a broad soft bloom, after the
+                user's reference (2026-12-17: "make the color slightly
+                darker and more like this" — a blue-white streak on a glass
+                card's edge, glowing out); the lap itself is unchanged */}
+            {beam && (
+              <BeamOnce
+                target=".beam"
+                delay={0}
+                run={BEAM_RUN_S}
+                color="#3f6fd8"
+                core="#cfe0ff"
+                glow={12}
+                haloWidth={5}
+              />
+            )}
           </motion.div>
           {widget(BOTTOM.kind, "auto", 5)}
         </div>
