@@ -5,16 +5,19 @@
 
 <section id="contact" class="w-wrap contact" data-reveal>
   <h2 class="contact-title" data-r>Currently looking for new roles</h2>
+  <!-- the site's one button (.w-pill, Website.astro), as in the header:
+       the email copies itself with the header Contact's toast
+       (.contact-copy, SiteHeader.astro), the number dials, LinkedIn opens -->
   <p class="contact-line" data-r>
-    <a href="mailto:valeapad@gmail.com">valeapad@gmail.com</a>
-    <span class="dot">•</span>
-    <a href="tel:+19292716949">929-271-6949</a>
-    <span class="dot">•</span>
+    <button type="button" class="w-pill contact-copy" data-email="valeapad@gmail.com"
+      >valeapad@gmail.com</button
+    >
+    <a class="w-pill" href="tel:+19292716949">929-271-6949</a>
     <a
-      class="u"
+      class="w-pill"
       href="https://www.linkedin.com/in/valentinapadure"
       target="_blank"
-      rel="noopener">Linkedin</a
+      rel="noopener">LinkedIn ↗</a
     >
   </p>
 </section>
@@ -40,43 +43,35 @@
     pointer-events: none;
   }
 
+  /* The site's type and spacing (2026-12-17, the user: "the footer doesn't
+     seem aligned with what we do in the rest of the website"): the heading
+     is a project title (website.astro .project-title — 36 / 500 / 1.2,
+     −1px, 24 on phones, all on screen), and its contacts are the header's
+     pills, 10 apart, 32 under the heading's last baseline (its bottom
+     trimmed, as the project rows'). It was 400 at its own clamp, with
+     underlined links between dots. */
   .contact-title {
     margin: 0;
-    font-weight: 400;
-    font-size: clamp(1.75rem, 1.1rem + 2.6cqw, 2.5rem);
-    line-height: 1.16;
-    letter-spacing: -0.018em;
+    font-weight: 500;
+    font-size: calc(36px / var(--zoom));
+    line-height: 1.2;
+    letter-spacing: calc(-1px / var(--zoom));
     text-wrap: balance;
+    text-box: trim-end cap alphabetic;
   }
 
-  /* Framer, on screen (÷ the desktop zoom): 15px under the heading, the
-     items 18px white, 38px from one to the next with the dot centred */
   .contact-line {
-    margin: calc(15px / var(--zoom)) 0 0;
+    margin: calc(32px / var(--zoom)) 0 0;
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    gap: calc(14.5px / var(--zoom));
-    font-size: calc(18px / var(--zoom));
-    line-height: 1.2;
-    color: var(--w-ink);
+    align-items: center;
+    gap: calc(10px / var(--zoom));
   }
 
-  .contact-line a {
-    color: var(--w-ink);
-    transition: color 0.18s ease;
-  }
-
-  .contact-line a:hover {
-    color: var(--w-ink-soft);
-  }
-
-  .contact-line .u {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
-  .contact-line .dot {
-    color: var(--w-ink-faint);
+  @media (max-width: 640px) {
+    .contact-title {
+      font-size: 24px;
+      letter-spacing: -0.4px;
+    }
   }
 </style>

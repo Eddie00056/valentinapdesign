@@ -2,6 +2,7 @@
 
 ## 2026-12-17
 
+- Contact footer: project-title heading, pill contacts (decisions.md).
 - Homepage project rows: button 32 under the title's baseline; label/title gap unchanged (decisions.md).
 - Homepage project order: Questrade Pro second, EdgeMobile third.
 - Homepage Questrade Pro card → order entry beam (OrderBeamLoop.tsx; decisions.md).
