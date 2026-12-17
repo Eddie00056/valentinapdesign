@@ -41,17 +41,18 @@ const MARK_LIFE = 2.4; // s for a skate mark to fade
 // 1–6 the left skate further and further out and back along the ice; 7–12
 // the right. The pushing blade's x in each pose, for the ice chips.
 const STEPS = 6;
-const BLADE_X = [0, 51, 50, 48, 46, 44, 42, 45.2, 44.3, 42.5, 40.7, 38.8, 37];
+const BLADE_X = [0, 50.7, 49.3, 47, 44.7, 42.3, 40, 44.8, 43.7, 41.5, 39.3, 37.2, 35];
 // A stroke on one side, then a long glide on both, then the other side (the
 // user, 2026-12-17: "long, flowing skating strides … reduce the frequency
-// of leg pushes"). The push eases out over 0.34s, holds a beat, and the
-// skate eases back alongside over 0.36s; then 1.9s of glide. The skate's
+// of leg pushes", then "too fast and isn't moving his legs enough"). The
+// push eases out over 0.42s, holds a beat, and the skate eases back
+// alongside over 0.44s; then 1.2s of glide. The skate's
 // extension is a smooth curve, read out as one of 6 poses, so it flows.
-const OUT = 0.34;
-const HOLD = 0.06;
-const BACK = 0.36;
+const OUT = 0.42;
+const HOLD = 0.08;
+const BACK = 0.44;
 const STROKE = OUT + HOLD + BACK;
-const GLIDE = 1.9;
+const GLIDE = 1.2;
 const HALF = STROKE + GLIDE;
 const CYCLE = HALF * 2;
 const ease = (t: number) => t * t * (3 - 2 * t);
@@ -208,7 +209,9 @@ export default function SantaSkate() {
           th < STROKE
             ? floor + (1 - floor) * ease(th / STROKE)
             : floor + (1 - floor) * (1 - ease((th - STROKE) / GLIDE));
-        s += (75 + 85 * e) * dt; // ~340px per stroke and glide, ~2.8× the old
+        // about half the long-stride pace, with the legs at work more often
+        // (the user, 2026-12-17: "too fast and isn't moving his legs enough")
+        s += (45 + 55 * e) * dt;
         if (s >= total) wait = PAUSE;
         else {
           pose = at(s);
