@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-17 | Website | EdgeMobile glass rim flipped: dim at the top (10%), bright at the bottom (22%); sheen unchanged | "make the darker line at the top and lighter at the bottom instead" |
 | 2026-12-17 | Website | EdgeMobile homepage cards as dark glass: top-lit gradient rim (22% → 5–10% white), 4.5% sheen fading by 60%, soft drop shadow; ground stays flat #0f0f0f for the clips' lighten blend | "i want the containers to have more of a glass UI to them" |
 | 2026-12-16 | Website | Header name 14px/400 → 16px/500 on screen | "the Valentina Padure feels too small compared to the chips" |
 | 2026-12-16 | Website | Header pills 40 → 32px tall on screen (side padding kept 20) | "the top and bottom padding of the chips looks too large" |

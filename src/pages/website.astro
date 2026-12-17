@@ -581,7 +581,7 @@ const quotes = [
   }
 
   /* EdgeMobile's cards as dark glass (the user, 2026-12-17: "more of a glass
-     UI"): the rim catches light along the top and fades down the sides, and
+     UI"): the rim catches light along the bottom and dims toward the top, and
      a faint sheen falls from the top edge. Both ride above the content as
      one overlay — the card's own ground stays the flat #0f0f0f the clips
      and the magnifier blend into, so nothing behind them shows as a box. */
@@ -597,7 +597,9 @@ const quotes = [
 
   .media--edge .col > div::after {
     z-index: 3;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.07) 30%, rgba(255, 255, 255, 0.05) 70%, rgba(255, 255, 255, 0.1));
+    /* dim along the top, catching light along the bottom (2026-12-17:
+       "darker line at the top and lighter at the bottom") */
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05) 30%, rgba(255, 255, 255, 0.07) 70%, rgba(255, 255, 255, 0.22));
   }
 
   .media--edge .col > div {
