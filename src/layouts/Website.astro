@@ -23,6 +23,10 @@ const canonical = new URL(
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- the browser's own chrome and anything it paints past the page in
+         the site's black (#030205, --w-bg) -->
+    <meta name="theme-color" content="#030205" />
+    <meta name="color-scheme" content="dark" />
     <link rel="icon" type="image/png" sizes="96x96" href="/icon-vp-96.png" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="/icon-vp.svg" />
     <link rel="apple-touch-icon" href="/icon-vp-180.png" />
@@ -335,10 +339,20 @@ const canonical = new URL(
     box-sizing: border-box;
   }
 
+  /* No white past the ends, and no rubber-band at all (the user,
+     2026-12-17: "when i scroll up or down on this site there is a white
+     background … once i reach the end … i shouldnt be able to scroll the
+     page up or down"): the root wears the page's own ground and a dark
+     scheme, so whatever the browser paints outside the page is the site's
+     black, and the page stops dead at its top and bottom instead of
+     bouncing past them. */
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
     scroll-padding-top: 4.75rem;
+    background: var(--w-bg);
+    color-scheme: dark;
+    overscroll-behavior: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -349,6 +363,7 @@ const canonical = new URL(
 
   body {
     margin: 0;
+    overscroll-behavior: none;
     background: var(--w-bg);
     color: var(--w-ink);
     font-family: var(--w-font);

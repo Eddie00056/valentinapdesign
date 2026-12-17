@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-17 | Website (all pages) | No overscroll: the root wears --w-bg with a dark color-scheme and theme-color #030205, and `overscroll-behavior: none` on html/body, so the page stops dead at its ends and nothing white shows past them | "when i scroll up or down on this site there is a white background … i shouldnt be able to scroll the page up or down" |
 | 2026-12-17 | Website (Questrade Pro case study, deck 51) | The MacBook's other widgets a step brighter: skeleton inks ×~1.6 (bars .024, line .055), rim #1e1e1e, bodies unchanged | "can you increase the opacity of the other widgets here by a little bit" |
 | 2026-12-17 | Website (Questrade Pro case study, deck 51) | No arrival beam on the chain loop's ticket (ChainLoop no longer passes `?beam`); BeamOnce stays for the order entry beam piece | "i dont need the beam for this animation" |
 | 2026-12-17 | Website (Questrade Pro case study) | The hero MacBook shows the workspace's other widgets round the chain + ticket, as deck slide 51 does (ChainLoop `fakes` prop = the slide's `?fakes`), still playing itself | "here add the animation that we have here … slide-51 keep the mockup and the auto animation. the goal is to add the other widgets" |

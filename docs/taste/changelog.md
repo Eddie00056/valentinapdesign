@@ -2,6 +2,7 @@
 
 ## 2026-12-17
 
+- Website: no rubber-band overscroll, dark root (decisions.md).
 - Chain loop skeleton widgets a step brighter (decisions.md).
 - Chain loop: beam off (decisions.md).
 - Questrade Pro case study hero: the other workspace widgets, as slide 51 (decisions.md).
