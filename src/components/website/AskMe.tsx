@@ -153,6 +153,9 @@ export default function AskMe({
   }, []);
   useEffect(() => {
     window.dispatchEvent(new CustomEvent("ask-me:state", { detail: { open } }));
+    // html.am-open: the page makes room for the side panel (ask-me.css)
+    document.documentElement.classList.toggle("am-open", open);
+    return () => document.documentElement.classList.remove("am-open");
   }, [open]);
 
   // whichever opener is on screen: the header button, else the corner pill
@@ -160,11 +163,10 @@ export default function AskMe({
     const head = document.querySelector<HTMLElement>(".vllm");
     return head && head.offsetParent ? head : pill.current;
   };
-  // the panel drops from the header when the header button opened it
-  const fromTop =
-    typeof window !== "undefined" &&
-    document.documentElement.classList.contains("has-llm-button") &&
-    window.matchMedia("(min-width: 641px)").matches;
+  // from 641px the panel is a full-height side panel: it slides in from the
+  // right edge, in step with the page making room (ask-me.css)
+  const side =
+    typeof window !== "undefined" && window.matchMedia("(min-width: 641px)").matches;
 
   // focus the field on open; Escape closes and hands focus back to the opener
   useEffect(() => {
@@ -372,12 +374,22 @@ export default function AskMe({
             aria-modal="false"
             aria-labelledby="am-title"
             initial={
-              reduce ? { opacity: 0 } : { opacity: 0, y: fromTop ? -10 : 10, scale: 0.98 }
+              reduce
+                ? { opacity: 0 }
+                : side
+                  ? { x: "100%" }
+                  : { opacity: 0, y: 10, scale: 0.98 }
             }
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: fromTop ? -8 : 8, scale: 0.98 }}
+            animate={side && !reduce ? { x: 0 } : { opacity: 1, y: 0, scale: 1 }}
+            exit={
+              reduce
+                ? { opacity: 0 }
+                : side
+                  ? { x: "100%" }
+                  : { opacity: 0, y: 8, scale: 0.98 }
+            }
             transition={{
-              duration: reduce ? 0 : 0.22,
+              duration: reduce ? 0 : side ? 0.36 : 0.22,
               ease: [0.22, 1, 0.36, 1],
             }}
           >

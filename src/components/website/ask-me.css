@@ -362,20 +362,59 @@
   white-space: nowrap;
 }
 
-/* opened from the header's ValentinaLLM button (tablet and desktop): the
-   panel hangs under the header's right end, and the corner pill steps aside.
-   76px is the header's height (typography-layout.md). */
+/* Tablet and desktop: a full-height side panel against the right edge
+   that pushes the page over (the user, 2026-12-17: "more as a side panel
+   that opens up at the side and pushes all the content to the left. its a
+   full height panel"). 420 wide on screen; it slides in on the site's
+   landing curve while the body's right margin grows by the same width at
+   the same pace (AskMe sets html.am-open), so the page — sticky header
+   included — reflows into what is left. No corners and no float shadow:
+   only its left edge meets the page, as the glass rim's hairline. Under
+   1024 there isn't room to push, so it slides over the page instead. */
 @media (min-width: 641px) {
-  html.has-llm-button .am {
-    top: calc(76px + 8px);
-    bottom: auto;
+  html {
+    --am-side: calc(420px / var(--zoom, 1));
   }
+  .am-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: var(--am-side);
+    height: auto;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  /* the glass list's even rim, cut down to the left edge */
+  .am-panel::after {
+    inset: 0 auto 0 0;
+    width: 1px;
+    padding: 0;
+    -webkit-mask: none;
+    mask: none;
+  }
+  /* the pill hides while the panel it opens is open */
+  .am-pill[aria-expanded="true"],
   html.has-llm-button .am-pill {
     display: none;
   }
-  html.has-llm-button .am-panel {
-    height: min(600px, calc(100dvh / var(--zoom, 1) - 76px - 8px - var(--w-gutter, 1.5rem)));
-    transform-origin: top right;
+}
+@media (min-width: 1024px) {
+  body {
+    transition: margin-right 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  html.am-open body {
+    margin-right: var(--am-side);
+  }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+}
+@media (min-width: 641px) and (max-width: 1023px) {
+  .am-panel {
+    box-shadow: -24px 0 64px rgba(0, 0, 0, 0.45);
   }
 }
 

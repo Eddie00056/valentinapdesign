@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-17 | Website (chat) | The chat as a full-height side panel (≥641): fixed to the right edge, 420 wide on screen, slides in from the right (0.36s, [.22,1,.36,1]); ≥1024 the body's right margin grows by the same width in step (html.am-open) so the page and sticky header reflow left; 641–1023 it slides over with a left shadow; no corners, rim cut to the left hairline; phones unchanged (full screen). Replaces the floating card under the header | "more as a side panel that opens up at the side and pushes all the content to the left. its a full height panel" |
 | 2026-12-17 | Website (chat) | Panel title "Ask Valentina" (corner pill too) with a "Beta" tag after it: 20 tall, 8 in, 12/500 at 60% ink, 6% fill + 14% rim, 8 from the title, centred on it | "Change this to Ask Valentina and add a beta tag next to it" |
 | 2026-12-17 | Website (chat) | No send button: Enter sends (Shift+Enter a new line), `enterkeyhint="send"` labels the phone keyboard's key; the input runs the full width, 16 in on both sides | "actually remove the button with the arrow" |
 | 2026-12-17 | Website (chat) | Chat header 12 above and below the close button (56 tall), right 8 so the icon keeps the 16 line; was 8 (48) | "add a bit more top and bottom padding, the title looks crammed" |
