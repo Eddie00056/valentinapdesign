@@ -31,6 +31,10 @@ const FW = 84; // one frame, art px = on-screen px
 const FH = 71;
 const AX = 50; // the gliding blade's contact point in a frame
 const AY = 70;
+// drawn at 80% (the user, 2026-12-17: "make the santa 20% smaller"): 57px
+// tall on screen; a fractional scale, so the sprite is smoothed rather than
+// nearest-neighbour, which would make its pixels uneven
+const SCALE = 0.8;
 const PAUSE = 1.6; // s between runs
 const MARK_LIFE = 2.4; // s for a skate mark to fade
 // The poses (santa-skate.png, left to right): 0 glide, skates side by side;
@@ -249,7 +253,7 @@ export default function SantaSkate() {
         chipAt -= dt;
         if (kick && chipAt <= 0) {
           chipAt = 0.04;
-          const lx = BLADE_X[n] - AX;
+          const lx = (BLADE_X[n] - AX) * SCALE;
           const wx = pose.x + lx * c;
           const wy = pose.y + lx * sn;
           for (let i = 0; i < 2; i++) {
@@ -268,7 +272,10 @@ export default function SantaSkate() {
         ctx.save();
         ctx.translate(pose.x, pose.y);
         ctx.rotate(lean);
-        ctx.drawImage(img, n * FW, 0, FW, FH, -AX, -AY, FW, FH);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(img, n * FW, 0, FW, FH, -AX * SCALE, -AY * SCALE, FW * SCALE, FH * SCALE);
+        ctx.imageSmoothingEnabled = false;
         ctx.restore();
       }
 
