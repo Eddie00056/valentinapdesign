@@ -15,9 +15,7 @@
 // The run: in from the left edge, along the ice with a few small turns, out
 // through the right, a pause, again. His place on the run is driven by a
 // speed that surges through each push and coasts down through each glide,
-// apart from the strokes, so he glides rather than walks. Around him: a frosty band along the
-// bottom of the strip, thin curved skate marks that fade, ice chips kicked
-// from the pushing skate, and a few drifting snowflakes.
+// apart from the strokes, so he glides rather than walks.
 //
 // One canvas, in on-screen px, over the panel's empty strip and never over
 // the question bar (its bottom follows the form's height); the panel clips
@@ -111,25 +109,47 @@ export default function SantaSkate() {
     let pts: Pt[] = [];
     let total = 0;
     let glints: { x: number; y: number; p: number }[] = [];
+    // the frosted glass slab he skates on (the user, 2026-12-17: "make santa
+    // skate on frosted glass"): its top face from back to lip — his small
+    // turns cross it — and a thin front face below the lip
+    let back = 0;
+    let lip = 0;
+    let frost: HTMLCanvasElement | null = null;
     const size = () => {
       cv.style.bottom = `${form.offsetHeight}px`;
       const r = cv.getBoundingClientRect(); // on-screen px (the page is zoomed)
       const dpr = window.devicePixelRatio || 1;
       w = r.width;
       h = r.height;
-      yb = h - 10;
+      yb = h - 14;
+      back = yb - 20;
+      lip = yb + 3;
       cv.width = Math.round(w * dpr);
       cv.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.imageSmoothingEnabled = false; // pixels stay pixels
       pts = track(w, yb);
       total = pts[pts.length - 1].s;
-      // a few fixed glints in the ice, twinkling slowly out of step
+      // a few fixed glints on the glass, twinkling slowly out of step
       glints = Array.from({ length: Math.max(4, Math.round(w / 60)) }, (_, i) => ({
         x: ((i + 0.5) / Math.max(4, Math.round(w / 60))) * w + ((i * 37) % 23) - 11,
-        y: yb + 3 + ((i * 5) % 7),
+        y: back + 3 + ((i * 7) % 16),
         p: i * 1.7,
       }));
+      // the frost: a fixed grain of faint pixels over the top face, drawn once
+      frost = document.createElement("canvas");
+      frost.width = Math.max(1, Math.round(w * dpr));
+      frost.height = Math.max(1, Math.round((lip - back) * dpr));
+      const fx = frost.getContext("2d");
+      if (fx) {
+        fx.scale(dpr, dpr);
+        let seed = 7;
+        const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+        for (let i = 0; i < (w * (lip - back)) / 40; i++) {
+          fx.fillStyle = `rgba(235, 242, 255, ${0.012 + rnd() * 0.025})`;
+          fx.fillRect(Math.floor(rnd() * w), Math.floor(rnd() * (lip - back)), 1, 1);
+        }
+      }
     };
     size();
     const ro = new ResizeObserver(size);
@@ -180,14 +200,32 @@ export default function SantaSkate() {
       ctx.clearRect(0, 0, w, h);
       if (!pts.length || !img.complete || !img.naturalWidth) return;
 
-      // the ice: a frosty band along the bottom, its edge, a few glints
-      const g = ctx.createLinearGradient(0, yb - 26, 0, h);
-      g.addColorStop(0, "rgba(190, 220, 255, 0)");
-      g.addColorStop(1, "rgba(190, 220, 255, 0.08)");
-      ctx.fillStyle = g;
-      ctx.fillRect(0, yb - 26, w, h - yb + 26);
-      ctx.fillStyle = "rgba(220, 238, 255, 0.10)";
-      ctx.fillRect(0, Math.round(yb), w, 1);
+      // the glass: a milky top face, lit toward its lip, with the frost's
+      // grain; a faint back edge, a crisp bright lip, a thin front face that
+      // fades down, and a soft diagonal sheen drifting along it
+      const top = ctx.createLinearGradient(0, back, 0, lip);
+      top.addColorStop(0, "rgba(225, 235, 255, 0.04)");
+      top.addColorStop(0.7, "rgba(225, 235, 255, 0.085)");
+      top.addColorStop(1, "rgba(225, 235, 255, 0.11)");
+      ctx.fillStyle = top;
+      ctx.fillRect(0, back, w, lip - back);
+      if (frost) ctx.drawImage(frost, 0, back, w, lip - back);
+      const sx = ((clock * 18) % (w + 160)) - 80;
+      const sheen = ctx.createLinearGradient(sx - 40, 0, sx + 40, 0);
+      sheen.addColorStop(0, "rgba(255, 255, 255, 0)");
+      sheen.addColorStop(0.5, "rgba(255, 255, 255, 0.035)");
+      sheen.addColorStop(1, "rgba(255, 255, 255, 0)");
+      ctx.fillStyle = sheen;
+      ctx.fillRect(0, back, w, lip - back);
+      ctx.fillStyle = "rgba(235, 242, 255, 0.10)";
+      ctx.fillRect(0, Math.round(back), w, 1);
+      const front = ctx.createLinearGradient(0, lip, 0, h);
+      front.addColorStop(0, "rgba(225, 235, 255, 0.10)");
+      front.addColorStop(1, "rgba(225, 235, 255, 0.01)");
+      ctx.fillStyle = front;
+      ctx.fillRect(0, lip, w, h - lip);
+      ctx.fillStyle = "rgba(245, 250, 255, 0.30)";
+      ctx.fillRect(0, Math.round(lip), w, 1);
       for (const gl of glints) {
         const a = Math.max(0, Math.sin(clock * 1.3 + gl.p)) ** 6;
         if (a < 0.02) continue;
@@ -244,7 +282,7 @@ export default function SantaSkate() {
           const b = marks[i];
           if (Math.hypot(b.x - a.x, b.y - a.y) > 8) continue; // a new run
           const k = 1 - (clock - b.t) / MARK_LIFE;
-          ctx.strokeStyle = `rgba(215, 235, 255, ${(side < 0 ? 0.22 : 0.12) * k})`;
+          ctx.strokeStyle = `rgba(235, 244, 255, ${(side < 0 ? 0.26 : 0.14) * k})`; // etched in the frost
           const off = (m: typeof a) => side * 1.5 + m.o;
           ctx.beginPath();
           ctx.moveTo(a.x + a.nx * off(a), a.y + a.ny * off(a));
@@ -282,6 +320,20 @@ export default function SantaSkate() {
             });
           }
         }
+        // his reflection in the glass: mirrored at the skates, squashed for
+        // the slab's angle, faint, carried down through the front face
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, back, w, h - back);
+        ctx.clip();
+        ctx.globalAlpha = 0.2;
+        ctx.translate(pose.x, pose.y);
+        ctx.scale(1, -0.55);
+        ctx.rotate(lean);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(img, n * FW, 0, FW, FH, -AX * SCALE, -AY * SCALE, FW * SCALE, FH * SCALE);
+        ctx.restore();
         ctx.save();
         ctx.translate(pose.x, pose.y);
         ctx.rotate(lean);
