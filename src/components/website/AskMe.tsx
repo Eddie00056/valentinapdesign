@@ -548,7 +548,7 @@ export default function AskMe({
                 )}
                 <button
                   type="button"
-                  className="am-x"
+                  className="am-x is-glass"
                   aria-label="Close"
                   data-close=""
                   onClick={() => {
