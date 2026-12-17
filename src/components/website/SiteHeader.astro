@@ -11,8 +11,9 @@ import ValentinaLLM from "./ValentinaLLM.tsx";
     <nav class="links">
       <!-- opens the chat; shows only where the chat is mounted -->
       <ValentinaLLM client:idle />
-      <a class="w-pill" href="/website#projects">Projects</a>
-      <button type="button" class="w-pill contact-copy" data-email="valeapad@gmail.com">Contact</button>
+      <!-- Projects and Contact pills removed (the user, 2026-12-17: "get rid
+           of these two"); Contact still copies the email from the footer, so
+           the toast and its script below stay -->
       <!-- the owner's own links, only with ?me (see Website.astro) -->
       <a class="owner-only" href="/">Presentation</a>
       <a class="owner-only" href="/prototypes">Prototypes</a>
@@ -175,7 +176,6 @@ import ValentinaLLM from "./ValentinaLLM.tsx";
     gap: calc(10px / var(--zoom));
   }
 
-  /* Projects and Contact are the site's glass pill (.w-pill, Website.astro) */
 
   /* phones: a little less room between the links */
   @media (max-width: 480px) {

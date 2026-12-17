@@ -18,6 +18,20 @@ html:not(.has-ask-me) .vllm-wrap {
   }
 }
 
+/* gone while the chat panel is open, back once it's dismissed (the user,
+   2026-12-17); the panel's own close does the closing. html.am-open is set
+   by AskMe, and early by Website.astro's head script when the panel is
+   restored on a new page, so it never flashes in. */
+.vllm-wrap {
+  transition: opacity 0.2s ease, visibility 0s linear 0s;
+}
+html.am-open .vllm-wrap {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+}
+
 .vllm {
   --glass-rim: #5c5c5c;
   --glass-body: linear-gradient(180deg, #2d2d2d, #282828 3%, #232323 10%, #212121 20%, #212121 35%, #202020 60%, #202020 85%, #232323 93%, #272727 98%, #2b2b2b);
