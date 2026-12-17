@@ -54,3 +54,10 @@ Status: **open** · **decided** · **won't fix**
   split is a large, risky refactor with no visual payoff.
 - Unifying the trading-UI families (mobile dark / ticket / light / ladder) —
   they are deliberate.
+
+## Off the Taste-deck type rules (2026-12-17)
+
+Still to bring onto the PDF's scale / ink steps, one at a time with the owner:
+hero statement (40px page = 50 on screen, lead grey `--w-ink-mute` 50% — not a
+PDF step), `--w-ink-soft` #969696 body copy, case-study labels/body sizes,
+quotes, chat panel type.

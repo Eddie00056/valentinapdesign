@@ -1,3 +1,11 @@
+<!-- 2026-12-17 -->
+> **Type source: the owner's Taste deck PDF** (`~/Downloads/Wealthsimple-Taste-Why-Deck-with-Prompts-2026-12-01.pdf`, tokens p1, "01b Look and type"). [Confirmed — "go back to the pdf … based on that fix the multiple styles of font", 2026-12-17]
+> - Sizes only from the scale: 12 / 14 / 16 / 18 / 20 / 24 / 32 (slide titles 46). Weights 400 / 500 / 700. Line-height tight 1.2, normal 1.5.
+> - Hierarchy by role, not hex: one ink in steps — secondary 60% on dark, tertiary 45%, muted 30%; no other greys.
+> - Display tracking tightens as it grows: letter-spacing = (size − 16px) × −0.05.
+> - On this site, sizes are on-screen px (`calc(Npx / var(--zoom))`).
+> Applied so far: the homepage project rows (label 14/500 at 60%, title 32/500/1.2/−0.8px, 24 on phones, button 14/500). Not yet: hero (40px, 50% grey), case-study type, quotes — open in inconsistencies.md.
+
 # Typography and layout
 
 ## Universal rules (all)
@@ -30,6 +38,8 @@
 | Hero statement | `.hero .statement` | `clamp(1.75rem, 1.1rem + 2.6cqw, 2.5rem)` (the shared statement size), 500, −0.025em, max 25ch; opening clause in `--w-ink-mute` (`.hw-lead`), payoff white | since 2026-12-16; was 32px regular, one colour |
 | Kicker | `.kicker` | 0.875rem caps | 1.1 / −0.03em |
 | Project title | `.project-title` | `clamp(1.125rem, 1rem + .9cqw, 1.5rem)` / 500 | 1.3 / −0.01em |
+| Project label | `.kicker` | 14px/500 on screen, ink 60%, normal case (PDF) | was 0.875rem caps |
+| Project title | `.project-title` | 32px/500 on screen, 1.2, −0.8px; 24px/−0.4px ≤640 (PDF) | was clamp to 1.5rem, 1.3 |
 | "See project →" | `.w-pill.see` | the glass pill (14px/500 on screen) | since 2026-12-17; was a 1.25rem text link |
 | Case-study title | `.cs-title` | `clamp(2.25rem, 1.3rem + 4.4cqw, 4.375rem)` / 400, centred | 1.1 / −0.04em |
 | Case-study label | `.cs-label` | 0.9375rem caps | 1.4 / −0.02em |
