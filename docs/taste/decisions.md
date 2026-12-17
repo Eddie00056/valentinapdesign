@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-17 | Website | No `color-scheme: dark` on the site (meta or CSS): it makes browsers paint an opaque light backdrop behind embedded demos (iframes) whose page doesn't declare dark — the order-entry workspace card went light. The black html background + overscroll-behavior none still keep the ends black | "there is a bug where now this container is light rather than a dark color" |
 | 2026-12-17 | Website header | Projects and Contact pills removed from the header (footer Contact still copies the email); the Ask Valentina pill fades out while the chat panel is open (html.am-open) and returns once it is dismissed | "get rid of these two and once i click on ask valentina … make the button dissapear … only be there once i dismiss the panel" |
 | 2026-12-17 | Website (header) | The header's chat pill reads "Ask Valentina" (was "ValentinaLLM"; component name unchanged) | "change ValentinaLLM to Ask Valentina" |
 | 2026-12-17 | Website (all pages) | No overscroll: the root wears --w-bg with a dark color-scheme and theme-color #030205, and `overscroll-behavior: none` on html/body, so the page stops dead at its ends and nothing white shows past them | "when i scroll up or down on this site there is a white background … i shouldnt be able to scroll the page up or down" |

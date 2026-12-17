@@ -26,7 +26,6 @@ const canonical = new URL(
     <!-- the browser's own chrome and anything it paints past the page in
          the site's black (#030205, --w-bg) -->
     <meta name="theme-color" content="#030205" />
-    <meta name="color-scheme" content="dark" />
     <link rel="icon" type="image/png" sizes="96x96" href="/icon-vp-96.png" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="/icon-vp.svg" />
     <link rel="apple-touch-icon" href="/icon-vp-180.png" />
@@ -351,7 +350,9 @@ const canonical = new URL(
     scroll-behavior: smooth;
     scroll-padding-top: 4.75rem;
     background: var(--w-bg);
-    color-scheme: dark;
+    /* no color-scheme: dark — with it the browser paints an opaque light
+       backdrop behind every embedded demo (iframe) whose page doesn't say
+       dark too (2026-12-17: the order-entry workspace went light) */
     overscroll-behavior: none;
   }
 
