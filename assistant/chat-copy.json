@@ -27,8 +27,8 @@
           "a": "Making trading faster was the goal of order entry, the screen every trade goes through on Questrade Pro, Questrade's new platform for active traders. Placing an options trade took 15 steps. The industry average was 7.\n\nI interviewed 50 active traders and learned they'd already decided what to trade before reaching the screen, using charts, news and the table of prices called the option chain. They came to order entry only to act, but they couldn't trade from the chain, so they repeated the same steps, over and over.\n\nWorking with two engineering teams, we let traders start an order straight from the option chain, showed each trader only the settings that applied to them, and kept buying and selling as two clear, separate buttons. Fifteen steps became seven, and on Questrade Pro, people traded options more than twice as often. The full story is in my Order entry case study."
         },
         {
-          "q": "Tell me about fractional shares",
-          "a": "Fractional shares let you buy part of a stock with a dollar amount, like $50 of a $300 share. The goal was to let people put every dollar to work.\n\nTwo very different groups wanted it. Everyday investors wanted to invest small amounts easily, and active traders wanted exact control.\n\nSo we kept the feature the same everywhere, but fit it to each app. In the everyday app, I turned four screens into one. In the first month, people traded $33 million with it."
+          "q": "Tell me about a 0→1 project you worked on",
+          "a": "A 0→1 project I worked on was launching fractional shares, which let you buy part of a stock with a dollar amount, like $50 of a $300 share. The goal was to let people put every dollar to work.\n\nTwo very different groups wanted it. Everyday investors wanted to invest small amounts easily, and active traders wanted exact control.\n\nSo we kept the feature the same everywhere, but fit it to each app. In the everyday app, I turned four screens into one. In the first month, people traded $33 million with it."
         }
       ]
     },
