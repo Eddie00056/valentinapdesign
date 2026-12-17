@@ -309,7 +309,7 @@
 }
 
 /* Santa's strip (SantaSkate.tsx): the empty space just above the question
-   bar, 168 tall on screen; its bottom is set to the form's height from JS.
+   bar, 124 tall on screen; its bottom is set to the form's height from JS.
    Under the glass sheen, over nothing that takes clicks; fades away when
    the conversation reaches it. */
 .am-santa {
@@ -319,7 +319,7 @@
   bottom: 0;
   z-index: 1;
   width: 100%;
-  height: calc(168px / var(--zoom, 1));
+  height: calc(124px / var(--zoom, 1));
   pointer-events: none;
   opacity: 1;
   transition: opacity 0.3s ease;

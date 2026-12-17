@@ -5,14 +5,19 @@
 // The sprite: public/chat/santa-skate.png, 16 frames of 84×71 art px, one art
 // px per on-screen px. His top half (hat, head, beard, coat, sack, gloves) is
 // the owner's sheet snapped to a true pixel grid in its own palette; the
-// legs, boots and skates are drawn in that palette and outline. The legs
-// alternate, never in sync: one glides under him while the other pushes back
-// and out with the knee opening, then lifts and swings forward. On each push
-// he dips a pixel, his weight shifts to the gliding foot, the sack and the
-// pompom follow two frames late, and the gloves swing against the legs.
+// legs, boots and skates are drawn in that palette and outline. Four phases,
+// four frames each: the left leg pushes out and back while the right glides;
+// the feet come together and the weight shifts; the right pushes while the
+// left glides; together again. The skates stay on the ice (a returning one
+// skims up a pixel at most). On each push the gliding knee bends a pixel, his
+// weight rides forward, the sack and the pompom follow two frames late, and
+// the gloves balance against the pushing leg.
 //
-// The run is the same as the skiing one: in from the left edge, two loops,
-// out through the right, a pause, again. Around him: a frosty band along the
+// The run: in from the left edge, along the ice with a few small turns, out
+// through the right, a pause, again. His place on the run is driven by a
+// speed that surges through each push and coasts down through each glide,
+// apart from the leg cycle (16 frames: left push, together, right push,
+// together), so he slides rather than walks. Around him: a frosty band along the
 // bottom of the strip, thin curved skate marks that fade, ice chips kicked
 // from the pushing skate, and a few drifting snowflakes.
 //
@@ -41,27 +46,19 @@ const PUSH: [string, number][] = [
 
 type Pt = { x: number; y: number; s: number };
 
-// The run, in on-screen px for a strip w × h: in flat from the left, two loops
-// (a prolate cycloid: x = x0 + a·t − b·sin t, y = yc − b·cos t; it loops while
-// b > a, and its bottoms meet the flats level and tangent), out flat right.
-function track(w: number, h: number, yb: number): Pt[] {
-  const b = Math.min(46, (h - 30) / 2);
-  const a = Math.min(26, w / 17);
-  const yc = yb - b;
-  const x0 = w / 2 - a * Math.PI;
+// The run, in on-screen px for a strip w × h: in from the left edge, out
+// through the right, along the ice with a few small turns — a gentle wave a
+// few px deep, never a loop or a spin (the user, 2026-12-17: "not going in
+// circles only in a direct line … no spins, just small turns").
+function track(w: number, yb: number): Pt[] {
+  const amp = 7; // px either side of the line
+  const len = Math.max(220, w * 0.62); // one turn and back
   const pts: Pt[] = [];
-  const push = (x: number, y: number) => {
+  for (let x = -FW; x <= w + FW; x += 3) {
+    const y = yb - amp - amp * Math.sin((2 * Math.PI * (x + FW)) / len);
     const p = pts[pts.length - 1];
     pts.push({ x, y, s: p ? p.s + Math.hypot(x - p.x, y - p.y) : 0 });
-  };
-  const start = x0 - a * Math.PI;
-  const end = x0 + 3 * a * Math.PI;
-  for (let x = -FW; x < start; x += 4) push(x, yb);
-  for (let i = 0; i <= 400; i++) {
-    const t = -Math.PI + (4 * Math.PI * i) / 400;
-    push(x0 + a * t - b * Math.sin(t), yc - b * Math.cos(t));
   }
-  for (let x = end + 4; x <= w + FW; x += 4) push(x, yb);
   return pts;
 }
 
@@ -86,7 +83,6 @@ export default function SantaSkate() {
     let yb = 0; // the ice line
     let pts: Pt[] = [];
     let total = 0;
-    let top = 0;
     let glints: { x: number; y: number; p: number }[] = [];
     const size = () => {
       cv.style.bottom = `${form.offsetHeight}px`;
@@ -94,14 +90,13 @@ export default function SantaSkate() {
       const dpr = window.devicePixelRatio || 1;
       w = r.width;
       h = r.height;
-      yb = h - 12;
+      yb = h - 10;
       cv.width = Math.round(w * dpr);
       cv.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.imageSmoothingEnabled = false; // pixels stay pixels
-      pts = track(w, h, yb);
+      pts = track(w, yb);
       total = pts[pts.length - 1].s;
-      top = Math.min(...pts.map((p) => p.y));
       // a few fixed glints in the ice, twinkling slowly out of step
       glints = Array.from({ length: Math.max(4, Math.round(w / 60)) }, (_, i) => ({
         x: ((i + 0.5) / Math.max(4, Math.round(w / 60))) * w + ((i * 37) % 23) - 11,
@@ -159,11 +154,11 @@ export default function SantaSkate() {
       if (!pts.length || !img.complete || !img.naturalWidth) return;
 
       // the ice: a frosty band along the bottom, its edge, a few glints
-      const g = ctx.createLinearGradient(0, yb - 6, 0, h);
+      const g = ctx.createLinearGradient(0, yb - 26, 0, h);
       g.addColorStop(0, "rgba(190, 220, 255, 0)");
-      g.addColorStop(1, "rgba(190, 220, 255, 0.07)");
+      g.addColorStop(1, "rgba(190, 220, 255, 0.08)");
       ctx.fillStyle = g;
-      ctx.fillRect(0, yb - 6, w, h - yb + 6);
+      ctx.fillRect(0, yb - 26, w, h - yb + 26);
       ctx.fillStyle = "rgba(220, 238, 255, 0.10)";
       ctx.fillRect(0, Math.round(yb), w, 1);
       for (const gl of glints) {
@@ -173,15 +168,20 @@ export default function SantaSkate() {
         ctx.fillRect(Math.round(gl.x), Math.round(gl.y), 1, 1);
       }
 
-      const n = Math.floor(clock * FPS) % FRAMES;
+      // the skating cycle runs on its own clock; his place on the run is a
+      // separate thing, moved by the speed the strokes give him
+      const cyc = ((clock * FPS) / FRAMES) % 1;
+      const n = Math.floor(cyc * FRAMES);
       let pose: ReturnType<typeof at> | null = null;
       if (wait > 0) {
         wait -= dt;
         if (wait <= 0) reset();
       } else {
-        const here = at(s);
-        const low = (here.y - top) / Math.max(1, yb - top);
-        s += (95 + 85 * low) * dt;
+        // momentum: each push (the first half of each stroke) speeds him
+        // up, then he coasts and slows until the next — never stops
+        const u = (cyc * 2) % 1;
+        const e = u < 0.5 ? 0.25 + 0.75 * Math.sin(Math.PI * u) : 0.25 + 0.75 * ((1 - u) / 0.5) ** 2;
+        s += (58 + 72 * e) * dt;
         if (s >= total) wait = PAUSE;
         else {
           pose = at(s);
@@ -194,7 +194,8 @@ export default function SantaSkate() {
               nx: -Math.sin(pose.ang),
               ny: Math.cos(pose.ang),
               t: clock,
-              o: Math.sin((clock * FPS * Math.PI * 2) / FRAMES) * 1.2,
+              // each stroke bows the marks out a little, then back
+              o: Math.sin(cyc * Math.PI * 4) * 1.3,
             });
             lastMark = s;
           }
@@ -220,11 +221,11 @@ export default function SantaSkate() {
       }
 
       if (pose) {
-        // lean into the turn, plus a little toward each push
-        const push = Math.sin((n / FRAMES) * Math.PI * 4) * 0.045;
-        let d = pose.ang + push - lean;
+        // tilt with the small turns, lean forward, a touch more on a push
+        const fwd = 0.05 + 0.03 * Math.max(0, Math.sin(cyc * Math.PI * 4));
+        let d = pose.ang + fwd - lean;
         d = Math.atan2(Math.sin(d), Math.cos(d));
-        lean += d * Math.min(1, dt * 14);
+        lean += d * Math.min(1, dt * 8);
         const c = Math.cos(lean);
         const sn = Math.sin(lean);
         // the pushing blade kicks up ice chips
