@@ -124,7 +124,7 @@
    speed; here the arc stays still until the ticket is down
    (data-beam="on"), then turns once on an ease-out (quick away, slowing
    into the end) while the light rises fast and dissolves over the slow end
-   of the lap, so it settles rather than cuts. 2.4s = BEAM_RUN_S. */
+   of the lap, so it settles rather than cuts. 3s = BEAM_RUN_S. */
 .oeb-ticket .beam-arc {
   animation: none;
 }
@@ -133,13 +133,13 @@
   opacity: 0;
 }
 .oeb-ticket[data-beam="on"] .beam-arc {
-  animation: oeb-turn 2.4s cubic-bezier(0.3, 0.45, 0.25, 1) forwards;
+  animation: oeb-turn 3s cubic-bezier(0.3, 0.45, 0.25, 1) forwards;
 }
 .oeb-ticket[data-beam="on"] .beam-clip {
-  animation: oeb-beam 2.4s linear forwards;
+  animation: oeb-beam 3s linear forwards;
 }
 .oeb-ticket[data-beam="on"] .beam-halo {
-  animation: oeb-glow 2.4s linear forwards;
+  animation: oeb-glow 3s linear forwards;
 }
 @keyframes oeb-turn {
   from {

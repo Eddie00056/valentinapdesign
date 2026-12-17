@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-17 | Trading UI (gallery) | Order entry beam: the lap lasts 3s (was 2.4); loop 7s | "can you change it to 3seconds?" |
 | 2026-12-17 | Trading UI (gallery) | Order entry beam: the one lap plays once on an ease-out (2.4s) instead of a linear spin cut short, the light dissolving as it slows; loop 6.4s | "now the animation stops too abruptly in the end" |
 | 2026-12-17 | Trading UI (gallery) | Order entry beam: the beam goes round once, not twice, fading out as the turn ends; loop now 5.6s | "can you get it to only make one loop. looks like there are two loops right now" |
 | 2026-12-17 | Trading UI (gallery) | New piece /work/order-entry-beam: slide 25's skeleton workspace (news, chart, watchlist, orders, positions, candles) with the side-toggle stock ticket landing in the middle on --land; a 1.5px green beam runs round it twice as it lands, fades to a #3a3d40 rim (the ticket's own border removed so there's one edge); the scene fades out before each 7.2s loop | "i want a new animation that basically has the order entry in the middle between all these widgets and it has a border beam around when it appears" |

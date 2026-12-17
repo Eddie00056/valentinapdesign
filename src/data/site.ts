@@ -340,10 +340,10 @@ export const THUMBS: Record<
     ]
   },
   /* The whole workspace: widgets settle, the ticket lands in the middle,
-     the beam runs round it once, the scene fades. 6.4s is one take of
+     the beam runs round it once, the scene fades. 7s is one take of
      OrderEntryBeam's loop, so the clip closes on itself. */
   "order-entry-beam": {
-    "focus": ".oeb-frame", "isolate": "#0b0b0d", "fill": 0.86, "ar": 0.56, "pad": 0, "seconds": 6.4, "cursor": false
+    "focus": ".oeb-frame", "isolate": "#0b0b0d", "fill": 0.86, "ar": 0.56, "pad": 0, "seconds": 7, "cursor": false
   },
   "beam-ring": { "focus": ".bd-cta", "fill": 0.24, "ar": 0.62, "pad": 0 },
   /* The Apple mark and name, the ticking price (no "USD"), then the price

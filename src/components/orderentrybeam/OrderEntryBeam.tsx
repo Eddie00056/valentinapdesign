@@ -40,7 +40,7 @@ const T_TICKET = 0.75; // the ticket lands
 // speed, slows into the end of the lap and dissolves as it slows ("stops too
 // abruptly in the end"). The turn and the fade are order-entry-beam.css's
 // oeb-turn / oeb-beam keyframes; this is their length.
-const BEAM_RUN_S = 2.4;
+const BEAM_RUN_S = 3;
 const HOLD_S = 2.6; // after the beam has gone, before the scene leaves
 const OUT_S = 0.5; // the scene fading out, so the loop never cuts to empty
 
