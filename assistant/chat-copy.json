@@ -10,7 +10,12 @@
       "chips": [
         {
           "q": "Tell me about yourself",
-          "a": "I'm a product designer focused on making complicated things feel simple.\n\nFor six years, I designed trading tools at Questrade, an online investing company in Canada used by more than 1.2 million people. As design lead for the active trader platforms, I led a team of six designers, and set up design critiques and weekly reviews with engineering to keep everyone moving in one direction.\n\nThe projects I'm proudest of are redesigning how traders place trades, launching fractional shares and launching Edge Mobile, our app for active traders.\n\nOutside of work, you'll find me on long walks with my dogs, or trying something new, from jiu-jitsu to bouquet making.",
+          "a": "I'm a product designer focused on making complicated things feel simple. For six years, I designed trading tools at Questrade, an online investing company in Canada used by more than 1.2 million people.\n\nMy work there focused on active trader platforms, where small design choices affect how people manage their money every day. Outside of work, I like long walks with my two dogs and trying new things, from jiu-jitsu to bouquet making.",
+          "links": false
+        },
+        {
+          "q": "How did you lead design at Questrade?",
+          "a": "At Questrade, I led a team of six designers working on the active trader platforms, built for the customers who trade most often.\n\nTo keep everyone moving in one direction, I set up regular design critiques and weekly reviews with engineering.\n\nAlongside leading the team, I led design for order entry, launching fractional shares, and Edge Mobile, our app for active traders.",
           "links": false
         },
         {
