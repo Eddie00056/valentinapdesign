@@ -107,22 +107,15 @@ export default function SantaSkate() {
     let yb = 0; // the ice line
     let pts: Pt[] = [];
     let total = 0;
-    // The floor: a slab of frosted ice drawn as pixel art (the user,
-    // 2026-12-17: "more gamefied … better spread"), on a coarse grid of P
-    // on-screen px, scaled up with no smoothing so its curves step like a
-    // retro game's. `lo` is that grid, redrawn each frame; `mk` holds the
-    // skate marks on the same grid — empty when a run starts ("no one has
-    // skated on top of it"), cut in as he skates, kept for the run, melted
-    // away in the pause.
-    // 1, not 2: at 2 the floor was "way too pixelated" (the user, 2026-12-17)
-    const P = 1;
-    let lw = 0;
-    let lh = 0;
-    let lo: HTMLCanvasElement | null = null;
+    // The floor: a slab of frosted ice (the user, 2026-12-17: "skate on
+    // frosted glass", "more fluid", "better spread", then "still feels too
+    // pixelated rather than frosty" — so smooth, soft and milky, not pixel
+    // blocks). `frost` is its texture, drawn once; `mk` holds the skate marks
+    // — empty when a run starts ("no one has skated on top of it"), cut in
+    // as he skates, kept for the run, melted away in the pause.
+    let frost: HTMLCanvasElement | null = null;
     let mk: HTMLCanvasElement | null = null;
-    let lox: CanvasRenderingContext2D | null = null;
     let mkx: CanvasRenderingContext2D | null = null;
-    let buf: ImageData | null = null;
     let markAlpha = 1;
     const size = () => {
       cv.style.bottom = `${form.offsetHeight}px`;
@@ -134,20 +127,41 @@ export default function SantaSkate() {
       cv.width = Math.round(w * dpr);
       cv.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.imageSmoothingEnabled = false; // pixels stay pixels
       pts = track(w, yb);
       total = pts[pts.length - 1].s;
-      lw = Math.ceil(w / P) + 1;
-      lh = Math.ceil(h / P);
-      lo = document.createElement("canvas");
-      lo.width = lw;
-      lo.height = lh;
-      mk = document.createElement("canvas");
-      mk.width = lw;
-      mk.height = lh;
-      lox = lo.getContext("2d");
-      mkx = mk.getContext("2d");
-      buf = lox ? lox.createImageData(lw, lh) : null;
+      const layer = () => {
+        const c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(w * dpr));
+        c.height = Math.max(1, Math.round(h * dpr));
+        const x = c.getContext("2d");
+        x?.scale(dpr, dpr);
+        return [c, x] as const;
+      };
+      // the frost: soft milky patches and a very fine grain, over the whole
+      // strip; the ice's shape clips it each frame
+      const [fc, fx] = layer();
+      frost = fc;
+      if (fx) {
+        let seed = 11;
+        const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+        for (let i = 0; i < Math.round(w / 9); i++) {
+          const x = rnd() * w;
+          const y = yb - 40 + rnd() * 52;
+          const r = 8 + rnd() * 22;
+          const g = fx.createRadialGradient(x, y, 0, x, y, r);
+          g.addColorStop(0, `rgba(235, 244, 255, ${0.03 + rnd() * 0.04})`);
+          g.addColorStop(1, "rgba(235, 244, 255, 0)");
+          fx.fillStyle = g;
+          fx.fillRect(x - r, y - r, r * 2, r * 2);
+        }
+        for (let i = 0; i < (w * 60) / 70; i++) {
+          fx.fillStyle = `rgba(240, 246, 255, ${0.015 + rnd() * 0.03})`;
+          fx.fillRect(rnd() * w, yb - 45 + rnd() * 60, 0.5, 0.5);
+        }
+      }
+      const [mc, mx] = layer();
+      mk = mc;
+      mkx = mx;
     };
     size();
     const ro = new ResizeObserver(size);
@@ -184,7 +198,7 @@ export default function SantaSkate() {
 
     const reset = () => {
       // a fresh run on clean ice
-      if (mkx) mkx.clearRect(0, 0, lw, lh);
+      if (mkx) mkx.clearRect(0, 0, w, h);
       markAlpha = 1;
       s = 0;
       seg = 0;
@@ -200,81 +214,121 @@ export default function SantaSkate() {
       ctx.clearRect(0, 0, w, h);
       if (!pts.length || !img.complete || !img.naturalWidth) return;
 
-      // The ice, column by column on the pixel grid. Its front lip follows
-      // the run's small turns plus a gentle ripple; its back edge rolls
-      // about 30px behind on a slower, wider wave (spread across the strip);
-      // both drift slowly. His skates stay on it (the lip runs ≥1.8px below
-      // the run). The face is three flat bands, brighter toward the lip; a
-      // lit row on the back edge, a bright lip, a shade row under it, and a
-      // front face stepping down to nothing; short diagonal shine streaks
-      // and plus-shaped twinkles, as an ice tile in a game would have.
+      // The ice. Its front lip follows the run's small turns plus a gentle
+      // ripple; its back edge rolls about 30px behind on a slower, wider
+      // wave; both drift slowly, like poured glass. His skates stay on it
+      // (the lip runs ≥1.8px below the run). A milky face, brighter toward
+      // the lip, with the frost over it and a soft sheen gliding along; a
+      // soft-lit back edge, a bright lip, a front face that fades down; soft
+      // diagonal shine streaks and small star glints.
       const len = Math.max(220, w * 0.62);
       const run = (x: number) => yb - 7 - 7 * Math.sin((2 * Math.PI * (x + FW)) / len);
       const lipAt = (x: number) =>
         run(x) + 4 + 1.4 * Math.sin(x / 43 + clock * 0.5) + 0.8 * Math.sin(x / 19 - clock * 0.35);
       const backAt = (x: number, l: number) =>
         l - 30 + 5 * Math.sin(x / 83 + clock * 0.25 + 1) + 2 * Math.sin(x / 37 - clock * 0.4);
-      if (lo && lox && buf && mk) {
-        const d = buf.data;
-        d.fill(0);
-        const put = (x: number, y: number, r: number, g: number, b: number, a: number) => {
-          if (x < 0 || y < 0 || x >= lw || y >= lh) return;
-          const i = (y * lw + x) * 4;
-          d[i] = r;
-          d[i + 1] = g;
-          d[i + 2] = b;
-          d[i + 3] = Math.round(a * 255);
-        };
-        const L: number[] = [];
-        const B: number[] = [];
-        for (let cx = 0; cx < lw; cx++) {
-          const X = cx * P + P / 2;
-          const l = Math.round(lipAt(X) / P);
-          const b = Math.round(backAt(X, lipAt(X)) / P);
-          L.push(l);
-          B.push(b);
-          for (let y = b; y < l; y++) {
-            const f = (y - b) / Math.max(1, l - b);
-            put(cx, y, 205, 226, 255, f < 0.34 ? 0.045 : f < 0.67 ? 0.075 : 0.11);
-          }
-          put(cx, b, 232, 242, 255, 0.2);
-          put(cx, b + 1, 232, 242, 255, 0.08);
-          put(cx, l, 246, 250, 255, 0.5);
-          put(cx, l + 1, 130, 168, 220, 0.24);
-          put(cx, l + 2, 130, 168, 220, 0.12);
-          const steps = [0.1, 0.09, 0.075, 0.06, 0.05, 0.04, 0.03, 0.022, 0.015, 0.01];
-          for (let k = 0; k < steps.length; k++) put(cx, l + 3 + k, 205, 226, 255, steps[k]);
+      const xs: number[] = [];
+      for (let x = 0; x <= w + 4; x += 4) xs.push(x);
+      const lips = xs.map(lipAt);
+      const backs = xs.map((x, i) => backAt(x, lips[i]));
+      const curve = (ys: number[]) => {
+        ctx.moveTo(xs[0], ys[0]);
+        for (let i = 1; i < xs.length; i++) {
+          const mx = (xs[i - 1] + xs[i]) / 2;
+          ctx.quadraticCurveTo(xs[i - 1], ys[i - 1], mx, (ys[i - 1] + ys[i]) / 2);
         }
-        // shine: pairs of short diagonals across the face, every ~70px
-        for (let cx = 12; cx < lw; cx += 70) {
-          for (let k = 0; k < 7; k++) {
-            for (const dx of [0, 5]) {
-              const x = cx + k + dx;
-              const y = B[Math.min(lw - 1, x)] + 5 + k;
-              if (x < lw && y < L[x] - 1) put(x, y, 245, 250, 255, dx ? 0.12 : 0.2);
-            }
-          }
+        ctx.lineTo(xs[xs.length - 1], ys[ys.length - 1]);
+      };
+      const hi = Math.min(...backs);
+      const lo2 = Math.max(...lips);
+      ctx.save();
+      ctx.beginPath();
+      curve(backs);
+      for (let i = xs.length - 1; i >= 0; i--) ctx.lineTo(xs[i], lips[i]);
+      ctx.closePath();
+      ctx.clip();
+      const face = ctx.createLinearGradient(0, hi, 0, lo2);
+      face.addColorStop(0, "rgba(225, 236, 255, 0.035)");
+      face.addColorStop(0.6, "rgba(225, 236, 255, 0.075)");
+      face.addColorStop(1, "rgba(225, 236, 255, 0.11)");
+      ctx.fillStyle = face;
+      ctx.fillRect(0, hi - 2, w, lo2 - hi + 4);
+      if (frost) ctx.drawImage(frost, 0, 0, w, h);
+      // soft diagonal shine streaks, fixed in the ice
+      ctx.lineCap = "round";
+      for (let x = 30; x < w; x += 70) {
+        for (const [dx, a, lw2] of [[0, 0.07, 3], [9, 0.045, 2]] as const) {
+          ctx.strokeStyle = `rgba(245, 250, 255, ${a})`;
+          ctx.lineWidth = lw2;
+          ctx.beginPath();
+          ctx.moveTo(x + dx, hi + 4);
+          ctx.lineTo(x + dx + 12, hi + 20);
+          ctx.stroke();
         }
-        // twinkles: a plus that blooms now and then on the face
-        for (let i = 0; i < 5; i++) {
-          const cx = Math.round(((i + 0.5) / 5) * lw + ((i * 13) % 9) - 4);
-          if (cx < 1 || cx >= lw - 1) continue;
-          const a = Math.max(0, Math.sin(clock * 1.2 + i * 1.9)) ** 8;
-          if (a < 0.05) continue;
-          const cy = Math.round(B[cx] + (L[cx] - B[cx]) * (0.3 + ((i * 3) % 5) / 10));
-          put(cx, cy, 255, 255, 255, 0.55 * a);
-          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) put(cx + dx, cy + dy, 235, 245, 255, 0.3 * a);
-          for (const [dx, dy] of [[2, 0], [-2, 0], [0, 2], [0, -2]]) put(cx + dx, cy + dy, 235, 245, 255, 0.12 * a);
-        }
-        lox.putImageData(buf, 0, 0);
-        // the marks over the ice (always on it: they're cut at the skates,
-        // which stay inside the lip)
-        lox.save();
-        lox.globalAlpha = markAlpha;
-        lox.drawImage(mk, 0, 0);
-        lox.restore();
-        ctx.imageSmoothingEnabled = false;
-        ctx.drawImage(lo, 0, 0, lw * P, lh * P);
+      }
+      // a soft sheen gliding along the face
+      const sx = ((clock * 18) % (w + 160)) - 80;
+      const sheen = ctx.createLinearGradient(sx - 50, 0, sx + 50, 0);
+      sheen.addColorStop(0, "rgba(255, 255, 255, 0)");
+      sheen.addColorStop(0.5, "rgba(255, 255, 255, 0.04)");
+      sheen.addColorStop(1, "rgba(255, 255, 255, 0)");
+      ctx.fillStyle = sheen;
+      ctx.fillRect(0, hi - 2, w, lo2 - hi + 4);
+      // the skate marks, cut into the frost
+      if (mk) {
+        ctx.globalAlpha = markAlpha;
+        ctx.drawImage(mk, 0, 0, w, h);
+        ctx.globalAlpha = 1;
+      }
+      ctx.restore();
+      // the front face, under the lip down to the strip's foot
+      ctx.beginPath();
+      curve(lips);
+      ctx.lineTo(w + 4, h);
+      ctx.lineTo(0, h);
+      ctx.closePath();
+      const front = ctx.createLinearGradient(0, lo2 - 14, 0, h);
+      front.addColorStop(0, "rgba(225, 236, 255, 0.10)");
+      front.addColorStop(1, "rgba(225, 236, 255, 0.01)");
+      ctx.fillStyle = front;
+      ctx.fill();
+      // the edges: a soft-lit back edge, a bright lip with a soft glow
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "rgba(235, 242, 255, 0.05)";
+      ctx.beginPath();
+      curve(backs);
+      ctx.stroke();
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = "rgba(235, 242, 255, 0.12)";
+      ctx.beginPath();
+      curve(backs);
+      ctx.stroke();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(245, 250, 255, 0.06)";
+      ctx.beginPath();
+      curve(lips);
+      ctx.stroke();
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = "rgba(245, 250, 255, 0.32)";
+      ctx.beginPath();
+      curve(lips);
+      ctx.stroke();
+      // star glints: a soft glow with a tiny cross, now and then
+      for (let i = 0; i < 5; i++) {
+        const a = Math.max(0, Math.sin(clock * 1.2 + i * 1.9)) ** 8;
+        if (a < 0.05) continue;
+        const gx = ((i + 0.5) / 5) * w + ((i * 13) % 9) * 2 - 8;
+        const l = lipAt(gx);
+        const b = backAt(gx, l);
+        const gy = b + (l - b) * (0.3 + ((i * 3) % 5) / 10);
+        const g = ctx.createRadialGradient(gx, gy, 0, gx, gy, 5);
+        g.addColorStop(0, `rgba(255, 255, 255, ${0.35 * a})`);
+        g.addColorStop(1, "rgba(255, 255, 255, 0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(gx - 5, gy - 5, 10, 10);
+        ctx.fillStyle = `rgba(255, 255, 255, ${0.5 * a})`;
+        ctx.fillRect(gx - 2.5, gy - 0.25, 5, 0.5);
+        ctx.fillRect(gx - 0.25, gy - 2.5, 0.5, 5);
       }
 
       // the strokes run on their own clock; his place on the run is a
@@ -300,21 +354,30 @@ export default function SantaSkate() {
         if (s >= total) wait = PAUSE;
         else {
           pose = at(s);
-          // the marks: each blade cuts a line of pixels into the ice as he
-          // goes, side by side, drifting a little with his weight
-          // every half pixel of the way travelled since the last frame, so
-          // the lines are unbroken however fast he goes or the frames come
+          // the marks: each blade cuts a fine scratch into the frost as he
+          // goes — a crisp bright line inside a faint, wider band of scraped
+          // powder — side by side, drifting a little with his weight; drawn
+          // from where he was last frame, so they never break
           if (mkx) {
             const o = Math.sin(((clock % CYCLE) / CYCLE) * Math.PI * 2) * 1.2;
-            const from = lastMark < 0 ? s : lastMark;
-            for (let m = from; m <= s; m += 0.5) {
-              const q = at(m);
-              const nx = -Math.sin(q.ang);
-              const ny = Math.cos(q.ang);
-              for (const [side, a] of [[-1, 0.25], [1, 0.15]] as const) { // ~2 cuts a pixel: ≈44% / 28%
+            if (lastMark >= 0) {
+              const a0 = at(lastMark);
+              const a1 = at(s);
+              mkx.lineCap = "butt"; // round ends would bead where frames meet
+              for (const [side, a] of [[-1, 0.4], [1, 0.24]] as const) {
                 const off = side * 2 + o;
-                mkx.fillStyle = `rgba(255, 255, 255, ${a})`;
-                mkx.fillRect(Math.round((q.x + nx * off) / P), Math.round((q.y - 1 + ny * off) / P), 1, 1);
+                const p0x = a0.x - Math.sin(a0.ang) * off;
+                const p0y = a0.y - 1 + Math.cos(a0.ang) * off;
+                const p1x = a1.x - Math.sin(a1.ang) * off;
+                const p1y = a1.y - 1 + Math.cos(a1.ang) * off;
+                for (const [lw3, k] of [[3, 0.12], [0.8, 1]] as const) {
+                  mkx.strokeStyle = `rgba(240, 248, 255, ${a * k})`;
+                  mkx.lineWidth = lw3;
+                  mkx.beginPath();
+                  mkx.moveTo(p0x, p0y);
+                  mkx.lineTo(p1x, p1y);
+                  mkx.stroke();
+                }
               }
             }
             lastMark = s;
