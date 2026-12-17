@@ -10,11 +10,7 @@
       "chips": [
         {
           "q": "Tell me about yourself",
-          "a": "I'm a product designer focused on making complicated things feel simple.\n\nFor six years, I designed trading tools at Questrade, an online investing company in Canada used by more than 1.2 million people.\n\nThe projects I'm proudest of are redesigning how traders place trades and launching fractional shares.\n\nOutside of work, you'll find me on long walks with my dogs, or trying something new, from jiu-jitsu to bouquet making."
-        },
-        {
-          "q": "What was your role at Questrade?",
-          "a": "At Questrade, I was a design lead for the active trader platforms, built for the customers who trade most often. More than 1.2 million people used them, so small design choices had a big effect.\n\nI led a team of six designers. To keep everyone moving in one direction, I set up design critiques and weekly reviews with engineering.\n\nAlong the way, I led design for order entry, fractional shares and the launch of Edge Mobile, our app for active traders."
+          "a": "I'm a product designer focused on making complicated things feel simple.\n\nFor six years, I designed trading tools at Questrade, an online investing company in Canada used by more than 1.2 million people. As design lead for the active trader platforms, I led a team of six designers, and set up design critiques and weekly reviews with engineering to keep everyone moving in one direction.\n\nThe projects I'm proudest of are redesigning how traders place trades, launching fractional shares and launching Edge Mobile, our app for active traders.\n\nOutside of work, you'll find me on long walks with my dogs, or trying something new, from jiu-jitsu to bouquet making."
         },
         {
           "q": "What are you looking for next?",
@@ -27,11 +23,7 @@
       "chips": [
         {
           "q": "How did you make trading faster?",
-          "a": "Making trading faster started with a clear goal. Questrade wanted to grow its community of active traders, and options were one of the products they used most.\n\nPlacing an options trade took 15 steps. The industry average was 7. Traders picked their trade from a table of prices, called the option chain, but they couldn't trade from it. So they repeated the same steps, over and over.\n\nI worked with engineering to let traders trade straight from the chain. Click a price, and the order has already started. Fifteen steps became seven, and on the new platform, people traded options more than twice as often. The full story is in my Order entry case study."
-        },
-        {
-          "q": "Tell me about the order entry modernization",
-          "a": "Order entry was the project where I redesigned how traders place trades on Questrade's new platform for active traders. Every trade goes through this screen, so the goal was to make it faster without making mistakes easier.\n\nI interviewed 50 active traders and learned they'd already decided what to trade before reaching the screen, using charts, news and the table of prices called the option chain. They came to order entry only to act, so the screen's job was to get out of their way.\n\nWorking with two engineering teams, we let traders start an order straight from the option chain, showed each trader only the settings that applied to them, and kept buying and selling as two clear, separate buttons. Options trades went from 15 steps to 7, and on the new platform, people traded options more than twice as often. The full story is in my Order entry case study."
+          "a": "Making trading faster was the goal of order entry, the screen every trade goes through on Questrade's new platform for active traders. Placing an options trade took 15 steps. The industry average was 7.\n\nI interviewed 50 active traders and learned they'd already decided what to trade before reaching the screen, using charts, news and the table of prices called the option chain. They came to order entry only to act, but they couldn't trade from the chain, so they repeated the same steps, over and over.\n\nWorking with two engineering teams, we let traders start an order straight from the option chain, showed each trader only the settings that applied to them, and kept buying and selling as two clear, separate buttons. Fifteen steps became seven, and on the new platform, people traded options more than twice as often. The full story is in my Order entry case study."
         },
         {
           "q": "Tell me about fractional shares",
