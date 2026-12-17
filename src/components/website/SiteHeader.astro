@@ -1,6 +1,5 @@
 ---
 // Sticky identity + nav, shared by the /website homepage and every case study.
-import ValentinaLLM from "./ValentinaLLM.tsx";
 ---
 
 <header class="nav">
@@ -9,8 +8,6 @@ import ValentinaLLM from "./ValentinaLLM.tsx";
       <span class="id-name">Valentina Padure</span>
     </a>
     <nav class="links">
-      <!-- opens the chat; shows only where the chat is mounted -->
-      <ValentinaLLM client:idle />
       <a class="w-pill" href="/website#projects">Projects</a>
       <button type="button" class="w-pill contact-copy" data-email="valeapad@gmail.com">Contact</button>
       <!-- the owner's own links, only with ?me (see Website.astro) -->
