@@ -52,7 +52,11 @@
      the panel with it, so the window's height is divided back out — the
      panel stops below the site header */
   height: min(600px, calc(100dvh / var(--zoom, 1) - 180px));
-  border-radius: calc(24px / var(--zoom, 1)); /* concentric with the close button, see .am-head */
+  /* the site's container corner: 12, zoomed with the page like the case
+     studies' dark containers (.cs-bento .dark, .cs-panels, .cs-ba figure —
+     15 on screen on desktop); the user, 2026-12-17: "the radius should
+     match the radius of the other containers within this website" */
+  border-radius: 12px;
   /* Dark glass, as the site's containers wear it (Website.astro "dark
      glass" list, which names .am-panel: the top-lit sheen and the even 14%
      rim come from there), and frosted, because unlike them this one floats
@@ -76,12 +80,12 @@
   flex: none;
   /* Inside spacing, from the Taste deck PDF (the user, 2026-12-17: "this
      needs to be tighter. look back at the pdf"): even insets and a
-     concentric corner. One inset, 16 on screen, for the title, the
+     no more. One inset, 16 on screen, for the title, the
      answers, the chips and the question bar. The header is the close
      button plus 8 all round (48 tall), so the close icon sits 16 from the
      top and the right, and the title 16 in, with about the same above its
-     caps. The panel's corner is concentric with that button:
-     16 (its radius) + 8 (its inset) = 24. */
+     caps. (The corner was concentric with that button, 24, until the
+     owner asked for the containers' radius instead.) */
   padding: calc(8px / var(--zoom, 1)) calc(8px / var(--zoom, 1)) calc(8px / var(--zoom, 1)) calc(16px / var(--zoom, 1));
   border-bottom: 1px solid rgba(255, 255, 255, 0.07); /* on the frost: --w-line's #1e1e1e as a white */
 }

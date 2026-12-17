@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-17 | Website (chat) | Chat panel corner = the site's container radius, 12px zoomed (15 on screen), as the case studies' dark containers; replaces the concentric 24 of the row below | "the radius should match the radius of the other containers within this website" |
 | 2026-12-17 | Website (chat) | Chat panel tightened to the PDF's even insets + concentric corner (p6, p10, p18): inset 16 on screen everywhere; header = 32 close button + 8 all round (48 tall), icon 16 from top/right, title 16 in; panel radius 16 + 8 = 24. Supersedes the 24 inset and 64 header of the row below | "this needs to be tighter. look back at the pdf I uploaded" |
 | 2026-12-17 | Website (chat) | Chat panel inside spacing, on-screen px: one 24 inset for header, conversation and question bar (title, answers, chips, input edge and close icon all 24 from the edge); header 16 vertical; turns 24 apart, 16 within, paragraphs 12; tabs 20 apart, chips 8 apart, 32 tall, 16 in; links the pill size (32 tall, 20 in); input and send 48 | "fix all the inside padding within the container" |
 | 2026-12-17 | Website (chat) | Chat panel type on the site scale, on-screen px (÷ --zoom): title 18/500, answers + input 16/400/1.5, tabs 14/500, chips 14/400, case-study links 14/500, counter 12; ink 60/45/30% (was 15, 14.5, 13.5, 12.5, 11.5 page px, ×1.25 on desktop) | "align the font style and size here to the font on the other pages" |
