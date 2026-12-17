@@ -68,5 +68,10 @@
     "w": 1200,
     "h": 1272,
     "seconds": 9
+  },
+  "order-entry-beam": {
+    "w": 1200,
+    "h": 672,
+    "seconds": 7.2
   }
 }

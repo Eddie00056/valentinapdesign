@@ -134,6 +134,14 @@ export const pieces: Piece[] = [
     previewHeight: 560,
   },
   {
+    slug: "order-entry-beam",
+    href: "/work/order-entry-beam",
+    title: "Order entry beam",
+    /* the workspace at its own size: a 1318 frame on 48 of page either side */
+    previewWidth: 1414,
+    previewHeight: 716,
+  },
+  {
     slug: "beam-ring",
     href: "/work/beam-ring",
     title: "Beam ring",
@@ -330,6 +338,12 @@ export const THUMBS: Record<
       { "wait": 2200 }, { "click": "[aria-label^=\"What the order is counted in\"]" },
       { "wait": 600 }, { "leave": 1 }, { "eval": "document.activeElement && document.activeElement.blur()" }
     ]
+  },
+  /* The whole workspace: widgets settle, the ticket lands in the middle,
+     the beam runs round it twice, the scene fades. 7.2s is one take of
+     OrderEntryBeam's loop, so the clip closes on itself. */
+  "order-entry-beam": {
+    "focus": ".oeb-frame", "isolate": "#0b0b0d", "fill": 0.86, "ar": 0.56, "pad": 0, "seconds": 7.2, "cursor": false
   },
   "beam-ring": { "focus": ".bd-cta", "fill": 0.24, "ar": 0.62, "pad": 0 },
   /* The Apple mark and name, the ticking price (no "USD"), then the price

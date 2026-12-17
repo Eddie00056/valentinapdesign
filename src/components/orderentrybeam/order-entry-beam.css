@@ -1,0 +1,311 @@
+/* Order entry beam (OrderEntryBeam.tsx). The frame and widget cards are
+   slide 25's workspace (ticket-variations.css .tv-box / .tv-ws > i): a
+   #141414 box with a rim, #191919 cards with a #292929 rim, 10px corners,
+   12px apart. */
+
+.oeb-stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 48px;
+  box-sizing: border-box;
+  /* the ticket's face under the beam: the ticket shell's own fill */
+  --oeb-face: #141414;
+}
+
+.oeb-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+  width: min(1318px, 100%);
+  height: 620px;
+  padding: 16px;
+  box-sizing: border-box;
+  border-radius: 18px;
+  background: #141414;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* the loop's exit: the widgets and the ticket fade, the frame holds */
+.oeb-frame > * {
+  transition: opacity 0.5s ease;
+}
+.oeb-frame[data-leaving] > * {
+  opacity: 0;
+}
+
+.oeb-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.oeb-w {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  border: 1px solid #292929;
+  border-radius: 10px;
+  background: #191919;
+  overflow: hidden;
+  font-style: normal;
+}
+
+/* two widgets share the column's height less the gap */
+.oeb-col > .oeb-w:first-child {
+  flex: 1 1 auto;
+}
+
+/* the middle column: as wide as the ticket; a widget over it and one under
+   it share what the ticket leaves */
+.oeb-mid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+.oeb-mid > .oeb-w {
+  flex: 1 1 0;
+  min-height: 0;
+}
+.oeb-mid > .oeb-ticket {
+  flex: none;
+}
+
+.oeb-ticket {
+  position: relative;
+}
+
+/* the ticket as the deck's workspace slides show it (ticket-variations.css
+   .tv-deck): its page backdrop shrinks to the ticket, no title bar, the
+   quote says only HOOD and its price, no estimated total, Submit the
+   width of the ticket */
+/* (.st-stage too: stock-ticket.css reserves a top padding off the window,
+   !important, at this same specificity — this has to outrank it) */
+.oeb-ticket .ob-stage.st-stage {
+  min-height: 0 !important;
+  padding: 0 !important;
+  background: none !important;
+  display: block !important;
+}
+.oeb-ticket .wshell-bar,
+.oeb-ticket .tpill-chg,
+.oeb-ticket .ob-cost {
+  display: none !important;
+}
+.oeb-ticket .tpill.st-id {
+  --tpill-w: auto !important;
+}
+.oeb-ticket .ob-foot .ob-ctas {
+  flex: 1;
+}
+.oeb-ticket .ob-foot .ob-ctas > * {
+  flex: 1;
+}
+
+/* the ring is the ticket's edge: the card's own #5b5f62 border (DECK_VEDA)
+   goes, so there is one line round it, not two; the ring's track takes
+   that grey */
+.oeb-ticket .wshell.wshell.wshell {
+  border-color: transparent !important;
+}
+
+/* the beam, read as a beam at the ticket's size: a longer tail (a third of
+   the way round, not BeamRing's fifth) and a stronger bloom */
+.oeb-ticket .beam {
+  --beam-tail: 58%;
+  --beam-head: 92%;
+  --beam-glow-opacity: 0.85;
+}
+
+/* the beam: runs while the ticket lands, then fades, leaving the track
+   (the plain rim) — BeamRing's own data-still would cut it, not fade it */
+.oeb-ticket .beam-clip,
+.oeb-ticket .beam-halo {
+  transition: opacity 0.6s ease;
+}
+.oeb-ticket[data-beam="off"] .beam-clip,
+.oeb-ticket[data-beam="off"] .beam-halo {
+  opacity: 0;
+}
+
+/* ---- the skeletons, copied from ticket-variations.css (.tv-skel*) ---- */
+.oeb-sk {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 12px;
+  gap: 10px;
+  /* (2026-12-08: about half as loud — the order entry is the focus, the
+     workspace only the setting; was 0.07 and the values noted below) */
+  --sk: rgba(255, 255, 255, 0.04);
+}
+.oeb-sk b,
+.oeb-sk i {
+  display: block;
+  font-style: normal;
+}
+.oeb-sk-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+}
+.oeb-sk-head em {
+  font: 500 11px/1 "DM Sans", "Geist", system-ui, sans-serif;
+  font-style: normal;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.26);
+  white-space: nowrap;
+}
+.oeb-sk-dots {
+  display: flex;
+  gap: 4px;
+}
+.oeb-sk-dots b {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+}
+.oeb-sk-plot {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+.oeb-sk-plot line {
+  stroke: rgba(255, 255, 255, 0.025);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.oeb-sk-plot polyline {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.1); /* was 0.2 */
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.oeb-sk-area {
+  fill: rgba(255, 255, 255, 0.018);
+}
+.oeb-sk-plot .is-up rect {
+  fill: rgba(73, 212, 149, 0.1); /* was 0.22 */
+}
+.oeb-sk-plot .is-dn rect {
+  fill: rgba(255, 255, 255, 0.06);
+}
+.oeb-sk-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.oeb-sk-list b {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--sk);
+}
+.oeb-sk-news {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.025);
+}
+.oeb-sk-news:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.oeb-sk-news > i {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  background: var(--sk);
+}
+.oeb-sk-news > span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.oeb-sk-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  height: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.025);
+}
+.oeb-sk-row.is-th {
+  border-top: 0;
+  height: 16px;
+}
+.oeb-sk-row.is-th b {
+  height: 5px;
+  background: rgba(255, 255, 255, 0.03);
+}
+.oeb-sk-row > span {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.oeb-sk-row.is-table > span + span {
+  justify-content: flex-end;
+}
+.oeb-sk-row:not(.is-table) > span:first-child,
+.oeb-sk-row:not(.is-table) > span:last-child {
+  justify-content: space-between;
+}
+.oeb-sk-row:not(.is-table) > span > b {
+  width: 24% !important;
+}
+.oeb-sk-strike {
+  flex: 0 0 18% !important;
+  height: 100%;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.015);
+}
+.oeb-sk-strike b {
+  width: 50%;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+/* the at-the-money line, a step brighter (the chain's price) */
+.oeb-sk-row.is-atm {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+.oeb-sk-logo {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--sk);
+}
+
+/* narrow screens: no room for a column either side of a 357px ticket, so
+   the middle column alone — the widget over it, the ticket, the one under */
+@media (max-width: 900px) {
+  .oeb-stage {
+    padding: 72px 16px 24px;
+  }
+  .oeb-frame {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    height: min(620px, calc(100dvh - 96px));
+  }
+  .oeb-frame > .oeb-col {
+    display: none;
+  }
+  .oeb-mid {
+    width: 100%;
+    max-width: 380px;
+  }
+  .oeb-mid > .oeb-ticket {
+    align-self: center;
+  }
+}

@@ -48,6 +48,7 @@ Don't copy these patterns; they're listed for future cleanup (`inconsistencies.m
 - Toggle switch hand-rolled in `ticketvariations/extras.tsx`.
 - The three OrderPlacement screens share a copied header.
 - `MUTED #8e97ad` declared in 5 files.
+- Slide 25's workspace skeletons (`WsSkel`, `.tv-skel*`) copied into `orderentrybeam/skeleton.tsx` + `order-entry-beam.css` (`.oeb-sk*`); TicketVariations keeps them local. Change one, check the other.
 
 ## Deck
 
@@ -65,7 +66,7 @@ Deck slide kinds and the step/eye-path systems are described in `patterns.md`.
 
 ### Current — linked from the site, gallery or deck
 
-alert-creation · alert-prototype · beam-ring · chain-to-order ·
+alert-creation · alert-prototype · beam-ring · chain-to-order · order-entry-beam ·
 fractional-order-flow · fractional-shares-banner · holdings-empty-state ·
 input-field-spec · legacy-order-entry · limit-order-error · micro-interactions ·
 notive-quote · option-chain · options-strategy-builder · order-placed-animation ·
