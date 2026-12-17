@@ -14,7 +14,10 @@ import "./ask-me.css";
    the #0c0c0c surface with the 8% white rim the cards use, #969696 body
    copy, 12px card radius, 999px pills. */
 
-type Chip = { q: string; a: string };
+// links: false — the written answer gets no case-study links under it,
+// though it names projects (the user, 2026-12-17, on "Tell me about
+// yourself": "don't attach the link to fractional shares")
+type Chip = { q: string; a: string; links?: boolean };
 type Tab = { name: string; chips: Chip[] };
 type Copy = {
   button: string;
@@ -591,8 +594,9 @@ export default function AskMe({
               </p>
               {msgs.map((m, i) => {
                 const last = i === msgs.length - 1;
+                const fromChip = i > 0 && msgs[i - 1].role === "user" ? chipFor(msgs[i - 1].content) : null;
                 const links =
-                  m.role === "assistant" && !m.note && !(busy && last)
+                  m.role === "assistant" && !m.note && !(busy && last) && fromChip?.chip.links !== false
                     ? linksIn(m.content, projects, here)
                     : [];
                 return (

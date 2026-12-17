@@ -10,7 +10,8 @@
       "chips": [
         {
           "q": "Tell me about yourself",
-          "a": "I'm a product designer focused on making complicated things feel simple.\n\nFor six years, I designed trading tools at Questrade, an online investing company in Canada used by more than 1.2 million people. As design lead for the active trader platforms, I led a team of six designers, and set up design critiques and weekly reviews with engineering to keep everyone moving in one direction.\n\nThe projects I'm proudest of are redesigning how traders place trades, launching fractional shares and launching Edge Mobile, our app for active traders.\n\nOutside of work, you'll find me on long walks with my dogs, or trying something new, from jiu-jitsu to bouquet making."
+          "a": "I'm a product designer focused on making complicated things feel simple.\n\nFor six years, I designed trading tools at Questrade, an online investing company in Canada used by more than 1.2 million people. As design lead for the active trader platforms, I led a team of six designers, and set up design critiques and weekly reviews with engineering to keep everyone moving in one direction.\n\nThe projects I'm proudest of are redesigning how traders place trades, launching fractional shares and launching Edge Mobile, our app for active traders.\n\nOutside of work, you'll find me on long walks with my dogs, or trying something new, from jiu-jitsu to bouquet making.",
+          "links": false
         },
         {
           "q": "What are you looking for next?",
