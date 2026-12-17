@@ -122,20 +122,42 @@
 
 /* the beam: one lap, once. BeamRing spins its arc forever at a constant
    speed; here the arc stays still until the ticket is down
-   (data-beam="on"), then turns once on an even ease-in-out — the sine
-   curve: it gathers speed as gently as it sheds it, so it neither leaps
-   off nor crawls home (the ease-out it replaced did both: "starts too fast
-   and then it finishes too slow"). The light rises over the first 15% and
-   dissolves over the last 30%, as the lap slows. 3s = BEAM_RUN_S. */
+   (data-beam="on"), then turns once on an even ease-in-out (the sine curve,
+   "starts too fast and then it finishes too slow" of the ease-out before).
+
+   The line shows its own start and end (the user, 2026-12-17: "it ends
+   while the line is thick … the line should show that the animation is
+   ending"): it draws out of a point as it sets off, runs at full length
+   through the middle of the lap, and its tail catches up with its head as it
+   slows, so it closes to a point and goes out there. The glow thins first,
+   so the end is a fine line, not a thick one. The arc's length is
+   --oeb-len, a registered property so it can be animated; the gradient is
+   BeamRing's own shape (tail, colour, near-white head, short fall-off)
+   scaled by it. 3s = BEAM_RUN_S. */
+@property --oeb-len {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 34%;
+}
 .oeb-ticket .beam-arc {
+  --oeb-head: 92%;
   animation: none;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 calc(var(--oeb-head) - var(--oeb-len)),
+    var(--beam-color) calc(var(--oeb-head) - var(--oeb-len) * 0.4),
+    var(--beam-core) var(--oeb-head),
+    transparent calc(var(--oeb-head) + var(--oeb-len) * 0.18)
+  );
 }
 .oeb-ticket .beam-clip,
 .oeb-ticket .beam-halo {
   opacity: 0;
 }
 .oeb-ticket[data-beam="on"] .beam-arc {
-  animation: oeb-turn 3s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+  animation:
+    oeb-turn 3s cubic-bezier(0.37, 0, 0.63, 1) forwards,
+    oeb-len 3s linear forwards;
 }
 .oeb-ticket[data-beam="on"] .beam-clip {
   animation: oeb-beam 3s linear forwards;
@@ -151,15 +173,33 @@
     transform: rotate(1turn);
   }
 }
+/* out of a point over the first quarter, full through the middle, back
+   to a point over the last 45% — as the lap slows */
+@keyframes oeb-len {
+  0% {
+    --oeb-len: 0%;
+    animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1);
+  }
+  25% {
+    --oeb-len: 34%;
+  }
+  55% {
+    --oeb-len: 34%;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  100% {
+    --oeb-len: 0%;
+  }
+}
+/* the line: up at once, out only in the last moment, once it is short */
 @keyframes oeb-beam {
   0% {
     opacity: 0;
-    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
   }
-  15% {
+  6% {
     opacity: 1;
   }
-  70% {
+  82% {
     opacity: 1;
     animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
   }
@@ -167,17 +207,20 @@
     opacity: 0;
   }
 }
+/* the glow goes before the line does, so the line thins as it ends */
 @keyframes oeb-glow {
   0% {
     opacity: 0;
-    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
   }
-  15% {
+  10% {
     opacity: var(--beam-glow-opacity);
   }
-  70% {
+  50% {
     opacity: var(--beam-glow-opacity);
     animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  }
+  90% {
+    opacity: 0;
   }
   100% {
     opacity: 0;
