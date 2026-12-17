@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-17 | Website (chat) | Santa recoloured to the owner's reference (a muted pixel-art skier): dusty rose suit/hat (#5E2333→#B65466), mustard ochre sack (#6E4618→#D9A24A), teal gloves (#163F39→#43978A), off-white fur with pinkish-grey shade (#B9A7AF→#F4ECEE), near-black boots/eyes; mapped per colour family by lightness; the sack/body/pompom move as one (a counter-sway had opened a 1px seam). Rebuild: scripts/santa-sprite | "change santa's colors more to this" |
 | 2026-12-17 | Website (chat) | Santa pushes more often at the same pace: glide 0.5s (was 1.2); average speed unchanged at 84.9 px/s, pushes 6.9 per 10s (was 4.7) | "show the legs moving more often but dont make the animation faster" |
 | 2026-12-17 | Website (chat) | Santa slower and stroking more: speed 45–100 px/s (was 75–160), glide 1.2s (was 1.9), push out 0.42 · hold 0.08 · back 0.44, push reaches 14px back (was 12) | "now the santa is going too fast and isn't moving his legs enough" |
 | 2026-12-17 | Website (chat) | Santa's strides long and flowing: per side a 0.76s stroke (ease out 0.34 · hold 0.06 · ease back 0.36, read from a smooth extension curve into 6 poses per side) then a 1.9s glide; speed 75–160 px/s, eased up through the push and ebbing slowly through the glide with no steps (≈340px per stroke, ~2.8× before); lean eased slower (rate 5) | "Make each skating glide cover significantly more distance … long, flowing skating strides" |
