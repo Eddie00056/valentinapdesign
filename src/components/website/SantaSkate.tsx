@@ -116,6 +116,9 @@ export default function SantaSkate() {
     let back = 0;
     let lip = 0;
     let frost: HTMLCanvasElement | null = null;
+    const FP = 1.5; // the floor's cell, on-screen px
+    let fl: HTMLCanvasElement | null = null;
+    let flx: CanvasRenderingContext2D | null = null;
     const size = () => {
       cv.style.bottom = `${form.offsetHeight}px`;
       const r = cv.getBoundingClientRect(); // on-screen px (the page is zoomed)
@@ -128,6 +131,10 @@ export default function SantaSkate() {
       cv.width = Math.round(w * dpr);
       cv.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fl = document.createElement("canvas");
+      fl.width = Math.max(1, Math.ceil(w / FP));
+      fl.height = Math.max(1, Math.ceil(h / FP));
+      flx = fl.getContext("2d");
       ctx.imageSmoothingEnabled = false; // pixels stay pixels
       pts = track(w, yb);
       total = pts[pts.length - 1].s;
@@ -201,6 +208,17 @@ export default function SantaSkate() {
       ctx.clearRect(0, 0, w, h);
       if (!pts.length || !img.complete || !img.naturalWidth) return;
 
+      // The floor is drawn a touch coarser than the screen — 1.5px cells (3
+      // device px on retina), scaled up with no smoothing — so it's slightly
+      // pixelated, like Santa (the user, 2026-12-17: "the santa feels
+      // pixelated but the ground doesnt"). Glass and skate marks go on it.
+      const fx = flx ?? ctx;
+      if (flx && fl) {
+        flx.setTransform(1, 0, 0, 1, 0, 0);
+        flx.clearRect(0, 0, fl.width, fl.height);
+        flx.setTransform(1 / FP, 0, 0, 1 / FP, 0, 0);
+      }
+
       // The glass, with fluid edges (the user, 2026-12-17: "the floor looks
       // too much like a straight line i want it more fluid"): its front lip
       // follows the run's own small turns plus a gentle ripple, its back
@@ -219,58 +237,58 @@ export default function SantaSkate() {
       for (let x = 0; x <= w + 4; x += 4) xs.push(x);
       const lips = xs.map(lipAt);
       const backs = xs.map((x, i) => backAt(x, lips[i]));
-      const curve = (ys: number[]) => {
-        ctx.moveTo(xs[0], ys[0]);
+      const curve = (ys: number[], g: CanvasRenderingContext2D = fx) => {
+        g.moveTo(xs[0], ys[0]);
         for (let i = 1; i < xs.length; i++) {
           const mx = (xs[i - 1] + xs[i]) / 2;
-          ctx.quadraticCurveTo(xs[i - 1], ys[i - 1], mx, (ys[i - 1] + ys[i]) / 2);
+          g.quadraticCurveTo(xs[i - 1], ys[i - 1], mx, (ys[i - 1] + ys[i]) / 2);
         }
-        ctx.lineTo(xs[xs.length - 1], ys[ys.length - 1]);
+        g.lineTo(xs[xs.length - 1], ys[ys.length - 1]);
       };
       const face = () => {
-        ctx.beginPath();
+        fx.beginPath();
         curve(backs);
-        for (let i = xs.length - 1; i >= 0; i--) ctx.lineTo(xs[i], lips[i]);
-        ctx.closePath();
+        for (let i = xs.length - 1; i >= 0; i--) fx.lineTo(xs[i], lips[i]);
+        fx.closePath();
       };
       // the top face
-      ctx.save();
+      fx.save();
       face();
-      ctx.clip();
-      const top = ctx.createLinearGradient(0, back, 0, lip);
+      fx.clip();
+      const top = fx.createLinearGradient(0, back, 0, lip);
       top.addColorStop(0, "rgba(225, 235, 255, 0.04)");
       top.addColorStop(0.7, "rgba(225, 235, 255, 0.085)");
       top.addColorStop(1, "rgba(225, 235, 255, 0.11)");
-      ctx.fillStyle = top;
-      ctx.fillRect(0, back - 6, w, lip - back + 12);
-      if (frost) ctx.drawImage(frost, 0, back, w, h - back);
+      fx.fillStyle = top;
+      fx.fillRect(0, back - 6, w, lip - back + 12);
+      if (frost) fx.drawImage(frost, 0, back, w, h - back);
       const sx = ((clock * 18) % (w + 160)) - 80;
-      const sheen = ctx.createLinearGradient(sx - 40, 0, sx + 40, 0);
+      const sheen = fx.createLinearGradient(sx - 40, 0, sx + 40, 0);
       sheen.addColorStop(0, "rgba(255, 255, 255, 0)");
       sheen.addColorStop(0.5, "rgba(255, 255, 255, 0.035)");
       sheen.addColorStop(1, "rgba(255, 255, 255, 0)");
-      ctx.fillStyle = sheen;
-      ctx.fillRect(0, back - 6, w, lip - back + 12);
-      ctx.restore();
+      fx.fillStyle = sheen;
+      fx.fillRect(0, back - 6, w, lip - back + 12);
+      fx.restore();
       // the front face, under the lip down to the strip's foot
-      ctx.save();
-      ctx.beginPath();
+      fx.save();
+      fx.beginPath();
       curve(lips);
-      ctx.lineTo(w + 4, h);
-      ctx.lineTo(0, h);
-      ctx.closePath();
-      const front = ctx.createLinearGradient(0, yb - 10, 0, h);
+      fx.lineTo(w + 4, h);
+      fx.lineTo(0, h);
+      fx.closePath();
+      const front = fx.createLinearGradient(0, yb - 10, 0, h);
       front.addColorStop(0, "rgba(225, 235, 255, 0.10)");
       front.addColorStop(1, "rgba(225, 235, 255, 0.01)");
-      ctx.fillStyle = front;
-      ctx.fill();
-      ctx.restore();
+      fx.fillStyle = front;
+      fx.fill();
+      fx.restore();
       // the edges
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = "rgba(235, 242, 255, 0.10)";
-      ctx.beginPath();
+      fx.lineWidth = 1;
+      fx.strokeStyle = "rgba(235, 242, 255, 0.10)";
+      fx.beginPath();
       curve(backs);
-      ctx.stroke();
+      fx.stroke();
       // no bright lip line: it read as "that weird line in the middle" (2026-12-17)
       const glassAt = (x: number, f: number) => {
         const l = lipAt(x);
@@ -280,8 +298,8 @@ export default function SantaSkate() {
       for (const gl of glints) {
         const a = Math.max(0, Math.sin(clock * 1.3 + gl.p)) ** 6;
         if (a < 0.02) continue;
-        ctx.fillStyle = `rgba(235, 245, 255, ${0.5 * a})`;
-        ctx.fillRect(Math.round(gl.x), Math.round(glassAt(gl.x, gl.y)), 1, 1);
+        fx.fillStyle = `rgba(235, 245, 255, ${0.5 * a})`;
+        fx.fillRect(Math.round(gl.x), Math.round(glassAt(gl.x, gl.y)), 1, 1);
       }
 
       // the strokes run on their own clock; his place on the run is a
@@ -326,20 +344,27 @@ export default function SantaSkate() {
 
       // the marks: two thin curved lines, fading behind him
       marks = marks.filter((m) => clock - m.t < MARK_LIFE);
-      ctx.lineWidth = 1;
+      fx.lineWidth = 1;
       for (const side of [-1, 1]) {
         for (let i = 1; i < marks.length; i++) {
           const a = marks[i - 1];
           const b = marks[i];
           if (Math.hypot(b.x - a.x, b.y - a.y) > 8) continue; // a new run
           const k = 1 - (clock - b.t) / MARK_LIFE;
-          ctx.strokeStyle = `rgba(235, 244, 255, ${(side < 0 ? 0.26 : 0.14) * k})`; // etched in the frost
+          fx.strokeStyle = `rgba(235, 244, 255, ${(side < 0 ? 0.26 : 0.14) * k})`; // etched in the frost
           const off = (m: typeof a) => side * 1.5 + m.o;
-          ctx.beginPath();
-          ctx.moveTo(a.x + a.nx * off(a), a.y + a.ny * off(a));
-          ctx.lineTo(b.x + b.nx * off(b), b.y + b.ny * off(b));
-          ctx.stroke();
+          fx.beginPath();
+          fx.moveTo(a.x + a.nx * off(a), a.y + a.ny * off(a));
+          fx.lineTo(b.x + b.nx * off(b), b.y + b.ny * off(b));
+          fx.stroke();
         }
+      }
+
+      if (flx && fl) {
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(fl, 0, 0, fl.width * FP, fl.height * FP);
+        ctx.restore();
       }
 
       if (pose) {
@@ -375,7 +400,7 @@ export default function SantaSkate() {
         // the slab's angle, faint, carried down through the front face
         ctx.save();
         ctx.beginPath();
-        curve(backs);
+        curve(backs, ctx); // the reflection is on the main canvas
         ctx.lineTo(w + 4, h);
         ctx.lineTo(0, h);
         ctx.closePath();
