@@ -19,17 +19,15 @@ html:not(.has-ask-me) .vllm-wrap {
 }
 
 /* gone while the chat panel is open, back once it's dismissed (the user,
-   2026-12-17); the panel's own close does the closing. html.am-open is set
-   by AskMe, and early by Website.astro's head script when the panel is
-   restored on a new page, so it never flashes in. */
-.vllm-wrap {
-  transition: opacity 0.2s ease, visibility 0s linear 0s;
-}
-html.am-open .vllm-wrap {
-  opacity: 0;
+   2026-12-17). The panel morphs out of this pill and folds back into it
+   (AskMe.tsx), so it goes at once as the panel takes its shape, and comes
+   back only once the panel has landed on it (html.am-morphing covers the
+   close). html.am-open is set early by Website.astro's head script when the
+   panel is restored on a new page, so it never flashes in. */
+html.am-open .vllm-wrap,
+html.am-morphing .vllm-wrap {
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
 }
 
 .vllm {
