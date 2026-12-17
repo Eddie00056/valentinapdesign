@@ -456,18 +456,6 @@ export default function AskMe({
         custom={shape}
         onExitComplete={() => document.documentElement.classList.remove("am-morphing")}
       >
-        {open && desk && (
-          // the page dims behind the panel; it stays usable (no clicks taken)
-          <motion.div
-            key="dim"
-            className="am-dim"
-            aria-hidden="true"
-            initial={restoring.current ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reduce ? 0 : 0.6, ease: IN_OUT }}
-          />
-        )}
         {open && (
           <motion.section
             key="panel"
