@@ -2,6 +2,7 @@
 
 ## 2026-12-17
 
+- BeamOnce (beamring/) added: the one-lap arrival beam, shared by order-entry-beam and the homepage chain loop (components.md, decisions.md).
 - Order entry beam: longer close, ends on the top-right corner (decisions.md).
 - Order entry beam: line shortens to a point to end (decisions.md).
 - Order entry beam: symmetric ease on the lap (decisions.md).

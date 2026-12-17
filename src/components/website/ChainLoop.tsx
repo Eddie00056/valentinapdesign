@@ -17,7 +17,9 @@ import { TICKET_UI } from "../shared/ticketUi";
 
 type Quote = { sym: string; px: number };
 
-const PAGE = "/work/chain-to-order?static&bare";
+/* &beam: the ticket arrives with one lap of light round it (BeamOnce; the
+   user, 2026-12-17) */
+const PAGE = "/work/chain-to-order?static&bare&beam";
 /* The page's own ?sym=&px= rides along (the presentation asks for HOOD)
    and wins; failing that, the `quote` the host gave. */
 const srcFor = (quote?: Quote) =>

@@ -17,6 +17,7 @@ import {
   type LegSummary,
   type Underlying,
 } from "../optionsbuilder/OptionsBuilder";
+import { BeamOnce } from "../beamring/BeamOnce";
 import "./chain-to-ticket.css";
 
 /**
@@ -153,6 +154,13 @@ function useCanvasDrag(enabled: boolean) {
 
 const CLOSED =
   typeof window !== "undefined" && new URLSearchParams(window.location.search).has("closed");
+
+/* `?beam` (the homepage's and the case study's loop, ChainLoop — the user,
+   2026-12-17, off the order entry beam piece: "now make this the animation
+   here"): one lap of light round the ticket each time it appears. Asked
+   for, not on by default: the deck's chain slides keep their own look. */
+const BEAM =
+  typeof window !== "undefined" && new URLSearchParams(window.location.search).has("beam");
 
 export function ChainToTicket({ plain = false }: { plain?: boolean }) {
   const reduce = useReducedMotion();
@@ -339,7 +347,7 @@ export function ChainToTicket({ plain = false }: { plain?: boolean }) {
                     ? { duration: 0 }
                     : { type: "spring", stiffness: 500, damping: 45 }
                 }
-                style={{ transformOrigin: "top center", overflow: "hidden" }}
+                style={{ transformOrigin: "top center", overflow: "hidden", position: "relative" }}
               >
               <OptionsBuilder
                 underlying={underlying}
@@ -361,6 +369,7 @@ export function ChainToTicket({ plain = false }: { plain?: boolean }) {
                   setIncoming(undefined);
                 }}
               />
+              {BEAM && !reduce && <BeamOnce target=".wshell" />}
               </motion.div>
             </motion.div>
           )}

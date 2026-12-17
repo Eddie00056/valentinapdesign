@@ -1,0 +1,146 @@
+/* BeamOnce — one lap of light round a card as it arrives (BeamOnce.tsx).
+
+   Construction: an overlay the card's size, on its edge. Two copies of the
+   ring: the line, and under it the same ring blurred for the bloom (a
+   filter on the parent of a masked box blurs what the mask left, so the
+   glow spreads both sides of the edge). Each ring is the box with its
+   middle masked out — padding --bo-w, content-box excluded — holding a
+   conic arc that turns.
+
+   The motion, all on --bo-run (4s), settled on /work/order-entry-beam
+   (decisions.md, 2026-12-17):
+     turn    one lap and on to the top-right corner (--bo-end), the sine
+             ease-in-out
+     length  out of a point over the first 19%, full (34% of a turn)
+             through the middle, back to a point over the last 55%
+     line    up at once, out only in the last 10%, once it is short
+     glow    goes before the line (42% → 88%), so the line thins as it ends */
+
+@property --bo-len {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.beam-once {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: var(--bo-r);
+}
+
+.beam-once .bo-halo,
+.beam-once .bo-line {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+}
+.beam-once .bo-halo {
+  filter: blur(var(--bo-glow));
+}
+
+.beam-once .bo-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: var(--bo-w);
+  overflow: hidden;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* BeamRing's arc shape (tail, the colour, a near-white head, a short
+   fall-off), its length scaled by --bo-len; `inset: -50%` so the square
+   gradient covers the corners at every angle */
+.beam-once .bo-arc {
+  --bo-head: 92%;
+  position: absolute;
+  inset: -50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 calc(var(--bo-head) - var(--bo-len)),
+    var(--bo-color) calc(var(--bo-head) - var(--bo-len) * 0.4),
+    var(--bo-core) var(--bo-head),
+    transparent calc(var(--bo-head) + var(--bo-len) * 0.18)
+  );
+}
+
+.beam-once[data-run] .bo-arc {
+  animation:
+    bo-turn var(--bo-run) cubic-bezier(0.37, 0, 0.63, 1) var(--bo-delay) both,
+    bo-len var(--bo-run) linear var(--bo-delay) both;
+}
+.beam-once[data-run] .bo-line {
+  animation: bo-line var(--bo-run) linear var(--bo-delay) both;
+}
+.beam-once[data-run] .bo-halo {
+  animation: bo-glow var(--bo-run) linear var(--bo-delay) both;
+}
+
+@keyframes bo-turn {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(var(--bo-end, 442deg));
+  }
+}
+@keyframes bo-len {
+  0% {
+    --bo-len: 0%;
+    animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1);
+  }
+  19% {
+    --bo-len: 34%;
+  }
+  45% {
+    --bo-len: 34%;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  100% {
+    --bo-len: 0%;
+  }
+}
+@keyframes bo-line {
+  0% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes bo-glow {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.85;
+  }
+  42% {
+    opacity: 0.85;
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+  }
+  88%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beam-once {
+    display: none;
+  }
+}

@@ -36,6 +36,7 @@ drawing any button, chip or icon. [Confirmed]
 | Live charts | `labs/LiveCandleChart`, `LiveLineChart`, `LiveStats` | |
 | Chain motion tokens | `optionchain/motion.ts` | durations, eases, springs (chain + ladder) |
 | Workspace canvas | `workspace/WorkspaceShell` | ChainToTicket |
+| Arrival beam | `beamring/BeamOnce.tsx`, `beam-once.css` | one lap of light round a card as it appears: out of a point, sine ease-in-out, closes to a point on the top-right corner, 4s. An overlay on the card's own edge (no layout change); follows the card if it grows. For a light that keeps running use `BeamRing` [Confirmed 2026-12-17] |
 
 ### Known hand-rolled duplicates ⚠
 
