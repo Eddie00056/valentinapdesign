@@ -173,7 +173,14 @@ export default function AskMe({
     if (!open && restoring.current) return;
     // closing: the header pill stays hidden until the panel has folded back
     // into it (onExitComplete)
-    if (!open && html.classList.contains("am-open")) html.classList.add("am-morphing");
+    if (!open && html.classList.contains("am-open")) {
+      html.classList.add("am-morphing");
+      // the pill fades back in (0.2s, valentina-llm.css) just as the folded
+      // panel, now in its exact shape, fades out (0.76s on, 0.12s): a
+      // cross-fade in place. Without the morph it's back at once.
+      const back = window.matchMedia("(min-width: 1024px)").matches && !reduce ? 700 : 0;
+      window.setTimeout(() => html.classList.remove("am-morphing"), back);
+    }
     html.classList.toggle("am-open", open);
     try {
       if (open && window.matchMedia(SIDE).matches) sessionStorage.setItem(OPEN, "1");
@@ -217,6 +224,7 @@ export default function AskMe({
   const desk =
     typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches;
   type Shape = { t: string; r: string; b: string; l: string; rad: string };
+  const pillHome = useRef<{ l: number; t: number; r: number; b: number; vw: number } | null>(null);
   const pillShape = (): Shape | null => {
     if (!desk || reduce) return null;
     const html = document.documentElement;
@@ -228,6 +236,11 @@ export default function AskMe({
     const px = (n: number) => `${(n / z).toFixed(2)}px`;
     const b = opener()?.getBoundingClientRect();
     let box = b && b.width ? { l: b.left + push, t: b.top, r: b.right + push, b: b.bottom } : null;
+    // where the pill sits with the page in place: measured while the page
+    // isn't pushed and kept, since the pushed header re-centres and adding
+    // the push back lands a few px off (2026-12-17)
+    if (box && push < 1) pillHome.current = { ...box, vw };
+    else if (pillHome.current && pillHome.current.vw === vw) box = pillHome.current;
     if (!box || box.l < vw - pw || box.r > vw) box = { l: vw - 50, t: 22, r: vw - 18, b: 54 };
     return {
       t: px(box.t),
