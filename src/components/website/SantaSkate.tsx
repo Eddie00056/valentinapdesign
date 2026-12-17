@@ -46,13 +46,16 @@ const BLADE_X = [0, 50.7, 49.3, 47, 44.7, 42.3, 40, 44.8, 43.7, 41.5, 39.3, 37.2
 // user, 2026-12-17: "long, flowing skating strides … reduce the frequency
 // of leg pushes", then "too fast and isn't moving his legs enough"). The
 // push eases out over 0.42s, holds a beat, and the skate eases back
-// alongside over 0.44s; then 1.2s of glide. The skate's
+// alongside over 0.44s; then 0.5s of glide. The skate's
 // extension is a smooth curve, read out as one of 6 poses, so it flows.
 const OUT = 0.42;
 const HOLD = 0.08;
 const BACK = 0.44;
 const STROKE = OUT + HOLD + BACK;
-const GLIDE = 1.2;
+// 0.5, not 1.2: the legs at work more often at the same pace (the user,
+// 2026-12-17: "show the legs moving more often but dont make the animation
+// faster"); the speed curve averages the same whatever the glide's length
+const GLIDE = 0.5;
 const HALF = STROKE + GLIDE;
 const CYCLE = HALF * 2;
 const ease = (t: number) => t * t * (3 - 2 * t);
