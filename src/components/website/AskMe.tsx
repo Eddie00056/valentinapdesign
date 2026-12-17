@@ -245,7 +245,7 @@ export default function AskMe({
       ? 1
       : parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--zoom")) || 1;
   const cpx = (n: number) => `${(n / zNow).toFixed(2)}px`;
-  const OPEN_CLIP = { t: cpx(10), r: cpx(10), b: cpx(10), l: "0px", rad: cpx(20) };
+  const OPEN_CLIP = { t: cpx(10), r: cpx(10), b: cpx(10), l: "0px", rad: cpx(16) }; // 16: "slightly less round" than the spec's 20
   // the content's entrance runs once, as the panel first opens
   const [intro, setIntro] = useState(false);
   useEffect(() => {
