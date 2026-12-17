@@ -18,6 +18,7 @@ type Tab = { name: string; chips: Chip[] };
 type Copy = {
   button: string;
   title: string;
+  badge: string; /* the tag after the title, "Beta" */
   greeting: string;
   placeholder: string;
   /* the suggested questions: tabs in order, each with its chips and the
@@ -382,7 +383,9 @@ export default function AskMe({
           >
             <header className="am-head">
               <h2 id="am-title" className="am-title">
-                {copy.title}
+                {copy.title}{" "}
+                {/* "add a beta tag next to it" (the user, 2026-12-17) */}
+                <span className="am-badge">{copy.badge}</span>
               </h2>
               <div className="am-tools">
                 {!empty && (

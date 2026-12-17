@@ -1,6 +1,7 @@
 {
-  "button": "Ask me anything",
-  "title": "Ask me anything",
+  "button": "Ask Valentina",
+  "title": "Ask Valentina",
+  "badge": "Beta",
   "greeting": "Hi, I'm Valentina. Ask me about my work, how I design, or what I'm looking for next.",
   "placeholder": "Ask a question…",
   "tabs": [
