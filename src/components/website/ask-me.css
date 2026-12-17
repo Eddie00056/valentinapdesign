@@ -308,7 +308,7 @@
   color: var(--w-ink);
 }
 
-/* Santa's strip (SantaSki.tsx): the empty space just above the question
+/* Santa's strip (SantaSkate.tsx): the empty space just above the question
    bar, 168 tall on screen; its bottom is set to the form's height from JS.
    Under the glass sheen, over nothing that takes clicks; fades away when
    the conversation reaches it. */
