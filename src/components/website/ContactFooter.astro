@@ -24,11 +24,15 @@
 </section>
 
 <style>
-  /* tucked right under its rule, no cavernous gap under the last line */
+  /* under its rule by the page's one divider padding (website.astro:
+     .project, #team), as far below the line as a project row — it was
+     tucked closer and read cramped against the last project (the user,
+     2026-12-17: "we just need more space between the footer and the last
+     project"); no cavernous gap under the last line */
   .contact {
     position: relative;
     overflow-x: clip;
-    padding-top: clamp(1.75rem, 1.25rem + 1.4cqw, 2.5rem);
+    padding-top: clamp(2.5rem, 1.75rem + 2.4cqw, 4rem);
     padding-bottom: clamp(2.5rem, 1.75rem + 2cqw, 3.75rem);
   }
 
