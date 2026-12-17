@@ -986,31 +986,5 @@
 }
 
 /* ---- card rim ---------------------------------------------------- */
-/* every dark card wears the homepage cards' rim (website.astro): a solid
-   1px hairline, drawn with the padding-box mask so it sits on the card's
-   edge without a border */
-.cs-loop,
-.cs-panels .panel-dark,
-.cs-bento .dark,
-.cs-ba figure {
-  position: relative;
-}
-
-.cs-loop::after,
-.cs-panels .panel-dark::after,
-.cs-bento .dark::after,
-.cs-ba figure::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  border-radius: inherit;
-  padding: 1px;
-  background: rgba(255, 255, 255, 0.08);
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
+/* every dark card wears the site's dark-glass treatment (Website.astro,
+   "dark glass"): the list of dark containers lives there */

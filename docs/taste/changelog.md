@@ -2,6 +2,7 @@
 
 ## 2026-12-17
 
+- Dark glass recorded as the treatment for all dark containers (tokens.md, patterns.md); applied site-wide from Website.astro.
 - EdgeMobile homepage cards: dark glass overlay (decisions.md).
 
 ## 2026-12-16

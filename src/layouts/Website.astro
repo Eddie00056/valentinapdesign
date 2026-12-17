@@ -146,6 +146,97 @@ const canonical = new URL(
     font-display: swap;
   }
 
+  /* ---- dark glass: the treatment for every dark container ----------
+     The owner's call (2026-12-17: "save this as the treatment for the dark
+     containers … apply this to all the containers … consistent across all
+     pages"). Lit like the header's glass pills (SiteHeader .pill): their
+     body gradient — bright in a band at the top, darkest through the
+     middle, a small lift at the very bottom — as a white overlay, each
+     stop's step over the pills' #202020 re-weighted for a ~#0f ground; the
+     pills' even rim (14% white) all the way round; a soft drop shadow.
+     Both layers ride above the content and never touch the container's
+     own ground, which the clips inside blend into (mix-blend-mode:
+     lighten) — so nothing shows as a box. Light containers (the #f2 /
+     #f4 tiles) don't take it.
+     :where() keeps it at zero specificity: a container's own position,
+     radius or shadow rules still win (the chat panel goes fixed on phones).
+     To give a new dark container the treatment, add it to this list. */
+  :where(
+      .media--edge .col > div,
+      .media--single,
+      .quote,
+      .cs-loop,
+      .cs-panels .panel-dark,
+      .cs-bento .dark,
+      .cs-ba figure,
+      .cs-gallery > div,
+      .l2-hero,
+      .am-panel
+    ) {
+    position: relative;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  :where(
+      .media--edge .col > div,
+      .media--single,
+      .quote,
+      .cs-loop,
+      .cs-panels .panel-dark,
+      .cs-bento .dark,
+      .cs-ba figure,
+      .cs-gallery > div,
+      .l2-hero,
+      .am-panel
+    )::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.054) 0%,
+      rgba(255, 255, 255, 0.033) 3%,
+      rgba(255, 255, 255, 0.0125) 10%,
+      rgba(255, 255, 255, 0.004) 20%,
+      rgba(255, 255, 255, 0.004) 35%,
+      transparent 60%,
+      transparent 85%,
+      rgba(255, 255, 255, 0.0125) 93%,
+      rgba(255, 255, 255, 0.029) 98%,
+      rgba(255, 255, 255, 0.046) 100%
+    );
+    pointer-events: none;
+  }
+
+  :where(
+      .media--edge .col > div,
+      .media--single,
+      .quote,
+      .cs-loop,
+      .cs-panels .panel-dark,
+      .cs-bento .dark,
+      .cs-ba figure,
+      .cs-gallery > div,
+      .l2-hero,
+      .am-panel
+    )::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    padding: 1px;
+    background: rgba(255, 255, 255, 0.14);
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
   :root {
     /* palette measured off valentinapadure.framer.website */
     --w-bg: #030205;

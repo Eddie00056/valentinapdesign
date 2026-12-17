@@ -81,3 +81,9 @@ pops once. Further figures each arrive on their own click, in thirds, all white.
 ### Device frames [Confirmed]
 
 `macbook.png` only; phones are live frames. No hand-drawn monitors.
+
+## Dark glass containers (Website, all pages)
+
+Every dark card, frame, figure and panel on `/website` and the case studies
+wears one treatment — see `tokens.md` "Dark glass". The light source is the
+header glass pills': top-lit, even rim. [Confirmed 2026-12-17]

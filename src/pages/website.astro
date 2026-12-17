@@ -554,70 +554,10 @@ const quotes = [
     overflow: hidden;
   }
 
-  /* card rim — reuse of the prototype's fractional-icon border
-     (.acs-frac-card::before): a 1px gradient hairline via the padding-box
-     mask trick, so the near-black media cards read as framed instead of
-     dissolving into the page. */
+  /* the Questrade Pro frame's corner; its glass is the shared dark-glass
+     treatment in Website.astro */
   .media--single {
-    position: relative;
     border-radius: 8px;
-  }
-
-  .media--single::after,
-  .media--edge .col > div::after,
-  .quote::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: rgba(255, 255, 255, 0.08);
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-  }
-
-  /* EdgeMobile's cards as dark glass, lit like the header's glass pills
-     (the user, 2026-12-17: "match the light source to the one of the
-     buttons"): the pills' body gradient (SiteHeader .pill::after — bright
-     at the top, darkest through the middle, a small lift at the very
-     bottom) as a white overlay, each stop's step over the pills' #202020
-     re-weighted for this #0f0f0f ground; and the pills' even rim, the same
-     all the way round. Both ride above the content — the card's own ground
-     stays the flat #0f0f0f the clips and the magnifier blend into, so
-     nothing behind them shows as a box. */
-  .media--edge .col > div::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    border-radius: inherit;
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.054) 0%,
-      rgba(255, 255, 255, 0.033) 3%,
-      rgba(255, 255, 255, 0.0125) 10%,
-      rgba(255, 255, 255, 0.004) 20%,
-      rgba(255, 255, 255, 0.004) 35%,
-      transparent 60%,
-      transparent 85%,
-      rgba(255, 255, 255, 0.0125) 93%,
-      rgba(255, 255, 255, 0.029) 98%,
-      rgba(255, 255, 255, 0.046) 100%
-    );
-    pointer-events: none;
-  }
-
-  .media--edge .col > div::after {
-    z-index: 3;
-    background: rgba(255, 255, 255, 0.14);
-  }
-
-  .media--edge .col > div {
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   }
 
   /* clip is absolutely positioned + centred so it can NEVER stretch the

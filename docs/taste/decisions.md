@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-17 | Website (all pages) | Dark glass is the house treatment for every dark container, one definition in Website.astro: homepage EdgeMobile cards, Questrade Pro frame, quotes, case-study bento darks, before/after figures, dark panels, loop frame, gallery tiles, Level 2 hero, chat panel | "save this as the treatment for the dark containers. now apply this to all the containers on this website. make this consistent across all pages" |
 | 2026-12-17 | Website | EdgeMobile glass lit like the header pills: the pills' body gradient as a white overlay (bright top band, dark middle, small bottom lift), even 14% rim; replaces the top/bottom-weighted rims | "looks like the light source is bottom. can we match the light source to the one of the buttons" |
 | 2026-12-17 | Website | EdgeMobile glass rim flipped: dim at the top (10%), bright at the bottom (22%); sheen unchanged | "make the darker line at the top and lighter at the bottom instead" |
 | 2026-12-17 | Website | EdgeMobile homepage cards as dark glass: top-lit gradient rim (22% → 5–10% white), 4.5% sheen fading by 60%, soft drop shadow; ground stays flat #0f0f0f for the clips' lighten blend | "i want the containers to have more of a glass UI to them" |
