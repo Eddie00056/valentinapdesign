@@ -79,8 +79,7 @@
   justify-content: space-between;
   flex: none;
   /* Inside spacing, from the Taste deck PDF (the user, 2026-12-17: "this
-     needs to be tighter. look back at the pdf"): even insets and a
-     no more. One inset, 16 on screen, for the title, the
+     needs to be tighter. look back at the pdf"): even insets. One inset, 16 on screen, for the title, the
      answers, the chips and the question bar. The header is the close
      button plus 8 all round (48 tall), so the close icon sits 16 from the
      top and the right, and the title 16 in, with about the same above its
