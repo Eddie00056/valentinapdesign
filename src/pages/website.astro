@@ -389,12 +389,12 @@ const quotes = [
     /* grouping on the PDF's spacing scale, on screen: the label 8 over its
        title, box to box (.project-titles — the user preferred it to 12 by
        the ink, 2026-12-17: "the spacing we had here before was better"),
-       and the button 24 under the title's last BASELINE: the title's
+       and the button 32 under the title's last BASELINE: the title's
        bottom is trimmed to it (text-box, below), as its line-height left
        ~12px of air there and the button read 44 away ("there is still
-       some weird spacing between the button and the titles"; 32 from the
-       baseline still read loose — "its this that needs to be fixed") */
-    gap: calc(24px / var(--zoom));
+       some weird spacing between the button and the titles"); 24 was
+       tried and read "too close to the title" */
+    gap: calc(32px / var(--zoom));
     /* sit on the media's bottom edge rather than its middle */
     align-self: end;
   }
