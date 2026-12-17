@@ -26,7 +26,8 @@ html:not(.has-ask-me) .vllm-wrap {
    by AskMe, and early by Website.astro's head script when the panel is
    restored on a new page, so it never flashes in. */
 .vllm-wrap {
-  transition: opacity 0.2s ease, visibility 0s linear 0s;
+  /* back in quickly (0.12s), as the folded panel fades on top of it */
+  transition: opacity 0.12s ease, visibility 0s linear 0s;
 }
 html.am-open .vllm-wrap,
 html.am-morphing .vllm-wrap {
