@@ -52,7 +52,7 @@
      the panel with it, so the window's height is divided back out — the
      panel stops below the site header */
   height: min(600px, calc(100dvh / var(--zoom, 1) - 180px));
-  border-radius: 12px;
+  border-radius: calc(24px / var(--zoom, 1)); /* concentric with the close button, see .am-head */
   /* Dark glass, as the site's containers wear it (Website.astro "dark
      glass" list, which names .am-panel: the top-lit sheen and the even 14%
      rim come from there), and frosted, because unlike them this one floats
@@ -74,12 +74,15 @@
   align-items: center;
   justify-content: space-between;
   flex: none;
-  /* Inside spacing: one inset, 24 on screen, for the header, the
-     conversation and the question bar, so the title, the answers, the chips
-     and the input's edge share a left line; everything inside on the 8 grid
-     (the user, 2026-12-17: "fix all the inside padding within the
-     container"). Right side 16: the 32 close button's 16 icon lands 24 in. */
-  padding: calc(16px / var(--zoom, 1)) calc(16px / var(--zoom, 1)) calc(16px / var(--zoom, 1)) calc(24px / var(--zoom, 1));
+  /* Inside spacing, from the Taste deck PDF (the user, 2026-12-17: "this
+     needs to be tighter. look back at the pdf"): even insets and a
+     concentric corner. One inset, 16 on screen, for the title, the
+     answers, the chips and the question bar. The header is the close
+     button plus 8 all round (48 tall), so the close icon sits 16 from the
+     top and the right, and the title 16 in, with about the same above its
+     caps. The panel's corner is concentric with that button:
+     16 (its radius) + 8 (its inset) = 24. */
+  padding: calc(8px / var(--zoom, 1)) calc(8px / var(--zoom, 1)) calc(8px / var(--zoom, 1)) calc(16px / var(--zoom, 1));
   border-bottom: 1px solid rgba(255, 255, 255, 0.07); /* on the frost: --w-line's #1e1e1e as a white */
 }
 /* Type: the site's scale (the Taste deck PDF, docs/taste/typography-
@@ -133,7 +136,7 @@
   display: flex;
   flex-direction: column;
   gap: calc(24px / var(--zoom, 1));
-  padding: calc(24px / var(--zoom, 1));
+  padding: calc(16px / var(--zoom, 1));
 }
 .am-turn {
   display: flex;
@@ -290,7 +293,7 @@
   align-items: flex-end;
   gap: calc(8px / var(--zoom, 1));
   flex: none;
-  padding: calc(16px / var(--zoom, 1)) calc(24px / var(--zoom, 1));
+  padding: calc(16px / var(--zoom, 1));
   border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 .am-input {
@@ -319,7 +322,7 @@
 }
 .am-count {
   position: absolute;
-  right: calc(80px / var(--zoom, 1));
+  right: calc(72px / var(--zoom, 1));
   top: calc(-20px / var(--zoom, 1));
   color: rgba(255, 255, 255, 0.3);
   font: 400 calc(12px / var(--zoom, 1))/1 var(--w-font);
@@ -383,7 +386,7 @@
     box-shadow: none;
   }
   .am-head {
-    padding-top: max(16px, env(safe-area-inset-top));
+    padding-top: max(8px, env(safe-area-inset-top));
   }
   .am-form {
     padding-bottom: max(16px, env(safe-area-inset-bottom));
