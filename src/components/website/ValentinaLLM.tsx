@@ -232,7 +232,9 @@ export default function ValentinaLLM() {
         onClick={() => window.dispatchEvent(new CustomEvent("ask-me:toggle"))}
       >
         <canvas ref={canvasRef} className="vllm-metal" aria-hidden="true" />
-        ValentinaLLM
+        {/* the label (the user, 2026-12-17: "change ValentinaLLM to Ask
+            Valentina"); the component keeps its old name */}
+        Ask Valentina
       </button>
     </span>
   );
