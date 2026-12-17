@@ -124,7 +124,12 @@
    (the plain rim) — BeamRing's own data-still would cut it, not fade it */
 .oeb-ticket .beam-clip,
 .oeb-ticket .beam-halo {
-  transition: opacity 0.6s ease;
+  /* in fast, out in BEAM_FADE_S: the light makes one full turn */
+  transition: opacity 0.15s ease;
+}
+.oeb-ticket[data-beam="off"] .beam-clip,
+.oeb-ticket[data-beam="off"] .beam-halo {
+  transition-duration: 0.35s;
 }
 .oeb-ticket[data-beam="off"] .beam-clip,
 .oeb-ticket[data-beam="off"] .beam-halo {

@@ -14,7 +14,7 @@ import "./order-entry-beam.css";
  * copied — see skeleton.tsx); the ticket is the shipped StockTicket with the
  * side on a toggle, as on that slide. Sequence, on a loop:
  *   the widgets settle in, staggered → the ticket lands in the middle →
- *   the beam runs round it twice and fades, leaving the plain rim → hold.
+ *   the beam runs round it once and fades, leaving the plain rim → hold.
  * The one curve is the Taste deck's --land.
  */
 const LAND = [0.2, 0.9, 0.3, 1] as const;
@@ -36,7 +36,8 @@ const RIGHT = [
 const T_WIDGETS = 0; // the widgets start settling
 const T_TICKET = 0.75; // the ticket lands
 const BEAM_S = 1.6; // one turn of the beam
-const BEAM_TURNS = 2;
+const BEAM_TURNS = 1; // once round (the user, 2026-12-17: "only make one loop")
+const BEAM_FADE_S = 0.35; // the beam's fade out, timed to finish as the turn does
 const HOLD_S = 2.6; // after the beam has gone, before the scene leaves
 const OUT_S = 0.5; // the scene fading out, so the loop never cuts to empty
 
@@ -50,7 +51,7 @@ export function OrderEntryBeam() {
   useEffect(() => {
     if (reduce) return;
     const on = window.setTimeout(() => setBeam(true), (T_TICKET + 0.15) * 1000);
-    const off = window.setTimeout(() => setBeam(false), (T_TICKET + 0.15 + BEAM_S * BEAM_TURNS) * 1000);
+    const off = window.setTimeout(() => setBeam(false), (T_TICKET + 0.15 + BEAM_S * BEAM_TURNS - BEAM_FADE_S) * 1000);
     const endS = T_TICKET + 0.15 + BEAM_S * BEAM_TURNS + HOLD_S;
     const out = window.setTimeout(() => setLeaving(true), endS * 1000);
     const again = window.setTimeout(() => {

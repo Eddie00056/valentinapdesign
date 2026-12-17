@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-17 | Trading UI (gallery) | Order entry beam: the beam goes round once, not twice, fading out as the turn ends; loop now 5.6s | "can you get it to only make one loop. looks like there are two loops right now" |
 | 2026-12-17 | Trading UI (gallery) | New piece /work/order-entry-beam: slide 25's skeleton workspace (news, chart, watchlist, orders, positions, candles) with the side-toggle stock ticket landing in the middle on --land; a 1.5px green beam runs round it twice as it lands, fades to a #3a3d40 rim (the ticket's own border removed so there's one edge); the scene fades out before each 7.2s loop | "i want a new animation that basically has the order entry in the middle between all these widgets and it has a border beam around when it appears" |
 | 2026-12-17 | Website | Project rows up a step: label 16, title 36 (3 lines, even 1fr/1fr split), grouping 8 / 32 on screen, non-breaking hyphens in titles | "i think the fonts are slightly small. also re-review the padding to group content better" |
 | 2026-12-17 | Website | Taste-deck PDF is the type source; project rows rebuilt on it: label 14/500 at 60% ink (no caps), title 32/500/1.2/−0.8px (24 on phones), button 14/500 | "there are too many font types and sizes here. go back to the pdf … fix the multiple styles of font" |
