@@ -364,6 +364,8 @@ export default function SantaSkate() {
       if (flx && fl) {
         ctx.save();
         ctx.imageSmoothingEnabled = false;
+        // the floor at 70%: "slightly lower opacity" (the user, 2026-12-17)
+        ctx.globalAlpha = 0.7;
         ctx.drawImage(fl, 0, 0, fl.width * FP, fl.height * FP);
         ctx.restore();
       }
