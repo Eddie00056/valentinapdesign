@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-17 | Website (chat) | Chat panel inside spacing, on-screen px: one 24 inset for header, conversation and question bar (title, answers, chips, input edge and close icon all 24 from the edge); header 16 vertical; turns 24 apart, 16 within, paragraphs 12; tabs 20 apart, chips 8 apart, 32 tall, 16 in; links the pill size (32 tall, 20 in); input and send 48 | "fix all the inside padding within the container" |
 | 2026-12-17 | Website (chat) | Chat panel type on the site scale, on-screen px (÷ --zoom): title 18/500, answers + input 16/400/1.5, tabs 14/500, chips 14/400, case-study links 14/500, counter 12; ink 60/45/30% (was 15, 14.5, 13.5, 12.5, 11.5 page px, ×1.25 on desktop) | "align the font style and size here to the font on the other pages" |
 | 2026-12-17 | Website (chat) | The "Ask me anything" panel as dark glass, frosted: the containers' sheen + 14% rim (Website.astro list names .am-panel) over a 78% surface with a 24px backdrop blur, the containers' drop shadow plus a deeper float shadow, its own inset line removed, inner dividers 7% white | "lets make this box more glass like similarly to the containers" |
 | 2026-12-08 | Deck | Impact slide: 15 → 6 with an arrow, the 6 pops once; then 2.5× options trading vs the legacy platform; then 4.1 rating — one per click, all white, in thirds | "keep the version before this"; "i actually liked the white" |
