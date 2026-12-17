@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-17 | Website (homepage) | Project order: Fractional Shares, Questrade Pro, EdgeMobile (Questrade Pro moved up from third) | "make this the second case study and put the edgemobile after" |
 | 2026-12-17 | Website (homepage) | Questrade Pro card plays the order entry beam piece (OrderBeamLoop: /work/order-entry-beam framed and scaled, opened 1218 wide so the card keeps ~1.8:1; the piece's own frame and ground dropped so the widgets sit on the card's dark glass) instead of the chain-to-order loop. The case study keeps ChainLoop | "i want to completely replace the entire animation and have this one" |
 | 2026-12-17 | Website (homepage + Questrade Pro case study) | The chain loop's ticket arrives with the order-entry beam: one lap of light round it as it appears (`?beam` on chain-to-order, passed by ChainLoop; the deck's chain slides unchanged). The beam is now one shared part, BeamOnce | "now make this the animation here" (on the homepage's chain → ticket card) |
 | 2026-12-17 | Trading UI (gallery) | Order entry beam: 4s run (was 3), a lap and a quarter so the head comes to rest on the ticket's top-right corner (angle measured off the ticket); the close (shrinking to a point) stretched to the last 2.2s | "can you lengthen the ending. it should stop in the top right coner" |

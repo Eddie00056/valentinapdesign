@@ -2,6 +2,7 @@
 
 ## 2026-12-17
 
+- Homepage project order: Questrade Pro second, EdgeMobile third.
 - Homepage Questrade Pro card → order entry beam (OrderBeamLoop.tsx; decisions.md).
 - BeamOnce (beamring/) added: the one-lap arrival beam, shared by order-entry-beam and the homepage chain loop (components.md, decisions.md).
 - Order entry beam: longer close, ends on the top-right corner (decisions.md).

@@ -129,6 +129,22 @@ const quotes = [
         </div>
       </a>
 
+      <!-- Questrade Pro (second, ahead of EdgeMobile — the user, 2026-12-17) -->
+      <a class="project" data-reveal href={`/website/${qp.slug}`}>
+        <div class="project-copy">
+          <div class="project-titles">
+            <p class="kicker" data-r>{qp.title}</p>
+            <h2 class="project-title" data-r>{unbroken(qp.summary)}</h2>
+          </div>
+          <span class="w-pill see" data-r>See project →</span>
+        </div>
+        <div class="media media--single" data-r>
+          {/* the order entry beam piece (the user, 2026-12-17), in place of
+              the chain-to-order loop the case study still plays */}
+          <OrderBeamLoop client:visible />
+        </div>
+      </a>
+
       <!-- EdgeMobile -->
       <a class="project" data-reveal href={`/website/${em.slug}`}>
         <div class="project-copy">
@@ -157,22 +173,6 @@ const quotes = [
               <video src="/website/video/edge-order.mp4" autoplay loop muted playsinline></video>
             </div>
           </div>
-        </div>
-      </a>
-
-      <!-- Questrade Pro -->
-      <a class="project" data-reveal href={`/website/${qp.slug}`}>
-        <div class="project-copy">
-          <div class="project-titles">
-            <p class="kicker" data-r>{qp.title}</p>
-            <h2 class="project-title" data-r>{unbroken(qp.summary)}</h2>
-          </div>
-          <span class="w-pill see" data-r>See project →</span>
-        </div>
-        <div class="media media--single" data-r>
-          {/* the order entry beam piece (the user, 2026-12-17), in place of
-              the chain-to-order loop the case study still plays */}
-          <OrderBeamLoop client:visible />
         </div>
       </a>
     </section>
