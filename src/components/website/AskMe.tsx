@@ -531,6 +531,9 @@ export default function AskMe({
                 ref={input}
                 className="am-input"
                 rows={1}
+                // no send button (the user, 2026-12-17: "remove the button
+                // with the arrow"): Enter sends, and phone keyboards say so
+                enterKeyHint="send"
                 value={draft}
                 placeholder={copy.placeholder}
                 aria-describedby={over ? "am-count" : undefined}
@@ -556,16 +559,6 @@ export default function AskMe({
                   {draft.length}/{MAX}
                 </span>
               )}
-              <button
-                type="submit"
-                className="am-send"
-                aria-label="Send"
-                disabled={busy || !draft.trim() || over}
-              >
-                <svg viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" />
-                </svg>
-              </button>
             </form>
           </motion.section>
         )}

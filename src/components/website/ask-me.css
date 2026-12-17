@@ -122,8 +122,7 @@
   color: var(--w-ink);
   background: rgba(255, 255, 255, 0.06);
 }
-.am-x svg,
-.am-send svg {
+.am-x svg {
   width: calc(16px / var(--zoom, 1));
   height: calc(16px / var(--zoom, 1));
   fill: none;
@@ -328,31 +327,13 @@
 }
 .am-count {
   position: absolute;
-  right: calc(72px / var(--zoom, 1));
+  right: calc(16px / var(--zoom, 1));
   top: calc(-20px / var(--zoom, 1));
   color: rgba(255, 255, 255, 0.3);
   font: 400 calc(12px / var(--zoom, 1))/1 var(--w-font);
 }
 .am-count.is-over {
   color: #ff8a8a;
-}
-.am-send {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: calc(48px / var(--zoom, 1));
-  height: calc(48px / var(--zoom, 1));
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: var(--w-ink);
-  color: var(--w-bg);
-  cursor: pointer;
-  transition: opacity 0.2s ease;
-}
-.am-send:disabled {
-  opacity: 0.25;
-  cursor: default;
 }
 
 .am-sr {
