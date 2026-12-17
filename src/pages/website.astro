@@ -18,6 +18,9 @@ const em = bySlug["edgemobile"];
 const heroLine =
   "Product Designer with 6 years of experience shaping fintech products while focusing on fostering collaboration, pushing limits, and delivering high-impact work.";
 const heroWords = heroLine.split(" ");
+/* a title never breaks inside a hyphenated word ("highest-impact",
+   "income-generating"): its hyphens become non-breaking ones (U+2011) */
+const unbroken = (t: string) => t.replace(/(\w)-(\w)/g, "$1\u2011$2");
 /* two tones, like the reference the user shared on 2026-12-16 ("more
    emphasized"): the opening clause recedes in grey, the payoff is white */
 const heroLead = "Product Designer with 6 years of experience shaping fintech products".split(" ").length;
@@ -109,7 +112,7 @@ const quotes = [
         <div class="project-copy">
           <div class="project-titles">
             <p class="kicker" data-r>{fs.title}</p>
-            <h2 class="project-title" data-r>{fs.summary}</h2>
+            <h2 class="project-title" data-r>{unbroken(fs.summary)}</h2>
           </div>
           <span class="w-pill see" data-r>See project →</span>
         </div>
@@ -131,7 +134,7 @@ const quotes = [
         <div class="project-copy">
           <div class="project-titles">
             <p class="kicker" data-r>{em.title}</p>
-            <h2 class="project-title" data-r>{em.summary}</h2>
+            <h2 class="project-title" data-r>{unbroken(em.summary)}</h2>
           </div>
           <span class="w-pill see" data-r>See project →</span>
         </div>
@@ -162,7 +165,7 @@ const quotes = [
         <div class="project-copy">
           <div class="project-titles">
             <p class="kicker" data-r>{qp.title}</p>
-            <h2 class="project-title" data-r>{qp.summary}</h2>
+            <h2 class="project-title" data-r>{unbroken(qp.summary)}</h2>
           </div>
           <span class="w-pill see" data-r>See project →</span>
         </div>
@@ -368,7 +371,9 @@ const quotes = [
 
   .project {
     display: grid;
-    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    /* an even split, so the 36px titles hold three lines (2026-12-17; it
+       was 0.86 / 1.14, where they ran to four) */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(1.5rem, 1rem + 6cqw, 7rem);
     align-items: center;
     color: inherit;
@@ -379,8 +384,11 @@ const quotes = [
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    /* Framer: kicker + title 8px apart, then 24px to "See project" */
-    gap: 24px;
+    /* grouping on the PDF's spacing scale, on screen: the label sits tight
+       on its title (8, .project-titles), the button stands apart as the
+       action (32) — "re-review the padding to group content better",
+       2026-12-17; it was 10 and 30 */
+    gap: calc(32px / var(--zoom));
     /* sit on the media's bottom edge rather than its middle */
     align-self: end;
   }
@@ -388,7 +396,7 @@ const quotes = [
   .project-titles {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: calc(8px / var(--zoom));
   }
 
   /* The project row's type, from the owner's Taste deck PDF (2026-12-17:
@@ -396,11 +404,14 @@ const quotes = [
      one weight (500), sizes only from its scale (12 14 16 18 20 24 32),
      all on screen (÷ --zoom); hierarchy by ink step, not by hex ("secondary
      is that ink at 60% on dark"); display tracking = (size − 16) × −0.05px.
-     Label 14 at 60%, title 32 / 1.2 tight / −0.8px, button 14 (.w-pill). It
-     was 17.5px caps, 30px / 1.3, and three different trackings. */
+     Label 16 at 60%, title 36 / 1.2 tight / tracking (36 − 16) × −0.05 =
+     −1px, button 14 (.w-pill, the header's size) — all on screen.
+     2026-12-17: "the fonts are slightly small" (they were 14 / 32). 36 is
+     off the PDF's scale (it jumps 32 → 46): the largest size at which every
+     title holds three lines in this column; 40 ran to four. */
   .kicker {
     margin: 0;
-    font-size: calc(14px / var(--zoom));
+    font-size: calc(16px / var(--zoom));
     font-weight: 500;
     line-height: 1.2;
     letter-spacing: 0;
@@ -410,9 +421,9 @@ const quotes = [
   .project-title {
     margin: 0;
     font-weight: 500;
-    font-size: calc(32px / var(--zoom));
+    font-size: calc(36px / var(--zoom));
     line-height: 1.2;
-    letter-spacing: -0.8px;
+    letter-spacing: calc(-1px / var(--zoom));
     text-wrap: balance;
   }
 

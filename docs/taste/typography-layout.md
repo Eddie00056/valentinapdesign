@@ -4,7 +4,7 @@
 > - Hierarchy by role, not hex: one ink in steps — secondary 60% on dark, tertiary 45%, muted 30%; no other greys.
 > - Display tracking tightens as it grows: letter-spacing = (size − 16px) × −0.05.
 > - On this site, sizes are on-screen px (`calc(Npx / var(--zoom))`).
-> Applied so far: the homepage project rows (label 14/500 at 60%, title 32/500/1.2/−0.8px, 24 on phones, button 14/500). Not yet: hero (40px, 50% grey), case-study type, quotes — open in inconsistencies.md.
+> Applied so far: the homepage project rows (label 16/500 at 60%, title 36/500/1.2/−1px, 24 on phones, button 14/500). Not yet: hero (40px, 50% grey), case-study type, quotes — open in inconsistencies.md.
 
 # Typography and layout
 
@@ -38,8 +38,9 @@
 | Hero statement | `.hero .statement` | `clamp(1.75rem, 1.1rem + 2.6cqw, 2.5rem)` (the shared statement size), 500, −0.025em, max 25ch; opening clause in `--w-ink-mute` (`.hw-lead`), payoff white | since 2026-12-16; was 32px regular, one colour |
 | Kicker | `.kicker` | 0.875rem caps | 1.1 / −0.03em |
 | Project title | `.project-title` | `clamp(1.125rem, 1rem + .9cqw, 1.5rem)` / 500 | 1.3 / −0.01em |
-| Project label | `.kicker` | 14px/500 on screen, ink 60%, normal case (PDF) | was 0.875rem caps |
-| Project title | `.project-title` | 32px/500 on screen, 1.2, −0.8px; 24px/−0.4px ≤640 (PDF) | was clamp to 1.5rem, 1.3 |
+| Project label | `.kicker` | 16px/500 on screen, ink 60%, normal case (PDF) | was 0.875rem caps |
+| Project title | `.project-title` | 36px/500 on screen, 1.2, −1px; 24px/−0.4px ≤640; hyphens non-breaking | 36 is off the PDF scale on purpose: largest size that keeps 3 lines; owner: "slightly small" at 32 |
+| Project row grouping | `.project-titles` / `.project-copy` | label→title 8, title→button 32 (on screen, PDF space scale); row columns 1fr / 1fr | was 10 / 30, 0.86 / 1.14 |
 | "See project →" | `.w-pill.see` | the glass pill (14px/500 on screen) | since 2026-12-17; was a 1.25rem text link |
 | Case-study title | `.cs-title` | `clamp(2.25rem, 1.3rem + 4.4cqw, 4.375rem)` / 400, centred | 1.1 / −0.04em |
 | Case-study label | `.cs-label` | 0.9375rem caps | 1.4 / −0.02em |

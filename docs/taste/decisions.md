@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-17 | Website | Project rows up a step: label 16, title 36 (3 lines, even 1fr/1fr split), grouping 8 / 32 on screen, non-breaking hyphens in titles | "i think the fonts are slightly small. also re-review the padding to group content better" |
 | 2026-12-17 | Website | Taste-deck PDF is the type source; project rows rebuilt on it: label 14/500 at 60% ink (no caps), title 32/500/1.2/−0.8px (24 on phones), button 14/500 | "there are too many font types and sizes here. go back to the pdf … fix the multiple styles of font" |
 | 2026-12-17 | Website | "See project →" becomes the glass pill; the pill moves from SiteHeader to Website.astro as `.w-pill`, the site's one button | "replace these links with the new buttons we have" |
 | 2026-12-17 | Website (all pages) | Dark glass is the house treatment for every dark container, one definition in Website.astro: homepage EdgeMobile cards, Questrade Pro frame, quotes, case-study bento darks, before/after figures, dark panels, loop frame, gallery tiles, Level 2 hero, chat panel | "save this as the treatment for the dark containers. now apply this to all the containers on this website. make this consistent across all pages" |
