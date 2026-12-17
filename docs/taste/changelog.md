@@ -2,6 +2,7 @@
 
 ## 2026-12-17
 
+- Homepage project rows: button 24 under the title's baseline; label/title gap unchanged (decisions.md).
 - Homepage project order: Questrade Pro second, EdgeMobile third.
 - Homepage Questrade Pro card → order entry beam (OrderBeamLoop.tsx; decisions.md).
 - BeamOnce (beamring/) added: the one-lap arrival beam, shared by order-entry-beam and the homepage chain loop (components.md, decisions.md).

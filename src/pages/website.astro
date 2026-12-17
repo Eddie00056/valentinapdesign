@@ -386,11 +386,15 @@ const quotes = [
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    /* grouping on the PDF's spacing scale, on screen: the label sits tight
-       on its title (8, .project-titles), the button stands apart as the
-       action (32) — "re-review the padding to group content better",
-       2026-12-17; it was 10 and 30 */
-    gap: calc(32px / var(--zoom));
+    /* grouping on the PDF's spacing scale, on screen: the label 8 over its
+       title, box to box (.project-titles — the user preferred it to 12 by
+       the ink, 2026-12-17: "the spacing we had here before was better"),
+       and the button 24 under the title's last BASELINE: the title's
+       bottom is trimmed to it (text-box, below), as its line-height left
+       ~12px of air there and the button read 44 away ("there is still
+       some weird spacing between the button and the titles"; 32 from the
+       baseline still read loose — "its this that needs to be fixed") */
+    gap: calc(24px / var(--zoom));
     /* sit on the media's bottom edge rather than its middle */
     align-self: end;
   }
@@ -399,6 +403,11 @@ const quotes = [
     display: flex;
     flex-direction: column;
     gap: calc(8px / var(--zoom));
+  }
+  /* the title's last line box trimmed to its baseline, the top left as it
+     was (where unsupported, the button sits box to box, a little looser) */
+  .project-title {
+    text-box: trim-end cap alphabetic;
   }
 
   /* The project row's type, from the owner's Taste deck PDF (2026-12-17:
