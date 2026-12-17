@@ -77,10 +77,16 @@
   padding: 14px 12px 14px 20px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.07); /* on the frost: --w-line's #1e1e1e as a white */
 }
+/* Type: the site's scale (the Taste deck PDF, docs/taste/typography-
+   layout.md), in on-screen px like the header and the project rows (the
+   user, 2026-12-17: "align the font style and size here to the font on the
+   other pages"): title 18/500, answers 16/400 at 1.5, chips, tabs and
+   links 14, the counter 12; ink in the three steps (60 / 45 / 30%). */
 .am-title {
   margin: 0;
   color: var(--w-ink);
-  font: 500 15px/1.2 var(--w-font);
+  font: 500 calc(18px / var(--zoom, 1))/1.2 var(--w-font);
+  letter-spacing: calc(-0.1px / var(--zoom, 1));
 }
 .am-tools {
   display: flex;
@@ -142,10 +148,10 @@
   margin: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  font: 400 14.5px/1.55 var(--w-font);
+  font: 400 calc(16px / var(--zoom, 1))/1.5 var(--w-font);
 }
 .am-msg.is-assistant {
-  color: var(--w-ink-soft);
+  color: rgba(255, 255, 255, 0.6);
 }
 .am-msg.is-user {
   max-width: 85%;
@@ -155,7 +161,7 @@
   color: var(--w-ink);
 }
 .am-msg.is-note {
-  color: var(--w-ink-mute);
+  color: rgba(255, 255, 255, 0.45);
 }
 .am-caret {
   display: inline-block;
@@ -190,13 +196,13 @@
   padding: 4px 0;
   border: 0;
   background: none;
-  color: var(--w-ink-faint);
-  font: 500 12px/1.2 var(--w-font);
+  color: rgba(255, 255, 255, 0.45);
+  font: 500 calc(14px / var(--zoom, 1))/1.2 var(--w-font);
   cursor: pointer;
   transition: color 0.2s ease;
 }
 .am-tab:hover {
-  color: var(--w-ink-soft);
+  color: rgba(255, 255, 255, 0.6);
 }
 .am-tab[aria-selected="true"] {
   color: var(--w-ink);
@@ -228,8 +234,8 @@
   border-radius: 999px;
   background: none;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-  color: var(--w-ink-soft);
-  font: 400 12.5px/1.3 var(--w-font);
+  color: rgba(255, 255, 255, 0.6);
+  font: 400 calc(14px / var(--zoom, 1))/1.2 var(--w-font);
   text-align: left;
   text-decoration: none;
   cursor: pointer;
@@ -259,7 +265,7 @@
   padding: 7px 14px;
   border-radius: 999px;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-  font: 400 13.5px/1.35 var(--w-font);
+  font: 500 calc(14px / var(--zoom, 1))/1.2 var(--w-font);
   text-decoration: none;
   transition: color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -292,12 +298,12 @@
   background: rgba(255, 255, 255, 0.04);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   color: var(--w-ink);
-  font: 400 14.5px/1.4 var(--w-font);
+  font: 400 calc(16px / var(--zoom, 1))/1.5 var(--w-font);
   resize: none;
   box-sizing: border-box;
 }
 .am-input::placeholder {
-  color: var(--w-ink-faint);
+  color: rgba(255, 255, 255, 0.3);
 }
 .am-input:focus-visible {
   outline: none;
@@ -310,8 +316,8 @@
   position: absolute;
   right: 64px;
   top: -20px;
-  color: var(--w-ink-faint);
-  font: 400 11.5px/1 var(--w-font);
+  color: rgba(255, 255, 255, 0.3);
+  font: 400 calc(12px / var(--zoom, 1))/1 var(--w-font);
 }
 .am-count.is-over {
   color: #ff8a8a;
