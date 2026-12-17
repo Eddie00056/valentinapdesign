@@ -89,7 +89,7 @@
      2026-12-17: "add a bit more top and bottom padding"); the right stays
      8, so the close icon keeps the panel's 16 line */
   padding: calc(12px / var(--zoom, 1)) calc(8px / var(--zoom, 1)) calc(12px / var(--zoom, 1)) calc(16px / var(--zoom, 1));
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07); /* on the frost: --w-line's #1e1e1e as a white */
+  /* no divider under the header (the user, 2026-12-17: "remove the divider") */
 }
 /* Type: the site's scale (the Taste deck PDF, docs/taste/typography-
    layout.md), in on-screen px like the header and the project rows (the
@@ -216,6 +216,15 @@
   flex-direction: column;
   gap: calc(12px / var(--zoom, 1));
   margin-top: 0;
+  /* the divider moved here from under the header: between the greeting and
+     the tabs, 24 either side (the user, 2026-12-17) */
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: calc(24px / var(--zoom, 1));
+}
+/* the greeting sits lower: 32 under the header, not 16 ("add more top
+   padding", 2026-12-17) */
+.am-log > .am-msg:first-child {
+  margin-top: calc(16px / var(--zoom, 1));
 }
 .am-tabs {
   display: flex;

@@ -75,7 +75,7 @@ Each sentence leads into the next. A reader who doesn't know every term should s
 - Follow-ups come only from the chip list, the same tab first, and never repeat a question. When everything has been asked, show "Get in touch."
 
 ## Greeting
-Hi, I'm Valentina. I'm still learning, so ask me about my work, how I design, or what I'm looking for next.
+I'm still learning, so ask me about my work, how I design, or what I'm looking for next.
 
 ## Chips and answers
 The chip questions and their exact answers live in one place: chat-copy.json. The panel shows them from there, and the chat reads them from there for typed questions. answers.md holds only the example answers for typed questions.
