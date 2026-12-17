@@ -496,6 +496,7 @@ export function ChainLoop({
   ground = GROUND,
   mode = "pair",
   ticketUi = false,
+  fakes = false,
   quote,
 }: {
   ground?: string;
@@ -504,6 +505,11 @@ export function ChainLoop({
   mode?: "pair" | "screen";
   /** the new ticket UI (the presentation's), without its ?ticket-ui */
   ticketUi?: boolean;
+  /** "screen" only: the workspace's other widgets round the pair, as the
+      deck's slide 51 asks with ?fakes — here without it, so the case study
+      shows them playing itself (the user, 2026-12-17: "the goal is to add
+      the other widgets") */
+  fakes?: boolean;
   /** the instrument to quote, unless the page's URL asks for one */
   quote?: Quote;
 } = {}) {
@@ -580,7 +586,7 @@ export function ChainLoop({
     const timers: number[] = [];
     timersOf.current.set(key, timers);
     const start = () => {
-      if (mode === "screen" && asked("fakes")) addFakes(d, geo, timers);
+      if (mode === "screen" && (fakes || asked("fakes"))) addFakes(d, geo, timers);
       setCopies((cs) => cs.map((c) => (c.key === key ? { ...c, shown: true } : c)));
       /* the copy before this one goes once the fade has finished */
       timers.push(
