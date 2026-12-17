@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as KeyEvt } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
 import SantaSkate from "./SantaSkate.tsx";
 import "./ask-me.css";
 
@@ -169,6 +169,9 @@ export default function AskMe({
     const html = document.documentElement;
     // a restored page keeps its room until the panel is back
     if (!open && restoring.current) return;
+    // closing: the header pill stays hidden until the panel has folded back
+    // into it (onExitComplete)
+    if (!open && html.classList.contains("am-open")) html.classList.add("am-morphing");
     html.classList.toggle("am-open", open);
     try {
       if (open && window.matchMedia(SIDE).matches) sessionStorage.setItem(OPEN, "1");
@@ -197,6 +200,32 @@ export default function AskMe({
   // right edge, in step with the page making room (ask-me.css)
   const side =
     typeof window !== "undefined" && window.matchMedia("(min-width: 641px)").matches;
+
+  // The morph (the user, 2026-12-17: "morph from the button to the side
+  // panel and the button become the X button"): the side panel opens out of
+  // the header's Ask Valentina pill — a clip the pill's shape, over the
+  // pill, growing to the full panel as its corners square off — and closes
+  // back into it. The pill sits in the panel's top-right corner, where the
+  // close ✕ lands. Measured each render, in the panel's own px (screen px ÷
+  // the desktop zoom), with the page's push added back, so it always meets
+  // the pill where it sits once the page is back in place.
+  const pillShape = () => {
+    if (!side || reduce || typeof window === "undefined") return null;
+    const b = opener()?.getBoundingClientRect();
+    if (!b || !b.width) return null;
+    const html = document.documentElement;
+    const z = parseFloat(getComputedStyle(html).getPropertyValue("--zoom")) || 1;
+    const push = (parseFloat(getComputedStyle(document.body).marginRight) || 0) * z;
+    const vw = html.clientWidth; // the window, whatever the page's push
+    const vh = window.innerHeight;
+    const pw = 420; // the panel's on-screen width (--am-side)
+    const left = b.left + push - (vw - pw);
+    const right = vw - (b.right + push);
+    if (left < 0 || right < 0) return null;
+    const px = (n: number) => `${(n / z).toFixed(2)}px`;
+    return `inset(${px(b.top)} ${px(right)} ${px(vh - b.bottom)} ${px(left)} round ${px(b.height / 2)})`;
+  };
+  const shape = pillShape();
 
   // focus the field on open; Escape closes and hands focus back to the opener
   useEffect(() => {
@@ -395,7 +424,10 @@ export default function AskMe({
 
   return (
     <div className="am">
-      <AnimatePresence>
+      <AnimatePresence
+        custom={shape}
+        onExitComplete={() => document.documentElement.classList.remove("am-morphing")}
+      >
         {open && (
           <motion.section
             key="panel"
@@ -404,27 +436,36 @@ export default function AskMe({
             role="dialog"
             aria-modal="false"
             aria-labelledby="am-title"
-            initial={
-              restoring.current
-                ? false
-                : reduce
-                ? { opacity: 0 }
-                : side
-                  ? { x: "100%" }
-                  : { opacity: 0, y: 10, scale: 0.98 }
+            custom={shape}
+            variants={{
+              shut: (c: string | null) =>
+                c
+                  ? { clipPath: c, "--am-fade": 0 }
+                  : reduce
+                    ? { opacity: 0 }
+                    : side
+                      ? { x: "100%" }
+                      : { opacity: 0, y: 10, scale: 0.98 },
+              shown: (c: string | null) =>
+                c
+                  ? { clipPath: "inset(0px 0px 0px 0px round 0px)", "--am-fade": 1 }
+                  : side && !reduce
+                    ? { x: 0 }
+                    : { opacity: 1, y: 0, scale: 1 },
+            } as Variants}
+            initial={restoring.current ? false : "shut"}
+            animate="shown"
+            exit="shut"
+            transition={
+              shape
+                ? {
+                    clipPath: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+                    "--am-fade": open
+                      ? { duration: 0.24, delay: 0.16, ease: "linear" }
+                      : { duration: 0.14, ease: "linear" },
+                  }
+                : { duration: reduce ? 0 : side ? 0.36 : 0.22, ease: [0.22, 1, 0.36, 1] }
             }
-            animate={side && !reduce ? { x: 0 } : { opacity: 1, y: 0, scale: 1 }}
-            exit={
-              reduce
-                ? { opacity: 0 }
-                : side
-                  ? { x: "100%" }
-                  : { opacity: 0, y: 8, scale: 0.98 }
-            }
-            transition={{
-              duration: reduce ? 0 : side ? 0.36 : 0.22,
-              ease: [0.22, 1, 0.36, 1],
-            }}
           >
             <header className="am-head">
               <h2 id="am-title" className="am-title">

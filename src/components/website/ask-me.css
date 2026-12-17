@@ -73,6 +73,12 @@
   overflow: hidden;
   transform-origin: bottom right;
 }
+/* the morph fades the panel's content in once it has grown out of the
+   pill (--am-fade, set by AskMe.tsx; 1 when there's no morph) */
+.am-panel > * {
+  opacity: var(--am-fade, 1);
+}
+
 .am-head {
   display: flex;
   align-items: center;
