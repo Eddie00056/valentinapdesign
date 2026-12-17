@@ -102,13 +102,18 @@ const P = "/website/video"; // shared prototype clips from the homepage
 
   <script>
     import { initReveal } from "../../components/website/reveal";
+    // now and on every in-site page load (the router runs a module once)
     initReveal();
+    document.addEventListener("astro:page-load", initReveal);
 
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const still = () => {
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       document.querySelectorAll("video").forEach((v) => {
         v.removeAttribute("autoplay");
         v.pause();
       });
-    }
+    };
+    still();
+    document.addEventListener("astro:page-load", still);
   </script>
 </Website>

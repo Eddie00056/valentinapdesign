@@ -15,6 +15,9 @@ export function initReveal() {
   if (!document.documentElement.classList.contains("reveal-on")) return;
 
   document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((group) => {
+    // once per group: with the in-site router this runs on every page load
+    if (group.dataset.revealBound !== undefined) return;
+    group.dataset.revealBound = "";
     inView(
       group,
       () => {

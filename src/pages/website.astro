@@ -203,7 +203,9 @@ const quotes = [
 
   <script>
     import { initReveal } from "../components/website/reveal";
+    // now and on every in-site page load (the router runs a module once)
     initReveal();
+    document.addEventListener("astro:page-load", initReveal);
   </script>
 
   <script>
@@ -212,7 +214,13 @@ const quotes = [
        finished line first; <noscript> and reduced motion show it outright. */
     import { animate, stagger } from "motion";
 
-    const words = document.querySelectorAll<HTMLElement>(".hero-statement .hw");
+    const playHero = () => {
+    const line = document.querySelector<HTMLElement>(".hero-statement");
+    // once per arrival: the router runs this module once, so it listens for
+    // each page load, and the line marks itself played
+    if (!line || line.dataset.played !== undefined) return;
+    line.dataset.played = "";
+    const words = line.querySelectorAll<HTMLElement>(".hw");
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       words.forEach((w) => (w.style.opacity = ""));
     } else {
@@ -230,16 +238,23 @@ const quotes = [
         },
       );
     }
+    };
+    playHero();
+    document.addEventListener("astro:page-load", playHero);
   </script>
 
   <script>
-    // Respect reduced-motion: freeze the project loops on the first frame.
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // Respect reduced-motion: freeze the project loops on the first frame
+    // (on every page load, for the in-site router).
+    const still = () => {
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       document.querySelectorAll("video").forEach((v) => {
         v.removeAttribute("autoplay");
         v.pause();
       });
-    }
+    };
+    still();
+    document.addEventListener("astro:page-load", still);
   </script>
 
 </Website>

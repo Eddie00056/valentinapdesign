@@ -74,17 +74,23 @@ import ValentinaLLM from "./ValentinaLLM.tsx";
 
   /* Arriving at /website#projects from another page: the browser jumps
      before the hero has settled, and lands short. Jump again once it has. */
-  if (location.hash === "#projects") {
-    const land = () => toProjects("instant" as ScrollBehavior);
-    /* again a beat later: the page transition and late layout can still
-       move it once */
-    const twice = () => {
-      setTimeout(land, 50);
-      setTimeout(land, 700);
-    };
-    if (document.readyState === "complete") twice();
-    else window.addEventListener("load", twice, { once: true });
-  }
+  /* on a full load and on every in-site page load (the router runs this
+     module once) */
+  const landOnProjects = () => {
+    if (location.hash === "#projects") {
+      const land = () => toProjects("instant" as ScrollBehavior);
+      /* again a beat later: the page transition and late layout can still
+         move it once */
+      const twice = () => {
+        setTimeout(land, 50);
+        setTimeout(land, 700);
+      };
+      if (document.readyState === "complete") twice();
+      else window.addEventListener("load", twice, { once: true });
+    }
+  };
+  landOnProjects();
+  document.addEventListener("astro:page-load", landOnProjects);
 </script>
 
 <style>
