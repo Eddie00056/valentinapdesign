@@ -122,9 +122,11 @@
 
 /* the beam: one lap, once. BeamRing spins its arc forever at a constant
    speed; here the arc stays still until the ticket is down
-   (data-beam="on"), then turns once on an ease-out (quick away, slowing
-   into the end) while the light rises fast and dissolves over the slow end
-   of the lap, so it settles rather than cuts. 3s = BEAM_RUN_S. */
+   (data-beam="on"), then turns once on an even ease-in-out — the sine
+   curve: it gathers speed as gently as it sheds it, so it neither leaps
+   off nor crawls home (the ease-out it replaced did both: "starts too fast
+   and then it finishes too slow"). The light rises over the first 15% and
+   dissolves over the last 30%, as the lap slows. 3s = BEAM_RUN_S. */
 .oeb-ticket .beam-arc {
   animation: none;
 }
@@ -133,7 +135,7 @@
   opacity: 0;
 }
 .oeb-ticket[data-beam="on"] .beam-arc {
-  animation: oeb-turn 3s cubic-bezier(0.3, 0.45, 0.25, 1) forwards;
+  animation: oeb-turn 3s cubic-bezier(0.37, 0, 0.63, 1) forwards;
 }
 .oeb-ticket[data-beam="on"] .beam-clip {
   animation: oeb-beam 3s linear forwards;
@@ -152,13 +154,14 @@
 @keyframes oeb-beam {
   0% {
     opacity: 0;
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
   }
-  8% {
+  15% {
     opacity: 1;
   }
-  45% {
+  70% {
     opacity: 1;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
   }
   100% {
     opacity: 0;
@@ -167,13 +170,14 @@
 @keyframes oeb-glow {
   0% {
     opacity: 0;
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
   }
-  8% {
+  15% {
     opacity: var(--beam-glow-opacity);
   }
-  45% {
+  70% {
     opacity: var(--beam-glow-opacity);
-    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
   }
   100% {
     opacity: 0;

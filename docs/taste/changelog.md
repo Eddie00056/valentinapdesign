@@ -2,6 +2,7 @@
 
 ## 2026-12-17
 
+- Order entry beam: symmetric ease on the lap (decisions.md).
 - Order entry beam: lap 3s (decisions.md).
 - Order entry beam: the lap eases out and dissolves (decisions.md).
 - Order entry beam: one turn of the beam (decisions.md).

@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-17 | Trading UI (gallery) | Order entry beam: the lap on an even sine ease-in-out (cubic-bezier(.37,0,.63,1)) instead of the ease-out; light up over the first 15%, out over the last 30% | "it starts too fast and then it finishes too slow. the transition isnt smooth enough" |
 | 2026-12-17 | Trading UI (gallery) | Order entry beam: the lap lasts 3s (was 2.4); loop 7s | "can you change it to 3seconds?" |
 | 2026-12-17 | Trading UI (gallery) | Order entry beam: the one lap plays once on an ease-out (2.4s) instead of a linear spin cut short, the light dissolving as it slows; loop 6.4s | "now the animation stops too abruptly in the end" |
 | 2026-12-17 | Trading UI (gallery) | Order entry beam: the beam goes round once, not twice, fading out as the turn ends; loop now 5.6s | "can you get it to only make one loop. looks like there are two loops right now" |
