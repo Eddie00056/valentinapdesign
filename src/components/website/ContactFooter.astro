@@ -5,16 +5,17 @@
 
 <section id="contact" class="w-wrap contact" data-reveal>
   <h2 class="contact-title" data-r>Currently looking for new roles</h2>
-  <!-- the site's one button (.w-pill, Website.astro), as in the header:
-       the email copies itself with the header Contact's toast
-       (.contact-copy, SiteHeader.astro), the number dials, LinkedIn opens -->
+  <!-- links, not pills (the user, 2026-12-17: "i just want to have them
+       as links rather than chips"), in the pills' type: the email copies
+       itself with the header Contact's toast (.contact-copy,
+       SiteHeader.astro), the number dials, LinkedIn opens -->
   <p class="contact-line" data-r>
-    <button type="button" class="w-pill contact-copy" data-email="valeapad@gmail.com"
+    <button type="button" class="c-link contact-copy" data-email="valeapad@gmail.com"
       >valeapad@gmail.com</button
     >
-    <a class="w-pill" href="tel:+19292716949">929-271-6949</a>
+    <a class="c-link" href="tel:+19292716949">929-271-6949</a>
     <a
-      class="w-pill"
+      class="c-link"
       href="https://www.linkedin.com/in/valentinapadure"
       target="_blank"
       rel="noopener">LinkedIn ↗</a
@@ -46,9 +47,8 @@
   /* The site's type and spacing (2026-12-17, the user: "the footer doesn't
      seem aligned with what we do in the rest of the website"): the heading
      is a project title (website.astro .project-title — 36 / 500 / 1.2,
-     −1px, 24 on phones, all on screen), and its contacts are the header's
-     pills, 10 apart, 32 under the heading's last baseline (its bottom
-     trimmed, as the project rows'). It was 400 at its own clamp, with
+     −1px, 24 on phones, all on screen), its bottom trimmed to the
+     baseline, as the project rows'. It was 400 at its own clamp, with
      underlined links between dots. */
   .contact-title {
     margin: 0;
@@ -60,12 +60,39 @@
     text-box: trim-end cap alphabetic;
   }
 
+  /* the links in the pills' type (.w-pill: 14 / 500 on screen), 24 apart;
+     the line trimmed to its cap height, so the 24 under the heading runs
+     from its baseline to the links' capitals */
   .contact-line {
-    margin: calc(32px / var(--zoom)) 0 0;
+    margin: calc(24px / var(--zoom)) 0 0;
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: calc(10px / var(--zoom));
+    align-items: baseline;
+    column-gap: calc(24px / var(--zoom));
+    row-gap: calc(12px / var(--zoom));
+    font: 500 calc(14px / var(--zoom)) / 1.2 var(--w-font);
+    text-box: trim-both cap alphabetic;
+  }
+
+  .c-link {
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--w-ink);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 1px;
+    cursor: pointer;
+    transition: text-decoration-color 0.18s ease;
+  }
+
+  .c-link:hover,
+  .c-link:focus-visible {
+    text-decoration-color: currentColor;
   }
 
   @media (max-width: 640px) {
