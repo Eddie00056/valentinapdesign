@@ -271,10 +271,7 @@ export default function SantaSkate() {
       ctx.beginPath();
       curve(backs);
       ctx.stroke();
-      ctx.strokeStyle = "rgba(245, 250, 255, 0.30)";
-      ctx.beginPath();
-      curve(lips);
-      ctx.stroke();
+      // no bright lip line: it read as "that weird line in the middle" (2026-12-17)
       const glassAt = (x: number, f: number) => {
         const l = lipAt(x);
         const b = backAt(x, l);
