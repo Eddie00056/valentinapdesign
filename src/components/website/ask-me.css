@@ -88,7 +88,8 @@
   /* 12 above and below (56 tall): at 8 the title looked crammed (the user,
      2026-12-17: "add a bit more top and bottom padding"); the right stays
      8, so the close icon keeps the panel's 16 line */
-  padding: calc(12px / var(--zoom, 1)) calc(8px / var(--zoom, 1)) calc(12px / var(--zoom, 1)) calc(16px / var(--zoom, 1));
+  /* 20 on top, not 12: the content a touch lower (the user, 2026-12-17) */
+  padding: calc(20px / var(--zoom, 1)) calc(8px / var(--zoom, 1)) calc(12px / var(--zoom, 1)) calc(16px / var(--zoom, 1));
   /* no divider under the header (the user, 2026-12-17: "remove the divider") */
 }
 /* Type: the site's scale (the Taste deck PDF, docs/taste/typography-
