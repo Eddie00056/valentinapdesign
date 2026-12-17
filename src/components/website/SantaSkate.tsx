@@ -113,7 +113,7 @@ export default function SantaSkate() {
     // blocks). `frost` is its texture, drawn once; `mk` holds the skate marks
     // — empty when a run starts ("no one has skated on top of it"), cut in
     // as he skates, kept for the run, melted away in the pause.
-    let frost: HTMLCanvasElement | null = null;
+    let frost: HTMLCanvasElement | null = null; // the ice texture, on 2px cells
     let mk: HTMLCanvasElement | null = null;
     let mkx: CanvasRenderingContext2D | null = null;
     let markAlpha = 1;
@@ -137,27 +137,103 @@ export default function SantaSkate() {
         x?.scale(dpr, dpr);
         return [c, x] as const;
       };
-      // the frost: soft milky patches and a very fine grain, over the whole
-      // strip; the ice's shape clips it each frame
-      const [fc, fx] = layer();
-      frost = fc;
-      if (fx) {
+      // The ice texture, after the user's references (frozen ice, frost on a
+      // window, 2026-12-17: "try something like this but slightly
+      // pixelated"): a mottled blue-grey surface — dark blotches, pale
+      // patches — in a few flat tones on 2px cells, and feathery frost ferns
+      // growing in from the back. Drawn once on the coarse grid; scaled up
+      // without smoothing, so it's a little pixelated, while the slab's
+      // outline stays smooth.
+      const C = 2;
+      const tw = Math.ceil(w / C) + 1;
+      const th = Math.ceil(h / C) + 1;
+      const tc = document.createElement("canvas");
+      tc.width = tw;
+      tc.height = th;
+      const tx = tc.getContext("2d");
+      frost = tc;
+      if (tx) {
         let seed = 11;
         const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-        for (let i = 0; i < Math.round(w / 9); i++) {
-          const x = rnd() * w;
-          const y = yb - 40 + rnd() * 52;
-          const r = 8 + rnd() * 22;
-          const g = fx.createRadialGradient(x, y, 0, x, y, r);
-          g.addColorStop(0, `rgba(235, 244, 255, ${0.03 + rnd() * 0.04})`);
-          g.addColorStop(1, "rgba(235, 244, 255, 0)");
-          fx.fillStyle = g;
-          fx.fillRect(x - r, y - r, r * 2, r * 2);
+        // value noise: a random lattice, smoothly blended, three octaves
+        const lat = (cell: number) => {
+          const gw = Math.ceil(tw / cell) + 2;
+          const gh = Math.ceil(th / cell) + 2;
+          const g = Array.from({ length: gw * gh }, rnd);
+          return (x: number, y: number) => {
+            const fx0 = x / cell;
+            const fy0 = y / cell;
+            const x0 = Math.floor(fx0);
+            const y0 = Math.floor(fy0);
+            const u = (fx0 - x0) ** 2 * (3 - 2 * (fx0 - x0));
+            const v = (fy0 - y0) ** 2 * (3 - 2 * (fy0 - y0));
+            const at = (a: number, b: number) => g[b * gw + a];
+            const top = at(x0, y0) + (at(x0 + 1, y0) - at(x0, y0)) * u;
+            const bot = at(x0, y0 + 1) + (at(x0 + 1, y0 + 1) - at(x0, y0 + 1)) * u;
+            return top + (bot - top) * v;
+          };
+        };
+        const n1 = lat(16);
+        const n2 = lat(6);
+        const n3 = lat(2.5);
+        // the tones, dark blotch → pale patch: [r, g, b, alpha]
+        const tones = [
+          [56, 88, 114, 0.5],
+          [90, 124, 150, 0.42],
+          [126, 160, 182, 0.36],
+          [168, 196, 214, 0.36],
+          [212, 230, 242, 0.42],
+        ];
+        const img = tx.createImageData(tw, th);
+        const d = img.data;
+        const put = (x: number, y: number, t: number[]) => {
+          if (x < 0 || y < 0 || x >= tw || y >= th) return;
+          const k = (y * tw + x) * 4;
+          d[k] = t[0];
+          d[k + 1] = t[1];
+          d[k + 2] = t[2];
+          d[k + 3] = Math.round(t[3] * 255);
+        };
+        for (let y = 0; y < th; y++) {
+          for (let x = 0; x < tw; x++) {
+            const n = 0.5 * n1(x, y) + 0.32 * n2(x, y) + 0.18 * n3(x, y);
+            let t = n < 0.36 ? 0 : n < 0.46 ? 1 : n < 0.58 ? 2 : n < 0.68 ? 3 : 4;
+            // the dark speckle the reference is full of
+            if (t > 0 && t < 3 && n3(x, y) < 0.16) t = 0;
+            put(x, y, tones[t]);
+          }
         }
-        for (let i = 0; i < (w * 60) / 70; i++) {
-          fx.fillStyle = `rgba(240, 246, 255, ${0.015 + rnd() * 0.03})`;
-          fx.fillRect(rnd() * w, yb - 45 + rnd() * 60, 0.5, 0.5);
+        // frost ferns: a stem growing down and across, side branches off it
+        // at a slant, shorter toward the tip
+        const pale = [232, 242, 250, 0.5];
+        const soft = [200, 220, 236, 0.3];
+        const branch = (x: number, y: number, a: number, len: number, depth: number) => {
+          for (let i = 0; i < len; i++) {
+            const px = Math.round(x + Math.cos(a) * i);
+            const py = Math.round(y + Math.sin(a) * i);
+            put(px, py, i < len * 0.6 ? pale : soft);
+            if (depth > 0 && i > 1 && i % 2 === 0) {
+              const l = Math.max(1, Math.round((len - i) * 0.55));
+              branch(px, py, a - 0.9, l, depth - 1);
+              branch(px, py, a + 0.9, l, depth - 1);
+            }
+          }
+        };
+        const yt = Math.round((yb - 30) / C);
+        // in loose clusters, at odd heights and angles, never a row
+        for (let x = 6; x < tw; x += 26 + Math.floor(rnd() * 34)) {
+          const k = 1 + Math.floor(rnd() * 3);
+          for (let j = 0; j < k; j++) {
+            branch(
+              x + Math.floor(rnd() * 10),
+              yt + Math.floor(rnd() * 8),
+              (rnd() < 0.5 ? 0.35 : 2.3) + rnd() * 0.5,
+              4 + Math.floor(rnd() * 6),
+              rnd() < 0.5 ? 1 : 2,
+            );
+          }
         }
+        tx.putImageData(img, 0, 0);
       }
       const [mc, mx] = layer();
       mk = mc;
@@ -247,13 +323,17 @@ export default function SantaSkate() {
       for (let i = xs.length - 1; i >= 0; i--) ctx.lineTo(xs[i], lips[i]);
       ctx.closePath();
       ctx.clip();
+      if (frost) {
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(frost, 0, 0, frost.width * 2, frost.height * 2);
+      }
+      // brighter toward the lip, as the light catches the near ice
       const face = ctx.createLinearGradient(0, hi, 0, lo2);
-      face.addColorStop(0, "rgba(225, 236, 255, 0.035)");
-      face.addColorStop(0.6, "rgba(225, 236, 255, 0.075)");
-      face.addColorStop(1, "rgba(225, 236, 255, 0.11)");
+      face.addColorStop(0, "rgba(10, 14, 20, 0.25)");
+      face.addColorStop(0.55, "rgba(225, 236, 255, 0)");
+      face.addColorStop(1, "rgba(225, 236, 255, 0.10)");
       ctx.fillStyle = face;
       ctx.fillRect(0, hi - 2, w, lo2 - hi + 4);
-      if (frost) ctx.drawImage(frost, 0, 0, w, h);
       // soft diagonal shine streaks, fixed in the ice
       ctx.lineCap = "round";
       for (let x = 30; x < w; x += 70) {
@@ -288,8 +368,8 @@ export default function SantaSkate() {
       ctx.lineTo(0, h);
       ctx.closePath();
       const front = ctx.createLinearGradient(0, lo2 - 14, 0, h);
-      front.addColorStop(0, "rgba(225, 236, 255, 0.10)");
-      front.addColorStop(1, "rgba(225, 236, 255, 0.01)");
+      front.addColorStop(0, "rgba(120, 150, 172, 0.26)");
+      front.addColorStop(1, "rgba(120, 150, 172, 0.01)");
       ctx.fillStyle = front;
       ctx.fill();
       // the edges: a soft-lit back edge, a bright lip with a soft glow
