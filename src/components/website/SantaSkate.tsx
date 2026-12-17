@@ -120,7 +120,8 @@ export default function SantaSkate() {
     let fl: HTMLCanvasElement | null = null;
     let flx: CanvasRenderingContext2D | null = null;
     const size = () => {
-      cv.style.bottom = `${form.offsetHeight}px`;
+      // just above the question bar, wherever the panel's padding puts it
+      cv.style.bottom = `${panel.clientHeight - form.offsetTop}px`;
       const r = cv.getBoundingClientRect(); // on-screen px (the page is zoomed)
       const dpr = window.devicePixelRatio || 1;
       w = r.width;

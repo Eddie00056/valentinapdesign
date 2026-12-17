@@ -460,8 +460,49 @@
   }
 }
 @media (min-width: 1024px) {
+  /* the page makes room on the morph's own curve and time */
   body {
-    transition: margin-right 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: margin-right 0.6s cubic-bezier(0.86, 0, 0.07, 1);
+  }
+  /* The open panel is a card inset 10 from the window's top, right and
+     bottom, corners 20 (the user's morph spec, 2026-12-17); the clip draws
+     it (AskMe.tsx animates the variables), and the same 10 inside keeps the
+     content clear of the clipped edge. */
+  .am-panel {
+    padding: calc(10px / var(--zoom, 1)) calc(10px / var(--zoom, 1)) calc(10px / var(--zoom, 1)) 0;
+  }
+  .am-panel.is-morph {
+    clip-path: inset(var(--ct) var(--cr) var(--cb) var(--cl) round var(--crad));
+  }
+  /* a restored panel, before the variables are set */
+  .am-panel:not(.is-morph) {
+    clip-path: inset(calc(10px / var(--zoom, 1)) calc(10px / var(--zoom, 1)) calc(10px / var(--zoom, 1)) 0 round calc(20px / var(--zoom, 1)));
+  }
+  .am-panel::after {
+    display: none; /* the card's edge is the clip now */
+  }
+  .am-santa {
+    right: calc(10px / var(--zoom, 1));
+  }
+  /* the page behind, dimmed; still usable */
+  .am-dim {
+    position: fixed;
+    inset: 0;
+    z-index: 39;
+    background: rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+  }
+  /* the content, once the panel is mostly open: each part fades in (0.5s)
+     and rises 1rem (0.6s), 0.08s apart, from 0.36s */
+  .am-panel.is-intro .am-rv {
+    animation:
+      am-rv-fade 0.5s cubic-bezier(0.215, 0.61, 0.355, 1) backwards,
+      am-rv-rise 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
+    animation-delay: calc(0.36s + var(--i, 0) * 0.08s);
+  }
+  /* the close ✕ grows in where the pill was, from 0.2s over 0.4s */
+  .am-panel.is-intro [data-close] {
+    animation: am-x-pop 0.4s cubic-bezier(0.215, 0.61, 0.355, 1) 0.2s backwards;
   }
   html.am-open body {
     margin-right: var(--am-side);
@@ -474,6 +515,21 @@
 @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
   body {
     transition: none;
+  }
+}
+@keyframes am-rv-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes am-rv-rise {
+  from {
+    transform: translateY(1rem);
+  }
+}
+@keyframes am-x-pop {
+  from {
+    transform: scale(0);
   }
 }
 @media (min-width: 641px) and (max-width: 1023px) {
