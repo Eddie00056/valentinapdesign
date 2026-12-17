@@ -536,6 +536,10 @@ export default function AskMe({
                     {tabs[sel].chips.map((c) => (
                       <li key={c.q}>
                         <button type="button" className="am-chip" onClick={() => ask(c.q)}>
+                          <svg className="am-chip-arrow" viewBox="0 0 12 12" aria-hidden="true">
+                            {/* ↳, after the user's reference */}
+                            <path d="M3 1.5v5.5h6.5M7 4.5l2.5 2.5L7 9.5" />
+                          </svg>
                           {c.q}
                         </button>
                       </li>
@@ -555,6 +559,10 @@ export default function AskMe({
                     follow.map((c) => (
                       <li key={c.q}>
                         <button type="button" className="am-chip" onClick={() => ask(c.q)}>
+                          <svg className="am-chip-arrow" viewBox="0 0 12 12" aria-hidden="true">
+                            {/* ↳, after the user's reference */}
+                            <path d="M3 1.5v5.5h6.5M7 4.5l2.5 2.5L7 9.5" />
+                          </svg>
                           {c.q}
                         </button>
                       </li>

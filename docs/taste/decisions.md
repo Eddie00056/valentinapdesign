@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-17 | Website (chat) | Suggested questions are text rows led by a drawn ↳ hook arrow (12px, 40% white, 70% + 2px nudge on hover), not outlined pills; 14px at 60% white, 32 tall, 4 apart, on the 16 line with the greeting. Rejected: a trailing → | "i want to have arrows rather than the pills" + reference "↳ What projects have you worked on?" |
 | 2026-12-17 | Website (chat) | Chat header top padding 20 (was 12), so the title + greeting group and everything below sit 8px lower | "i want the content to be pushed slightly lower" |
 | 2026-12-17 | Website (chat) | Title and greeting are one group: the greeting's box starts 21px under the title's (16 under the header box); the divider + tabs keep 24 either side below | "this content is grouped. bring these closer to each other" |
 | 2026-12-17 | Website (chat) | The greeting sits 32 under the header (was 16); the hairline divider sits between the greeting and the tabs, 24 either side | "move this lower. add more top padding. and have the divider between this and the different tabs" |
