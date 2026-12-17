@@ -82,7 +82,9 @@ const canonical = new URL(
   </head>
   <body>
     <slot />
-    {showAssistant && <AskMe client:load copy={chatCopy} projects={ASSISTANT_PROJECTS} />}
+    {/* carried over live from page to page by the router (ClientRouter,
+         homepage-topbar): the open panel and its conversation stay put */}
+    {showAssistant && <AskMe client:load transition:persist="ask-me" copy={chatCopy} projects={ASSISTANT_PROJECTS} />}
   </body>
 </html>
 

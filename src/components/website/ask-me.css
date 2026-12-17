@@ -45,6 +45,9 @@
 
 /* the panel */
 .am-panel {
+  /* its own layer in the page transition: it stays still while the next
+     page rises under it (page-transition.css), carried over live */
+  view-transition-name: am-panel;
   display: flex;
   flex-direction: column;
   width: 380px;
@@ -611,4 +614,15 @@
   .am-chips.is-next {
     animation: none;
   }
+}
+
+/* the panel through a page change: no animation of its own, just the live
+   panel on top while the new page rises */
+::view-transition-group(am-panel),
+::view-transition-old(am-panel),
+::view-transition-new(am-panel) {
+  animation: none;
+}
+::view-transition-old(am-panel) {
+  display: none;
 }
