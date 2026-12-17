@@ -4,7 +4,7 @@ import { caseStudies } from "../data/site";
 import { HoldingsLoop } from "../components/website/HoldingsLoop";
 import { DotField } from "../components/website/DotField";
 import { FracBanner, FracPill } from "../components/website/FracBanner";
-import { ChainLoop } from "../components/website/ChainLoop";
+import { OrderBeamLoop } from "../components/website/OrderBeamLoop";
 import { FracFlowPhone } from "../components/website/FracFlowPhone";
 import SiteHeader from "../components/website/SiteHeader.astro";
 import ContactFooter from "../components/website/ContactFooter.astro";
@@ -170,7 +170,9 @@ const quotes = [
           <span class="w-pill see" data-r>See project →</span>
         </div>
         <div class="media media--single" data-r>
-          <ChainLoop client:visible ticketUi quote={{ sym: "HOOD", px: 87.41 }} />
+          {/* the order entry beam piece (the user, 2026-12-17), in place of
+              the chain-to-order loop the case study still plays */}
+          <OrderBeamLoop client:visible />
         </div>
       </a>
     </section>
@@ -447,15 +449,16 @@ const quotes = [
     object-fit: cover;
   }
 
-  /* Questrade Pro: the live chain-to-order loop (ChainLoop.tsx) in the
-     old video's frame */
+  /* Questrade Pro: the order entry beam piece playing itself
+     (OrderBeamLoop.tsx) in the old video's frame */
   .media--single {
-    /* matches GROUND in ChainLoop.tsx; the loop sets the card's shape */
+    /* the card's ground, under the piece's widgets; the loop sets the
+       card's shape */
     background: #0f0f0f;
     overflow: hidden;
   }
 
-  :global(.chain-loop) {
+  :global(.order-beam-loop) {
     position: relative;
     width: 100%;
     overflow: hidden;
