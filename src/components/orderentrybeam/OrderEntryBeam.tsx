@@ -35,9 +35,12 @@ const RIGHT = [
 
 const T_WIDGETS = 0; // the widgets start settling
 const T_TICKET = 0.75; // the ticket lands
-const BEAM_S = 1.6; // one turn of the beam
-const BEAM_TURNS = 1; // once round (the user, 2026-12-17: "only make one loop")
-const BEAM_FADE_S = 0.35; // the beam's fade out, timed to finish as the turn does
+// The beam's one turn (the user, 2026-12-17: "only make one loop"), played
+// once on an ease rather than BeamRing's endless linear spin: it leaves at
+// speed, slows into the end of the lap and dissolves as it slows ("stops too
+// abruptly in the end"). The turn and the fade are order-entry-beam.css's
+// oeb-turn / oeb-beam keyframes; this is their length.
+const BEAM_RUN_S = 2.4;
 const HOLD_S = 2.6; // after the beam has gone, before the scene leaves
 const OUT_S = 0.5; // the scene fading out, so the loop never cuts to empty
 
@@ -51,8 +54,8 @@ export function OrderEntryBeam() {
   useEffect(() => {
     if (reduce) return;
     const on = window.setTimeout(() => setBeam(true), (T_TICKET + 0.15) * 1000);
-    const off = window.setTimeout(() => setBeam(false), (T_TICKET + 0.15 + BEAM_S * BEAM_TURNS - BEAM_FADE_S) * 1000);
-    const endS = T_TICKET + 0.15 + BEAM_S * BEAM_TURNS + HOLD_S;
+    const off = window.setTimeout(() => setBeam(false), (T_TICKET + 0.15 + BEAM_RUN_S) * 1000);
+    const endS = T_TICKET + 0.15 + BEAM_RUN_S + HOLD_S;
     const out = window.setTimeout(() => setLeaving(true), endS * 1000);
     const again = window.setTimeout(() => {
       setLeaving(false);
@@ -100,7 +103,7 @@ export function OrderEntryBeam() {
               // the deck's ticket card is 8 round (ticketUi DECK_NEW_UI); the
               // ring sits 1.5px outside it, so its outer curve is 9.5
               radius={9.5}
-              duration={BEAM_S}
+              duration={BEAM_RUN_S}
               color="#49d495"
               core="#e8f7ef"
               track="#3a3d40"

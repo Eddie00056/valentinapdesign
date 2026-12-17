@@ -120,20 +120,64 @@
   --beam-glow-opacity: 0.85;
 }
 
-/* the beam: runs while the ticket lands, then fades, leaving the track
-   (the plain rim) — BeamRing's own data-still would cut it, not fade it */
+/* the beam: one lap, once. BeamRing spins its arc forever at a constant
+   speed; here the arc stays still until the ticket is down
+   (data-beam="on"), then turns once on an ease-out (quick away, slowing
+   into the end) while the light rises fast and dissolves over the slow end
+   of the lap, so it settles rather than cuts. 2.4s = BEAM_RUN_S. */
+.oeb-ticket .beam-arc {
+  animation: none;
+}
 .oeb-ticket .beam-clip,
 .oeb-ticket .beam-halo {
-  /* in fast, out in BEAM_FADE_S: the light makes one full turn */
-  transition: opacity 0.15s ease;
-}
-.oeb-ticket[data-beam="off"] .beam-clip,
-.oeb-ticket[data-beam="off"] .beam-halo {
-  transition-duration: 0.35s;
-}
-.oeb-ticket[data-beam="off"] .beam-clip,
-.oeb-ticket[data-beam="off"] .beam-halo {
   opacity: 0;
+}
+.oeb-ticket[data-beam="on"] .beam-arc {
+  animation: oeb-turn 2.4s cubic-bezier(0.3, 0.45, 0.25, 1) forwards;
+}
+.oeb-ticket[data-beam="on"] .beam-clip {
+  animation: oeb-beam 2.4s linear forwards;
+}
+.oeb-ticket[data-beam="on"] .beam-halo {
+  animation: oeb-glow 2.4s linear forwards;
+}
+@keyframes oeb-turn {
+  from {
+    transform: rotate(0turn);
+  }
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes oeb-beam {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes oeb-glow {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--beam-glow-opacity);
+  }
+  45% {
+    opacity: var(--beam-glow-opacity);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+  }
+  100% {
+    opacity: 0;
+  }
 }
 
 /* ---- the skeletons, copied from ticket-variations.css (.tv-skel*) ---- */

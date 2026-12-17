@@ -2,6 +2,7 @@
 
 ## 2026-12-17
 
+- Order entry beam: the lap eases out and dissolves (decisions.md).
 - Order entry beam: one turn of the beam (decisions.md).
 - Gallery: new piece Order entry beam (/work/order-entry-beam); skeleton workspace copied into `orderentrybeam/skeleton.tsx` (components.md duplicates list).
 - Dark glass recorded as the treatment for all dark containers (tokens.md, patterns.md); applied site-wide from Website.astro.
