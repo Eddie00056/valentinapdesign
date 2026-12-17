@@ -406,6 +406,10 @@
   html.am-open body {
     margin-right: var(--am-side);
   }
+  /* a page that opens with the panel already open: no slide */
+  html.am-restore body {
+    transition: none;
+  }
 }
 @media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
   body {

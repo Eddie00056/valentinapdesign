@@ -42,6 +42,12 @@ const MAX = 500;
 const ERR_MARK = "\u0001ERR";
 const RESET_MARK = "\u0001RESET"; // the server restarted the reply
 const STORE = "ask-me:v3";
+/* "1" while the side panel is open, so it stays open from page to page (the
+   user, 2026-12-17: "once open and i switch pages it should stay open at
+   all times"). Read before first paint by Website.astro's head script,
+   which sets html.am-open + html.am-restore so the page is already pushed. */
+const OPEN = "ask-me:open";
+const SIDE = "(min-width: 641px)";
 
 const pathOf = () =>
   typeof location === "undefined"
@@ -72,6 +78,11 @@ export default function AskMe({
   const reduce = useReducedMotion();
   const [here, setHere] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
+  // true from a page load that found the panel open, until it is shown
+  const restoring = useRef(
+    typeof document !== "undefined" &&
+      document.documentElement.classList.contains("am-restore"),
+  );
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
@@ -154,8 +165,26 @@ export default function AskMe({
   useEffect(() => {
     window.dispatchEvent(new CustomEvent("ask-me:state", { detail: { open } }));
     // html.am-open: the page makes room for the side panel (ask-me.css)
-    document.documentElement.classList.toggle("am-open", open);
-    return () => document.documentElement.classList.remove("am-open");
+    const html = document.documentElement;
+    // a restored page keeps its room until the panel is back
+    if (!open && restoring.current) return;
+    html.classList.toggle("am-open", open);
+    try {
+      if (open && window.matchMedia(SIDE).matches) sessionStorage.setItem(OPEN, "1");
+      else if (!open) sessionStorage.removeItem(OPEN);
+    } catch {}
+  }, [open]);
+  // the panel was open on the last page: show it at once, no slide
+  useEffect(() => {
+    if (restoring.current) setOpen(true);
+  }, []);
+  useEffect(() => {
+    if (!open || !restoring.current) return;
+    const id = requestAnimationFrame(() => {
+      restoring.current = false;
+      document.documentElement.classList.remove("am-restore");
+    });
+    return () => cancelAnimationFrame(id);
   }, [open]);
 
   // whichever opener is on screen: the header button, else the corner pill
@@ -171,7 +200,8 @@ export default function AskMe({
   // focus the field on open; Escape closes and hands focus back to the opener
   useEffect(() => {
     if (!open) return;
-    input.current?.focus();
+    // a panel carried over from the last page doesn't take the focus
+    if (!restoring.current) input.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       e.preventDefault();
@@ -374,7 +404,9 @@ export default function AskMe({
             aria-modal="false"
             aria-labelledby="am-title"
             initial={
-              reduce
+              restoring.current
+                ? false
+                : reduce
                 ? { opacity: 0 }
                 : side
                   ? { x: "100%" }
