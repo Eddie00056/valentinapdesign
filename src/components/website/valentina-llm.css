@@ -19,13 +19,17 @@ html:not(.has-ask-me) .vllm-wrap {
 }
 
 /* gone while the chat panel is open, back once it's dismissed (the user,
-   2026-12-17); the panel's own close does the closing. html.am-open is set
+   2026-12-17); the panel's own close does the closing. On close it stays
+   away while the panel folds back into its place (html.am-morphing, set by
+   AskMe.tsx), then fades in as the folded panel fades out: it is morphed
+   back, not dropped in ("the chip appears randomly", 2026-12-17). html.am-open is set
    by AskMe, and early by Website.astro's head script when the panel is
    restored on a new page, so it never flashes in. */
 .vllm-wrap {
   transition: opacity 0.2s ease, visibility 0s linear 0s;
 }
-html.am-open .vllm-wrap {
+html.am-open .vllm-wrap,
+html.am-morphing .vllm-wrap {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
