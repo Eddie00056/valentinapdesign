@@ -580,6 +580,30 @@ const quotes = [
     pointer-events: none;
   }
 
+  /* EdgeMobile's cards as dark glass (the user, 2026-12-17: "more of a glass
+     UI"): the rim catches light along the top and fades down the sides, and
+     a faint sheen falls from the top edge. Both ride above the content as
+     one overlay — the card's own ground stays the flat #0f0f0f the clips
+     and the magnifier blend into, so nothing behind them shows as a box. */
+  .media--edge .col > div::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012) 38%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .media--edge .col > div::after {
+    z-index: 3;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.07) 30%, rgba(255, 255, 255, 0.05) 70%, rgba(255, 255, 255, 0.1));
+  }
+
+  .media--edge .col > div {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+
   /* clip is absolutely positioned + centred so it can NEVER stretch the
      card — the card's aspect-ratio alone sets its size. The clip floats
      at its natural size, capped well below the card edges, so it reads

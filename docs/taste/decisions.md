@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-17 | Website | EdgeMobile homepage cards as dark glass: top-lit gradient rim (22% → 5–10% white), 4.5% sheen fading by 60%, soft drop shadow; ground stays flat #0f0f0f for the clips' lighten blend | "i want the containers to have more of a glass UI to them" |
 | 2026-12-16 | Website | Header name 14px/400 → 16px/500 on screen | "the Valentina Padure feels too small compared to the chips" |
 | 2026-12-16 | Website | Header pills 40 → 32px tall on screen (side padding kept 20) | "the top and bottom padding of the chips looks too large" |
 | 2026-12-16 | Website | Header: Projects / Contact become the reference's dark glass pills (40px, 14px/500, 10px gap); ValentinaLLM's metal reflects onto Projects; name at 14px on screen | "or we should make them in pills. i do like this size and we should match valentina padure to this size" |

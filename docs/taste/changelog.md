@@ -1,5 +1,9 @@
 # Taste system changelog
 
+## 2026-12-17
+
+- EdgeMobile homepage cards: dark glass overlay (decisions.md).
+
 ## 2026-12-16
 
 - Header links → glass pills; name 14px on screen.
