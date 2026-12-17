@@ -110,17 +110,17 @@ export function OrderEntryBeam() {
             >
               <StockTicket sides="toggle" />
             </BeamRing>
-            {/* a cool, darker light with a broad soft bloom, after the
-                user's reference (2026-12-17: "make the color slightly
-                darker and more like this" — a blue-white streak on a glass
-                card's edge, glowing out); the lap itself is unchanged */}
+            {/* the Submit button's green (ticketUi: its rim #64b46e, its
+                label #7ed68c as the head — the user, 2026-12-17: "keep it
+                green align it with the color of the submit button"), with
+                the broad soft bloom of their reference; the lap unchanged */}
             {beam && (
               <BeamOnce
                 target=".beam"
                 delay={0}
                 run={BEAM_RUN_S}
-                color="#3f6fd8"
-                core="#cfe0ff"
+                color="#64b46e"
+                core="#7ed68c"
                 glow={12}
                 haloWidth={5}
               />
