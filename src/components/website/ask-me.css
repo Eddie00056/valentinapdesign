@@ -505,7 +505,11 @@
 @media (min-width: 1024px) {
   /* the page makes room on the morph's own curve and time */
   body {
-    transition: margin-right 0.6s cubic-bezier(0.86, 0, 0.07, 1);
+    /* closing: back in 0.45s, with the panel's quicker fold */
+    transition: margin-right 0.45s cubic-bezier(0.86, 0, 0.07, 1);
+  }
+  html.am-open body {
+    transition-duration: 0.6s;
   }
   /* The open panel is a card inset 10 from the window's top, right and
      bottom, corners 16 (the user's morph spec said 20; "slightly less round", 2026-12-17); the clip draws

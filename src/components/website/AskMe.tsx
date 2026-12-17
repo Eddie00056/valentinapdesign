@@ -175,10 +175,10 @@ export default function AskMe({
     // into it (onExitComplete)
     if (!open && html.classList.contains("am-open")) {
       html.classList.add("am-morphing");
-      // the pill fades back in (0.2s, valentina-llm.css) just as the folded
-      // panel, now in its exact shape, fades out (0.76s on, 0.12s): a
+      // the pill fades back in (0.12s, valentina-llm.css) just as the folded
+      // panel, now in its exact shape, fades out (0.52s on, 0.08s): a
       // cross-fade in place. Without the morph it's back at once.
-      const back = window.matchMedia("(min-width: 1024px)").matches && !reduce ? 700 : 0;
+      const back = window.matchMedia("(min-width: 1024px)").matches && !reduce ? 490 : 0;
       window.setTimeout(() => html.classList.remove("am-morphing"), back);
     }
     html.classList.toggle("am-open", open);
@@ -521,13 +521,15 @@ export default function AskMe({
                       "--am-fade": 0,
                       opacity: 0,
                       transition: {
-                        "--am-fade": { duration: 0.15, ease: "linear" },
-                        "--ct": { duration: 0.6, delay: 0.12, ease: IN_OUT },
-                        "--cb": { duration: 0.6, delay: 0.12, ease: IN_OUT },
-                        "--cl": { duration: 0.6, delay: 0.16, ease: IN_OUT },
-                        "--cr": { duration: 0.6, delay: 0.16, ease: IN_OUT },
-                        "--crad": { duration: 0.6, delay: 0.16, ease: IN_OUT },
-                        opacity: { duration: 0.12, delay: 0.76, ease: "linear" },
+                        // quicker than the open: "slightly slow" at 0.6s
+                        // (the user, 2026-12-17); lands at 0.54s
+                        "--am-fade": { duration: 0.1, ease: "linear" },
+                        "--ct": { duration: 0.45, delay: 0.06, ease: IN_OUT },
+                        "--cb": { duration: 0.45, delay: 0.06, ease: IN_OUT },
+                        "--cl": { duration: 0.45, delay: 0.09, ease: IN_OUT },
+                        "--cr": { duration: 0.45, delay: 0.09, ease: IN_OUT },
+                        "--crad": { duration: 0.45, delay: 0.09, ease: IN_OUT },
+                        opacity: { duration: 0.08, delay: 0.52, ease: "linear" },
                       },
                     }
                   : reduce
