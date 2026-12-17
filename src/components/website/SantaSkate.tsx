@@ -2,22 +2,20 @@
 // just above the question bar (the user, 2026-12-17: first skiing from their
 // own sprite sheet, then "change Santa from skiing to ice skating").
 //
-// The sprite: public/chat/santa-skate.png, 16 frames of 84×71 art px, one art
+// The sprite: public/chat/santa-skate.png, 7 poses of 84×71 art px, one art
 // px per on-screen px. His top half (hat, head, beard, coat, sack, gloves) is
 // the owner's sheet snapped to a true pixel grid in its own palette; the
-// legs, boots and skates are drawn in that palette and outline. Four phases,
-// four frames each: the left leg pushes out and back while the right glides;
-// the feet come together and the weight shifts; the right pushes while the
-// left glides; together again. The skates stay on the ice (a returning one
-// skims up a pixel at most). On each push the gliding knee bends a pixel, his
-// weight rides forward, the sack and the pompom follow two frames late, and
-// the gloves balance against the pushing leg.
-//
+// legs, boots and skates are drawn in that palette and outline. A skater,
+// not a walker (the user, 2026-12-17: "it looks like Santa is walking"):
+// knees bent, both skates on the ice the whole time, no lifting and no bounce.
+// A stroke pushes one skate diagonally out and back along the ice (its blade
+// turns out and foreshortens, toward us for the left, away for the right),
+// holds, and slides it back alongside; then a long glide on both.
+
 // The run: in from the left edge, along the ice with a few small turns, out
 // through the right, a pause, again. His place on the run is driven by a
 // speed that surges through each push and coasts down through each glide,
-// apart from the leg cycle (16 frames: left push, together, right push,
-// together), so he slides rather than walks. Around him: a frosty band along the
+// apart from the strokes, so he glides rather than walks. Around him: a frosty band along the
 // bottom of the strip, thin curved skate marks that fade, ice chips kicked
 // from the pushing skate, and a few drifting snowflakes.
 //
@@ -29,20 +27,35 @@
 import { useEffect, useRef } from "react";
 
 const SRC = "/chat/santa-skate.png";
-const FRAMES = 16;
 const FW = 84; // one frame, art px = on-screen px
 const FH = 71;
 const AX = 50; // the gliding blade's contact point in a frame
 const AY = 70;
-const FPS = 14;
 const PAUSE = 1.6; // s between runs
 const MARK_LIFE = 2.4; // s for a skate mark to fade
-// the pushing blade in each frame: which leg, and its x in the frame
-// (from the frame generator; "" while both glide)
-const PUSH: [string, number][] = [
-  ["f", 44], ["f", 40.6], ["f", 38.1], ["f", 36.3], ["f", 36.2], ["", 0], ["", 0], ["", 0],
-  ["n", 54], ["n", 46.6], ["n", 44.1], ["n", 42.3], ["n", 40.2], ["", 0], ["", 0], ["", 0],
+// The poses (santa-skate.png, left to right): 0 glide, skates side by side;
+// 1–3 the left skate pushes out and back along the ice; 4–6 the right does.
+// The pushing blade's x in each pose, for the ice chips.
+const BLADE_X = [0, 50, 46, 42, 45, 41, 37];
+// One cycle: a stroke on each side, then a long glide (the user: "70–80% of
+// the cycle for smooth gliding"). A stroke goes out, holds, slides back
+// alongside — 0.42s — then 1.1s of glide: 28% stroke, 72% glide.
+// [pose, seconds, kicks up ice]
+const STROKE = 0.42;
+const HALF = STROKE + 1.1;
+const SCHED: [number, number, boolean][] = [
+  [1, 0.08, true], [2, 0.08, true], [3, 0.12, true], [2, 0.07, false], [1, 0.07, false], [0, 1.1, false],
+  [4, 0.08, true], [5, 0.08, true], [6, 0.12, true], [5, 0.07, false], [4, 0.07, false], [0, 1.1, false],
 ];
+const CYCLE = HALF * 2;
+const poseAt = (t: number) => {
+  let x = t % CYCLE;
+  for (const [n, d, kick] of SCHED) {
+    if (x < d) return { n, kick };
+    x -= d;
+  }
+  return { n: 0, kick: false };
+};
 
 type Pt = { x: number; y: number; s: number };
 
@@ -168,20 +181,24 @@ export default function SantaSkate() {
         ctx.fillRect(Math.round(gl.x), Math.round(gl.y), 1, 1);
       }
 
-      // the skating cycle runs on its own clock; his place on the run is a
-      // separate thing, moved by the speed the strokes give him
-      const cyc = ((clock * FPS) / FRAMES) % 1;
-      const n = Math.floor(cyc * FRAMES);
+      // the strokes run on their own clock; his place on the run is a
+      // separate thing, moved by the speed they give him
+      const { n, kick } = poseAt(clock);
+      const th = clock % HALF; // time into this stroke-and-glide
       let pose: ReturnType<typeof at> | null = null;
       if (wait > 0) {
         wait -= dt;
         if (wait <= 0) reset();
       } else {
-        // momentum: each push (the first half of each stroke) speeds him
-        // up, then he coasts and slows until the next — never stops
-        const u = (cyc * 2) % 1;
-        const e = u < 0.5 ? 0.25 + 0.75 * Math.sin(Math.PI * u) : 0.25 + 0.75 * ((1 - u) / 0.5) ** 2;
-        s += (58 + 72 * e) * dt;
+        // momentum: the stroke speeds him up, the long glide lets him coast
+        // down slowly, and he never stops (the glide's end value is the next
+        // stroke's start, so there's no step)
+        const floor = 0.3 + 0.7 * Math.exp(-3);
+        const e =
+          th < STROKE
+            ? floor + (1 - floor) * Math.sin(((th / STROKE) * Math.PI) / 2)
+            : 0.3 + 0.7 * Math.exp((-3 * (th - STROKE)) / (HALF - STROKE));
+        s += (55 + 70 * e) * dt;
         if (s >= total) wait = PAUSE;
         else {
           pose = at(s);
@@ -194,8 +211,8 @@ export default function SantaSkate() {
               nx: -Math.sin(pose.ang),
               ny: Math.cos(pose.ang),
               t: clock,
-              // each stroke bows the marks out a little, then back
-              o: Math.sin(cyc * Math.PI * 4) * 1.3,
+              // the marks drift a little side to side with the weight
+              o: Math.sin(((clock % CYCLE) / CYCLE) * Math.PI * 2) * 1.2,
             });
             lastMark = s;
           }
@@ -222,18 +239,17 @@ export default function SantaSkate() {
 
       if (pose) {
         // tilt with the small turns, lean forward, a touch more on a push
-        const fwd = 0.05 + 0.03 * Math.max(0, Math.sin(cyc * Math.PI * 4));
+        const fwd = 0.06 + (th < STROKE ? 0.02 * Math.sin((th / STROKE) * Math.PI) : 0);
         let d = pose.ang + fwd - lean;
         d = Math.atan2(Math.sin(d), Math.cos(d));
         lean += d * Math.min(1, dt * 8);
         const c = Math.cos(lean);
         const sn = Math.sin(lean);
         // the pushing blade kicks up ice chips
-        const [leg, bx] = PUSH[n];
         chipAt -= dt;
-        if (leg && chipAt <= 0) {
-          chipAt = 0.05;
-          const lx = bx - AX;
+        if (kick && chipAt <= 0) {
+          chipAt = 0.04;
+          const lx = BLADE_X[n] - AX;
           const wx = pose.x + lx * c;
           const wy = pose.y + lx * sn;
           for (let i = 0; i < 2; i++) {
