@@ -309,3 +309,14 @@
     align-self: center;
   }
 }
+
+/* phones: the ticket is 360 wide at its narrowest, so the frame gives up
+   its padding to keep the ticket inside it */
+@media (max-width: 480px) {
+  .oeb-stage {
+    padding-inline: 6px;
+  }
+  .oeb-frame {
+    padding: 6px;
+  }
+}
