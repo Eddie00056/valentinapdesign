@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-17 | Website (chat) | The "Ask me anything" panel as dark glass, frosted: the containers' sheen + 14% rim (Website.astro list names .am-panel) over a 78% surface with a 24px backdrop blur, the containers' drop shadow plus a deeper float shadow, its own inset line removed, inner dividers 7% white | "lets make this box more glass like similarly to the containers" |
 | 2026-12-08 | Deck | Impact slide: 15 → 6 with an arrow, the 6 pops once; then 2.5× options trading vs the legacy platform; then 4.1 rating — one per click, all white, in thirds | "keep the version before this"; "i actually liked the white" |
 | 2026-12-08 | Deck | Big-number changes pop once; no tickers | "a weird shakiness … not smooth enough" (ticker) |
 | 2026-12-08 | Deck | Videos on slides 13 and 29 play once and hold the last frame | "dont replay it just fix it on the ending" |

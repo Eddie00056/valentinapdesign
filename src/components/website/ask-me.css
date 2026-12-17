@@ -53,8 +53,19 @@
      panel stops below the site header */
   height: min(600px, calc(100dvh / var(--zoom, 1) - 180px));
   border-radius: 12px;
-  background: var(--w-surface);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  /* Dark glass, as the site's containers wear it (Website.astro "dark
+     glass" list, which names .am-panel: the top-lit sheen and the even 14%
+     rim come from there), and frosted, because unlike them this one floats
+     over the page (the user, 2026-12-17: "make this box more glass like
+     similarly to the containers"): the surface at 78% over a blur of what
+     is behind. The containers' drop shadow plus a deeper one for the
+     float; no inset line of its own — the glass rim is the edge. */
+  background: rgba(12, 12, 12, 0.78);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(140%);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    0 24px 64px rgba(0, 0, 0, 0.35);
   overflow: hidden;
   transform-origin: bottom right;
 }
@@ -64,7 +75,7 @@
   justify-content: space-between;
   flex: none;
   padding: 14px 12px 14px 20px;
-  border-bottom: 1px solid var(--w-line);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07); /* on the frost: --w-line's #1e1e1e as a white */
 }
 .am-title {
   margin: 0;
@@ -269,7 +280,7 @@
   gap: 8px;
   flex: none;
   padding: 12px;
-  border-top: 1px solid var(--w-line);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 .am-input {
   flex: 1;
