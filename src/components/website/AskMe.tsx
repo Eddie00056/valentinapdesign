@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as KeyEvt } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import SantaSki from "./SantaSki.tsx";
 import "./ask-me.css";
 
 /* "Ask me anything" — the portfolio's chat assistant (the user,
@@ -563,6 +564,8 @@ export default function AskMe({
               )}
             </div>
 
+            {/* Santa skis the empty space above the question (SantaSki.tsx) */}
+            <SantaSki />
             <form
               className="am-form"
               onSubmit={(e) => {
