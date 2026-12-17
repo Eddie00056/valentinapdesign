@@ -2,6 +2,7 @@
 
 ## 2026-12-17
 
+- Chain loop: beam off (decisions.md).
 - Questrade Pro case study hero: the other workspace widgets, as slide 51 (decisions.md).
 - Footer: the divider padding above it, as the project rows (decisions.md).
 - Contact footer: project-title heading, contacts as links in the pill type (decisions.md).

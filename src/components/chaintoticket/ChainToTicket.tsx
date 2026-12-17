@@ -155,10 +155,10 @@ function useCanvasDrag(enabled: boolean) {
 const CLOSED =
   typeof window !== "undefined" && new URLSearchParams(window.location.search).has("closed");
 
-/* `?beam` (the homepage's and the case study's loop, ChainLoop — the user,
-   2026-12-17, off the order entry beam piece: "now make this the animation
-   here"): one lap of light round the ticket each time it appears. Asked
-   for, not on by default: the deck's chain slides keep their own look. */
+/* `?beam`: one lap of light round the ticket each time it appears
+   (BeamOnce). Off unless asked for; nothing asks now — the chain loop had
+   it and the user set it aside (2026-12-17: "i dont need the beam for this
+   animation"). */
 const BEAM =
   typeof window !== "undefined" && new URLSearchParams(window.location.search).has("beam");
 
