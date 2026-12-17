@@ -133,7 +133,8 @@
    so the end is a fine line, not a thick one. The arc's length is
    --oeb-len, a registered property so it can be animated; the gradient is
    BeamRing's own shape (tail, colour, near-white head, short fall-off)
-   scaled by it. 3s = BEAM_RUN_S. */
+   scaled by it. 4s = BEAM_RUN_S. The turn ends at --oeb-end, set by OrderEntryBeam so
+   the head comes to rest on the top-right corner — a lap and a quarter. */
 @property --oeb-len {
   syntax: "<percentage>";
   inherits: false;
@@ -156,34 +157,35 @@
 }
 .oeb-ticket[data-beam="on"] .beam-arc {
   animation:
-    oeb-turn 3s cubic-bezier(0.37, 0, 0.63, 1) forwards,
-    oeb-len 3s linear forwards;
+    oeb-turn 4s cubic-bezier(0.37, 0, 0.63, 1) forwards,
+    oeb-len 4s linear forwards;
 }
 .oeb-ticket[data-beam="on"] .beam-clip {
-  animation: oeb-beam 3s linear forwards;
+  animation: oeb-beam 4s linear forwards;
 }
 .oeb-ticket[data-beam="on"] .beam-halo {
-  animation: oeb-glow 3s linear forwards;
+  animation: oeb-glow 4s linear forwards;
 }
 @keyframes oeb-turn {
   from {
     transform: rotate(0turn);
   }
   to {
-    transform: rotate(1turn);
+    transform: rotate(var(--oeb-end, 442deg));
   }
 }
-/* out of a point over the first quarter, full through the middle, back
-   to a point over the last 45% — as the lap slows */
+/* out of a point over the first 0.75s, full through the middle, back to a
+   point over the last 2.2s — the long, slow close the user asked for
+   ("lengthen the ending"), arriving on the corner */
 @keyframes oeb-len {
   0% {
     --oeb-len: 0%;
     animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1);
   }
-  25% {
+  19% {
     --oeb-len: 34%;
   }
-  55% {
+  45% {
     --oeb-len: 34%;
     animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
   }
@@ -196,10 +198,10 @@
   0% {
     opacity: 0;
   }
-  6% {
+  5% {
     opacity: 1;
   }
-  82% {
+  90% {
     opacity: 1;
     animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
   }
@@ -212,14 +214,14 @@
   0% {
     opacity: 0;
   }
-  10% {
+  8% {
     opacity: var(--beam-glow-opacity);
   }
-  50% {
+  42% {
     opacity: var(--beam-glow-opacity);
     animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
   }
-  90% {
+  88% {
     opacity: 0;
   }
   100% {
