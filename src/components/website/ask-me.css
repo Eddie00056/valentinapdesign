@@ -85,7 +85,10 @@
      top and the right, and the title 16 in, with about the same above its
      caps. (The corner was concentric with that button, 24, until the
      owner asked for the containers' radius instead.) */
-  padding: calc(8px / var(--zoom, 1)) calc(8px / var(--zoom, 1)) calc(8px / var(--zoom, 1)) calc(16px / var(--zoom, 1));
+  /* 12 above and below (56 tall): at 8 the title looked crammed (the user,
+     2026-12-17: "add a bit more top and bottom padding"); the right stays
+     8, so the close icon keeps the panel's 16 line */
+  padding: calc(12px / var(--zoom, 1)) calc(8px / var(--zoom, 1)) calc(12px / var(--zoom, 1)) calc(16px / var(--zoom, 1));
   border-bottom: 1px solid rgba(255, 255, 255, 0.07); /* on the frost: --w-line's #1e1e1e as a white */
 }
 /* Type: the site's scale (the Taste deck PDF, docs/taste/typography-
