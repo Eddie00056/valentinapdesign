@@ -580,26 +580,40 @@ const quotes = [
     pointer-events: none;
   }
 
-  /* EdgeMobile's cards as dark glass (the user, 2026-12-17: "more of a glass
-     UI"): the rim catches light along the bottom and dims toward the top, and
-     a faint sheen falls from the top edge. Both ride above the content as
-     one overlay — the card's own ground stays the flat #0f0f0f the clips
-     and the magnifier blend into, so nothing behind them shows as a box. */
+  /* EdgeMobile's cards as dark glass, lit like the header's glass pills
+     (the user, 2026-12-17: "match the light source to the one of the
+     buttons"): the pills' body gradient (SiteHeader .pill::after — bright
+     at the top, darkest through the middle, a small lift at the very
+     bottom) as a white overlay, each stop's step over the pills' #202020
+     re-weighted for this #0f0f0f ground; and the pills' even rim, the same
+     all the way round. Both ride above the content — the card's own ground
+     stays the flat #0f0f0f the clips and the magnifier blend into, so
+     nothing behind them shows as a box. */
   .media--edge .col > div::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 2;
     border-radius: inherit;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012) 38%, transparent 60%);
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.054) 0%,
+      rgba(255, 255, 255, 0.033) 3%,
+      rgba(255, 255, 255, 0.0125) 10%,
+      rgba(255, 255, 255, 0.004) 20%,
+      rgba(255, 255, 255, 0.004) 35%,
+      transparent 60%,
+      transparent 85%,
+      rgba(255, 255, 255, 0.0125) 93%,
+      rgba(255, 255, 255, 0.029) 98%,
+      rgba(255, 255, 255, 0.046) 100%
+    );
     pointer-events: none;
   }
 
   .media--edge .col > div::after {
     z-index: 3;
-    /* dim along the top, catching light along the bottom (2026-12-17:
-       "darker line at the top and lighter at the bottom") */
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05) 30%, rgba(255, 255, 255, 0.07) 70%, rgba(255, 255, 255, 0.22));
+    background: rgba(255, 255, 255, 0.14);
   }
 
   .media--edge .col > div {
