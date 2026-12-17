@@ -146,6 +146,65 @@ const canonical = new URL(
     font-display: swap;
   }
 
+  /* ---- the glass pill: the site's button ------------------------------
+     The owner's dark glass pill (their reference's "Move money"), first in
+     the header (2026-12-16: "we should make them in pills"), then for every
+     link-button (2026-12-17: "replace these links with the new buttons").
+     32px tall, 20px padding, 14px/500 — all on screen (÷ --zoom), the size
+     of ValentinaLLM. The element paints the rim, ::before the inner rim,
+     ::after the shaded body. Use it for a link that should read as a
+     button; don't restyle it per page. */
+  .w-pill {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    /* 32, not the reference's 40: less air above and below the label (the
+       user, 2026-12-16: "the top and bottom padding … looks too large") */
+    height: calc(32px / var(--zoom));
+    padding: 0 calc(20px / var(--zoom));
+    border: none;
+    border-radius: 1000px;
+    background-color: #5c5c5c;
+    color: #ffffff;
+    font: 500 calc(14px / var(--zoom)) / 1 var(--w-font);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .w-pill::before,
+  .w-pill::after {
+    content: "";
+    position: absolute;
+    border-radius: inherit;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .w-pill::before {
+    inset: calc(0.34px / var(--zoom)) 0;
+    background-color: #464646;
+  }
+
+  .w-pill::after {
+    inset: calc(1.01px / var(--zoom)) 0;
+    background: linear-gradient(180deg, #2d2d2d, #282828 3%, #232323 10%, #212121 20%, #212121 35%, #202020 60%, #202020 85%, #232323 93%, #272727 98%, #2b2b2b);
+    transition: filter 0.18s ease;
+  }
+
+  /* a touch lighter under the pointer */
+  .w-pill:hover::after {
+    filter: brightness(1.18);
+  }
+
+  .w-pill:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+  }
+
   /* ---- dark glass: the treatment for every dark container ----------
      The owner's call (2026-12-17: "save this as the treatment for the dark
      containers … apply this to all the containers … consistent across all

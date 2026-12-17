@@ -111,7 +111,7 @@ const quotes = [
             <p class="kicker" data-r>{fs.title}</p>
             <h2 class="project-title" data-r>{fs.summary}</h2>
           </div>
-          <span class="see" data-r>See project →</span>
+          <span class="w-pill see" data-r>See project →</span>
         </div>
         <div class="media media--frac" data-r>
           <div class="frac-phone">
@@ -133,7 +133,7 @@ const quotes = [
             <p class="kicker" data-r>{em.title}</p>
             <h2 class="project-title" data-r>{em.summary}</h2>
           </div>
-          <span class="see" data-r>See project →</span>
+          <span class="w-pill see" data-r>See project →</span>
         </div>
         <div class="media media--edge" data-r>
           <div class="col">
@@ -164,7 +164,7 @@ const quotes = [
             <p class="kicker" data-r>{qp.title}</p>
             <h2 class="project-title" data-r>{qp.summary}</h2>
           </div>
-          <span class="see" data-r>See project →</span>
+          <span class="w-pill see" data-r>See project →</span>
         </div>
         <div class="media media--single" data-r>
           <ChainLoop client:visible ticketUi quote={{ sym: "HOOD", px: 87.41 }} />
@@ -408,17 +408,9 @@ const quotes = [
     text-wrap: balance;
   }
 
-  .see {
-    font-size: 1.25rem;
-    line-height: 1.2;
-    color: var(--w-ink);
-    transition: color 0.18s ease;
-  }
-
-  /* white at rest, grey only under the pointer — not whenever the row is */
-  .see:hover {
-    color: var(--w-ink-soft);
-  }
+  /* "See project →" is the site's glass pill (.w-pill, Website.astro;
+     2026-12-17: "replace these links with the new buttons"). It lightens
+     under the pointer only — not whenever the row is. */
 
   /* media wrappers */
   .media video {

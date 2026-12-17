@@ -30,7 +30,7 @@
 | Hero statement | `.hero .statement` | `clamp(1.75rem, 1.1rem + 2.6cqw, 2.5rem)` (the shared statement size), 500, −0.025em, max 25ch; opening clause in `--w-ink-mute` (`.hw-lead`), payoff white | since 2026-12-16; was 32px regular, one colour |
 | Kicker | `.kicker` | 0.875rem caps | 1.1 / −0.03em |
 | Project title | `.project-title` | `clamp(1.125rem, 1rem + .9cqw, 1.5rem)` / 500 | 1.3 / −0.01em |
-| "See project →" | `.see` | 1.25rem, Inter | 1.2 |
+| "See project →" | `.w-pill.see` | the glass pill (14px/500 on screen) | since 2026-12-17; was a 1.25rem text link |
 | Case-study title | `.cs-title` | `clamp(2.25rem, 1.3rem + 4.4cqw, 4.375rem)` / 400, centred | 1.1 / −0.04em |
 | Case-study label | `.cs-label` | 0.9375rem caps | 1.4 / −0.02em |
 | Case-study body | `.cs-body` | `clamp(1rem, .95rem + .3cqw, 1.125rem)`, `--w-ink-soft` | 1.7 |
