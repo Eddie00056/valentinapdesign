@@ -23,8 +23,8 @@
       "name": "My work",
       "chips": [
         {
-          "q": "How did you make trading faster?",
-          "a": "Making trading faster was the goal of order entry, the screen every trade goes through on Questrade's new platform for active traders. Placing an options trade took 15 steps. The industry average was 7.\n\nI interviewed 50 active traders and learned they'd already decided what to trade before reaching the screen, using charts, news and the table of prices called the option chain. They came to order entry only to act, but they couldn't trade from the chain, so they repeated the same steps, over and over.\n\nWorking with two engineering teams, we let traders start an order straight from the option chain, showed each trader only the settings that applied to them, and kept buying and selling as two clear, separate buttons. Fifteen steps became seven, and on the new platform, people traded options more than twice as often. The full story is in my Order entry case study."
+          "q": "How did you make trading faster on Questrade Pro?",
+          "a": "Making trading faster was the goal of order entry, the screen every trade goes through on Questrade Pro, Questrade's new platform for active traders. Placing an options trade took 15 steps. The industry average was 7.\n\nI interviewed 50 active traders and learned they'd already decided what to trade before reaching the screen, using charts, news and the table of prices called the option chain. They came to order entry only to act, but they couldn't trade from the chain, so they repeated the same steps, over and over.\n\nWorking with two engineering teams, we let traders start an order straight from the option chain, showed each trader only the settings that applied to them, and kept buying and selling as two clear, separate buttons. Fifteen steps became seven, and on Questrade Pro, people traded options more than twice as often. The full story is in my Order entry case study."
         },
         {
           "q": "Tell me about fractional shares",

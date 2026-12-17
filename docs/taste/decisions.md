@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-17 | Website (chat) | The My work chip names the platform: "How did you make trading faster on Questrade Pro?"; its answer says Questrade Pro (the new platform for active traders) instead of "the new platform" | "be specific and mention Questrade Pro" |
 | 2026-12-17 | Website (chat) | A chip can opt out of case-study links (`"links": false` in chat-copy.json): "Tell me about yourself" names projects in passing and shows no link under it; answers about a project (e.g. fractional shares) keep theirs | "don't attach the link to fractional shares" |
 | 2026-12-17 | Website (chat) | No suggested question the answer before it already covers: "What was your role at Questrade?" merged into "Tell me about yourself" (design lead for the active trader platforms, team of six, critiques + weekly engineering reviews, Edge Mobile among the proudest); "Tell me about the order entry modernization" merged into "How did you make trading faster?" (15 vs 7 steps, 50 trader interviews, trade from the chain, only the settings that apply, separate Buy/Sell, 2× options trading). About me and My work now two chips each | "for the questions dont show questions that have been answered by the answer before them. if needed combine them instead" |
 | 2026-12-17 | Website (chat) | Santa's glass floor (and its skate marks) drawn at 70% opacity; Santa and his reflection unchanged | "can we make this slightly lower opacity" |
