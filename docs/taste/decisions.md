@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-17 | Website (chat) | Title and greeting are one group: the greeting's box starts 21px under the title's (16 under the header box); the divider + tabs keep 24 either side below | "this content is grouped. bring these closer to each other" |
 | 2026-12-17 | Website (chat) | The greeting sits 32 under the header (was 16); the hairline divider sits between the greeting and the tabs, 24 either side | "move this lower. add more top padding. and have the divider between this and the different tabs" |
 | 2026-12-17 | Website (chat) | No divider under the chat header; the greeting drops "Hi, I'm Valentina." and opens on "I'm still learning, so ask me about my work, how I design, or what I'm looking for next." | "lets remove the divider and hi im valentina" |
 | 2026-12-17 | Website (chat) | The glass floor (and its skate marks) is drawn on 1.5px cells — 3 device px on retina — and scaled up unsmoothed, so it is slightly pixelated like Santa; the look is otherwise unchanged (not 2px, not flat game bands, both rejected earlier) | "make it slightly pixelated … santa feels pixelated but the ground doesnt" |

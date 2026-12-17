@@ -221,10 +221,11 @@
   border-top: 1px solid rgba(255, 255, 255, 0.07);
   padding-top: calc(24px / var(--zoom, 1));
 }
-/* the greeting sits lower: 32 under the header, not 16 ("add more top
-   padding", 2026-12-17) */
+/* the greeting is grouped with the title (the user, 2026-12-17: "this
+   content is grouped. bring these closer"): 16 under the header's box, not
+   the log's 16 + the header's 12 */
 .am-log > .am-msg:first-child {
-  margin-top: calc(16px / var(--zoom, 1));
+  margin-top: calc(-12px / var(--zoom, 1));
 }
 .am-tabs {
   display: flex;
