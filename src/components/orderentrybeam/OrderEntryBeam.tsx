@@ -110,7 +110,21 @@ export function OrderEntryBeam() {
             >
               <StockTicket sides="toggle" />
             </BeamRing>
-            {beam && <BeamOnce target=".beam" delay={0} run={BEAM_RUN_S} />}
+            {/* the Submit button's green (ticketUi: its rim #64b46e, its
+                label #7ed68c as the head — the user, 2026-12-17: "keep it
+                green align it with the color of the submit button"), with
+                the broad soft bloom of their reference; the lap unchanged */}
+            {beam && (
+              <BeamOnce
+                target=".beam"
+                delay={0}
+                run={BEAM_RUN_S}
+                color="#64b46e"
+                core="#7ed68c"
+                glow={12}
+                haloWidth={5}
+              />
+            )}
           </motion.div>
           {widget(BOTTOM.kind, "auto", 5)}
         </div>

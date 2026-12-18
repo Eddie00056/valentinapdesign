@@ -39,6 +39,10 @@
 .beam-once .bo-halo {
   filter: blur(var(--bo-glow));
 }
+/* the bloom's ring can be wider than the line (haloWidth) */
+.beam-once .bo-halo .bo-ring {
+  padding: var(--bo-hw, var(--bo-w));
+}
 
 .beam-once .bo-ring {
   position: absolute;

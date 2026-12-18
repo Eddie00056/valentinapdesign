@@ -1,6 +1,7 @@
 ---
 import { site } from "../data/site";
 import "../styles/page-transition.css";
+import { ClientRouter } from "astro:transitions";
 
 interface Props {
   title?: string;
@@ -19,10 +20,33 @@ const canonical = new URL(
 ---
 
 <!doctype html>
-<html lang="en" class:list={[{ "site-zoom": siteZoom }]}>
+<html lang="en" class:list={[{ "site-zoom": siteZoom }]} transition:animate="none">
   <head>
+    <!-- In-site navigation swaps only the page (the user, 2026-12-17: "when
+         i go to the next page u dont need to reload this side panel only the
+         new page itself"): Astro's router, so the chat panel (AskMe,
+         transition:persist) carries over live. The rise between pages is
+         still page-transition.css; the router's own animation is off
+         (transition:animate="none" on <html>). -->
+    <ClientRouter />
+    <script is:inline>
+      /* the router hands <html> the next page's attributes: keep the
+         classes this page's scripts set, which no new page would know
+         about (the open chat's push, the reveals, the owner's links) */
+      document.addEventListener("astro:before-swap", function (e) {
+        var keep = ["reveal-on", "is-owner", "am-open", "am-morphing", "has-ask-me", "has-llm-button"];
+        var now = document.documentElement.classList;
+        var next = e.newDocument.documentElement.classList;
+        keep.forEach(function (c) {
+          if (now.contains(c)) next.add(c);
+        });
+      });
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- the browser's own chrome and anything it paints past the page in
+         the site's black (#030205, --w-bg) -->
+    <meta name="theme-color" content="#030205" />
     <link rel="icon" type="image/png" sizes="96x96" href="/icon-vp-96.png" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="/icon-vp.svg" />
     <link rel="apple-touch-icon" href="/icon-vp-180.png" />
@@ -335,10 +359,22 @@ const canonical = new URL(
     box-sizing: border-box;
   }
 
+  /* No white past the ends, and no rubber-band at all (the user,
+     2026-12-17: "when i scroll up or down on this site there is a white
+     background … once i reach the end … i shouldnt be able to scroll the
+     page up or down"): the root wears the page's own ground and a dark
+     scheme, so whatever the browser paints outside the page is the site's
+     black, and the page stops dead at its top and bottom instead of
+     bouncing past them. */
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
     scroll-padding-top: 4.75rem;
+    background: var(--w-bg);
+    /* no color-scheme: dark — with it the browser paints an opaque light
+       backdrop behind every embedded demo (iframe) whose page doesn't say
+       dark too (2026-12-17: the order-entry workspace went light) */
+    overscroll-behavior: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -349,6 +385,7 @@ const canonical = new URL(
 
   body {
     margin: 0;
+    overscroll-behavior: none;
     background: var(--w-bg);
     color: var(--w-ink);
     font-family: var(--w-font);

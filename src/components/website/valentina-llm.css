@@ -1,0 +1,103 @@
+/* "ValentinaLLM" (ValentinaLLM.tsx): the user's dark glass pill with a
+   liquid-metal rim. The element paints the rim, ::before a hairline where the
+   metal meets the glass, ::after the shaded body. Values are the reference's
+   dark set, at the reference's on-screen size; the label is the site's Inter. */
+
+.vllm-wrap {
+  display: inline-flex;
+}
+
+/* never a dead button: only once the chat is on the page, and not on phones,
+   where the chat keeps its own pill in the corner */
+html:not(.has-ask-me) .vllm-wrap {
+  display: none;
+}
+@media (max-width: 640px) {
+  .vllm-wrap {
+    display: none;
+  }
+}
+
+/* gone while the chat panel is open, back once it's dismissed (the user,
+   2026-12-17); the panel's own close does the closing. On close it stays
+   away while the panel folds back into its place (html.am-morphing, set by
+   AskMe.tsx), then fades in as the folded panel fades out: it is morphed
+   back, not dropped in ("the chip appears randomly", 2026-12-17). html.am-open is set
+   by AskMe, and early by Website.astro's head script when the panel is
+   restored on a new page, so it never flashes in. */
+.vllm-wrap {
+  /* back in quickly (0.12s), as the folded panel fades on top of it */
+  transition: opacity 0.12s ease, visibility 0s linear 0s;
+}
+html.am-open .vllm-wrap,
+html.am-morphing .vllm-wrap {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.vllm {
+  --glass-rim: #5c5c5c;
+  --glass-body: linear-gradient(180deg, #2d2d2d, #282828 3%, #232323 10%, #212121 20%, #212121 35%, #202020 60%, #202020 85%, #232323 93%, #272727 98%, #2b2b2b);
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* the reference's pill in on-screen px: the page is drawn at 125% on
+     desktop, so each size is divided back out (the user, 2026-12-16: "this
+     looks different" — it had come out 45px tall, 17.5px text) */
+  /* 32, not 40: less air above and below the label (2026-12-16) */
+  height: calc(32px / var(--zoom, 1));
+  padding: 0 calc(20px / var(--zoom, 1));
+  border: none;
+  border-radius: 1000px;
+  background-color: var(--glass-rim);
+  color: #ffffff;
+  font: 500 calc(14px / var(--zoom, 1)) / 1 var(--w-font);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vllm::before,
+.vllm::after {
+  content: "";
+  position: absolute;
+  inset: calc(1.25px / var(--zoom, 1)); /* RING_WIDTH, on screen */
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* a hairline of shade where the metal meets the glass */
+.vllm::before {
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.5);
+}
+
+.vllm::after {
+  background: var(--glass-body);
+}
+
+.vllm[data-metal="live"] {
+  background-color: transparent;
+}
+
+/* no WebGL2: a still metal rim */
+.vllm[data-metal="static"] {
+  background: conic-gradient(from 200deg, #f4f5f7, #8e939b 12%, #ffffff 22%, #6f747c 35%, #e9ebee 48%, #9da2aa 62%, #ffffff 74%, #7d828a 86%, #f4f5f7);
+}
+
+.vllm-metal {
+  position: absolute;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.vllm:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}

@@ -28,6 +28,7 @@ export function BeamOnce({
   color = "#49d495",
   core = "#e8f7ef",
   glow = 6,
+  haloWidth,
   outset = 0,
 }: {
   /** a selector, inside the positioned parent, for the card to go round */
@@ -41,6 +42,9 @@ export function BeamOnce({
   core?: string;
   /** the bloom's blur, px */
   glow?: number;
+  /** the bloom ring's width before the blur, px (default: the line's) — wider
+   *  for a broad, soft halo */
+  haloWidth?: number;
   /** px outside the target's edge the ring sits (0: on the edge) */
   outset?: number;
 }) {
@@ -110,6 +114,7 @@ export function BeamOnce({
         "--bo-color": color,
         "--bo-core": core,
         "--bo-glow": `${glow}px`,
+        "--bo-hw": `${haloWidth ?? width}px`,
       } as CSSProperties)
     : undefined;
 

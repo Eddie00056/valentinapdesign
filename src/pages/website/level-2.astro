@@ -231,6 +231,8 @@ const PROTO = "/work/trading-ladder?v=tip&s=regular&w=534&p=pills";
 
   <script>
     import { initReveal } from "../../components/website/reveal";
+    // now and on every in-site page load (the router runs a module once)
     initReveal();
+    document.addEventListener("astro:page-load", initReveal);
   </script>
 </Website>
