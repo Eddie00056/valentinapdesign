@@ -257,8 +257,12 @@
 }
 .am-msg.is-user {
   max-width: 85%;
-  padding: calc(12px / var(--zoom, 1)) calc(16px / var(--zoom, 1));
-  border-radius: 12px;
+  /* tighter (the user, 2026-12-17: "make these tighter"): 8 / 12 on
+     screen, was 12 / 16; a 1.4 line, was 1.5; the corner 12 on screen
+     (a plain 12px rendered 15 under the desktop zoom) */
+  padding: calc(8px / var(--zoom, 1)) calc(12px / var(--zoom, 1));
+  border-radius: calc(12px / var(--zoom, 1));
+  line-height: 1.4;
   background: rgba(255, 255, 255, 0.06);
   color: var(--w-ink);
 }

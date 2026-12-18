@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-17 | Website (chat) | Visitor question bubbles tighter: padding 8/12 on screen (was 12/16), line 1.4 (was 1.5), corner 12 on screen (was 15 under the zoom); text stays 16 | "make these tighter" |
 | 2026-12-17 | Website (chat) | Beta tag blue, from the site's #4D8DF7: fill 14%, rim 45%, text #8db6fa (was white 6% / 14% / 60%) | "can you make this blue" |
 | 2026-12-17 | Website (chat) | Case-study links under answers = the "See project →" glass pill (32 tall, 20 sides, 14/500, −0.01em, the close button's glass) reading "Learn more about <name> →"; names in src/data/assistant.ts `link` (order entry, fractional shares lowercase; EdgeMobile, Level 2 as written). Replaces the outlined "Order entry →" pill | "make this match this and say Learn more about order entry. within the box when linking to a project you should just say Learn more about..." |
 | 2026-12-17 | Website (chat) | Answers 14/400 (21 line) at 60%, one step down from 16; the greeting, suggestions and the visitor's question bubbles stay 16 | "what font size are the answers? i think we can make them smaller" |
