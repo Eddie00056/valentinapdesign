@@ -270,6 +270,9 @@
      (a plain 12px rendered 15 under the desktop zoom) */
   padding: calc(8px / var(--zoom, 1)) calc(12px / var(--zoom, 1));
   border-radius: calc(12px / var(--zoom, 1));
+  /* the answers' 14 (the user, 2026-12-17: "match the font size to the
+     answers") */
+  font-size: calc(14px / var(--zoom, 1));
   line-height: 1.4;
   /* 10% and a faint rim, was 6% alone: it melted into the panel (the
      user, 2026-12-17: "the containers fo the messages blend in too much
