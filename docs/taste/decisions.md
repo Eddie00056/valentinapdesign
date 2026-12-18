@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-17 | Website (chat) | Panel opening = two text styles at one size: sentences (greeting + suggestion rows) 16/400 at 60%, tabs 16/500 white / 45% (rows were 14/400, tabs 14/500). Divider 16 on screen, letters to line, both sides (was 24 between boxes, ~27 on the letters): .am-suggest margin −11, padding-top 8 | "there are too many font styles here and the top and bottom padding around the divider is too big" |
 | 2026-12-17 | Website (chat) | Title → greeting = 24px on screen, letters to letters (was 31): header bottom padding 0, greeting margin −7 inside the log's 16 top padding (a bigger pull clips the greeting under the scroller's edge). 16 tried first | "make it 16" → "make it 24" |
 | 2026-12-17 | Website (chat) | My work chip "Tell me about fractional shares" → "Tell me about a 0→1 project you worked on" (typographic arrow); answer opens "A 0→1 project I worked on was launching fractional shares, which let you…", rest unchanged | "instead of fractional shares say Tell me about a 0->1 project you worked on" |
 | 2026-12-17 | Website (chat) | "How did you lead design at Questrade?" removed; About me = "Tell me about yourself" / "What are you looking for next?" | "remove this question" |

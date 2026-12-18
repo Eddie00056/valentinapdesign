@@ -270,11 +270,15 @@
   display: flex;
   flex-direction: column;
   gap: calc(12px / var(--zoom, 1));
-  margin-top: 0;
   /* the divider moved here from under the header: between the greeting and
-     the tabs, 24 either side (the user, 2026-12-17) */
+     the tabs (the user, 2026-12-17) */
   border-top: 1px solid rgba(255, 255, 255, 0.07);
-  padding-top: calc(24px / var(--zoom, 1));
+  /* 16 on screen from the line to the tabs' letters, and (the margin) from
+     the greeting's letters to the line: 24 boxes read too far apart (the
+     user, 2026-12-17: "the top and bottom padding around the divider is
+     too big") */
+  padding-top: calc(8px / var(--zoom, 1));
+  margin-top: calc(-11px / var(--zoom, 1));
 }
 /* the greeting is grouped with the title (the user, 2026-12-17: "this
    content is grouped. bring these closer"): 16 under the header's box, not
@@ -295,7 +299,10 @@
   border: 0;
   background: none;
   color: rgba(255, 255, 255, 0.45);
-  font: 500 calc(14px / var(--zoom, 1))/1.2 var(--w-font);
+  /* 16, the sentences' size: one size in the panel's opening, the tabs
+     marked by weight and ink alone (the user, 2026-12-17: "too many font
+     styles") */
+  font: 500 calc(16px / var(--zoom, 1))/1.2 var(--w-font);
   cursor: pointer;
   transition: color 0.2s ease;
 }
@@ -337,7 +344,10 @@
   border: 0;
   background: none;
   color: rgba(255, 255, 255, 0.6);
-  font: 400 calc(14px / var(--zoom, 1))/1.2 var(--w-font);
+  /* the greeting's style (16/400 at 60%): two text styles in the panel's
+     opening, sentences and the tab labels (the user, 2026-12-17: "there
+     are too many font styles here") */
+  font: 400 calc(16px / var(--zoom, 1))/1.5 var(--w-font);
   text-align: left;
   text-decoration: none;
   cursor: pointer;
