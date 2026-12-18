@@ -259,6 +259,37 @@
   background: var(--w-ink-soft);
   animation: am-blink 1s steps(1) infinite;
 }
+/* "Thinking" before an answer: the sentence style at the 45% ink, a soft
+   light sweeping across it, left to right */
+.am-think {
+  margin: 0;
+  color: transparent;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.45) 0 38%,
+    rgba(255, 255, 255, 0.92) 50%,
+    rgba(255, 255, 255, 0.45) 62% 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation:
+    am-think 1.6s linear infinite,
+    am-think-in 0.25s ease-out both;
+}
+@keyframes am-think {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@keyframes am-think-in {
+  from {
+    opacity: 0;
+  }
+}
 @keyframes am-blink {
   50% {
     opacity: 0;
@@ -628,6 +659,15 @@
   .am-caret,
   .am-chips.is-next {
     animation: none;
+  }
+  /* still: plain 45% ink, an ellipsis so it doesn't read as stuck */
+  .am-think {
+    animation: none;
+    background: none;
+    color: rgba(255, 255, 255, 0.45);
+  }
+  .am-think::after {
+    content: "…";
   }
 }
 

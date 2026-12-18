@@ -41,6 +41,12 @@ type Msg = { role: "user" | "assistant"; content: string; note?: Kind | true };
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const FOLLOW_UPS = 3;
 const REVEAL_MS = 22; // per word, when a written answer types itself in
+/* a beat of "Thinking" before an answer (the user, 2026-12-17: "before
+   giving out an answer there needs to be a slight delay and a little
+   indicator that the system is thinking"): a written answer waits this
+   long, a typed one shows nothing sooner than MIN_THINK_MS */
+const THINK_MS = 900;
+const MIN_THINK_MS = 700;
 
 const MAX = 500;
 const ERR_MARK = "\u0001ERR";
@@ -332,6 +338,8 @@ export default function AskMe({
     const words = a.split(/(?<= )/);
     let n = 0;
     setBusy(true);
+    // the timer and then the interval share reveal (clearInterval clears either)
+    reveal.current = window.setTimeout(() => {
     reveal.current = window.setInterval(() => {
       n++;
       const done = n >= words.length;
@@ -346,6 +354,7 @@ export default function AskMe({
         setBusy(false);
       }
     }, REVEAL_MS);
+    }, THINK_MS);
   }
 
   async function ask(text: string) {
@@ -378,6 +387,7 @@ export default function AskMe({
     setBusy(true);
     const ctrl = new AbortController();
     abort.current = ctrl;
+    const sentAt = performance.now();
     const fail = (key: Kind) =>
       setMsgs((m) => {
         const out = m.slice();
@@ -416,6 +426,12 @@ export default function AskMe({
       for (;;) {
         const { value, done } = await reader.read();
         if (done) break;
+        // the first words wait out the thinking beat
+        if (!text) {
+          const rest = sentAt + MIN_THINK_MS - performance.now();
+          if (rest > 0) await new Promise((r) => setTimeout(r, rest));
+          if (ctrl.signal.aborted) break;
+        }
         text += value;
         const broken = text.includes(ERR_MARK);
         // after a restart, only the newest attempt counts
@@ -599,11 +615,17 @@ export default function AskMe({
                   m.role === "assistant" && !m.note && !(busy && last) && fromChip?.chip.links !== false
                     ? linksIn(m.content, projects, here)
                     : [];
+                const thinking = m.role === "assistant" && busy && last && !m.content.trim();
                 return (
                   <div key={i} className={`am-turn is-${m.role}`}>
                     <div className={`am-msg is-${m.role}${m.note ? " is-note" : ""}`}>
-                      {/* one thought per paragraph: blank lines (or line breaks) split them */}
-                      {(m.role === "assistant" && !(busy && last) ? trimTrailingName(m.content, projects) : m.content)
+                      {thinking ? (
+                        <p className="am-think" role="status">
+                          Thinking
+                        </p>
+                      ) : (
+                      /* one thought per paragraph: blank lines (or line breaks) split them */
+                      (m.role === "assistant" && !(busy && last) ? trimTrailingName(m.content, projects) : m.content)
                         .split(/\n\s*\n|\n/)
                         .filter((t, k, all) => t.trim() || k === all.length - 1)
                         .map((t, k, all) => (
@@ -614,7 +636,8 @@ export default function AskMe({
                               <span className="am-caret" aria-hidden="true" />
                             )}
                           </p>
-                        ))}
+                        ))
+                      )}
                     </div>
                     {links.length > 0 && (
                       <ul className="am-links">
