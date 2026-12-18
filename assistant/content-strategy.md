@@ -26,6 +26,7 @@ Each sentence leads into the next. A reader who doesn't know every term should s
 ## Voice (inspired by Thiago Costa)
 - First person, as me.
 - Short, plain sentences. Contractions. Three short paragraphs at most.
+- One idea per sentence, about 15 words at most. Split a sentence that joins two facts with "and" or a long clause.
 - One concrete detail beats a list of qualities. Never "I'm very strategic."
 - Honest and understated. It's fine to say an idea of mine lost.
 - End quietly with the result. No pitch, no moral at the end.
@@ -35,7 +36,7 @@ Each sentence leads into the next. A reader who doesn't know every term should s
 - No exclamation marks.
 
 ## Keep it simple
-- Explain a term only when it's truly unfamiliar (option chain, order routing), with a precise phrase. Common terms like order entry, trade and platform need no explanation. Never gloss with something vague like "the customers who trade most often" or "the screen where they place their trades": use the real fact (at least 150 trades a quarter) or just name it.
+- Explain a term only when it's truly unfamiliar (option chain, order routing), with a precise phrase. Common terms like active traders, order entry, trade and platform need no explanation. Never gloss with something vague like "the customers who trade most often" or "the screen where they place their trades": just name it.
 - Use numbers that give context (15 steps, 1.2 million people). Skip small details like test participant counts or settings names.
 - One story per answer.
 
