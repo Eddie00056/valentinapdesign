@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-17 | Website (chat) | Header bottom padding back to 12 on screen, so a scrolled conversation stops short of the title (it ran up to it at 0); the log's top padding 0 and the greeting's margin −3 keep the title→greeting at 24 on the letters | "[the] bottom padding of the header" (message cut off; read as: the header needs its bottom padding back) |
 | 2026-12-17 | Website (chat) | Follow-up questions under an answer: 14 (the answers' size), rows 28 with no gap (were 16 in 32 + 4; the li made a flex box, its line box added 2); the opening suggestions keep 16 | "match the font size to the rest of the content + tighten the space" |
 | 2026-12-17 | Website (chat) | Visitor question bubbles tighter: padding 8/12 on screen (was 12/16), line 1.4 (was 1.5), corner 12 on screen (was 15 under the zoom); text stays 16 | "make these tighter" |
 | 2026-12-17 | Website (chat) | Beta tag blue, from the site's #4D8DF7: fill 14%, rim 45%, text #8db6fa (was white 6% / 14% / 60%) | "can you make this blue" |
