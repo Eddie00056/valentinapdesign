@@ -26,6 +26,7 @@ Each sentence leads into the next. A reader who doesn't know every term should s
 ## Voice (inspired by Thiago Costa)
 - First person, as me.
 - Short, plain sentences. Contractions. Three short paragraphs at most.
+- Every sentence gives a recruiter something: a project, a result, a decision. Cut career-summary lines that carry no fact (titles alone, "I led the team on the platforms").
 - One idea per sentence, about 15 words at most. Split a sentence that joins two facts with "and" or a long clause.
 - One concrete detail beats a list of qualities. Never "I'm very strategic."
 - Honest and understated. It's fine to say an idea of mine lost.
