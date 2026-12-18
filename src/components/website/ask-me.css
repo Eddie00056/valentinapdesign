@@ -697,3 +697,19 @@
 ::view-transition-old(am-panel) {
   display: none;
 }
+
+/* follow-ups under an answer: the answers' 14, rows 28 with no gap (were
+   16 in 32 + 4) — the opening suggestions keep the opening's 16 (the
+   user, 2026-12-17: "match the font size to the rest of the content +
+   tighten the space") */
+.am-chips.is-next {
+  gap: 0;
+}
+/* the li as a flex box: the inline button left a line box's 2 under it */
+.am-chips.is-next > li {
+  display: flex;
+}
+.am-chips.is-next .am-chip {
+  min-height: calc(28px / var(--zoom, 1));
+  font-size: calc(14px / var(--zoom, 1));
+}
