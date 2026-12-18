@@ -159,38 +159,46 @@
    homepage-topbar branch; "See project →") as a 32px circle — rim #5c5c5c,
    an inner rim, the shaded body, white icon, a touch lighter on hover (the
    user, 2026-12-17: "i want the X to match this"). Copied here so the chat
-   stands on its own. */
-.am-x.is-glass {
+   stands on its own. The case-study links wear it too. */
+.am-x.is-glass,
+.am-link {
   position: relative;
   isolation: isolate;
   background-color: #5c5c5c;
   color: #ffffff;
 }
 .am-x.is-glass::before,
-.am-x.is-glass::after {
+.am-x.is-glass::after,
+.am-link::before,
+.am-link::after {
   content: "";
   position: absolute;
   border-radius: inherit;
   z-index: -1;
   pointer-events: none;
 }
-.am-x.is-glass::before {
+.am-x.is-glass::before,
+.am-link::before {
   inset: calc(0.34px / var(--zoom, 1)) 0;
   background-color: #464646;
 }
-.am-x.is-glass::after {
+.am-x.is-glass::after,
+.am-link::after {
   inset: calc(1.01px / var(--zoom, 1)) 0;
   background: linear-gradient(180deg, #2d2d2d, #282828 3%, #232323 10%, #212121 20%, #212121 35%, #202020 60%, #202020 85%, #232323 93%, #272727 98%, #2b2b2b);
   transition: filter 0.18s ease;
 }
-.am-x.is-glass:hover {
+.am-x.is-glass:hover,
+.am-link:hover {
   background-color: #5c5c5c;
   color: #ffffff;
 }
-.am-x.is-glass:hover::after {
+.am-x.is-glass:hover::after,
+.am-link:hover::after {
   filter: brightness(1.18);
 }
-.am-x.is-glass:focus-visible {
+.am-x.is-glass:focus-visible,
+.am-link:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 3px;
 }
@@ -426,24 +434,19 @@
   padding: 0;
   list-style: none;
 }
+/* a case-study link: the "See project →" pill (.w-pill) exactly — 32 tall,
+   20 either side, 14/500, -0.01em, the glass shared with the close above
+   (the user, 2026-12-17: "make this match this") */
 .am-link {
   display: inline-flex;
   align-items: center;
-  min-height: calc(32px / var(--zoom, 1));
-  padding: calc(6px / var(--zoom, 1)) calc(20px / var(--zoom, 1));
-  border-radius: 999px;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  gap: 0.28em;
+  height: calc(32px / var(--zoom, 1));
+  padding: 0 calc(20px / var(--zoom, 1));
+  border-radius: 1000px;
   font: 500 calc(14px / var(--zoom, 1))/1.2 var(--w-font);
+  letter-spacing: -0.01em;
   text-decoration: none;
-  transition: color 0.2s ease, box-shadow 0.2s ease;
-}
-.am-link:hover {
-  color: var(--w-ink);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
-}
-.am-link {
-  gap: calc(6px / var(--zoom, 1));
-  color: var(--w-ink);
 }
 
 /* Santa's strip (SantaSkate.tsx): the empty space just above the question

@@ -33,7 +33,7 @@ type Copy = {
   getInTouch: { label: string; href: string };
   messages: { fallback: string; limit: string; error: string; tooLong: string };
 };
-type Project = { slug: string; title: string; url: string };
+type Project = { slug: string; title: string; link?: string; url: string };
 type Kind = keyof Copy["messages"];
 type Msg = { role: "user" | "assistant"; content: string; note?: Kind | true };
 
@@ -644,7 +644,8 @@ export default function AskMe({
                         {links.map((p) => (
                           <li key={p.slug}>
                             <a className="am-link" href={p.url}>
-                              {p.title}
+                              {/* "Learn more about order entry" (the user, 2026-12-17) */}
+                              Learn more about {p.link ?? p.title}
                               <span aria-hidden="true">→</span>
                             </a>
                           </li>
