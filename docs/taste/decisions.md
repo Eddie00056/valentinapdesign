@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-17 | Website (chat) | Beta tag blue, from the site's #4D8DF7: fill 14%, rim 45%, text #8db6fa (was white 6% / 14% / 60%) | "can you make this blue" |
 | 2026-12-17 | Website (chat) | Case-study links under answers = the "See project →" glass pill (32 tall, 20 sides, 14/500, −0.01em, the close button's glass) reading "Learn more about <name> →"; names in src/data/assistant.ts `link` (order entry, fractional shares lowercase; EdgeMobile, Level 2 as written). Replaces the outlined "Order entry →" pill | "make this match this and say Learn more about order entry. within the box when linking to a project you should just say Learn more about..." |
 | 2026-12-17 | Website (chat) | Answers 14/400 (21 line) at 60%, one step down from 16; the greeting, suggestions and the visitor's question bubbles stay 16 | "what font size are the answers? i think we can make them smaller" |
 | 2026-12-17 | Website (chat) | A "Thinking" beat before every answer: the sentence style (16/400) at 45% ink with a soft light sweeping left→right (1.6s loop, fades in 0.25s); reduced motion = still "Thinking…". Written (chip) answers wait 0.9s, typed ones show no words before 0.7s (or later, when the model is slower); replaces the bare blinking caret while waiting | "before giving out an answer there needs to be a slight delay and a little indicator that the system is thinking" |

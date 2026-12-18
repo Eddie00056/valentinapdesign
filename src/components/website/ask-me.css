@@ -129,9 +129,12 @@
   height: calc(20px / var(--zoom, 1));
   padding: 0 calc(8px / var(--zoom, 1));
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
-  color: rgba(255, 255, 255, 0.6);
+  /* blue, the site's #4D8DF7 (the deck eye-path blue): a faint fill, its
+     rim, lighter text to read on the dark (the user, 2026-12-17: "can you
+     make this blue") */
+  background: rgba(77, 141, 247, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(77, 141, 247, 0.45);
+  color: #8db6fa;
   font: 500 calc(12px / var(--zoom, 1))/1 var(--w-font);
   letter-spacing: 0;
 }
