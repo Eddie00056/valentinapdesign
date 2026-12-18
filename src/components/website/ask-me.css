@@ -1,0 +1,735 @@
+/* "Ask me anything" (AskMe.tsx). Website world only: every value is a
+   --w-* token from Website.astro or one already in use on these pages —
+   the #0c0c0c surface, the 8% white rim the cards draw, #969696 body copy,
+   12px card radius, 999px pills, Inter. */
+
+.am {
+  position: fixed;
+  right: var(--w-gutter, 1.5rem);
+  bottom: var(--w-gutter, 1.5rem);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  font-family: var(--w-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* the pill */
+.am-pill {
+  height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--w-surface);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  color: var(--w-ink);
+  font: 500 14px/1 var(--w-font);
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.am-pill:hover {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+.am-pill[aria-expanded="true"] {
+  background: #141414;
+}
+
+/* focus is always visible, and only for the keyboard */
+.am :focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 2px;
+}
+
+/* the panel */
+.am-panel {
+  /* its own layer in the page transition: it stays still while the next
+     page rises under it (page-transition.css), carried over live */
+  view-transition-name: am-panel;
+  display: flex;
+  flex-direction: column;
+  width: 380px;
+  /* the portfolio is drawn at 125% on desktop (Website.astro --zoom) and
+     the panel with it, so the window's height is divided back out — the
+     panel stops below the site header */
+  height: min(600px, calc(100dvh / var(--zoom, 1) - 180px));
+  /* the site's container corner: 12, zoomed with the page like the case
+     studies' dark containers (.cs-bento .dark, .cs-panels, .cs-ba figure —
+     15 on screen on desktop); the user, 2026-12-17: "the radius should
+     match the radius of the other containers within this website" */
+  border-radius: 12px;
+  /* Dark glass, as the site's containers wear it (Website.astro "dark
+     glass" list, which names .am-panel: the top-lit sheen and the even 14%
+     rim come from there), and frosted, because unlike them this one floats
+     over the page (the user, 2026-12-17: "make this box more glass like
+     similarly to the containers"): the surface at 78% over a blur of what
+     is behind. The containers' drop shadow plus a deeper one for the
+     float; no inset line of its own — the glass rim is the edge. */
+  background: rgba(12, 12, 12, 0.78);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(140%);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    0 24px 64px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  transform-origin: bottom right;
+}
+/* the morph fades the panel's content in once it has grown out of the
+   pill (--am-fade, set by AskMe.tsx; 1 when there's no morph) */
+.am-panel > * {
+  opacity: var(--am-fade, 1);
+}
+
+.am-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+  /* Inside spacing, from the Taste deck PDF (the user, 2026-12-17: "this
+     needs to be tighter. look back at the pdf"): even insets. One inset, 16 on screen, for the title, the
+     answers, the chips and the question bar. The header is the close
+     button plus 8 all round (48 tall), so the close icon sits 16 from the
+     top and the right, and the title 16 in, with about the same above its
+     caps. (The corner was concentric with that button, 24, until the
+     owner asked for the containers' radius instead.) */
+  /* 12 above and below (56 tall): at 8 the title looked crammed (the user,
+     2026-12-17: "add a bit more top and bottom padding"); the right stays
+     8, so the close icon keeps the panel's 16 line */
+  /* 20 on top, not 12: the content a touch lower (the user, 2026-12-17);
+     22 on desktop, below, so the title and the close sit on the site
+     header's line (centre 48 on screen, with the name and the pill) */
+  /* 16 on the right too, since the close became a visible glass circle
+     (it was 8, for an invisible 32 hit area around a 16 icon) */
+  /* 12 below, so a scrolled conversation stops short of the title (the
+     user, 2026-12-17: "the bottom padding of the header"); the log gives
+     that back on top so the title→greeting stays 24 on the letters */
+  padding: calc(20px / var(--zoom, 1)) calc(16px / var(--zoom, 1)) calc(12px / var(--zoom, 1)) calc(16px / var(--zoom, 1));
+  /* no divider under the header (the user, 2026-12-17: "remove the divider") */
+}
+/* Type: the site's scale (the Taste deck PDF, docs/taste/typography-
+   layout.md), in on-screen px like the header and the project rows (the
+   user, 2026-12-17: "align the font style and size here to the font on the
+   other pages"): title 18/500, answers 16/400 at 1.5, chips, tabs and
+   links 14, the counter 12; ink in the three steps (60 / 45 / 30%). */
+.am-title {
+  display: flex;
+  align-items: center;
+  gap: calc(8px / var(--zoom, 1));
+  margin: 0;
+  color: var(--w-ink);
+  font: 500 calc(18px / var(--zoom, 1))/1.2 var(--w-font);
+  letter-spacing: calc(-0.1px / var(--zoom, 1));
+}
+/* "Beta": a quiet tag after the title — 20 tall, 12/500, the 60% ink on a
+   faint fill with the glass's 14% rim */
+.am-badge {
+  display: inline-flex;
+  align-items: center;
+  height: calc(20px / var(--zoom, 1));
+  padding: 0 calc(8px / var(--zoom, 1));
+  border-radius: 999px;
+  /* blue, the site's #4D8DF7 (the deck eye-path blue): a faint fill, its
+     rim, lighter text to read on the dark (the user, 2026-12-17: "can you
+     make this blue") */
+  background: rgba(77, 141, 247, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(77, 141, 247, 0.45);
+  color: #8db6fa;
+  font: 500 calc(12px / var(--zoom, 1))/1 var(--w-font);
+  letter-spacing: 0;
+}
+.am-tools {
+  display: flex;
+  gap: calc(4px / var(--zoom, 1));
+}
+.am-x {
+  display: grid;
+  place-items: center;
+  width: calc(32px / var(--zoom, 1));
+  height: calc(32px / var(--zoom, 1));
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--w-ink-soft);
+  cursor: pointer;
+}
+.am-x:hover {
+  color: var(--w-ink);
+  background: rgba(255, 255, 255, 0.06);
+}
+/* The close: the site's dark glass button (.w-pill, Website.astro on the
+   homepage-topbar branch; "See project →") as a 32px circle — rim #5c5c5c,
+   an inner rim, the shaded body, white icon, a touch lighter on hover (the
+   user, 2026-12-17: "i want the X to match this"). Copied here so the chat
+   stands on its own. The case-study links wear it too. */
+.am-x.is-glass,
+.am-link {
+  position: relative;
+  isolation: isolate;
+  background-color: #5c5c5c;
+  color: #ffffff;
+}
+.am-x.is-glass::before,
+.am-x.is-glass::after,
+.am-link::before,
+.am-link::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+}
+.am-x.is-glass::before,
+.am-link::before {
+  inset: calc(0.34px / var(--zoom, 1)) 0;
+  background-color: #464646;
+}
+.am-x.is-glass::after,
+.am-link::after {
+  inset: calc(1.01px / var(--zoom, 1)) 0;
+  background: linear-gradient(180deg, #2d2d2d, #282828 3%, #232323 10%, #212121 20%, #212121 35%, #202020 60%, #202020 85%, #232323 93%, #272727 98%, #2b2b2b);
+  transition: filter 0.18s ease;
+}
+.am-x.is-glass:hover,
+.am-link:hover {
+  background-color: #5c5c5c;
+  color: #ffffff;
+}
+.am-x.is-glass:hover::after,
+.am-link:hover::after {
+  filter: brightness(1.18);
+}
+.am-x.is-glass:focus-visible,
+.am-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+.am-x svg {
+  width: calc(16px / var(--zoom, 1));
+  height: calc(16px / var(--zoom, 1));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* the conversation */
+.am-log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: calc(24px / var(--zoom, 1));
+  padding: 0 calc(16px / var(--zoom, 1)) calc(16px / var(--zoom, 1));
+}
+.am-turn {
+  display: flex;
+  flex-direction: column;
+  gap: calc(16px / var(--zoom, 1));
+}
+.am-turn.is-user {
+  align-items: flex-end;
+}
+.am-msg p {
+  margin: 0;
+}
+.am-msg p + p {
+  margin-top: calc(12px / var(--zoom, 1));
+}
+.am-msg {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 400 calc(16px / var(--zoom, 1))/1.5 var(--w-font);
+}
+.am-msg.is-assistant {
+  color: rgba(255, 255, 255, 0.6);
+}
+/* answers one step down the scale, 14 (16 read big for long replies; the
+   user, 2026-12-17: "i think we can make them smaller"); the greeting
+   above them stays the 16 sentence style */
+.am-turn .am-msg.is-assistant {
+  font-size: calc(14px / var(--zoom, 1));
+}
+/* answers in white, the primary ink: the suggestions under them stay 60%,
+   so the two no longer read alike (the user, 2026-12-17: "its hard to
+   differenciate between the questions and the answers and the
+   pre-prompted questions"); notes (errors, the fallback) keep their 45% */
+.am-turn .am-msg.is-assistant:not(.is-note) {
+  color: var(--w-ink);
+}
+.am-msg.is-user {
+  max-width: 85%;
+  /* tighter (the user, 2026-12-17: "make these tighter"): 8 / 12 on
+     screen, was 12 / 16; a 1.4 line, was 1.5; the corner 12 on screen
+     (a plain 12px rendered 15 under the desktop zoom) */
+  padding: calc(8px / var(--zoom, 1)) calc(12px / var(--zoom, 1));
+  border-radius: calc(12px / var(--zoom, 1));
+  /* the answers' 14 (the user, 2026-12-17: "match the font size to the
+     answers") */
+  font-size: calc(14px / var(--zoom, 1));
+  line-height: 1.4;
+  /* 10% and a faint rim, was 6% alone: it melted into the panel (the
+     user, 2026-12-17: "the containers fo the messages blend in too much
+     with the container background") */
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  color: var(--w-ink);
+}
+.am-msg.is-note {
+  color: rgba(255, 255, 255, 0.45);
+}
+.am-caret {
+  display: inline-block;
+  flex: none;
+  width: 7px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  border-radius: 1px;
+  background: var(--w-ink-soft);
+  animation: am-blink 1s steps(1) infinite;
+}
+/* "Thinking" before an answer: the sentence style at the 45% ink, a soft
+   light sweeping across it, left to right */
+.am-think {
+  margin: 0;
+  color: transparent;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.45) 0 38%,
+    rgba(255, 255, 255, 0.92) 50%,
+    rgba(255, 255, 255, 0.45) 62% 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation:
+    am-think 1.6s linear infinite,
+    am-think-in 0.25s ease-out both;
+}
+@keyframes am-think {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@keyframes am-think-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes am-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* suggested questions: quiet tabs, small chips on the card rim */
+.am-suggest {
+  display: flex;
+  flex-direction: column;
+  gap: calc(12px / var(--zoom, 1));
+  /* the divider moved here from under the header: between the greeting and
+     the tabs (the user, 2026-12-17) */
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  /* 16 on screen from the line to the tabs' letters, and (the margin) from
+     the greeting's letters to the line: 24 boxes read too far apart (the
+     user, 2026-12-17: "the top and bottom padding around the divider is
+     too big") */
+  padding-top: calc(8px / var(--zoom, 1));
+  margin-top: calc(-11px / var(--zoom, 1));
+}
+/* the greeting is grouped with the title (the user, 2026-12-17: "this
+   content is grouped. bring these closer"): 16 under the header's box, not
+   the log's 16 + the header's 12 */
+/* 24px on screen from the title's letters to the greeting's (the user,
+   2026-12-17: "make it 16", then "make it 24"; measured on the ink). Within
+   the greeting's own box: its letters start 5 below its top, so the
+   scroller's edge only cuts empty space. */
+.am-log > .am-msg:first-child {
+  margin-top: calc(-3px / var(--zoom, 1));
+}
+.am-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(4px / var(--zoom, 1)) calc(20px / var(--zoom, 1));
+}
+.am-tab {
+  padding: calc(4px / var(--zoom, 1)) 0;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.45);
+  /* 16, the sentences' size: one size in the panel's opening, the tabs
+     marked by weight and ink alone (the user, 2026-12-17: "too many font
+     styles") */
+  font: 500 calc(16px / var(--zoom, 1))/1.2 var(--w-font);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.am-tab:hover {
+  color: rgba(255, 255, 255, 0.6);
+}
+.am-tab[aria-selected="true"] {
+  color: var(--w-ink);
+}
+.am-chips {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(4px / var(--zoom, 1));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.am-chips.is-next {
+  animation: am-in 0.3s ease both;
+}
+@keyframes am-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+/* Suggested questions as text led by a hook arrow, not pills (the user,
+   2026-12-17: "i want to have arrows rather than the pills", then their
+   reference: "↳ What projects have you worked on?"): the arrow dimmer than
+   the question, on the panel's 16 line with the greeting, nudging on
+   hover. 32 tall, so still easy to hit. */
+.am-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8px / var(--zoom, 1));
+  min-height: calc(32px / var(--zoom, 1));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgba(255, 255, 255, 0.6);
+  /* the greeting's style (16/400 at 60%): two text styles in the panel's
+     opening, sentences and the tab labels (the user, 2026-12-17: "there
+     are too many font styles here") */
+  font: 400 calc(16px / var(--zoom, 1))/1.5 var(--w-font);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.am-chip-arrow {
+  flex: none;
+  width: calc(12px / var(--zoom, 1));
+  height: calc(12px / var(--zoom, 1));
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease, stroke 0.2s ease;
+}
+.am-chip:hover {
+  color: var(--w-ink);
+}
+.am-chip:hover .am-chip-arrow {
+  stroke: rgba(255, 255, 255, 0.7);
+  transform: translateX(calc(2px / var(--zoom, 1)));
+}
+.am-chip:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.5);
+  outline-offset: calc(2px / var(--zoom, 1));
+  border-radius: calc(4px / var(--zoom, 1));
+}
+.am-chip.is-contact {
+  color: var(--w-ink);
+}
+
+/* case-study links under an answer */
+.am-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(8px / var(--zoom, 1));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* a case-study link: the "See project →" pill (.w-pill) exactly — 32 tall,
+   20 either side, 14/500, -0.01em, the glass shared with the close above
+   (the user, 2026-12-17: "make this match this") */
+.am-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
+  height: calc(32px / var(--zoom, 1));
+  padding: 0 calc(20px / var(--zoom, 1));
+  border-radius: 1000px;
+  font: 500 calc(14px / var(--zoom, 1))/1.2 var(--w-font);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+/* Santa's strip (SantaSkate.tsx): the empty space just above the question
+   bar, 124 tall on screen; its bottom is set to the form's height from JS.
+   Under the glass sheen, over nothing that takes clicks; fades away when
+   the conversation reaches it. */
+.am-santa {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 100%;
+  height: calc(124px / var(--zoom, 1));
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+.am-santa.is-off {
+  opacity: 0;
+}
+
+/* the question */
+.am-form {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: calc(8px / var(--zoom, 1));
+  flex: none;
+  padding: calc(16px / var(--zoom, 1));
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.am-input {
+  flex: 1;
+  min-height: calc(48px / var(--zoom, 1));
+  max-height: calc(128px / var(--zoom, 1));
+  padding: calc(12px / var(--zoom, 1)) calc(16px / var(--zoom, 1));
+  border: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  color: var(--w-ink);
+  font: 400 calc(16px / var(--zoom, 1))/1.5 var(--w-font);
+  resize: none;
+  box-sizing: border-box;
+}
+.am-input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+.am-input:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+.am-input[aria-invalid="true"] {
+  box-shadow: inset 0 0 0 1px rgba(255, 110, 110, 0.6);
+}
+.am-count {
+  position: absolute;
+  right: calc(16px / var(--zoom, 1));
+  top: calc(-20px / var(--zoom, 1));
+  color: rgba(255, 255, 255, 0.3);
+  font: 400 calc(12px / var(--zoom, 1))/1 var(--w-font);
+}
+.am-count.is-over {
+  color: #ff8a8a;
+}
+
+.am-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Tablet and desktop: a full-height side panel against the right edge
+   that pushes the page over (the user, 2026-12-17: "more as a side panel
+   that opens up at the side and pushes all the content to the left. its a
+   full height panel"). 420 wide on screen; it slides in on the site's
+   landing curve while the body's right margin grows by the same width at
+   the same pace (AskMe sets html.am-open), so the page — sticky header
+   included — reflows into what is left. No corners and no float shadow:
+   only its left edge meets the page, as the glass rim's hairline. Under
+   1024 there isn't room to push, so it slides over the page instead. */
+@media (min-width: 641px) {
+  html {
+    --am-side: calc(420px / var(--zoom, 1));
+  }
+  .am-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: var(--am-side);
+    height: auto;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  /* the glass list's even rim, cut down to the left edge */
+  .am-panel::after {
+    inset: 0 auto 0 0;
+    width: 1px;
+    padding: 0;
+    -webkit-mask: none;
+    mask: none;
+  }
+  /* the pill hides while the panel it opens is open */
+  .am-pill[aria-expanded="true"],
+  html.has-llm-button .am-pill {
+    display: none;
+  }
+}
+@media (min-width: 1024px) {
+  /* the page makes room on the morph's own curve and time */
+  body {
+    /* closing: back in 0.45s, with the panel's quicker fold */
+    transition: margin-right 0.45s cubic-bezier(0.86, 0, 0.07, 1);
+  }
+  html.am-open body {
+    transition-duration: 0.6s;
+  }
+  /* The open panel is a card inset 10 from the window's top, right and
+     bottom, corners 16 (the user's morph spec said 20; "slightly less round", 2026-12-17); the clip draws
+     it (AskMe.tsx animates the variables), and the same 10 inside keeps the
+     content clear of the clipped edge. */
+  .am-panel {
+    padding: calc(10px / var(--zoom, 1)) calc(10px / var(--zoom, 1)) calc(10px / var(--zoom, 1)) 0;
+  }
+  .am-head {
+    padding-top: calc(22px / var(--zoom, 1));
+  }
+  .am-panel.is-morph {
+    clip-path: inset(var(--ct) var(--cr) var(--cb) var(--cl) round var(--crad));
+  }
+  /* a restored panel, before the variables are set */
+  .am-panel:not(.is-morph) {
+    clip-path: inset(calc(10px / var(--zoom, 1)) calc(10px / var(--zoom, 1)) calc(10px / var(--zoom, 1)) 0 round calc(16px / var(--zoom, 1)));
+  }
+  .am-panel::after {
+    display: none; /* the card's edge is the clip now */
+  }
+  .am-santa {
+    right: calc(10px / var(--zoom, 1));
+  }
+  /* no dimmed backdrop: the page stays as it is, and usable (the user,
+     2026-12-17: "remove that darker styling") */
+  /* the content, once the panel is mostly open: each part fades in (0.5s)
+     and rises 1rem (0.6s), 0.08s apart, from 0.36s */
+  .am-panel.is-intro .am-rv {
+    animation:
+      am-rv-fade 0.5s cubic-bezier(0.215, 0.61, 0.355, 1) backwards,
+      am-rv-rise 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
+    animation-delay: calc(0.36s + var(--i, 0) * 0.08s);
+  }
+  /* the close ✕ grows in where the pill was, from 0.2s over 0.4s */
+  .am-panel.is-intro [data-close] {
+    animation: am-x-pop 0.4s cubic-bezier(0.215, 0.61, 0.355, 1) 0.2s backwards;
+  }
+  html.am-open body {
+    margin-right: var(--am-side);
+  }
+  /* a page that opens with the panel already open: no slide */
+  html.am-restore body {
+    transition: none;
+  }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+}
+@keyframes am-rv-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes am-rv-rise {
+  from {
+    transform: translateY(1rem);
+  }
+}
+@keyframes am-x-pop {
+  from {
+    transform: scale(0);
+  }
+}
+@media (min-width: 641px) and (max-width: 1023px) {
+  .am-panel {
+    box-shadow: -24px 0 64px rgba(0, 0, 0, 0.45);
+  }
+}
+
+/* phones: the panel is the screen, the pill stays out of its way */
+@media (max-width: 640px) {
+  .am-panel {
+    position: fixed;
+    inset: 0;
+    width: auto;
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .am-head {
+    padding-top: max(8px, env(safe-area-inset-top));
+  }
+  .am-form {
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  .am-input {
+    font-size: 16px; /* no zoom-on-focus in iOS Safari */
+  }
+  .am-pill[aria-expanded="true"] {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .am-caret,
+  .am-chips.is-next {
+    animation: none;
+  }
+  /* still: plain 45% ink, an ellipsis so it doesn't read as stuck */
+  .am-think {
+    animation: none;
+    background: none;
+    color: rgba(255, 255, 255, 0.45);
+  }
+  .am-think::after {
+    content: "…";
+  }
+}
+
+/* the panel through a page change: no animation of its own, just the live
+   panel on top while the new page rises */
+::view-transition-group(am-panel),
+::view-transition-old(am-panel),
+::view-transition-new(am-panel) {
+  animation: none;
+}
+::view-transition-old(am-panel) {
+  display: none;
+}
+
+/* follow-ups under an answer: the answers' 14, rows 28 with no gap (were
+   16 in 32 + 4) — the opening suggestions keep the opening's 16 (the
+   user, 2026-12-17: "match the font size to the rest of the content +
+   tighten the space") */
+.am-chips.is-next {
+  gap: 0;
+  /* set apart as their own group: the opening's divider above them, 12 to
+     the first row's box (16 on the letters) */
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: calc(12px / var(--zoom, 1));
+}
+/* the li as a flex box: the inline button left a line box's 2 under it */
+.am-chips.is-next > li {
+  display: flex;
+}
+.am-chips.is-next .am-chip {
+  min-height: calc(28px / var(--zoom, 1));
+  font-size: calc(14px / var(--zoom, 1));
+}

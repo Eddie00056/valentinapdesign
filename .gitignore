@@ -15,7 +15,8 @@ pnpm-debug.log*
 
 # environment variables
 .env
-.env.production
+.env.*
+# (.env.local holds GEMINI_API_KEY for local dev — never commit it)
 
 # macOS-specific files
 .DS_Store
@@ -25,4 +26,8 @@ pnpm-debug.log*
 
 # wrangler local secrets / state
 .dev.vars
+.dev.vars.*
 .wrangler/
+
+# npm run chat:test output
+chat-test-results.md

@@ -2,6 +2,9 @@
 import { site } from "../data/site";
 import "../styles/page-transition.css";
 import { ClientRouter } from "astro:transitions";
+import AskMe from "../components/website/AskMe";
+import chatCopy from "../../assistant/chat-copy.json";
+import { ASSISTANT_PROJECTS } from "../data/assistant";
 
 interface Props {
   title?: string;
@@ -12,6 +15,10 @@ const { title, description } = Astro.props;
 /* the portfolio pages are drawn at 125% on desktop (see .site-zoom below);
    the presentation deck at / fits itself to the window and stays at 100% */
 const siteZoom = Astro.url.pathname.startsWith("/website");
+/* "Ask me anything" (AskMe.tsx): the portfolio homepage and the case
+   studies only — not the lab pages or anything else on this layout */
+const here = Astro.url.pathname.replace(/\/+$/, "");
+const showAssistant = here === "/website" || ASSISTANT_PROJECTS.some((p) => p.url === here);
 const pageTitle = title ? `${title} — ${site.name}` : `${site.name} — Product Designer`;
 const canonical = new URL(
   Astro.url.pathname,
@@ -77,6 +84,16 @@ const canonical = new URL(
     </script>
     <!-- section reveals (reveal.ts): hide the parts before first paint, and
          give them back if the module never arrives -->
+    {showAssistant && (
+      <script is:inline>
+        /* the chat's side panel was open on the last page: make its room
+           before the first paint (AskMe.tsx, ask-me:open) */
+        try {
+          if (sessionStorage.getItem("ask-me:open") && matchMedia("(min-width: 641px)").matches)
+            document.documentElement.classList.add("am-open", "am-restore");
+        } catch (e) {}
+      </script>
+    )}
     <script is:inline>
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
         var h = document.documentElement;
@@ -89,6 +106,9 @@ const canonical = new URL(
   </head>
   <body>
     <slot />
+    {/* carried over live from page to page by the router (ClientRouter,
+         homepage-topbar): the open panel and its conversation stay put */}
+    {showAssistant && <AskMe client:load transition:persist="ask-me" copy={chatCopy} projects={ASSISTANT_PROJECTS} />}
   </body>
 </html>
 
@@ -174,8 +194,8 @@ const canonical = new URL(
      The owner's dark glass pill (their reference's "Move money"), first in
      the header (2026-12-16: "we should make them in pills"), then for every
      link-button (2026-12-17: "replace these links with the new buttons").
-     32px tall, 20px padding, 14px/500 — all on screen (÷ --zoom). The
-     element paints the rim, ::before the inner rim,
+     32px tall, 20px padding, 14px/500 — all on screen (÷ --zoom), the size
+     of ValentinaLLM. The element paints the rim, ::before the inner rim,
      ::after the shaded body. Use it for a link that should read as a
      button; don't restyle it per page. */
   .w-pill {

@@ -1,0 +1,99 @@
+{
+  "button": "Ask Valentina",
+  "title": "Ask Valentina",
+  "badge": "Beta",
+  "greeting": "I'm still learning, so ask me about my work, how I design, or what I'm looking for next.",
+  "placeholder": "Ask a question…",
+  "tabs": [
+    {
+      "name": "About me",
+      "chips": [
+        {
+          "q": "Tell me about yourself",
+          "a": "I'm a product designer focused on making complicated things feel simple. For six years, I designed trading tools at Questrade, an online investing company in Canada used by more than 1.2 million people.\n\nMy work there focused on active trader platforms, where small design choices affect how people manage their money every day. Outside of work, I like long walks with my two dogs and trying new things, from jiu-jitsu to bouquet making.",
+          "links": false
+        },
+        {
+          "q": "What are you looking for next?",
+          "a": "What I'm looking for next is a senior product design role on a team building complex products that people rely on, where getting the details right really matters.\n\nThe work I enjoy most is taking something complicated and making it feel simple, without taking control away from the people who use it. I like working closely with engineering and product from the start, and building prototypes in code with AI so we can test ideas early.\n\nI recently moved to New York. If your team is building something like that, I'd love to hear about it."
+        }
+      ]
+    },
+    {
+      "name": "My work",
+      "chips": [
+        {
+          "q": "How did you make trading faster on Questrade Pro?",
+          "a": "Making trading faster was the goal of order entry, the screen every trade goes through on Questrade Pro, Questrade's new platform for active traders. Placing an options trade took 15 steps. The industry average was 7.\n\nI interviewed 50 active traders and learned they'd already decided what to trade before reaching the screen, using charts, news and the table of prices called the option chain. They came to order entry only to act, but they couldn't trade from the chain, so they repeated the same steps, over and over.\n\nWorking with two engineering teams, we let traders start an order straight from the option chain, showed each trader only the settings that applied to them, and kept buying and selling as two clear, separate buttons. Fifteen steps became seven, and on Questrade Pro, people traded options more than twice as often. The full story is in my Order entry case study."
+        },
+        {
+          "q": "Tell me about a 0→1 project you worked on",
+          "a": "A 0→1 project I worked on was launching fractional shares, which let you buy part of a stock with a dollar amount, like $50 of a $300 share. The goal was to let people put every dollar to work.\n\nTwo very different groups wanted it. Everyday investors wanted to invest small amounts easily, and active traders wanted exact control.\n\nSo we kept the feature the same everywhere, but fit it to each app. In the everyday app, I turned four screens into one. In the first month, people traded $33 million with it."
+        }
+      ]
+    },
+    {
+      "name": "How I work",
+      "chips": [
+        {
+          "q": "What makes your approach different?",
+          "a": "What makes my approach different is that I look for the need behind the need. What people ask for isn't always what they need, so I keep asking until I find it.\n\nOn order entry, all 800,000 of our clients saw advanced routing settings that only 12 of them used. It made the screen busier for everyone else.\n\nSo I showed those settings only to the people who needed them, and the screen got simpler for everyone."
+        },
+        {
+          "q": "How do you work with engineers?",
+          "a": "Working with engineers, for me, starts before anything is designed. We decide together what to build first.\n\nI led the order entry project at Questrade. The bigger vision was a strategy builder, a tool for combining several options into one trade. Talking it through with engineering early, we learned it needed back-end changes that would take much longer to build.\n\nSo we started with what mattered most to traders, which was placing trades faster. We let them trade straight from the option chain, the table of prices they already used, and saved the strategy builder for later. Fifteen steps became seven."
+        },
+        {
+          "q": "How do you use AI in your work?",
+          "a": "I use AI to build in code, because static screens show how something looks, not how it feels to use.\n\nI build my website, presentations and prototypes with AI tools. That lets me test real, working ideas in days.\n\nOn order entry, it would have let us test the buy/sell question in week two instead of month three."
+        }
+      ]
+    }
+  ],
+  "projectTabs": {
+    "order-entry": {
+      "name": "Order entry",
+      "chips": [
+        {
+          "q": "How did you figure out what to fix?",
+          "a": "Figuring out what to fix started with a surprise. Order entry already worked, and nobody complained about it. But expert users often stop complaining because they've learned to work around problems.\n\nSo instead of asking traders what to change, I interviewed 50 of them about how they find an idea, decide and act. They decide elsewhere, on charts, news and price tables, and come to order entry only to act.\n\nThat gave us a clear goal: make that moment fast and free of mistakes."
+        },
+        {
+          "q": "Why did testing beat your buy/sell idea?",
+          "a": "Testing beat my buy/sell idea because it showed how traders actually behave. Buying when you meant to sell costs real money, so getting this right mattered.\n\nI proposed one switch at the top of the form, so we could warn people about errors early. The team was split, so we tested it against separate Buy and Sell buttons with traders. They were so focused on price that the separate buttons made the choice clearer.\n\nSo we went with the buttons. It's one of my favorite moments on the project, because the right answer mattered more than my idea."
+        },
+        {
+          "q": "What were the results?",
+          "a": "The results came from one goal: a faster platform where traders make fewer mistakes.\n\nOptions trades went from 15 steps to 7. In its first week, about 18,000 people used the new platform, and they traded options more than twice as often as on our other platforms.\n\nNext time, I'd test with working AI prototypes even earlier."
+        }
+      ]
+    },
+    "fractional-shares": {
+      "name": "Fractional shares",
+      "chips": [
+        {
+          "q": "How did you design for two audiences?",
+          "a": "Designing fractional shares meant serving two very different groups. Everyday investors wanted to put every dollar to work, while active traders wanted exact control over how much they put in.\n\nThey also used different apps. So the feature works the same everywhere, but each app shows it in its own way.\n\nIn the everyday app, I turned four screens into one. In the active traders' app, it's one new option on a screen they already knew."
+        },
+        {
+          "q": "What shipped first, and why?",
+          "a": "What shipped first was simple: buying slices of US stocks at the current price. We wanted people to buy their first fractional share as soon as possible, and building everything at once would have taken much longer.\n\nOnce people were using it, we grew it from there."
+        },
+        {
+          "q": "What were the results?",
+          "a": "The results were strong from the start. In the first month, people traded $33 million in fractional shares.\n\nWe built it from 228 interviews with investors, and it launched in both apps."
+        }
+      ]
+    }
+  },
+  "getInTouch": {
+    "label": "Get in touch",
+    "href": "/website#contact"
+  },
+  "messages": {
+    "fallback": "That's a great one to ask me directly. Want to leave me a message?",
+    "limit": "That's the limit for now. You can reach me at [email].",
+    "error": "Something went wrong on my end. Try again in a moment.",
+    "tooLong": "Please keep questions under 500 characters."
+  }
+}
