@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-17 | Website (chat) | Three layers told apart: answers white (primary ink; notes stay 45%), follow-up suggestions 60% under the opening's 7% hairline (12 below it), visitor bubbles 10% fill + 8% inset rim (was 6%, no rim) | "its hard to differenciate between the questions and the answers and the pre-prompted questions" + "the containers fo the messages blend in too much with the container background" |
 | 2026-12-17 | Website (chat) | Header bottom padding back to 12 on screen, so a scrolled conversation stops short of the title (it ran up to it at 0); the log's top padding 0 and the greeting's margin −3 keep the title→greeting at 24 on the letters | "[the] bottom padding of the header" (message cut off; read as: the header needs its bottom padding back) |
 | 2026-12-17 | Website (chat) | Follow-up questions under an answer: 14 (the answers' size), rows 28 with no gap (were 16 in 32 + 4; the li made a flex box, its line box added 2); the opening suggestions keep 16 | "match the font size to the rest of the content + tighten the space" |
 | 2026-12-17 | Website (chat) | Visitor question bubbles tighter: padding 8/12 on screen (was 12/16), line 1.4 (was 1.5), corner 12 on screen (was 15 under the zoom); text stays 16 | "make these tighter" |

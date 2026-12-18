@@ -256,6 +256,13 @@
 .am-turn .am-msg.is-assistant {
   font-size: calc(14px / var(--zoom, 1));
 }
+/* answers in white, the primary ink: the suggestions under them stay 60%,
+   so the two no longer read alike (the user, 2026-12-17: "its hard to
+   differenciate between the questions and the answers and the
+   pre-prompted questions"); notes (errors, the fallback) keep their 45% */
+.am-turn .am-msg.is-assistant:not(.is-note) {
+  color: var(--w-ink);
+}
 .am-msg.is-user {
   max-width: 85%;
   /* tighter (the user, 2026-12-17: "make these tighter"): 8 / 12 on
@@ -264,7 +271,11 @@
   padding: calc(8px / var(--zoom, 1)) calc(12px / var(--zoom, 1));
   border-radius: calc(12px / var(--zoom, 1));
   line-height: 1.4;
-  background: rgba(255, 255, 255, 0.06);
+  /* 10% and a faint rim, was 6% alone: it melted into the panel (the
+     user, 2026-12-17: "the containers fo the messages blend in too much
+     with the container background") */
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   color: var(--w-ink);
 }
 .am-msg.is-note {
@@ -706,6 +717,10 @@
    tighten the space") */
 .am-chips.is-next {
   gap: 0;
+  /* set apart as their own group: the opening's divider above them, 12 to
+     the first row's box (16 on the letters) */
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: calc(12px / var(--zoom, 1));
 }
 /* the li as a flex box: the inline button left a line box's 2 under it */
 .am-chips.is-next > li {
