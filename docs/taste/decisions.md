@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-17 | Website (chat) | Closing the panel (✕, Escape, the header pill, Get in touch) resets it: the conversation clears once the close animation ends, so the next open is the empty opening. Open across page changes still keeps the conversation | "if i close the container it needs to reset so if i opne it again it will be empty" |
 | 2026-12-17 | Website (chat) | Visitor question bubbles 14 (the answers' size), was 16 | "match the font size to the answers" |
 | 2026-12-17 | Website (chat) | Three layers told apart: answers white (primary ink; notes stay 45%), follow-up suggestions 60% under the opening's 7% hairline (12 below it), visitor bubbles 10% fill + 8% inset rim (was 6%, no rim) | "its hard to differenciate between the questions and the answers and the pre-prompted questions" + "the containers fo the messages blend in too much with the container background" |
 | 2026-12-17 | Website (chat) | Header bottom padding back to 12 on screen, so a scrolled conversation stops short of the title (it ran up to it at 0); the log's top padding 0 and the greeting's margin −3 keep the title→greeting at 24 on the letters | "[the] bottom padding of the header" (message cut off; read as: the header needs its bottom padding back) |

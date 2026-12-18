@@ -486,7 +486,14 @@ export default function AskMe({
     <div className="am">
       <AnimatePresence
         custom={shape}
-        onExitComplete={() => document.documentElement.classList.remove("am-morphing")}
+        onExitComplete={() => {
+          document.documentElement.classList.remove("am-morphing");
+          // closed means done: the next open starts empty (the user,
+          // 2026-12-17: "if i close the container it needs to reset so if i
+          // open it again it will be empty"). After the fold, so the
+          // answer stays put while the panel closes.
+          restart();
+        }}
       >
         {open && (
           <motion.section
