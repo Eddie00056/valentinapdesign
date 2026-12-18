@@ -102,7 +102,9 @@
      header's line (centre 48 on screen, with the name and the pill) */
   /* 16 on the right too, since the close became a visible glass circle
      (it was 8, for an invisible 32 hit area around a 16 icon) */
-  padding: calc(20px / var(--zoom, 1)) calc(16px / var(--zoom, 1)) calc(12px / var(--zoom, 1)) calc(16px / var(--zoom, 1));
+  /* nothing below: the title→greeting gap is set by the greeting's margin
+     (24 on the letters, the user, 2026-12-17: "make it 24") */
+  padding: calc(20px / var(--zoom, 1)) calc(16px / var(--zoom, 1)) 0 calc(16px / var(--zoom, 1));
   /* no divider under the header (the user, 2026-12-17: "remove the divider") */
 }
 /* Type: the site's scale (the Taste deck PDF, docs/taste/typography-
@@ -277,8 +279,11 @@
 /* the greeting is grouped with the title (the user, 2026-12-17: "this
    content is grouped. bring these closer"): 16 under the header's box, not
    the log's 16 + the header's 12 */
+/* 24px on screen from the title's letters to the greeting's (the user,
+   2026-12-17: "make it 16", then "make it 24"; measured on the ink). Within
+   the log's 16 top padding: above it the scroller clips the text. */
 .am-log > .am-msg:first-child {
-  margin-top: calc(-12px / var(--zoom, 1));
+  margin-top: calc(-7px / var(--zoom, 1));
 }
 .am-tabs {
   display: flex;
