@@ -6,6 +6,7 @@ have them · what it superseded. Reconstructed from past sessions up to
 
 | Date | World | Decision | Owner's words / note |
 |---|---|---|---|
+| 2026-12-17 | Website (chat) | Answers 14/400 (21 line) at 60%, one step down from 16; the greeting, suggestions and the visitor's question bubbles stay 16 | "what font size are the answers? i think we can make them smaller" |
 | 2026-12-17 | Website (chat) | A "Thinking" beat before every answer: the sentence style (16/400) at 45% ink with a soft light sweeping left→right (1.6s loop, fades in 0.25s); reduced motion = still "Thinking…". Written (chip) answers wait 0.9s, typed ones show no words before 0.7s (or later, when the model is slower); replaces the bare blinking caret while waiting | "before giving out an answer there needs to be a slight delay and a little indicator that the system is thinking" |
 | 2026-12-17 | Website (chat) | Panel opening = two text styles at one size: sentences (greeting + suggestion rows) 16/400 at 60%, tabs 16/500 white / 45% (rows were 14/400, tabs 14/500). Divider 16 on screen, letters to line, both sides (was 24 between boxes, ~27 on the letters): .am-suggest margin −11, padding-top 8 | "there are too many font styles here and the top and bottom padding around the divider is too big" |
 | 2026-12-17 | Website (chat) | Title → greeting = 24px on screen, letters to letters (was 31): header bottom padding 0, greeting margin −7 inside the log's 16 top padding (a bigger pull clips the greeting under the scroller's edge). 16 tried first | "make it 16" → "make it 24" |

@@ -238,6 +238,12 @@
 .am-msg.is-assistant {
   color: rgba(255, 255, 255, 0.6);
 }
+/* answers one step down the scale, 14 (16 read big for long replies; the
+   user, 2026-12-17: "i think we can make them smaller"); the greeting
+   above them stays the 16 sentence style */
+.am-turn .am-msg.is-assistant {
+  font-size: calc(14px / var(--zoom, 1));
+}
 .am-msg.is-user {
   max-width: 85%;
   padding: calc(12px / var(--zoom, 1)) calc(16px / var(--zoom, 1));
