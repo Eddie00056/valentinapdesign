@@ -75,7 +75,7 @@ Each sentence leads into the next. A reader who doesn't know every term should s
 - When reusing a written answer for a typed question, restate the visitor's question in the first sentence and trim any setup line or fact that was already stated earlier in the chat.
 
 ## How chips work
-- Tabs, in order: About me, My work, How I work. On a case study page, that project's tab comes first and opens selected.
+- Tabs, in order: About me, My work, How I work, the same on every page. A case study page adds no tab of its own; each project's written answers (projectTabs in chat-copy.json) are there for typed questions.
 - Three chips per tab. Questions sound like a real visitor and stay under 60 characters.
 - A chip shows my written answer exactly. The AI never rewrites chip answers.
 - One lane per chip: two chips in the same tab never repeat the same company intro, user count, or project list.

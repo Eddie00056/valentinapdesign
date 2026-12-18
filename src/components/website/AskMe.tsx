@@ -137,9 +137,11 @@ export default function AskMe({
     } catch {}
   }, [msgs, busy]);
 
-  const project = projects.find((p) => p.url === here);
-  const own = project && copy.projectTabs?.[project.slug];
-  const tabs: Tab[] = own ? [own, ...copy.tabs] : copy.tabs;
+  // the same three tabs on every page: no extra tab for the case study
+  // you're on (the user, 2026-12-17: "when on the page of a specific
+  // project no need to add a new tab"). projectTabs' answers stay in
+  // chat-copy.json for the AI to use on typed questions.
+  const tabs: Tab[] = copy.tabs;
   const asked = new Set(msgs.filter((m) => m.role === "user").map((m) => norm(m.content)));
   const chipFor = (text: string) => {
     const n = norm(text);
