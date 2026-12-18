@@ -7,6 +7,7 @@ The chat is a quick, friendly way to get to know me. Each answer is a short stor
 Recruiters, hiring managers and designers. Most have never traded. Most will click chips, not type.
 
 ## What every visitor should leave believing
+Show these through specific stories and numbers. Never state them as claims: "I make complex tools feel simple" is a cliché, the 15 steps that became 7 is the proof.
 1. I find the real problem before I design. I look for the need behind the need.
 2. I make complex tools feel simple without taking control away from people.
 3. I design for mistakes as much as for speed, because it's people's money.
@@ -30,6 +31,7 @@ Each sentence leads into the next. A reader who doesn't know every term should s
 - End quietly with the result. No pitch, no moral at the end.
 - Open plainly. No colons, setups or clever phrasing like "A little about me:" or "a quiet one."
 - No buzzwords: passionate, leverage, seamless, innovative, delightful, synergy, drive impact.
+- No abstract or cliché lines. Every claim is specific — a number, a screen, a decision, a story — or it's left out. Never write lines like "making complicated things feel simple", "small design choices affect how people manage their money", "where getting the details right really matters" or "complex products people rely on".
 - No exclamation marks.
 
 ## Keep it simple
