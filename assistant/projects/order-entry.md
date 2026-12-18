@@ -1,6 +1,6 @@
 # Order entry on Questrade's advanced platform
 Link: [case study link]
-Summary: I led the redesign of order entry, the form where active traders place every trade. The goal was speed without mistakes.
+Summary: I led the redesign of order entry on Questrade Pro, Questrade's new platform for active traders. The goal was speed without mistakes.
 
 My role: I led order entry end to end: research, synthesis, design, and defining how every input behaves.
 Team: 2 engineering teams, 1 design system designer, 1 UX researcher [confirm what the researcher did]. The design system designer turned the input behavior I defined into reusable components [confirm the split].

@@ -10,7 +10,7 @@
       "chips": [
         {
           "q": "Tell me about yourself",
-          "a": "I'm a product designer. For six years, I designed trading tools at Questrade, an online investing company in Canada used by more than 1.2 million people.\n\nThere, I led a team of six designers on the platforms for active traders, the customers who trade most often, and led the design of order entry, the screen where they place their trades.\n\nOutside of work, I like long walks with my two dogs and trying new things, from jiu-jitsu to bouquet making.",
+          "a": "I'm a product designer. For six years, I designed trading tools at Questrade, an online investing company in Canada used by more than 1.2 million people.\n\nI started there as a junior designer and grew into a design lead for the active trader platforms on web and mobile, used by clients who place at least 150 trades a quarter. I led a team of six designers and the redesign of order entry on Questrade Pro, our new trading platform.\n\nOutside of work, I like long walks with my two dogs and trying new things, from jiu-jitsu to bouquet making.",
           "links": false
         },
         {
@@ -24,7 +24,7 @@
       "chips": [
         {
           "q": "How did you make trading faster on Questrade Pro?",
-          "a": "Making trading faster was the goal of order entry, the screen every trade goes through on Questrade Pro, Questrade's new platform for active traders. Placing an options trade took 15 steps. The industry average was 7.\n\nI interviewed 50 active traders and learned they'd already decided what to trade before reaching the screen, using charts, news and the table of prices called the option chain. They came to order entry only to act, but they couldn't trade from the chain, so they repeated the same steps, over and over.\n\nWorking with two engineering teams, we let traders start an order straight from the option chain, showed each trader only the settings that applied to them, and kept buying and selling as two clear, separate buttons. Fifteen steps became seven, and on Questrade Pro, people traded options more than twice as often. The full story is in my Order entry case study."
+          "a": "Making trading faster was the goal of the order entry redesign on Questrade Pro, Questrade's new platform for active traders. Placing an options trade took 15 steps. The industry average was 7.\n\nI interviewed 50 active traders and learned they'd already decided what to trade before reaching the screen, using charts, news and the table of prices called the option chain. They came to order entry only to act, but they couldn't trade from the chain, so they repeated the same steps, over and over.\n\nWorking with two engineering teams, we let traders start an order straight from the option chain, showed each trader only the settings that applied to them, and kept buying and selling as two clear, separate buttons. Fifteen steps became seven, and on Questrade Pro, people traded options more than twice as often. The full story is in my Order entry case study."
         },
         {
           "q": "Tell me about a 0→1 project you worked on",

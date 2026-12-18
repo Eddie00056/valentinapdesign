@@ -35,7 +35,7 @@ Each sentence leads into the next. A reader who doesn't know every term should s
 - No exclamation marks.
 
 ## Keep it simple
-- Explain any trading term in a few plain words the first time.
+- Explain a term only when it's truly unfamiliar (option chain, order routing), with a precise phrase. Common terms like order entry, trade and platform need no explanation. Never gloss with something vague like "the customers who trade most often" or "the screen where they place their trades": use the real fact (at least 150 trades a quarter) or just name it.
 - Use numbers that give context (15 steps, 1.2 million people). Skip small details like test participant counts or settings names.
 - One story per answer.
 
