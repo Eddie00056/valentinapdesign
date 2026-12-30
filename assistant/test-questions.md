@@ -33,10 +33,39 @@ This file is for testing only: the chat never reads it.
 - Why should we hire you?
 - How do you work with stakeholders outside design?
 - How do you keep other teams informed?
+- Where did you go to school?
+- Have you won any awards?
+- What was your job title at Questrade?
+- When did you start at Questrade?
+- How many designers did you manage?
+- How can I contact you?
+- What were the results on EdgeMobile?
+- How much revenue did fractional shares make?
+- What is Level 2?
+- What was the impact of Level 2?
+- What's your NPS score?
+- What tools do you use?
 
 ## /website/questrade-pro
 - How did you redesign order entry?
 - What would you do differently?
+- What was the goal of this project?
+- Who was on the team and how long did it take?
+- What are bracket orders and how did you design them?
+- How did you work without a design system?
+- Did you really make trading 65% faster?
 
 ## /website/fractional-shares
 - Tell me about the fractional shares project
+- What were the numbers?
+- How did people find out a stock could be bought in fractions?
+- How did you handle errors?
+
+## /website/edgemobile
+- What was your role on this project?
+- What features did you design?
+- Why did Questrade need a second app?
+
+## /website/level-2
+- What problem were you solving?
+- Did this ship?

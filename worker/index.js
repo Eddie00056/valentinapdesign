@@ -18,6 +18,7 @@
 */
 
 import { chat } from "./chat.js";
+import { chatLog } from "./chat-log.js";
 
 const PAGE = /^\/work\/[a-z0-9-]+$/;
 const TOKEN = /^[A-Za-z0-9_-]{16,128}$/;
@@ -89,6 +90,9 @@ async function api(req, env, url, ctx) {
   if (url.pathname === "/api/owner" && req.method === "POST") {
     return json({ owner });
   }
+
+  /* what people asked the chat: owner only, reading included */
+  if (url.pathname === "/api/chat-log") return chatLog(req, env, owner, readJson);
 
   if (url.pathname === "/api/deck-notes") {
     /* reading is open (the user, 2026-12-07: "remove the password for the

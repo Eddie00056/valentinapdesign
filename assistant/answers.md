@@ -43,3 +43,23 @@ A: My biggest strength is that I care about the work beyond my own screens. When
 At Questrade, I started a design newsletter so product managers and engineers could see what design was working on. Six more teams asked to join, including compliance, legal, the trade desk, sales and customer service. Sales and customer service found it especially useful, because they could see what was changing and what was coming, and share it with clients.
 
 I did the same with our design files on Edge Mobile. I built one shared way of organizing them, and four product teams adopted it.
+
+Q: What's your most impactful project?
+Use for: most impactful, biggest, best or favorite project, the work you're most proud of.
+A: My most impactful project is order entry on Questrade Pro, the screen every trade goes through.
+
+Placing an options trade took 15 steps. I interviewed 50 active traders and learned they'd already picked their trade on the option chain, the table of prices, but couldn't trade from it. They had to leave and enter everything again.
+
+So I worked with two engineering teams to let them trade straight from the chain. That took it from **15 steps to 7**, and on the new platform people traded options **2.5x as often**.
+
+Q: How did you lead design at Questrade?
+Use for: leadership, managing designers, your role at Questrade, running a team, critiques.
+A: At Questrade, I led a team of six designers working on the active trader platforms.
+
+To keep everyone moving in one direction, I set up design critiques, shared planning and weekly reviews with engineering.
+
+Alongside leading the team, I led design for order entry, fractional shares and Edge Mobile.
+
+Q: What do you do outside of work?
+Use for: hobbies, personal life, outside of design.
+A: Outside of work, I take my two dogs on long walks and try new things, like jiu-jitsu and bouquet making.

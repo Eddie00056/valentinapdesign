@@ -449,6 +449,55 @@
 }
 
 /* case-study links under an answer */
+/* the numbers that moved */
+.am-msg.is-assistant strong {
+  font-weight: 700;
+}
+/* a prototype under a reply: the gallery clip in the house dark glass
+   (Website.astro's list), its name and "Try it" beneath, 6px off the image */
+.am-show {
+  display: block;
+  width: 100%;
+  color: #ffffff;
+  text-decoration: none;
+}
+.am-show-media {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: calc(12px / var(--zoom, 1));
+  background: #0c0c0c;
+}
+.am-show-media > :is(img, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.am-show-media > img[src^="/website/"] {
+  object-position: top;
+}
+.am-show-line {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(12px / var(--zoom, 1));
+  padding-top: calc(8px / var(--zoom, 1));
+  font: 500 calc(14px / var(--zoom, 1))/1.4 var(--w-font);
+  letter-spacing: -0.01em;
+}
+.am-show-go {
+  flex: none;
+  color: var(--w-ink-soft);
+  transition: color 0.18s ease;
+}
+.am-show:hover .am-show-go {
+  color: #ffffff;
+}
+.am-show:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+  border-radius: calc(12px / var(--zoom, 1));
+}
 .am-links {
   display: flex;
   flex-wrap: wrap;

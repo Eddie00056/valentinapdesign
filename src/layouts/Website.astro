@@ -4,7 +4,7 @@ import "../styles/page-transition.css";
 import { ClientRouter } from "astro:transitions";
 import AskMe from "../components/website/AskMe";
 import chatCopy from "../../assistant/chat-copy.json";
-import { ASSISTANT_PROJECTS } from "../data/assistant";
+import { ASSISTANT_PROJECTS, ASSISTANT_PROTOTYPES } from "../data/assistant";
 
 interface Props {
   title?: string;
@@ -108,7 +108,7 @@ const canonical = new URL(
     <slot />
     {/* carried over live from page to page by the router (ClientRouter,
          homepage-topbar): the open panel and its conversation stay put */}
-    {showAssistant && <AskMe client:load transition:persist="ask-me" copy={chatCopy} projects={ASSISTANT_PROJECTS} />}
+    {showAssistant && <AskMe client:load transition:persist="ask-me" copy={chatCopy} projects={ASSISTANT_PROJECTS} prototypes={ASSISTANT_PROTOTYPES} />}
   </body>
 </html>
 
@@ -274,7 +274,8 @@ const canonical = new URL(
       .cs-ba figure,
       .cs-gallery > div,
       .l2-hero,
-      .am-panel
+      .am-panel,
+      .am-show-media
     ) {
     position: relative;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
@@ -290,7 +291,8 @@ const canonical = new URL(
       .cs-ba figure,
       .cs-gallery > div,
       .l2-hero,
-      .am-panel
+      .am-panel,
+      .am-show-media
     )::before {
     content: "";
     position: absolute;
@@ -323,7 +325,8 @@ const canonical = new URL(
       .cs-ba figure,
       .cs-gallery > div,
       .l2-hero,
-      .am-panel
+      .am-panel,
+      .am-show-media
     )::after {
     content: "";
     position: absolute;

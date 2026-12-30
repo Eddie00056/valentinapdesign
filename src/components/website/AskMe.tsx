@@ -1,3 +1,4 @@
+import { markResults } from "../../../assistant/metrics.mjs";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as KeyEvt } from "react";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
 import SantaSkate from "./SantaSkate.tsx";
@@ -17,7 +18,9 @@ import "./ask-me.css";
 // links: false — the written answer gets no case-study links under it,
 // though it names projects (the user, 2026-12-17, on "Tell me about
 // yourself": "don't attach the link to fractional shares")
-type Chip = { q: string; a: string; links?: boolean };
+// next: the follow-ups this answer leads to (the walkthrough: one per project)
+// show: a prototype drawn under the written answer (src/data/assistant.ts)
+type Chip = { q: string; a: string; links?: boolean; show?: string; next?: string[] };
 type Tab = { name: string; chips: Chip[] };
 type Copy = {
   button: string;
@@ -30,10 +33,15 @@ type Copy = {
      it has one, comes first on that page. */
   tabs: Tab[];
   projectTabs?: Record<string, Tab>;
+  /* what a designer would ask next about each project, best first: shown
+     after an answer about it (the user, 2026-12-30). One with a written
+     answer in projectTabs shows that; the rest go to the AI. */
+  followUps?: Record<string, string[]>;
   getInTouch: { label: string; href: string };
   messages: { fallback: string; limit: string; error: string; tooLong: string };
 };
 type Project = { slug: string; title: string; link?: string; url: string };
+type Prototype = { slug: string; title: string; url: string; project?: string; still?: string };
 type Kind = keyof Copy["messages"];
 type Msg = { role: "user" | "assistant"; content: string; note?: Kind | true };
 
@@ -66,6 +74,46 @@ const pathOf = () =>
     ? ""
     : location.pathname.replace(/\/+$/, "") || "/";
 
+/* the model ends a reply about something specific with "SHOW: <slug>". The
+   line is never read out: it's cut here, half-arrived or whole, and the
+   prototype it names is drawn under the reply. */
+function splitShow(content: string) {
+  const text = content.replace(/(^|\n)\s*S(H(O(W(\s*:.*)?)?)?)?\s*$/, "").trimEnd();
+  const slug = content.slice(text.length).match(/SHOW\s*:\s*([a-z0-9-]+)/)?.[1] ?? null;
+  return { text, slug };
+}
+
+/* a prototype's gallery clip, opening the live one in a new tab so the
+   conversation stays where it is. Reduced motion keeps the poster. */
+function ShowCard({ p, still }: { p: Prototype; still: boolean }) {
+  return (
+    <a className="am-show" href={p.url} target="_blank" rel="noopener">
+      <span className="am-show-media">
+        {p.still || still ? (
+          <img src={p.still ?? `/thumbs/${p.slug}.webp`} alt="" />
+        ) : (
+          <video src={`/thumbs/${p.slug}.mp4`} poster={`/thumbs/${p.slug}.webp`} autoPlay muted loop playsInline aria-hidden="true" />
+        )}
+      </span>
+      <span className="am-show-line">
+        {p.title}
+        <span className="am-show-go">
+          Try it <span aria-hidden="true">↗</span>
+        </span>
+      </span>
+    </a>
+  );
+}
+
+/* key metrics are marked **like this**, in the written answers and by the
+   model, and set in bold (the user, 2026-12-30: "highlight the key metrics
+   and #'s, steps etc it moved"). A mark still arriving reads as open. */
+function marked(t: string) {
+  return markResults(t.replace(/(^|[^*])\*$/, "$1"))
+    .split("**")
+    .map((s: string, i: number) => (i % 2 ? <strong key={i}>{s}</strong> : s));
+}
+
 function linksIn(text: string, projects: readonly Project[], here: string) {
   const low = text.toLowerCase();
   return projects.filter(
@@ -83,9 +131,11 @@ function trimTrailingName(text: string, projects: readonly Project[]) {
 export default function AskMe({
   copy,
   projects,
+  prototypes,
 }: {
   copy: Copy;
   projects: readonly Project[];
+  prototypes: readonly Prototype[];
 }) {
   const reduce = useReducedMotion();
   const [here, setHere] = useState<string | null>(null);
@@ -149,11 +199,44 @@ export default function AskMe({
       const chip = tb.chips.find((c) => norm(c.q) === n);
       if (chip) return { t, chip };
     }
+    // a project's written answers, reached from its follow-ups
+    for (const tb of Object.values(copy.projectTabs ?? {})) {
+      const chip = tb.chips.find((c) => norm(c.q) === n);
+      if (chip) return { t: 0, chip };
+    }
     return null;
   };
-  // after an answer: unasked chips from the same tab, then the tabs after it
-  function nextChips(fromTab: number) {
-    const out: Chip[] = [];
+  /* the project an answer was about: the question's own list, then the
+     prototype shown, then the one project it names. None when it names
+     several ("Tell me about yourself"), so those keep the general chips. */
+  function projectOf(q: string, a: Msg) {
+    const lists = Object.entries(copy.followUps ?? {});
+    const own = lists.find(([, qs]) => qs.some((x) => norm(x) === norm(q)))?.[0];
+    if (own) return own;
+    const slug = chipFor(q)?.chip.show ?? splitShow(a.content).slug;
+    const shown = prototypes.find((p) => p.slug === slug)?.project;
+    if (shown) return shown;
+    const text = norm(`${q} ${a.content}`);
+    const names: Record<string, RegExp> = {
+      "order-entry": /order entry|questrade pro/,
+      "fractional-shares": /fractional/,
+      edgemobile: /edge ?mobile/,
+      "level-2": /level 2/,
+    };
+    const named = Object.keys(names).filter((k) => names[k].test(text));
+    return named.length === 1 ? named[0] : null;
+  }
+  // after an answer about a project: that project's unasked questions first.
+  // Otherwise, unasked chips from the same tab, then the tabs after it
+  function nextChips(fromTab: number, project: string | null, own?: string[]) {
+    // the answer just gave the numbers: asking for the end result waits
+    const told = (lastMsg?.content.match(/\*\*[^*]+\*\*/g)?.length ?? 0) >= 2;
+    const later = (q: string) => (told && /end result/i.test(q) ? 1 : 0);
+    const out: { q: string }[] = (own ?? (project ? (copy.followUps?.[project] ?? []) : []))
+      .filter((q) => !asked.has(norm(q)))
+      .sort((a, b) => later(a) - later(b))
+      .slice(0, FOLLOW_UPS)
+      .map((q) => ({ q }));
     for (let k = 0; k < tabs.length && out.length < FOLLOW_UPS; k++) {
       for (const c of tabs[(fromTab + k) % tabs.length].chips) {
         if (out.length < FOLLOW_UPS && !asked.has(norm(c.q))) out.push(c);
@@ -465,12 +548,12 @@ export default function AskMe({
   const lastMsg = msgs[msgs.length - 1];
   // follow-ups under the newest answer, once it has finished arriving; none
   // after an error, only Get in touch after the hourly limit
-  let follow: Chip[] | "contact" | null = null;
+  let follow: { q: string }[] | "contact" | null = null;
   if (!busy && lastMsg?.role === "assistant") {
     if (!lastMsg.note) {
       const lastQ = [...msgs].reverse().find((m) => m.role === "user");
       const from = lastQ ? (chipFor(lastQ.content)?.t ?? 0) : 0;
-      const next = nextChips(from);
+      const next = nextChips(from, lastQ ? projectOf(lastQ.content, lastMsg) : null, lastQ ? chipFor(lastQ.content)?.chip.next : undefined);
       follow = next.length ? next : "contact";
     } else if (lastMsg.note === "limit") follow = "contact";
   }
@@ -624,6 +707,11 @@ export default function AskMe({
                   m.role === "assistant" && !m.note && !(busy && last) && fromChip?.chip.links !== false
                     ? linksIn(m.content, projects, here)
                     : [];
+                // a chip names its prototype in the copy, a typed answer in its last line
+                const said = m.role === "assistant" ? splitShow(m.content) : { text: m.content, slug: null };
+                const showSlug = fromChip?.chip.show ?? said.slug;
+                const show =
+                  m.role === "assistant" && !m.note && !(busy && last) ? prototypes.find((p) => p.slug === showSlug) : undefined;
                 const thinking = m.role === "assistant" && busy && last && !m.content.trim();
                 return (
                   <div key={i} className={`am-turn is-${m.role}`}>
@@ -634,12 +722,12 @@ export default function AskMe({
                         </p>
                       ) : (
                       /* one thought per paragraph: blank lines (or line breaks) split them */
-                      (m.role === "assistant" && !(busy && last) ? trimTrailingName(m.content, projects) : m.content)
+                      (m.role === "assistant" && !(busy && last) ? trimTrailingName(said.text, projects) : said.text)
                         .split(/\n\s*\n|\n/)
                         .filter((t, k, all) => t.trim() || k === all.length - 1)
                         .map((t, k, all) => (
                           <p key={k}>
-                            {t.trim()}
+                            {m.role === "assistant" ? marked(t.trim()) : t.trim()}
                             {k === all.length - 1 && busy && last && m.role === "assistant" && (
                               // the typing caret, on its own while the first words are on their way
                               <span className="am-caret" aria-hidden="true" />
@@ -648,6 +736,7 @@ export default function AskMe({
                         ))
                       )}
                     </div>
+                    {show && <ShowCard p={show} still={!!reduce} />}
                     {links.length > 0 && (
                       <ul className="am-links">
                         {links.map((p) => (

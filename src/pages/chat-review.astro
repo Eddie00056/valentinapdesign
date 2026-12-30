@@ -1,0 +1,172 @@
+---
+/* What visitors typed into the chat, and how it answered. Owner only: the
+   page is public but empty, and /api/chat-log refuses it without the
+   passcode (the same one comments and deck notes use). */
+import Bare from "../layouts/Bare.astro";
+---
+
+<Bare title="Chat review" bg="#121212">
+  <meta name="robots" content="noindex" slot="head" />
+  <main class="cr">
+    <h1>Chat review</h1>
+    <form class="cr-lock" hidden>
+      <label for="cr-pass">Owner passcode</label>
+      <input id="cr-pass" type="password" autocomplete="current-password" />
+      <button>Unlock</button>
+      <p class="cr-err" role="alert"></p>
+    </form>
+    <div class="cr-body" hidden>
+      <dl class="cr-stats"></dl>
+      <div class="cr-bar">
+        <div class="cr-filters" role="group" aria-label="Show"></div>
+        <button class="cr-copy" type="button">Copy needs work</button>
+      </div>
+      <ul class="cr-list"></ul>
+    </div>
+  </main>
+
+  <script>
+    type Row = { id: string; at: number; page: string; turn: number; question: string; answer: string; outcome: string; verdict: string; note: string };
+    const KEY = "vp-cmt-owner";
+    const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+    const OUTCOME: Record<string, string> = { answered: "Answered", fallback: "No answer in my files", error: "Error", limit: "Hit the hourly limit", stopped: "Visitor stopped it" };
+    const missed = (r: Row) => ["fallback", "error", "limit"].includes(r.outcome);
+    const FILTERS: [string, (r: Row) => boolean][] = [
+      ["All", () => true],
+      ["Not answered", missed],
+      ["To review", (r) => !r.verdict],
+      ["Needs work", (r) => r.verdict === "bad"],
+    ];
+    let rows: Row[] = [];
+    let filter = 0;
+
+    const pass = () => { try { return sessionStorage.getItem(KEY) || ""; } catch { return ""; } };
+    const api = (init: RequestInit = {}) =>
+      fetch("/api/chat-log", { ...init, headers: { "x-owner-passcode": pass(), "content-type": "application/json" } });
+    const el = (tag: string, cls = "", text = "") => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      e.textContent = text; // visitors wrote some of this: text only, never HTML
+      return e;
+    };
+    const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : "–");
+
+    async function save(r: Row) {
+      const res = await api({ method: "PUT", body: JSON.stringify({ id: r.id, verdict: r.verdict, note: r.note }) }).catch(() => null);
+      if (!res?.ok) alertLine("That didn't save. Check your connection and try again.");
+    }
+    function alertLine(t: string) {
+      const copy = $(".cr-copy");
+      copy.textContent = t;
+      setTimeout(() => (copy.textContent = "Copy needs work"), 2500);
+    }
+
+    function draw() {
+      const judged = rows.filter((r) => r.verdict);
+      const stats: [string, string][] = [
+        [String(rows.length), "questions"],
+        [pct(rows.filter((r) => r.outcome === "answered").length, rows.length), "got an answer"],
+        [pct(judged.filter((r) => r.verdict === "good").length, judged.length), `good, of ${judged.length} reviewed`],
+      ];
+      $(".cr-stats").replaceChildren(...stats.map(([n, l]) => { const d = el("div"); d.append(el("dd", "", n), el("dt", "", l)); return d; }));
+      $(".cr-filters").replaceChildren(
+        ...FILTERS.map(([name, f], i) => {
+          const b = el("button", "", `${name} ${rows.filter(f).length}`) as HTMLButtonElement;
+          b.type = "button";
+          b.setAttribute("aria-pressed", String(i === filter));
+          b.onclick = () => { filter = i; draw(); };
+          return b;
+        }),
+      );
+      const list = rows.filter(FILTERS[filter][1]);
+      $(".cr-list").replaceChildren(
+        ...(list.length ? list.map(card) : [el("li", "cr-none", rows.length ? "Nothing here." : "No questions yet. They show up here as visitors type them.")]),
+      );
+    }
+
+    function card(r: Row) {
+      const li = el("li", "cr-row");
+      li.append(
+        el("p", "cr-meta", `${new Date(r.at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })} · ${r.page || "/website"}${r.turn > 1 ? ` · question ${r.turn} in the chat` : ""}`),
+        el("h2", "", r.question),
+      );
+      if (r.outcome !== "answered") li.append(el("p", "cr-miss", OUTCOME[r.outcome] ?? r.outcome));
+      const show = r.answer.match(/SHOW\s*:\s*([a-z0-9-]+)\s*$/)?.[1];
+      if (r.answer) li.append(el("p", "cr-a", r.answer.replace(/\s*SHOW\s*:.*$/, "").replaceAll("**", "")));
+      if (show) li.append(el("p", "cr-meta", `Showed the ${show} prototype`));
+      const act = el("div", "cr-act");
+      for (const [v, label] of [["good", "Good"], ["bad", "Needs work"]]) {
+        const b = el("button", "", label) as HTMLButtonElement;
+        b.type = "button";
+        b.setAttribute("aria-pressed", String(r.verdict === v));
+        b.onclick = () => { r.verdict = r.verdict === v ? "" : v; save(r); draw(); };
+        act.append(b);
+      }
+      if (r.verdict === "bad") {
+        const n = el("input") as HTMLInputElement;
+        n.value = r.note;
+        n.placeholder = "What should it have said?";
+        n.setAttribute("aria-label", "What should it have said?");
+        n.onchange = () => { r.note = n.value; save(r); };
+        act.append(n);
+      }
+      li.append(act);
+      return li;
+    }
+
+    $(".cr-copy").onclick = async () => {
+      const bad = rows.filter((r) => r.verdict === "bad" || (missed(r) && r.verdict !== "good"));
+      const text = bad.map((r) => `Q: ${r.question} (${r.page})\nReply: ${r.answer || OUTCOME[r.outcome]}\nShould say: ${r.note || "(not noted)"}`).join("\n\n");
+      await navigator.clipboard.writeText(text);
+      alertLine(bad.length ? `Copied ${bad.length}` : "Nothing to copy");
+    };
+
+    async function load() {
+      const res = await api().catch(() => null);
+      if (!res?.ok) {
+        $(".cr-lock").hidden = false;
+        if (pass()) $(".cr-err").textContent = res?.status === 403 ? "That passcode didn't work." : "Couldn't load the questions. Try again.";
+        return;
+      }
+      rows = (await res.json()).rows;
+      $(".cr-lock").hidden = true;
+      $(".cr-body").hidden = false;
+      draw();
+    }
+    $(".cr-lock").onsubmit = (e) => {
+      e.preventDefault();
+      try { sessionStorage.setItem(KEY, $<HTMLInputElement>("#cr-pass").value); } catch {}
+      load();
+    };
+    load();
+  </script>
+
+  <style is:global>
+    html { overflow-y: auto !important; }
+    body { overflow: visible !important; }
+    .cr { max-width: 720px; margin: 0 auto; padding: 56px 24px 96px; color: #ecebe9; font: 400 14px/1.5 "Inter", -apple-system, system-ui, sans-serif; }
+    .cr [hidden] { display: none !important; }
+    .cr h1 { margin: 0 0 32px; font-size: 24px; font-weight: 500; letter-spacing: -0.4px; }
+    .cr button, .cr input { font: 500 14px/1 inherit; font-family: inherit; color: inherit; background: #1e1e1e; border: 1px solid #333; border-radius: 8px; height: 32px; padding: 0 12px; }
+    .cr button { cursor: pointer; }
+    .cr button:hover { background: #292929; }
+    .cr button[aria-pressed="true"] { background: #ecebe9; border-color: #ecebe9; color: #121212; }
+    .cr :focus-visible { outline: 2px solid #4ebe96; outline-offset: 2px; }
+    .cr-lock { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .cr-err { flex-basis: 100%; margin: 0; color: #e5806f; }
+    .cr-stats { display: flex; gap: 48px; margin: 0 0 32px; }
+    .cr-stats dd { margin: 0; font-size: 32px; font-weight: 500; line-height: 1.2; letter-spacing: -0.8px; }
+    .cr-stats dt, .cr-meta { color: #a09f9d; }
+    .cr-bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    .cr-filters, .cr-act { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cr-list { margin: 24px 0 0; padding: 0; list-style: none; }
+    .cr-row { padding: 24px 0; border-top: 1px solid #2a2a2a; }
+    .cr-row p { margin: 0; }
+    .cr-row h2 { margin: 4px 0 8px; font-size: 16px; font-weight: 500; overflow-wrap: anywhere; }
+    .cr-row .cr-a { max-width: 62ch; margin-bottom: 8px; white-space: pre-line; color: #cfcecb; }
+    .cr-row .cr-miss { margin-bottom: 8px; color: #e0a25e; }
+    .cr-act { margin-top: 12px; }
+    .cr-act input { flex: 1; min-width: 200px; font-weight: 400; }
+    .cr-none { padding: 24px 0; color: #a09f9d; }
+  </style>
+</Bare>

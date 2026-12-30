@@ -48,6 +48,7 @@ async function ask(t, n) {
         headers: {
           "content-type": "application/json",
           origin: BASE,
+          "x-chat-test": "1", // keeps test runs out of the visitor log
           // each question counts as its own visitor, so a run never hits the hourly limit (local only)
           "cf-connecting-ip": `10.250.${n % 250}.${attempt}`,
         },

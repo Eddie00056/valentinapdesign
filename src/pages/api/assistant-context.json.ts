@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { ASSISTANT_PROJECTS } from "../../data/assistant";
+import { ASSISTANT_PROJECTS, ASSISTANT_PROTOTYPES } from "../../data/assistant";
 import copy from "../../../assistant/chat-copy.json";
 
 /* The chat assistant's knowledge, gathered from /assistant at build time
@@ -30,6 +30,7 @@ export const GET: APIRoute = () =>
         })),
       ],
       fallback: copy.messages?.fallback ?? "",
+      prototypes: ASSISTANT_PROTOTYPES.map(({ slug, title, about, project, asks }) => ({ slug, title, about, project, asks })),
       projects: ASSISTANT_PROJECTS.map((p) => ({ ...p, body: read(`projects/${p.slug}.md`) })),
     }),
     { headers: { "content-type": "application/json" } },

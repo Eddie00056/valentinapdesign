@@ -31,3 +31,7 @@ pnpm-debug.log*
 
 # npm run chat:test output
 chat-test-results.md
+
+# npm run chat:eval output
+chat-eval-results.md
+.chat-eval-last.json
