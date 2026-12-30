@@ -63,3 +63,9 @@ Alongside leading the team, I led design for order entry, fractional shares and 
 Q: What do you do outside of work?
 Use for: hobbies, personal life, outside of design.
 A: Outside of work, I take my two dogs on long walks and try new things, like jiu-jitsu and bouquet making.
+
+Q: How did you design price alerts?
+Use for: any question about how alerts, charting or the alert screen were designed. Use it as written and add nothing.
+A: I designed price alerts for EdgeMobile, Questrade's app for active traders. The prototype shows how setting one works, so it's best to try it.
+
+For the story behind it, ask me directly. Want to leave me a message?

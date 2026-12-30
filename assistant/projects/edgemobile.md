@@ -9,6 +9,7 @@ My role: I was the only designer on the app and led design for the launch. I wor
 
 What I designed:
 - Core trading features: price alerts, bracket orders (a take-profit and a stop-loss price set in advance), multi-leg options strategies and charting.
+- How I designed price alerts, charting and the options strategies isn't written down here. If someone asks how, use the written answer "How did you design price alerts?" and add nothing to it. Never describe steps, taps, screens, research or results for them.
 - New from zero (I designed these, engineering built them): real-time streaming market data and onboarding.
 - An app-wide audit that resolved 60+ design inconsistencies.
 - Launch and migration plans, together with product and engineering.

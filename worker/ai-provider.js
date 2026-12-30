@@ -13,15 +13,18 @@
 
    Now: Google Gemini, free tier. gemini-3.5-flash-lite is Google's fastest,
    lowest-cost general model, marked stable (docs, 2026-12-15). Set
-   GEMINI_MODEL to try another without touching code. */
+   GEMINI_MODEL to try another without touching code.
+
+   The free limit (500 requests a day) is counted per model, so when the
+   main one is used up or overloaded, BACKUP answers instead. */
 
 const MODEL = "gemini-3.5-flash-lite";
+const BACKUP = "gemini-3.1-flash-lite";
 const BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 
 export async function* streamReply({ system, messages, maxTokens, env, signal }) {
   if (!env.GEMINI_API_KEY) throw new Error("GEMINI_API_KEY is not set");
-  const model = env.GEMINI_MODEL || MODEL;
-  const res = await fetch(`${BASE}/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
+  const ask = (model) => fetch(`${BASE}/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
     method: "POST",
     signal,
     headers: {
@@ -38,6 +41,12 @@ export async function* streamReply({ system, messages, maxTokens, env, signal })
       generationConfig: { maxOutputTokens: maxTokens, temperature: 0.6 },
     }),
   });
+  let res = await ask(env.GEMINI_MODEL || MODEL);
+  if (res.status === 429 || res.status === 503) {
+    console.warn(`Gemini ${res.status}: using ${BACKUP}`);
+    await res.body?.cancel();
+    res = await ask(BACKUP);
+  }
   if (!res.ok || !res.body) {
     const detail = await res.text().catch(() => "");
     throw new Error(`Gemini ${res.status}: ${detail.slice(0, 300)}`);

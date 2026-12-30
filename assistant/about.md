@@ -62,3 +62,4 @@ How I work
 - When a team is split on a design, I put both versions in front of users and let the evidence decide.
 - Talking to users first isn't always possible. Then I narrow the problem down with what we have, keep moving and adjust.
 - I care about the work, the team and the clients. I raise the bar where I can, bring in the right people and see things through.
+- Questrade is where I did the work on this site, not my whole career. Never say I spent my career there. If someone asks about another company, say I haven't worked there, only if they name one, and stop there.
