@@ -23,7 +23,7 @@ const BACKUP = "gemini-3.1-flash-lite";
 const BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 
 export async function* streamReply({ system, messages, maxTokens, env, signal }) {
-  if (!env.GEMINI_API_KEY) throw new Error("GEMINI_API_KEY is not set");
+  if (!env.GEMINI_API_KEY) throw Object.assign(new Error("GEMINI_API_KEY is not set"), { codes: "no key" });
   const ask = (model) => fetch(`${BASE}/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
     method: "POST",
     signal,

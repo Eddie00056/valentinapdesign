@@ -78,7 +78,7 @@ function bothLocal(origin, url) {
 async function loadContext(env, origin) {
   if (context) return context;
   const res = await env.ASSETS.fetch(new Request(`${origin}/api/assistant-context.json`));
-  if (!res.ok) throw new Error(`assistant context ${res.status}`);
+  if (!res.ok) throw Object.assign(new Error(`assistant context ${res.status}`), { codes: `context ${res.status}` });
   context = await res.json();
   return context;
 }
