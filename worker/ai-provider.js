@@ -16,7 +16,7 @@
    GEMINI_MODEL to try another without touching code.
 
    The free limit (500 requests a day) is counted per model, so when the
-   main one is used up or overloaded, BACKUP answers instead. */
+   main one is used up, overloaded or refused, BACKUP answers instead. */
 
 const MODEL = "gemini-3.5-flash-lite";
 const BACKUP = "gemini-3.1-flash-lite";
@@ -42,14 +42,19 @@ export async function* streamReply({ system, messages, maxTokens, env, signal })
     }),
   });
   let res = await ask(env.GEMINI_MODEL || MODEL);
-  if (res.status === 429 || res.status === 503) {
+  let codes = `${res.status}`;
+  if (!res.ok) {
     console.warn(`Gemini ${res.status}: using ${BACKUP}`);
     await res.body?.cancel();
     res = await ask(BACKUP);
+    codes += `, backup ${res.status}`;
   }
   if (!res.ok || !res.body) {
     const detail = await res.text().catch(() => "");
-    throw new Error(`Gemini ${res.status}: ${detail.slice(0, 300)}`);
+    const err = new Error(`Gemini ${res.status}: ${detail.slice(0, 300)}`);
+    // status codes and Google's one-word reason only: safe to send back
+    err.codes = `${codes} ${detail.match(/"status":\s*"([A-Z_]+)"/)?.[1] ?? ""}`.trim();
+    throw err;
   }
 
   // Server-sent events: "data: {json}" lines, one GenerateContentResponse each

@@ -245,9 +245,9 @@ export async function chat(req, env, ctx, url) {
   let open;
   try {
     open = await opening(ATTEMPTS);
-  } catch {
+  } catch (err) {
     ctx?.waitUntil(Promise.resolve(log("error")));
-    return json({ error: "error" }, 502);
+    return json({ error: "error", codes: err?.codes ?? err?.name }, 502);
   }
 
   const { readable, writable } = new TransformStream();
