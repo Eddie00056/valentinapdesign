@@ -1,5 +1,5 @@
 import { markResults } from "../../../assistant/metrics.mjs";
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as KeyEvt } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent as KeyEvt } from "react";
 import { AnimatePresence, motion, useReducedMotion, type Variants } from "motion/react";
 import SantaSkate from "./SantaSkate.tsx";
 import "./ask-me.css";
@@ -48,7 +48,14 @@ type Msg = { role: "user" | "assistant"; content: string; note?: Kind | true };
 // questions match whatever the case and punctuation
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 const FOLLOW_UPS = 3;
-const REVEAL_MS = 22; // per word, when a written answer types itself in
+/* every answer types itself in at a reading pace, each word fading in
+   (ask-me.css .am-w). The user, 2026-12-30: "type and motion it, it just
+   appear really fast" (it was 22ms a word, and only the written answers).
+   A breath after each sentence, a longer one between paragraphs. */
+const WORD_MS = 48;
+const SENTENCE_MS = 170;
+const PARAGRAPH_MS = 280;
+const SETTLE_MS = 420; // the last word's fade, before what follows the answer
 /* a beat of "Thinking" before an answer (the user, 2026-12-17: "before
    giving out an answer there needs to be a slight delay and a little
    indicator that the system is thinking"): a written answer waits this
@@ -114,6 +121,41 @@ function marked(t: string) {
     .map((s: string, i: number) => (i % 2 ? <strong key={i}>{s}</strong> : s));
 }
 
+/* an answer as paragraphs of words, bold decided on the whole text so far */
+type Word = { w: string; b: boolean };
+function wordsOf(text: string): Word[][] {
+  return text
+    .split(/\n\s*\n|\n/)
+    .map((t) => t.trim())
+    .filter(Boolean)
+    .map((t) => {
+      const out: Word[] = [];
+      let open = true; // the next piece starts a new word
+      markResults(t.replace(/(^|[^*])\*$/, "$1"))
+        .split("**")
+        .forEach((part: string, i: number) => {
+          for (const bit of part.split(/(\s+)/)) {
+            if (!bit) continue;
+            if (/^\s+$/.test(bit)) open = true;
+            else if (open || i % 2) {
+              out.push({ w: bit, b: i % 2 === 1 });
+              open = false;
+            } else out[out.length - 1].w += bit; // "**7**." keeps its full stop
+          }
+        });
+      return out;
+    });
+}
+/* how long to rest after the nth word of an answer */
+function restAfter(paras: Word[][], n: number) {
+  for (const p of paras) {
+    if (n < p.length) return /[.?!]["”)]?$/.test(p[n - 1]?.w ?? "") ? SENTENCE_MS : WORD_MS;
+    if (n === p.length) return PARAGRAPH_MS;
+    n -= p.length;
+  }
+  return WORD_MS;
+}
+
 function linksIn(text: string, projects: readonly Project[], here: string) {
   const low = text.toLowerCase();
   return projects.filter(
@@ -125,6 +167,9 @@ function linksIn(text: string, projects: readonly Project[], here: string) {
 // that were the link; the link chip under the reply does that job
 function trimTrailingName(text: string, projects: readonly Project[]) {
   const names = projects.map((p) => p.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+  // nor a closing line that points at the case study (the user, 2026-12-30:
+  // "very odd at the end"): the link and the prototype are right under it
+  text = text.replace(/(?<=[.?!*])\s*(?:The full story is|You can (?:read|see|find)|Read|See|Take a look)\b[^.?!\n]*case study[^.?!\n]*[.!]?\s*$/i, "");
   return text.replace(new RegExp(`(?<=[.?!])\\s*\\[?(?:the\\s+)?(?:${names})\\]?\\.?\\s*$`, "i"), "");
 }
 
@@ -153,6 +198,10 @@ export default function AskMe({
   const log = useRef<HTMLDivElement>(null);
   const abort = useRef<AbortController | null>(null);
   const reveal = useRef<number | null>(null);
+  // the answer being typed in: all that has arrived, and whether that's all
+  const typed = useRef({ text: "", done: false });
+  const [shown, setShown] = useState(0); // its words on screen
+  const follows = useRef(true); // the log stays on the newest words
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const [tab, setTab] = useState(0);
 
@@ -380,8 +429,9 @@ export default function AskMe({
   // keep the newest words in view
   useLayoutEffect(() => {
     const el = log.current;
-    if (el) el.scrollTop = el.scrollHeight;
-  }, [msgs, open]);
+    // someone who scrolled up to read is left there
+    if (el && follows.current) el.scrollTop = el.scrollHeight;
+  }, [msgs, open, shown, busy]);
 
   // the field grows with the question, up to four lines
   useLayoutEffect(() => {
@@ -394,7 +444,7 @@ export default function AskMe({
   useEffect(
     () => () => {
       abort.current?.abort();
-      if (reveal.current) clearInterval(reveal.current);
+      if (reveal.current) clearTimeout(reveal.current);
     },
     [],
   );
@@ -402,8 +452,7 @@ export default function AskMe({
   // start over: stop a reply in flight, clear the log and the saved copy
   function restart() {
     abort.current?.abort();
-    if (reveal.current) clearInterval(reveal.current);
-    reveal.current = null;
+    hush();
     setBusy(false);
     setTab(0);
     setMsgs([]);
@@ -414,37 +463,58 @@ export default function AskMe({
     input.current?.focus();
   }
 
-  // a chip (or a typed question that is one) shows the written answer,
-  // typed in word by word; no call to the AI
+  const plain = (content: string) => wordsOf(trimTrailingName(splitShow(content).text, projects));
+  function hush() {
+    if (reveal.current) clearTimeout(reveal.current);
+    reveal.current = null;
+  }
+  // type in typed.current word by word, as far as it has arrived
+  function type() {
+    let n = 0;
+    setShown(0);
+    const step = () => {
+      const { text, done } = typed.current;
+      const paras = plain(text);
+      const total = paras.reduce((t, p) => t + p.length, 0);
+      if (n < (done ? total : total - 1)) {
+        setShown(++n);
+        reveal.current = window.setTimeout(step, restAfter(paras, n));
+      } else if (done) {
+        reveal.current = window.setTimeout(() => {
+          reveal.current = null;
+          setBusy(false);
+        }, SETTLE_MS);
+      } else reveal.current = window.setTimeout(step, WORD_MS);
+    };
+    step();
+  }
+
+  // a chip (or a typed question that is one) shows the written answer; no
+  // call to the AI
   function answerWith(q: string, a: string) {
+    follows.current = true;
     setMsgs((m) => [...m, { role: "user", content: q }, { role: "assistant", content: reduce ? a : "" }]);
     setDraft("");
     if (reduce) return;
-    const words = a.split(/(?<= )/);
-    let n = 0;
+    typed.current = { text: "", done: false };
+    setShown(0);
     setBusy(true);
-    // the timer and then the interval share reveal (clearInterval clears either)
     reveal.current = window.setTimeout(() => {
-    reveal.current = window.setInterval(() => {
-      n++;
-      const done = n >= words.length;
-      setMsgs((m) => {
-        const out = m.slice();
-        out[out.length - 1] = { role: "assistant", content: words.slice(0, n).join("") };
-        return out;
-      });
-      if (done) {
-        if (reveal.current) clearInterval(reveal.current);
-        reveal.current = null;
-        setBusy(false);
-      }
-    }, REVEAL_MS);
+      typed.current = { text: a, done: true };
+      setMsgs((m) => [...m.slice(0, -1), { role: "assistant", content: a }]);
+      type();
     }, THINK_MS);
   }
 
   async function ask(text: string) {
     const q = text.trim();
-    if (!q || busy) return;
+    if (!q) return;
+    if (busy) {
+      // a new question finishes the answer still typing in, if it's all here
+      if (!typed.current.done) return;
+      hush();
+      setBusy(false);
+    }
     const hit = chipFor(q);
     if (hit) return answerWith(hit.chip.q, hit.chip.a);
     if (q.length > MAX) {
@@ -469,11 +539,17 @@ export default function AskMe({
       { role: "assistant", content: "" },
     ]);
     setDraft("");
+    follows.current = true;
+    typed.current = { text: "", done: false };
+    setShown(0);
     setBusy(true);
     const ctrl = new AbortController();
     abort.current = ctrl;
     const sentAt = performance.now();
-    const fail = (key: Kind) =>
+    let typing = false;
+    const fail = (key: Kind) => {
+      hush();
+      typing = false;
       setMsgs((m) => {
         const out = m.slice();
         const last = out[out.length - 1];
@@ -485,6 +561,7 @@ export default function AskMe({
           { role: "assistant", content: copy.messages[key], note: key },
         ];
       });
+    };
     try {
       const res = await fetch("/api/chat", {
         method: "POST",
@@ -508,6 +585,7 @@ export default function AskMe({
       }
       const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
       let text = "";
+      let attempt = 1;
       for (;;) {
         const { value, done } = await reader.read();
         if (done) break;
@@ -520,22 +598,36 @@ export default function AskMe({
         text += value;
         const broken = text.includes(ERR_MARK);
         // after a restart, only the newest attempt counts
-        const shown = text.split(ERR_MARK)[0].split(RESET_MARK).pop() ?? "";
+        const tries = text.split(ERR_MARK)[0].split(RESET_MARK);
+        const reply = tries[tries.length - 1];
         setMsgs((m) => {
           const out = m.slice();
-          out[out.length - 1] = { role: "assistant", content: shown };
+          out[out.length - 1] = { role: "assistant", content: reply };
           return out;
         });
         if (broken) {
           fail("error");
           break;
         }
+        const restarted = tries.length > attempt;
+        attempt = tries.length;
+        typed.current = { text: reply, done: false };
+        if (!reduce && reply.trim() && (!typing || restarted)) {
+          hush();
+          typing = true;
+          type();
+        }
       }
       if (!text.trim()) fail("error");
     } catch (e) {
       if ((e as Error).name !== "AbortError") fail("error");
     } finally {
-      setBusy(false);
+      // still typing in: the last word ends it
+      if (typing && !ctrl.signal.aborted) typed.current.done = true;
+      else {
+        hush();
+        setBusy(false);
+      }
       abort.current = null;
       input.current?.focus();
     }
@@ -692,6 +784,10 @@ export default function AskMe({
             <div
               className="am-log"
               ref={log}
+              onScroll={(e) => {
+                const el = e.currentTarget;
+                follows.current = el.scrollHeight - el.scrollTop - el.clientHeight < 48;
+              }}
               role="log"
               aria-live="polite"
               aria-busy={busy}
@@ -712,7 +808,9 @@ export default function AskMe({
                 const showSlug = fromChip?.chip.show ?? said.slug;
                 const show =
                   m.role === "assistant" && !m.note && !(busy && last) ? prototypes.find((p) => p.slug === showSlug) : undefined;
-                const thinking = m.role === "assistant" && busy && last && !m.content.trim();
+                const writing = m.role === "assistant" && busy && last && !m.note;
+                const thinking = writing && (!m.content.trim() || (!reduce && shown === 0));
+                let at = 0; // words counted across the paragraphs
                 return (
                   <div key={i} className={`am-turn is-${m.role}`}>
                     <div className={`am-msg is-${m.role}${m.note ? " is-note" : ""}`}>
@@ -720,6 +818,24 @@ export default function AskMe({
                         <p className="am-think" role="status">
                           Thinking
                         </p>
+                      ) : writing && !reduce ? (
+                        plain(m.content).map((words, k) => {
+                          const from = at;
+                          at += words.length;
+                          if (shown <= from) return null;
+                          const now = shown <= at; // the paragraph being typed
+                          return (
+                            <p key={k}>
+                              {words.slice(0, shown - from).map((x, j) => (
+                                <Fragment key={j}>
+                                  {j > 0 && " "}
+                                  <span className={`am-w${x.b ? " is-b" : ""}`}>{x.w}</span>
+                                </Fragment>
+                              ))}
+                              {now && <span className="am-caret" aria-hidden="true" />}
+                            </p>
+                          );
+                        })
                       ) : (
                       /* one thought per paragraph: blank lines (or line breaks) split them */
                       (m.role === "assistant" && !(busy && last) ? trimTrailingName(said.text, projects) : said.text)

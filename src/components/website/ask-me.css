@@ -284,6 +284,22 @@
 .am-msg.is-note {
   color: rgba(255, 255, 255, 0.45);
 }
+/* an answer typing in: each word settles into place, soft to sharp */
+.am-w {
+  display: inline-block;
+  max-width: 100%;
+  animation: am-word 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.am-w.is-b {
+  font-weight: 700;
+}
+@keyframes am-word {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translateY(calc(4px / var(--zoom, 1)));
+  }
+}
 .am-caret {
   display: inline-block;
   flex: none;

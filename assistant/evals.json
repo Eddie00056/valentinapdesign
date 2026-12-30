@@ -1,7 +1,7 @@
 {
   "about": "Scored checks for the chat: `npm run chat:eval`. Each case is one question typed on one page. `must`: every entry has to appear in the reply (an entry can list alternatives with |). `mustNot`: none may appear. `show`: the prototype drawn under the reply (| for alternatives, \"none\" for no card). `bold`: has to be highlighted. Case is ignored. `always` applies to every reply. `followUpMustNot` adds to the follow-up questions, which are checked from chat-copy.json by themselves. The chat never reads this file.",
   "always": {
-    "mustNot": ["\\[", "\\bEddie\\b", "every dollar to work", "\\$50 of a \\$300", "took over", "passionate", "leverage", "seamless", "delightful", "\\bNPS (score )?(was|is|of|rose|went)", "satisfaction score (was|is|of)", "losing (active )?traders", "\\$33 ?(M|million) in revenue", "making complicated things feel simple"]
+    "mustNot": ["\\[", "full story is", "case study\\.?\\s*$", "where all trades happen", "\\bEddie\\b", "every dollar to work", "\\$50 of a \\$300", "took over", "passionate", "leverage", "seamless", "delightful", "\\bNPS (score )?(was|is|of|rose|went)", "satisfaction score (was|is|of)", "losing (active )?traders", "\\$33 ?(M|million) in revenue", "making complicated things feel simple"]
   },
   "followUpMustNot": {
     "How did you get four screens down to one?": ["payment"],

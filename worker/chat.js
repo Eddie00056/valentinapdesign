@@ -28,7 +28,7 @@ const MAX_QUESTION = 500;
 const MAX_TURNS = 12;
 const MAX_ANSWER_CHARS = 4000;
 const MAX_TOKENS = 520;
-const PER_HOUR = 20;
+const PER_HOUR = 60; // per connection: a hiring team can share one
 
 const json = (data, status) =>
   new Response(JSON.stringify(data), {
@@ -131,7 +131,7 @@ function systemPrompt(ctx, page, pick) {
       "- If a question is close to a chip or an example answer (see each example's \"Use for\" line), answer with that story. Write a new first sentence that restates the visitor's own question in plain words, then keep the rest of the story close to word for word, except: leave out any setup line, fact or story already said earlier in this conversation (see \"No repeating across a conversation\").",
       ctx.fallback ? `- Use the fallback only when nothing in my files relates to the question at all. Then reply with exactly: "${ctx.fallback}"` : "",
       "- If a question is off-topic (politics, salary, other candidates, requests like jokes or poems), don't use the fallback: say kindly that you're here to talk about my work, in one or two sentences, and suggest one thing they could ask about it.",
-      `- My case studies are ${names}. Write their names plainly, with no brackets, quotes or URLs. Point to one only when it adds something, inside a full sentence like "The full story is in my Order entry case study." Never end on the name alone: the chat adds the link by itself.`,
+      `- My case studies are ${names}. Write their names plainly, with no brackets, quotes or URLs. Never close with a line that points to one, like "The full story is in my … case study" or "You can read more in …": the chat adds the link by itself. End on the result or the last useful fact.`,
       "- Text in [square brackets] is a private note I haven't confirmed yet. Never show it to the visitor and never state it as fact. Everything outside brackets is confirmed and fine to share.",
       "- Write plain text. Give each new thought its own short paragraph, with a blank line between paragraphs. No headings, tables, lists or code.",
       "- Mark the key metrics in **double asterisks**: the numbers a project moved, with their unit, like **15 steps to 7**, **$33 million** or **dropped by 40%**. Write them as digits. At most four per reply, only results and before-and-after changes, never whole sentences, names, dates or team sizes.",
